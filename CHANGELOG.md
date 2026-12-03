@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- **A run with nothing to move ends at its first frame.** When every node is pinned (`fx` and
+  `fy`), the simulation no longer cools down for about 45 frames, redrawing the whole graph
+  each time: the opening run of a saved layout, a reheat and a data change over a pinned graph
+  now cost one frame, so `ready` comes about 0.75 s sooner. A host ending that run itself (with
+  `simulation.reheat(0)`) can stop.
+
 ## 3.0.0 — 2026-10-16
 
 Simplify folds the repetition out of a large graph without touching its data, and the

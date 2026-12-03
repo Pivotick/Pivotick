@@ -84,6 +84,13 @@ Check [D3-force official documentation](https://d3js.org/d3-force/simulation#for
 † `'auto'` only for graphs that configure none of the options Auto drives; see
 [Automatic layout tuning](#auto-physics).
 
+::: tip Pinned graphs
+A run in which every node is pinned (both `fx` and `fy` set) has nothing to move, so it ends
+after one frame: `onTick` fires once, then `onStop`. A saved layout reopened with every node
+pinned and `warmupTicks: 0` is `ready` at once, and a later reheat or data change over it costs
+one frame. A single free node lets the run cool down as usual.
+:::
+
 ::: info
 Other D3 force parameters like `d3AlphaDecay`, `d3ManyBodyStrength`, `d3CollideRadius` are available and [documented in the API reference](/api/html/interfaces/SimulationOptions.SimulationOptions.html).
 :::

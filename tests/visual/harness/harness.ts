@@ -1257,6 +1257,13 @@ export interface HarnessApi {
     loadPositioned(simulation?: PlainObject, overrides?: PlainObject): Promise<void>
     /** Boot the same nodes again, each given the `x`/`y` it has now: a stored graph reopened. */
     reopenAsLeft(simulation?: PlainObject, overrides?: PlainObject): Promise<void>
+    /**
+     * Boot the positioned ring with every node pinned on its spot (`fx`/`fy`) but the first
+     * `free`: a saved layout reopened by a host that pins it.
+     */
+    loadPinned(simulation?: PlainObject, free?: number): Promise<void>
+    /** Ticks the live simulation has run since the graph was built. */
+    simulationTicks(): number
     /** Farthest any node now sits from the `x`/`y` it was loaded with, in px. */
     maxDriftFromGiven(): number
 
@@ -5501,15 +5508,31 @@ class Harness implements HarnessApi {
         await this.bootPositioned((i) => left.get(`p${i}`)!, simulation, overrides)
     }
 
+    async loadPinned(simulation: PlainObject = {}, free = 0): Promise<void> {
+        await this.bootPositioned((i) => {
+            const angle = (i / 12) * 2 * Math.PI
+            return { x: Math.round(Math.cos(angle) * 300), y: Math.round(Math.sin(angle) * 300) }
+        }, simulation, {}, (i) => i >= free)
+    }
+
+    simulationTicks(): number {
+        return (this.g.simulation as unknown as { totalTickCount: number }).totalTickCount
+    }
+
     private async bootPositioned(
         at: (i: number) => { x: number; y: number },
         simulation: PlainObject,
         overrides: PlainObject,
+        pinned: (i: number) => boolean = () => false,
     ): Promise<void> {
         const nodes = Array.from({ length: 12 }, (_, i) => {
             const node = new Node(`p${i}`, { label: `P${i}` }, {}, `p${i}`)
             node.x = at(i).x
             node.y = at(i).y
+            if (pinned(i)) {
+                node.fx = node.x
+                node.fy = node.y
+            }
             return node
         })
         const edges = nodes.map((node, i) => new EdgeInstance(`p${i}-p${(i + 5) % 12}`, node, nodes[(i + 5) % 12]))

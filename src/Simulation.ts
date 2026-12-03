@@ -690,13 +690,30 @@ export class Simulation {
      *
      * The ms budget stays as a backstop, times {@link COOLDOWN_WALL_GRACE}, for a hidden
      * tab where rAF drops to ~1fps and a pure tick budget would run on for minutes.
+     *
+     * A run where every node is fixed has nothing to move: it ends at its first frame,
+     * which still ticks once and draws the nodes on their pins.
      */
     private cooledDown(): boolean {
+        if (this.everyNodeFixed()) return true
         const tickBudget = this.options.cooldownTime / 1000 * Simulation.NOMINAL_FPS
         if (this.runTickCount >= tickBudget) return true
         if (this.options.d3AlphaMin > 0 && this.simulation.alpha() < this.options.d3AlphaMin) return true
         const elapsed = (new Date()).getTime() - this.startSimulationTime
         return elapsed > this.options.cooldownTime * Simulation.COOLDOWN_WALL_GRACE
+    }
+
+    /**
+     * Is every node the live simulation holds pinned on both axes? Checked each frame of a
+     * run, so a host pinning the last free node mid-run ends it too; a tick is O(n) anyway.
+     */
+    private everyNodeFixed(): boolean {
+        const nodes = this.simulation.nodes()
+        if (nodes.length === 0) return false
+        for (const node of nodes) {
+            if (typeof node.fx !== 'number' || typeof node.fy !== 'number') return false
+        }
+        return true
     }
 
     private updateTickMetrics(tickDuration: number) {
