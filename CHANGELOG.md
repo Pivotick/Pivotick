@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 3.0.1 — 2026-12-04
+
+The interface is now bundled in Dutch, Japanese, Arabic and Spanish, and the published types
+resolve for projects using `node16` or `nodenext` module resolution. The rest is fixes: the
+menu's *Connect to…* follows the connect gesture's rules, `removeNode` takes a container's
+children, pinned graphs and pan/zoom redraw far less, and tooltips, HTML cards and Firefox
+label backgrounds land where they belong.
 
 ### Four more languages
 
