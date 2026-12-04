@@ -16,6 +16,7 @@ import { BadgeDrawer, nodeRimAnchor, resolveBadges, RIM_PADDING } from './BadgeD
 import { forceConstrainParent } from '../../plugins/d3Forces/ForceConstrainParent'
 import { imageOff } from '../../ui/icons'
 import { DETAIL_HYSTERESIS } from './LabelGate'
+import { measureLabel, type LabelBatch } from './LabelBatch'
 import { middleTruncate } from '../../utils/TextFit'
 d3Select.prototype.transition = d3Transition
 
@@ -993,9 +994,10 @@ export class NodeDrawer {
      * Draw a node's label, in its own group beside whatever the node is drawn as.
      *
      * Separate from the drawing so the zoom pass can put a label back without rebuilding the
-     * node around it — which is the pass this whole gate exists to avoid.
+     * node around it — which is the pass this whole gate exists to avoid. With a `batch`, the
+     * pill waits for the batch's measure.
      */
-    private renderNodeLabel(nodeSelection: Selection<SVGGElement, Node, null, undefined>, style: NodeStyle, shapeless: boolean): SVGGElement | null {
+    private renderNodeLabel(nodeSelection: Selection<SVGGElement, Node, null, undefined>, style: NodeStyle, shapeless: boolean, batch?: LabelBatch): SVGGElement | null {
         // Every channel a label reads is resolved to a value by the time it is drawn — the
         // style chain collapses the callbacks — so this is where that is spelled out.
         const size = style.size as number
@@ -1040,27 +1042,28 @@ export class NodeDrawer {
             textSelection.text(middleTruncate(text, maxWidth, `${weight} ${fontSize}px ${family}`))
         }
 
-        const bbox = textEl?.getBBox()
-        // An untruncated label spills past the shape, where the node's own text colour
-        // is drawn against the canvas instead of the node (white on white, by default).
-        // Give it the floated label's pill + colour so the whole string stays readable.
-        const spillsOutOfNode = !isOusideNode && (style.textTruncate === false || maxWidth !== undefined)
-            && !!bbox && bbox.width > size * 2
-        if (spillsOutOfNode) textSelection.attr('fill', defaultLabelStyle.color)
+        measureLabel(textEl, (bbox) => {
+            // An untruncated label spills past the shape, where the node's own text colour
+            // is drawn against the canvas instead of the node (white on white, by default).
+            // Give it the floated label's pill + colour so the whole string stays readable.
+            const spillsOutOfNode = !isOusideNode && (style.textTruncate === false || maxWidth !== undefined)
+                && !!bbox && bbox.width > size * 2
+            if (spillsOutOfNode) textSelection.attr('fill', defaultLabelStyle.color)
 
-        if ((isOusideNode || spillsOutOfNode) && bbox) {
-            const paddingX = 4
-            const paddingY = 2
-            labelG.insert('rect', 'text')
-                .attr('x', bbox.x - paddingX)
-                .attr('y', bbox.y - paddingY)
-                .attr('width', bbox.width + 2 * paddingX)
-                .attr('height', bbox.height + 2 * paddingY)
-                .attr('fill', defaultLabelStyle.backgroundColor)
-                .attr('rx', 2)
-                .attr('ry', 2)
-        }
-        
+            if ((isOusideNode || spillsOutOfNode) && bbox) {
+                const paddingX = 4
+                const paddingY = 2
+                labelG.insert('rect', 'text')
+                    .attr('x', bbox.x - paddingX)
+                    .attr('y', bbox.y - paddingY)
+                    .attr('width', bbox.width + 2 * paddingX)
+                    .attr('height', bbox.height + 2 * paddingY)
+                    .attr('fill', defaultLabelStyle.backgroundColor)
+                    .attr('rx', 2)
+                    .attr('ry', 2)
+            }
+        }, batch)
+
         // Remember the label's own placement so an expanding cluster can pull it
         // along with the node (and steer an outside label clear of the dashed
         // boundary) without re-deriving the style. See handleChildrenExpanded.
@@ -1081,7 +1084,7 @@ export class NodeDrawer {
      * they scroll in; a stale label is a stale drawing, never a stale decision, because the
      * band is keyed to the font size rather than to the node.
      */
-    public reconcileLabel(element: SVGGElement, node: Node, visible: GraphBounds | null): boolean {
+    public reconcileLabel(element: SVGGElement, node: Node, visible: GraphBounds | null, batch?: LabelBatch): boolean {
         const state = this.labelState.get(node)
         if (!state) return false
         if (visible && !intersectsBounds(node, state.footprint, visible)) return false
@@ -1092,7 +1095,7 @@ export class NodeDrawer {
 
         const ms = this.transitionMs()
         if (showing) {
-            const labelGroup = this.renderNodeLabel(d3Select<SVGGElement, Node>(element), state.style, state.shapeless)
+            const labelGroup = this.renderNodeLabel(d3Select<SVGGElement, Node>(element), state.style, state.shapeless, batch)
             if (ms > 0 && labelGroup) this.graphSvgRenderer.fade(labelGroup, 0, 1, ms)
         } else {
             const labelGroup = element.querySelector(':scope > g.pvt-node-label-group')

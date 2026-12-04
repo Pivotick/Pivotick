@@ -1764,6 +1764,16 @@ export interface HarnessApi {
     edgeLabelVisible(id: string): boolean
     /** Every label on the canvas, node and edge alike, by element id. */
     labelsDrawn(): Record<string, boolean>
+    /**
+     * How far a drawn label's pill sits from where its text's box puts it, in graph units:
+     * 0 when the pill wraps the text, `null` when the label has no pill.
+     */
+    labelPillOffset(id: string): number | null
+    /**
+     * The renderer's visible bounds scaled back to screen pixels, beside the canvas's own
+     * size: the two agree while the bounds follow the canvas.
+     */
+    visibleRegionOnScreen(): { width: number; height: number; canvasWidth: number; canvasHeight: number } | null
     /** An edge label's size on screen, in CSS pixels — what a counter-scaled one holds. */
     edgeLabelScreenSize(id: string): { width: number; height: number } | null
     /** Select several edges at once, which is not the same as selecting one. */
@@ -3878,6 +3888,30 @@ class Harness implements HarnessApi {
             if (edge.visible) drawn[edge.id] = this.edgeLabelVisible(edge.id)
         }
         return drawn
+    }
+
+    labelPillOffset(id: string): number | null {
+        const edge = this.g.getMutableEdges().find((candidate) => candidate.id === id)
+        const label = edge
+            ? document.querySelector(`#edge-${edge.domID} > g.label-container`)
+            : this.nodeElement(id)?.querySelector(':scope > g.pvt-node-label-group')
+        const pill = label?.querySelector(':scope > rect')
+        const text = label?.querySelector<SVGTextElement>(':scope > text')
+        if (!pill || !text) return null
+        // The renderers pad the pill 4 units across and 2 down from the text's box.
+        const box = text.getBBox()
+        const expected = { x: box.x - 4, y: box.y - 2, width: box.width + 8, height: box.height + 4 }
+        return Math.max(...(['x', 'y', 'width', 'height'] as const)
+            .map((key) => Math.abs(Number(pill.getAttribute(key)) - expected[key])))
+    }
+
+    visibleRegionOnScreen(): { width: number; height: number; canvasWidth: number; canvasHeight: number } | null {
+        const renderer = this.g.renderer
+        const bounds = renderer.getVisibleBounds()
+        const canvas = renderer.getCanvas()
+        if (!bounds) return null
+        const k = (renderer as unknown as { getZoomTransform(): { k: number } }).getZoomTransform().k
+        return { width: bounds.width * k, height: bounds.height * k, canvasWidth: canvas.clientWidth, canvasHeight: canvas.clientHeight }
     }
 
     edgeLabelScreenSize(id: string): { width: number; height: number } | null {

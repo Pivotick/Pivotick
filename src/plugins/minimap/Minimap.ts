@@ -382,8 +382,16 @@ export class Minimap extends UIComponent {
 
     /** Nothing to do while we're collapsed, display:none, detached or zero-sized. */
     private get hidden(): boolean {
+        return this.unpaintable || this.root?.offsetParent === null
+    }
+
+    /**
+     * {@link hidden} without the display:none check, which reads layout. For the paint, which
+     * runs on every zoom frame: painting a surface nobody sees is harmless.
+     */
+    private get unpaintable(): boolean {
         if (!this.root || !this.surface || this.collapsed) return true
-        return !this.root.isConnected || this.root.offsetParent === null || this.surface.width === 0
+        return !this.root.isConnected || this.surface.width === 0
     }
 
     /* ---------- scheduling ---------- */
@@ -633,27 +641,11 @@ export class Minimap extends UIComponent {
     /* ---------- visible canvas ---------- */
 
     /**
-     * The region currently on screen, in graph coordinates — what the rectangle draws,
-     * derived from the canvas's
-     * own corners through the renderer's public coordinate transform, so no zoom
-     * transform (and no d3) is needed here.
+     * The region currently on screen, in graph coordinates: what the rectangle draws. The
+     * renderer keeps the canvas size, so a pan repaints without reading layout.
      */
     public getViewportBounds(): GraphBounds | null {
-        const canvas = this.uiManager.layout?.canvas
-        const renderer = this.uiManager.graph.renderer
-        if (!canvas || !renderer) return null
-
-        const rect = canvas.getBoundingClientRect()
-        if (rect.width === 0 || rect.height === 0) return null
-
-        const topLeft = renderer.screenToGraphCoordinates(rect.left, rect.top)
-        const bottomRight = renderer.screenToGraphCoordinates(rect.right, rect.bottom)
-        return {
-            x: topLeft.x,
-            y: topLeft.y,
-            width: bottomRight.x - topLeft.x,
-            height: bottomRight.y - topLeft.y,
-        }
+        return this.uiManager.graph.renderer?.getVisibleBounds() ?? null
     }
 
     /** The extent the minimap shows: the graph, plus wherever the user is looking. */
@@ -687,7 +679,7 @@ export class Minimap extends UIComponent {
     }
 
     private paint() {
-        if (this.hidden || !this.context || !this.surface) return
+        if (this.unpaintable || !this.context || !this.surface) return
         const context = this.context
         context.clearRect(0, 0, this.surface.width, this.surface.height)
 

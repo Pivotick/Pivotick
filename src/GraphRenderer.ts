@@ -114,6 +114,11 @@ export abstract class GraphRenderer {
     abstract zoomOut(): void
     abstract fitAndCenter(forceScale?: number): void
     abstract getContentBounds(): GraphBounds | null
+    /**
+     * The part of graph space on screen, in graph coordinates, or `null` while the canvas
+     * has no size. Reads no layout, so a per-frame caller costs nothing.
+     */
+    abstract getVisibleBounds(): GraphBounds | null
     abstract setViewport(target: ViewportTarget): void
     abstract focusElement(element: Node | Edge | Note): void
     abstract highlightElement(element: Node | Edge): void

@@ -9,6 +9,12 @@
   each time: the opening run of a saved layout, a reheat and a data change over a pinned graph
   now cost one frame, so `ready` comes about 0.75 s sooner. A host ending that run itself (with
   `simulation.reheat(0)`) can stop.
+- **Panning and zooming no longer force a layout every frame.** The canvas size is kept from a
+  `ResizeObserver` instead of read after each zoom, by the renderer and by the minimap, and the
+  labels a zoom carries across `render.minLabelFontSize` are drawn first and measured together,
+  one layout for all of them instead of one each. On a pinned 100-node map with its node labels
+  the gate-crossing frame drops from about 60 ms to under 20 ms, and no frame of a hard pan and
+  zoom passes 50 ms. `renderer.getVisibleBounds()` is now part of the renderer contract.
 
 ## 3.0.0 — 2026-10-16
 

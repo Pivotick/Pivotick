@@ -24,6 +24,12 @@ async function labelShown(page: Page, id: string): Promise<boolean> {
     return node || (await harness(page, 'edgeLabelVisible', id))
 }
 
+/** Whether `id`'s label has a pill around its own text, padded as the renderers pad it. */
+async function pillWrapsText(page: Page, id: string): Promise<boolean> {
+    const offset = await harness(page, 'labelPillOffset', id)
+    return offset !== null && offset < 0.5
+}
+
 async function expectLabels(page: Page, expected: Record<string, boolean>): Promise<void> {
     const drawn = await harness(page, 'labelsDrawn')
     expect(drawn).toEqual(expect.objectContaining(expected))
@@ -76,6 +82,16 @@ test.describe('labels at zoom', () => {
 
         await harness(page, 'setZoomScale', 0.4)
         await expectLabels(page, { big: false })
+    })
+
+    test('labels the zoom brings back each get a pill wrapped around their own text', async ({ page }) => {
+        await harness(page, 'setZoomScale', NO_LABEL)
+        await harness(page, 'setZoomScale', EVERY_LABEL)
+
+        // Built together and measured after, in one layout: each pill still fits its text.
+        expect(await pillWrapsText(page, 'big')).toBe(true)
+        expect(await pillWrapsText(page, 'small')).toBe(true)
+        expect(await pillWrapsText(page, 'big-small')).toBe(true)
     })
 
     test('an edge with no label builds no container', async ({ page }) => {

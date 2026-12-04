@@ -9,6 +9,7 @@ import { edgeLabelGetter, edgeTypeGetter } from '../../utils/GraphGetters'
 import { isInvisiblePaint } from '../../utils/utils'
 import type { CurveStyle, EdgeStyle, GraphRendererOptions, LabelStyle, MarkerStyle } from '../../interfaces/RendererOptions'
 import { labelStyleFontSize } from './LabelGate'
+import { measureLabel, type LabelBatch } from './LabelBatch'
 import type { GraphBounds } from '../../GraphRenderer'
 
 export class EdgeDrawer {
@@ -99,7 +100,7 @@ export class EdgeDrawer {
     }
 
     /** Draw `edge`'s label if it is wanted, and record what was drawn. */
-    private drawLabelIfWanted(edgeSelection: Selection<SVGGElement, Edge, null, undefined>, edge: Edge, state: EdgeLabelState): void {
+    private drawLabelIfWanted(edgeSelection: Selection<SVGGElement, Edge, null, undefined>, edge: Edge, state: EdgeLabelState, batch?: LabelBatch): void {
         const wanted = this.wantedLabel(edge, state)
         state.showing = wanted.showing
         state.counterScaled = wanted.counterScaled
@@ -109,7 +110,7 @@ export class EdgeDrawer {
             this.customLabelRender(edgeSelection, edge)
         } else {
             const text = edgeLabelGetter(edge)
-            if (text) this.defaultLabelRender(edgeSelection, text, state.style)
+            if (text) this.defaultLabelRender(edgeSelection, text, state.style, batch)
         }
         if (wanted.counterScaled) this.counterScaleLabel(edgeSelection.node())
     }
@@ -171,9 +172,9 @@ export class EdgeDrawer {
      * Draw or take away `edge`'s label if the zoom has carried it across the threshold.
      *
      * Reports whether anything changed, because a label built here has no transform yet and
-     * the caller is what positions it.
+     * the caller is what positions it. With a `batch`, the pill waits for the batch's measure.
      */
-    public reconcileLabel(element: SVGGElement | null, edge: Edge, visible: GraphBounds | null): boolean {
+    public reconcileLabel(element: SVGGElement | null, edge: Edge, visible: GraphBounds | null, batch?: LabelBatch): boolean {
         const state = this.labelState.get(edge)
         if (!element || !state) return false
         if (visible && !labelInBounds(edge, visible)) return false
@@ -187,7 +188,7 @@ export class EdgeDrawer {
         const previous = element.querySelector(':scope > g.label-container')
         if (previous) this.graphSvgRenderer.fadeAwayOnGhostLayer(previous, state.showing && !wanted.showing ? ms : 0)
 
-        this.drawLabelIfWanted(d3Select<SVGGElement, Edge>(element), edge, state)
+        this.drawLabelIfWanted(d3Select<SVGGElement, Edge>(element), edge, state, batch)
         const container = element.querySelector(':scope > g.label-container')
         if (ms > 0 && container) this.graphSvgRenderer.fade(container, 0, 1, ms)
         return true
@@ -711,7 +712,7 @@ export class EdgeDrawer {
         return null
     }
 
-    private defaultLabelRender(edgeSelection: Selection<SVGGElement, Edge, null, undefined>, labelContent: string, style: LabelStyle): void {
+    private defaultLabelRender(edgeSelection: Selection<SVGGElement, Edge, null, undefined>, labelContent: string, style: LabelStyle, batch?: LabelBatch): void {
         const labelContainer = edgeSelection
             .append('g')
             .classed('label-container', true)
@@ -726,8 +727,8 @@ export class EdgeDrawer {
             .style('pointer-events', 'none')
             .style('fill', style.color)
 
-        const bbox = text.node()?.getBBox()
-        if (bbox) {
+        measureLabel(text.node(), (bbox) => {
+            if (!bbox) return
             const paddingX = 4
             const paddingY = 2
             labelContainer.insert('rect', 'text')
@@ -738,7 +739,7 @@ export class EdgeDrawer {
                 .attr('fill', style.backgroundColor)
                 .attr('rx', 2)
                 .attr('ry', 2)
-        }
+        }, batch)
     }
     public renderDefinitions(): void {
         this.renderMarkers()

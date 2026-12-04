@@ -20,6 +20,7 @@ import { Note } from '../../Note'
 import type { Point } from '../../utils/GeometryHelper'
 import { defaultMarkerStyleMap, defaultNodeStyle, defaultEdgeStyle, defaultLabelStyle } from '../../styles/defaults'
 import { LabelGate } from './LabelGate'
+import { LabelBatch } from './LabelBatch'
 import { GroupOutlineDrawer } from './GroupOutlineDrawer'
 import { GroupMatchDrawer } from './GroupMatchDrawer'
 d3Select.prototype.transition = d3Transition
@@ -121,6 +122,9 @@ export class GraphSvgRenderer extends GraphRenderer {
     private deferredFit: { forceScale?: number } | null = null
     private fitObserver: ResizeObserver | null = null
     private fitSettleFrame: number | null = null
+    /** The canvas's laid-out size, kept current so a zoom frame never has to read it. */
+    private canvasSize: { width: number, height: number } | null = null
+    private canvasSizeObserver: ResizeObserver | null = null
 
     /** Pending frame for the coalesced detail pass, if any. */
     private detailFrame: number | null = null
@@ -270,6 +274,17 @@ export class GraphSvgRenderer extends GraphRenderer {
             }
         }, { threshold: 0 })
         this.sizeObserver.observe(this.svgCanvas)
+
+        if (typeof ResizeObserver !== 'undefined') {
+            this.canvasSizeObserver = new ResizeObserver((entries) => {
+                const entry = entries[entries.length - 1]
+                const box = entry.borderBoxSize?.[0]
+                this.canvasSize = box
+                    ? { width: box.inlineSize, height: box.blockSize }
+                    : { width: entry.contentRect.width, height: entry.contentRect.height }
+            })
+            this.canvasSizeObserver.observe(this.svgCanvas)
+        }
     }
 
     /**
@@ -301,6 +316,8 @@ export class GraphSvgRenderer extends GraphRenderer {
     public override destroy(): void {
         this.sizeObserver?.disconnect()
         this.sizeObserver = null
+        this.canvasSizeObserver?.disconnect()
+        this.canvasSizeObserver = null
         this.cancelDeferredFit()
     }
 
@@ -545,13 +562,17 @@ export class GraphSvgRenderer extends GraphRenderer {
         // drawing behind, never a decision that disagrees with the rest of the canvas.
         const visible = this.getVisibleBounds()
 
+        // Every label is drawn first and measured after, all at once: a zoom that carries a
+        // cluster's labels across the gate then costs one layout, not one per label.
+        const batch = new LabelBatch()
         const changedEdges = new Set<string>()
         this.edgeSelection.each((edge: Edge, i: number, groups: ArrayLike<SVGGElement>) => {
-            if (this.edgeDrawer.reconcileLabel(groups[i], edge, visible)) changedEdges.add(edge.id)
+            if (this.edgeDrawer.reconcileLabel(groups[i], edge, visible, batch)) changedEdges.add(edge.id)
         })
         this.nodeSelection.each((node: Node, i: number, groups: ArrayLike<SVGGElement>) => {
-            this.nodeDrawer.reconcileLabel(groups[i], node, visible)
+            this.nodeDrawer.reconcileLabel(groups[i], node, visible, batch)
         })
+        batch.flush()
 
         // A label just built sits at the edge group's origin until something positions it,
         // and on a settled graph nothing ticks to do that. A node's label needs none of this:
@@ -568,8 +589,8 @@ export class GraphSvgRenderer extends GraphRenderer {
      */
     public getVisibleBounds(): GraphBounds | null {
         if (!this.svgCanvas?.isConnected) return null
-        const rect = this.svgCanvas.getBoundingClientRect()
-        if (rect.width === 0 || rect.height === 0) return null
+        const size = this.getCanvasSize()
+        if (size.width === 0 || size.height === 0) return null
 
         const transform = this.getZoomTransform()
         const x = transform.invertX(0)
@@ -577,9 +598,21 @@ export class GraphSvgRenderer extends GraphRenderer {
         return {
             x,
             y,
-            width: transform.invertX(rect.width) - x,
-            height: transform.invertY(rect.height) - y,
+            width: transform.invertX(size.width) - x,
+            height: transform.invertY(size.height) - y,
         }
+    }
+
+    /**
+     * The canvas's size in its own pixels. Read from the observer's last report: reading the
+     * element right after a zoom wrote the transform would force a layout every frame. Only
+     * the first call, before the observer has reported, reads the element.
+     */
+    private getCanvasSize(): { width: number, height: number } {
+        if (this.canvasSize) return this.canvasSize
+        const size = { width: this.svgCanvas.clientWidth, height: this.svgCanvas.clientHeight }
+        if (this.canvasSizeObserver) this.canvasSize = size
+        return size
     }
 
     /**
