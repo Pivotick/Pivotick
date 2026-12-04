@@ -2,7 +2,23 @@
 
 ## Unreleased
 
+### A hook's own dialog
+
+- **`ctx.prompting(promise)` pauses the busy cue while a dialog of the host's own is open.**
+  Every hook context awaited under the cue carries it (edge and node create, delete, the edit
+  commits, ingest): the spinner and the progress cursor stay off while `promise` is pending,
+  as they do for the context's own prompts, and come back after their delay once it settles.
+
 ### Fixes
+
+- **The node menu's *Connect to…* goes through the same steps as a connect gesture.** It
+  asks `isValidConnection` (a refused target is listed greyed out, the source is not listed),
+  then `onBeforeEdgeCreate` with `ctx.origin: 'menu'` or the static label prompt, skips a
+  duplicate as the gestures do, and records the edge in the history, so it undoes. It used to
+  add a bare edge with none of that.
+- **Escape leaves connect mode in every UI mode.** It only worked where the tool panel is
+  drawn (`full`, `light`); in `viewer` or under a host's own chrome an armed connection, or a
+  pending `onBeforeEdgeCreate` decision, could only be left with a right-click.
 
 - **A run with nothing to move ends at its first frame.** When every node is pinned (`fx` and
   `fy`), the simulation no longer cools down for about 45 frames, redrawing the whole graph

@@ -57,8 +57,8 @@ the model is not gated by your own hook.
 | ------------------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `onBeforeDelete`         | The user asks to delete nodes / edges / notes, before anything is removed | `false` to veto, `true` to delete the request, `{ accept, nodes, edges, notes }` to narrow it |
 | `onBeforeNodeCreate`     | The user creates a node (Create ▸ Add node, canvas ▸ Add Node Here)      | `false` to veto, or `{ accept, id, data, style }`                            |
-| `onBeforeEdgeCreate`     | A connect gesture resolved a target, before the edge exists              | `false` to veto, or `{ accept, data, style, id, directed }`                   |
-| `isValidConnection`      | Live, on every hover while connecting (must be sync + cheap)             | `false` marks the target invalid — the before-create hook is not consulted    |
+| `onBeforeEdgeCreate`     | A connect gesture or the node menu's *Connect to…* resolved a target, before the edge exists | `false` to veto, or `{ accept, data, style, id, directed }`                   |
+| `isValidConnection`      | Live, on every hover while connecting (must be sync + cheap)             | `false` marks the target invalid — the before-create hook is not consulted; *Connect to…* lists it greyed out |
 | `onBeforeNodeEditCommit` | A node edit is committed                                                | `false` refuses the commit, leaving the node's data untouched                  |
 | `onBeforeEdgeEditCommit` | An edge edit is committed                                                | `false` refuses the commit, leaving the edge's data untouched                  |
 
@@ -115,9 +115,27 @@ edit commits, `onBeforeIngest`). A hook that answers sooner shows nothing.
 
 A prompt the hook opens through its context (`promptLabel`, `promptData`, `confirm`)
 takes the cue down while it is on screen, and the wait after it closes gets the same
-treatment, so a hook that asks and then saves reads as busy only while it is busy.
-Escape during a connect gesture's wait leaves connect mode and takes the cue down; a hook
-that accepts after that still gets its edge, since it may already have saved it.
+treatment, so a hook that asks and then saves reads as busy only while it is busy. A hook
+that opens a dialog of its own hands its promise to `ctx.prompting`, which every one of
+these contexts carries, and gets the same pause:
+
+```js
+onBeforeEdgeCreate: async (ctx) => {
+    const link = await ctx.prompting(openMyLinkDialog(ctx.source, ctx.target))
+    if (!link) return false
+    await saveLink(link) // the cue shows again here, after its delay
+    return { accept: true, data: link }
+}
+```
+
+Escape leaves connect mode in every UI mode, and during a connect gesture's wait it takes
+the cue down too; a hook that accepts after that still gets its edge, since it may already
+have saved it.
+
+The node menu's *Connect to…* goes through the same steps as a gesture:
+`isValidConnection` (a refused target is listed greyed out, and the source is not listed),
+then the hook with `ctx.origin` set to `'menu'`, the duplicate check, and an entry in the
+[history](/history), so Ctrl+Z takes the edge back out.
 
 ```js
 UI: {

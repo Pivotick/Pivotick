@@ -1,6 +1,6 @@
 import type { Node, NodeData } from '../Node'
 import type { GraphEditingManager } from './GraphEditingManager'
-import { runHook } from './HookBusy'
+import { promptingOf, runHook } from './HookBusy'
 
 /**
  * Represents an active node editing session.
@@ -80,11 +80,12 @@ export class NodeEditSession {
         const callback = graph.getOptions().callbacks?.onBeforeNodeEditCommit
 
         if (callback) {
-            const accepted = await runHook(graph, 'canvas', () => callback({
+            const accepted = await runHook(graph, 'canvas', wrap => callback({
                 node: this.node,
                 previousData,
                 nextData,
                 session: this,
+                prompting: promptingOf(wrap),
             }))
 
             if (accepted === false) return false

@@ -2,7 +2,7 @@ import { Edge } from '../../../Edge'
 import type { Node } from '../../../Node'
 import { knownTotal } from '../../../PivotManager'
 import type { PivotMenuChoice } from '../../../interfaces/Pivot'
-import { createActionList, createHtmlElement, createQuickActionList, generateSafeDomId } from '../../../utils/ElementCreation'
+import { createActionList, createHtmlElement, createQuickActionList } from '../../../utils/ElementCreation'
 import { addCircle, dataTable, edit, expand, focusElement, fullscreen, graphEdgeIcon, groupNodes, hide, inspect, pin, selectNeighbor, sparkles, stickyNote, trash, ungroupNodes, unpin } from '../../icons'
 import type { UIElement, UIManager } from '../../UIManager'
 import { UIComponent } from '../../UIComponent'
@@ -151,12 +151,20 @@ const defaultMenuNode = (i18n: I18n) => ({
                 pre.textContent = this.i18n.t('contextMenu.node.connect.pickerNode', { node: mainLabel })
                 pre.classList.add('pvt-ms-1')
                 title.appendChild(pre)
-                const targetNode = await pickNode(this.uiManager.graph.UIManager, title)
+                const connectManager = this.uiManager.graph.editing.connectManager
+                const targetNode = await pickNode(this.uiManager.graph.UIManager, title, {
+                    exclude: candidate => candidate === node,
+                    disabled: candidate => connectManager.isConnectionInvalid(node, candidate),
+                    disabledTitle: this.i18n.t('contextMenu.node.connect.invalid'),
+                })
                 if (!targetNode) return
 
-                const edgeID = generateSafeDomId(8, 'edge-')
-                const edge = new Edge(edgeID, node, targetNode, {})
-                this.uiManager.graph.addEdge(edge)
+                // The gestures' pipeline: validity, the hook or the label prompt, the
+                // duplicate check, and an entry in the history.
+                await connectManager.connect(node, targetNode, {
+                    origin: 'menu',
+                    anchor: () => targetNode.x != null && targetNode.y != null ? { x: targetNode.x, y: targetNode.y } : null,
+                })
             }
         },
         {

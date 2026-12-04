@@ -109,8 +109,8 @@ export class ToolPanel extends UIComponent {
             this.track(() => observer.disconnect())
         }
 
-        // Escape cancels the active armed tool — a running edge-connect session or
-        // an armed lasso (previously owned by the classic toolbar).
+        // Escape disarms the lasso. An armed connection binds its own Escape, in every UI
+        // mode, and it shadows this one for as long as it is armed.
         this.track(this.uiManager.keyManager.register({
             key: 'Escape',
             callback: () => this.cancelActive(),

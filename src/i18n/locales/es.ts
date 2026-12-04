@@ -195,6 +195,7 @@ export const messagesEs: Messages = {
     "contextMenu.node.connect": "Conectar con…",
     "contextMenu.node.connect.picker": "Selecciona el nodo de destino para conectarlo",
     "contextMenu.node.connect.pickerNode": "«{node}»",
+    "contextMenu.node.connect.invalid": "No se puede conectar con este nodo",
     "contextMenu.node.expand": "Expandir nodo",
     "contextMenu.node.inspect": "Inspeccionar propiedades",
     "contextMenu.node.delete": "Eliminar nodo",

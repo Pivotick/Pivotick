@@ -14,6 +14,11 @@ export type BusyAnchor = 'canvas' | Point | (() => Point | null)
 /** Wraps a context prompt so the indicator steps aside while it is open. */
 export type PromptWrap = <A extends unknown[], R>(prompt: (...args: A) => Promise<R>) => (...args: A) => Promise<R>
 
+/** The `ctx.prompting` of a hook's context: the indicator steps aside while `work` is pending. */
+export function promptingOf(wrap: PromptWrap): <T>(work: Promise<T>) => Promise<T> {
+    return <T>(work: Promise<T>) => wrap(() => work)()
+}
+
 const DEFAULT_DELAY = 200
 
 /** Waits currently on screen, per graph, so the root carries `data-pvt-busy` while any is. */

@@ -12,7 +12,7 @@ import type {
 import { SEED_SOURCE } from './interfaces/Pivot'
 import type { Node } from './Node'
 import { confirmModal, promptData } from './editing/PromptModal'
-import { runHook } from './editing/HookBusy'
+import { promptingOf, runHook } from './editing/HookBusy'
 import { rawTree } from './HistoryWorld'
 import type { Notification, NotificationAction, NotificationHandle } from './ui/Notifier'
 import { NotificationLevel } from './ui/Notifier'
@@ -887,6 +887,7 @@ export class PivotManager implements PivotManagerLike {
                     candidates: { nodes: marked.map(c => c.raw), edges: markedEdges.map(e => e.raw) },
                     trigger,
                     confirm: wrap((options?: ConfirmOptions) => confirmModal(this.graph, options)),
+                    prompting: promptingOf(wrap),
                 }
                 return hook(context)
             }))

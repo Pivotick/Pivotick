@@ -195,6 +195,7 @@ export const messagesNl: Messages = {
     "contextMenu.node.connect": "Verbinden met…",
     "contextMenu.node.connect.picker": "Selecteer de doelknoop om mee te verbinden",
     "contextMenu.node.connect.pickerNode": "\"{node}\"",
+    "contextMenu.node.connect.invalid": "Kan niet verbinden met deze knoop",
     "contextMenu.node.expand": "Knoop uitvouwen",
     "contextMenu.node.inspect": "Eigenschappen inspecteren",
     "contextMenu.node.delete": "Knoop verwijderen",

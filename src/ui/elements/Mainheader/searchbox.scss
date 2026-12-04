@@ -71,6 +71,15 @@
                 background-color: var(--pvt-bg-color-8);
             }
 
+            &.pvt-search-result--disabled {
+                opacity: 0.45;
+                cursor: not-allowed;
+
+                &:hover, &.active {
+                    background-color: transparent;
+                }
+            }
+
             div {
                 display: flex;
                 flex-direction: row;

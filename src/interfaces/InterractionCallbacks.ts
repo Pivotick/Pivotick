@@ -232,7 +232,8 @@ export interface InterractionCallbacks<TElement = unknown> {
      *
      * May be async (e.g. persist to a backend before deciding); the shadow-edge
      * preview persists until the promise settles, and no new connect gesture is
-     * accepted while it is pending. Fires for both click- and drag-to-connect.
+     * accepted while it is pending. Fires for click- and drag-to-connect and for the
+     * node menu's *Connect to…* ({@link EdgeCreateContext.origin} `'menu'`).
      * Also fires for note→node links ({@link EdgeCreateContext.kind} `'note-link'`),
      * where the edge-specific fields of the decision are ignored.
      *
@@ -245,8 +246,9 @@ export interface InterractionCallbacks<TElement = unknown> {
      * hovers candidate targets (à la React Flow's `isValidConnection`). Return
      * `false` to mark the hovered target invalid: the shadow edge renders in an
      * invalid style, and releasing / clicking on it creates nothing (in that case
-     * {@link onBeforeEdgeCreate} is not consulted). Runs on every pointer move, so
-     * it must be synchronous and cheap.
+     * {@link onBeforeEdgeCreate} is not consulted). The node menu's *Connect to…* picker
+     * lists such a target greyed out. Runs on every pointer move, so it must be
+     * synchronous and cheap.
      */
     isValidConnection?: (source: Node | Note, target: Node) => boolean
 
@@ -342,8 +344,19 @@ export interface InterractionCallbacks<TElement = unknown> {
     onBeforeNodeCreate?: (context: NodeCreateContext) => NodeCreateDecision | Promise<NodeCreateDecision>
 }
 
-/** Whether a connection was drawn by click-to-connect or drag-to-connect. */
-export type EdgeCreateOrigin = 'click' | 'drag'
+/** Whether a connection was drawn by click- or drag-to-connect, or picked from the node menu's *Connect to…*. */
+export type EdgeCreateOrigin = 'click' | 'drag' | 'menu'
+
+/** What every hook awaited under the busy cue can do about the cue. */
+export interface HookBusyContext {
+    /**
+     * Await `work` with the busy cue paused, as it is for the context's own prompts.
+     * Pass the promise of your own dialog, so the spinner and the progress cursor stay
+     * off while the user fills it in; the cue comes back, after its delay, once `work`
+     * settles. Resolves or rejects with `work`.
+     */
+    prompting: <T>(work: Promise<T>) => Promise<T>
+}
 
 /** Which UI the label prompt uses. */
 export type EdgeLabelPromptMode = 'inline' | 'modal'
@@ -389,7 +402,7 @@ export type EdgePromptDataOptions = PromptDataOptions<EdgeData>
 export type NodePromptDataOptions = PromptDataOptions<NodeData>
 
 /** Context passed to {@link InterractionCallbacks.onBeforeEdgeCreate}. */
-export interface EdgeCreateContext {
+export interface EdgeCreateContext extends HookBusyContext {
     /** The source of the connection — a {@link Node} for an edge, a {@link Note} for a note-link. */
     source: Node | Note
     /** The resolved target node. */
@@ -441,14 +454,14 @@ export type EdgeCreateDecision =
     persisted?: boolean
     }
 
-export interface NodeEditCommitContext {
+export interface NodeEditCommitContext extends HookBusyContext {
     node: Node
     previousData: NodeData
     nextData: NodeData
     session: NodeEditSession
 }
 
-export interface EdgeEditCommitContext {
+export interface EdgeEditCommitContext extends HookBusyContext {
     edge: Edge
     previousData: EdgeData
     nextData: EdgeData
@@ -473,7 +486,7 @@ export interface ConfirmOptions {
 }
 
 /** Context passed to {@link InterractionCallbacks.onBeforeDelete}. */
-export interface DeleteContext {
+export interface DeleteContext extends HookBusyContext {
     /** Nodes the user asked to delete. */
     nodes: Node[]
     /** Edges the user asked to delete (never overlapping {@link cascadingEdges}). */
@@ -522,7 +535,7 @@ export type DeleteDecision =
     }
 
 /** Context passed to {@link InterractionCallbacks.onBeforeIngest}. */
-export interface IngestContext {
+export interface IngestContext extends HookBusyContext {
     /** Which pivot produced these candidates. */
     pivotId: string
     /** The nodes the pivot was run on. Empty for an origin-less pivot. */
@@ -572,7 +585,7 @@ export interface DeleteOutcome {
 export type NodeCreateOrigin = 'tool' | 'context-menu'
 
 /** Context passed to {@link InterractionCallbacks.onBeforeNodeCreate}. */
-export interface NodeCreateContext {
+export interface NodeCreateContext extends HookBusyContext {
     /** Graph-space position the node will be placed at (correct under any zoom/pan). */
     position: { x: number, y: number }
     /** Which affordance initiated the create. */

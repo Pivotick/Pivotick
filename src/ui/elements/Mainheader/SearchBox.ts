@@ -17,6 +17,11 @@ interface Match {
 export interface SearchBoxOptions {
     /** Offer "Show all on the canvas", which ends the search on every match. */
     showAll?: boolean
+    /** Nodes never listed, such as the node a connection starts from. */
+    exclude?: (node: Node) => boolean
+    /** Nodes listed greyed out and not pickable, with `disabledTitle` as their tooltip. */
+    disabled?: (node: Node) => boolean
+    disabledTitle?: string
 }
 
 export class SearchBox extends UIComponent {
@@ -177,7 +182,13 @@ export class SearchBox extends UIComponent {
         const infoKey = container.querySelector('.pvt-search-result__info_key') ?? undefined
         const infoValue = container.querySelector('.pvt-search-result__info_value') ?? undefined
 
-        container.addEventListener('click', () => { this.clickHandler(node) })
+        if (this.options.disabled?.(node)) {
+            container.classList.add('pvt-search-result--disabled')
+            container.setAttribute('aria-disabled', 'true')
+            if (this.options.disabledTitle) container.title = this.options.disabledTitle
+        } else {
+            container.addEventListener('click', () => { this.clickHandler(node) })
+        }
 
         preview?.appendChild(createNodePreview(node, { size: fixedPreviewSize }))
         name!.textContent = nodeNameGetter(node, this.uiManager.getOptions().mainHeader, this.i18n)
@@ -218,6 +229,7 @@ export class SearchBox extends UIComponent {
 
         for (const node of this.uiManager.graph.getMutableNodes()) {
 
+            if (this.options.exclude?.(node)) continue
             const data = node.getData()
             for (const key in data) {
                 const value = data[key]

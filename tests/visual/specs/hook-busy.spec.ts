@@ -122,6 +122,25 @@ test.describe('busy indicator while a hook is awaited', () => {
         await expect(page.locator(INDICATOR)).toHaveCount(0)
     })
 
+    test('a hook awaiting its own dialog through ctx.prompting shows nothing', async ({ page }) => {
+        // The same 1 s wait as a plain async hook, which shows the cue after 200 ms.
+        await armHook(page, 'own-dialog', 1000)
+        await harness(page, 'pickConnectNode', 'a')
+        await harness(page, 'pickConnectNode', 'b')
+
+        await expect.poll(() => edgeCount(page)).toBe(1)
+        expect(await busyStates(page)).toEqual([])
+    })
+
+    test('the same wait without ctx.prompting shows the cue', async ({ page }) => {
+        await armHook(page, 'accept-async', 1000)
+        await harness(page, 'pickConnectNode', 'a')
+        await harness(page, 'pickConnectNode', 'b')
+
+        await expect.poll(() => edgeCount(page)).toBe(1)
+        expect(await busyStates(page)).toEqual([true, false])
+    })
+
     test('busyIndicator: false shows nothing', async ({ page }) => {
         await harness(page, 'setBusyIndicator', false)
         await armHook(page, 'accept-async', 500)

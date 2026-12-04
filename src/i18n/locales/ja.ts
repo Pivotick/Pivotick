@@ -178,6 +178,7 @@ export const messagesJa: Messages = {
     "contextMenu.node.connect": "接続先…",
     "contextMenu.node.connect.picker": "接続先のノードを選択",
     "contextMenu.node.connect.pickerNode": "「{node}」",
+    "contextMenu.node.connect.invalid": "このノードには接続できません",
     "contextMenu.node.expand": "ノードを展開",
     "contextMenu.node.inspect": "プロパティを調べる",
     "contextMenu.node.delete": "ノードを削除",

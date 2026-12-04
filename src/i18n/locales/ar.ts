@@ -263,6 +263,7 @@ export const messagesAr: Messages = {
     "contextMenu.node.connect": "ربط بـ…",
     "contextMenu.node.connect.picker": "حدد العقدة الهدف للربط بها",
     "contextMenu.node.connect.pickerNode": "«{node}»",
+    "contextMenu.node.connect.invalid": "لا يمكن الربط بهذه العقدة",
     "contextMenu.node.expand": "توسيع العقدة",
     "contextMenu.node.inspect": "فحص الخصائص",
     "contextMenu.node.delete": "حذف العقدة",

@@ -195,6 +195,7 @@ export const messagesPt: Messages = {
     "contextMenu.node.connect": "Conectar a…",
     "contextMenu.node.connect.picker": "Selecione o nó de destino para conectar",
     "contextMenu.node.connect.pickerNode": "“{node}”",
+    "contextMenu.node.connect.invalid": "Não é possível conectar a este nó",
     "contextMenu.node.expand": "Expandir nó",
     "contextMenu.node.inspect": "Inspecionar propriedades",
     "contextMenu.node.delete": "Excluir nó",

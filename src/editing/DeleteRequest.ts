@@ -9,7 +9,7 @@ import type {
 } from '../interfaces/InterractionCallbacks'
 import type { Node } from '../Node'
 import type { Note } from '../Note'
-import { runHook } from './HookBusy'
+import { promptingOf, runHook } from './HookBusy'
 import { confirmModal } from './PromptModal'
 
 /** What an affordance asks the library to delete. */
@@ -68,6 +68,7 @@ export async function runDeleteRequest(graph: Graph, request: DeleteRequest): Pr
             cascadingEdges: targets.cascadingEdges,
             origin: request.origin,
             confirm: wrap((options?: ConfirmOptions) => confirmModal(graph, options)),
+            prompting: promptingOf(wrap),
         }
         return hook(context)
     }))

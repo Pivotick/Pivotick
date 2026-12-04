@@ -1,6 +1,6 @@
 import type { Edge, EdgeData } from '../Edge'
 import type { GraphEditingManager } from './GraphEditingManager'
-import { runHook } from './HookBusy'
+import { promptingOf, runHook } from './HookBusy'
 
 /**
  * Represents an active edge editing session — the edge twin of
@@ -79,11 +79,12 @@ export class EdgeEditSession {
         const callback = graph.getOptions().callbacks?.onBeforeEdgeEditCommit
 
         if (callback) {
-            const accepted = await runHook(graph, 'canvas', () => callback({
+            const accepted = await runHook(graph, 'canvas', wrap => callback({
                 edge: this.edge,
                 previousData,
                 nextData,
                 session: this,
+                prompting: promptingOf(wrap),
             }))
 
             if (accepted === false) return false

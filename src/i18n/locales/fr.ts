@@ -195,6 +195,7 @@ export const messagesFr: Messages = {
     "contextMenu.node.connect": "Relier à…",
     "contextMenu.node.connect.picker": "Sélectionner le nœud cible à relier",
     "contextMenu.node.connect.pickerNode": "« {node} »",
+    "contextMenu.node.connect.invalid": "Impossible de relier à ce nœud",
     "contextMenu.node.expand": "Développer le nœud",
     "contextMenu.node.inspect": "Inspecter les propriétés",
     "contextMenu.node.delete": "Supprimer le nœud",

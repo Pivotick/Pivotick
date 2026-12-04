@@ -1,30 +1,8 @@
-import type { EdgeData } from '../Edge'
 import type { Graph } from '../Graph'
-import type {
-    EdgeCreateContext,
-    EdgeCreateOrigin,
-    EdgeLabelPromptMode,
-    EdgeLabelPromptOptions,
-    EdgePromptDataOptions,
-    InterractionCallbacks,
-} from '../interfaces/InterractionCallbacks'
-import type { PartialEdgeFullStyle } from '../interfaces/RendererOptions'
+import type { EdgeCreateOrigin } from '../interfaces/InterractionCallbacks'
 import { Node } from '../Node'
 import { Note } from '../Note'
-import { promptEdgeData, promptEdgeLabel } from './EdgeLabelPrompt'
 import { GraphConnectManager } from './GraphConnectManager'
-import { runHook } from './HookBusy'
-
-/** Normalised form of an {@link InterractionCallbacks.onBeforeEdgeCreate} return value. */
-type ResolvedDecision = {
-    accept: boolean
-    data?: EdgeData
-    style?: PartialEdgeFullStyle
-    id?: string
-    directed?: boolean | null
-    persisted?: boolean
-}
-
 
 type InteractionState =
     | 'idle'
@@ -241,7 +219,7 @@ export class EdgeCreationSession {
 
         if (!this.sourceElement || !this.pointerPosition) return
 
-        const invalid = this.isTargetInvalid(this.sourceElement, this.hoveredNode)
+        const invalid = this.connectManager.isConnectionInvalid(this.sourceElement, this.hoveredNode)
 
         this.graph.renderer.showShadowEdge({
             source: this.sourceElement,
@@ -252,127 +230,18 @@ export class EdgeCreationSession {
     }
 
     /**
-     * Attempt to turn a resolved source→target gesture into an edge (or note-link).
-     *
-     * Order: the live {@link InterractionCallbacks.isValidConnection} predicate is
-     * enforced first (an invalid target is refused outright, without consulting the
-     * before-create hook); then the async {@link InterractionCallbacks.onBeforeEdgeCreate}
-     * decision is awaited; only on acceptance is the edge/note-link created.
+     * Turn a resolved source-to-target gesture into an edge (or note-link) through the
+     * connect manager's pipeline. The busy cue sits at the preview edge's end, and
+     * cancelling the session takes it down.
      */
     private async attemptConnection(source: Connectable, target: Node, origin: EdgeCreateOrigin): Promise<void> {
 
-        if (this.isTargetInvalid(source, target)) return
-
-        const hook = this.graph.getOptions().callbacks?.onBeforeEdgeCreate
-        const staticPromptMode = this.getStaticLabelPromptMode()
-
-        // The hook owns the decision when present; otherwise the static label-prompt
-        // option (if set) collects a label and stamps it onto the new edge's data.
-        const decision = hook
-            ? await this.resolveDecision(hook, source, target, origin)
-            : await this.resolveStaticDecision(source, target, staticPromptMode)
-
-        if (!decision.accept) return
-
-        if (source instanceof Node) {
-            // A hook owns its own duplicate policy (it can call edgeExists), so only
-            // a hook bypasses the same-pair dedup. The static labelPrompt has no such
-            // owner, so the library keeps the default: a second identical A→B is refused.
-            const allowDuplicate = Boolean(hook)
-            this.connectManager.createEdge(source, target, decision, { allowDuplicate })
-            return
-        }
-
-        if (source instanceof Note) {
-            this.connectManager.createNoteLink(source, target)
-        }
-    }
-
-    /** Invoke the before-create hook (if any) and normalise its return value. */
-    private async resolveDecision(
-        hook: InterractionCallbacks['onBeforeEdgeCreate'],
-        source: Connectable,
-        target: Node,
-        origin: EdgeCreateOrigin
-    ): Promise<ResolvedDecision> {
-
-        if (!hook) return { accept: true }
-
-        const kind = source instanceof Note ? 'note-link' : 'edge'
         this.decisionAbort = new AbortController()
-        const decision = await runHook(this.graph, () => this.graph.renderer.getShadowEdgeEnd(), wrap => {
-            const context: EdgeCreateContext = {
-                source,
-                target,
-                origin,
-                kind,
-                promptLabel: wrap((options?: EdgeLabelPromptOptions) => this.promptEdgeLabel(source, target, options)),
-                promptData: wrap((options: EdgePromptDataOptions) => promptEdgeData(this.graph, options))
-            }
-            return hook(context)
-        }, this.decisionAbort.signal)
-
-        if (decision === true) return { accept: true }
-        if (!decision) return { accept: false }
-
-        return {
-            accept: decision.accept,
-            data: decision.data,
-            style: decision.style,
-            id: decision.id,
-            directed: decision.directed,
-            persisted: decision.persisted
-        }
-    }
-
-    /**
-     * Hook-less path for the static `editors.edgeEditor.labelPrompt` option: prompt
-     * for a label and stamp it onto the edge's data. A cancel vetoes the create.
-     * Note-links carry no data, so they always accept with defaults here.
-     */
-    private async resolveStaticDecision(
-        source: Connectable,
-        target: Node,
-        mode: EdgeLabelPromptMode | undefined
-    ): Promise<ResolvedDecision> {
-
-        if (!mode || !(source instanceof Node)) return { accept: true }
-
-        const label = await this.promptEdgeLabel(source, target, { mode })
-        if (label === null) return { accept: false }
-
-        return { accept: true, data: { label } }
-    }
-
-    private getStaticLabelPromptMode(): EdgeLabelPromptMode | undefined {
-        return this.graph.UIManager.getOptions().editors?.edgeEditor?.labelPrompt
-    }
-
-    /** Open the label prompt anchored at the (source→target) edge midpoint. */
-    private promptEdgeLabel(source: Connectable, target: Node, options?: EdgeLabelPromptOptions): Promise<string | null> {
-
-        const tx = target.x ?? 0
-        const ty = target.y ?? 0
-        let gx = tx
-        let gy = ty
-        if (source instanceof Node && source.x != null && source.y != null) {
-            gx = (source.x + tx) / 2
-            gy = (source.y + ty) / 2
-        }
-
-        const anchor = this.graph.renderer.graphToScreenCoordinates(gx, gy)
-        return promptEdgeLabel(this.graph, anchor, options)
-    }
-
-    /** True when a live `isValidConnection` predicate rejects the hovered target. */
-    private isTargetInvalid(source: Connectable, target: Node | null): boolean {
-
-        if (!target || source === target) return false
-
-        const isValid = this.graph.getOptions().callbacks?.isValidConnection
-        if (!isValid) return false
-
-        return !isValid(source, target)
+        await this.connectManager.connect(source, target, {
+            origin,
+            anchor: () => this.graph.renderer.getShadowEdgeEnd(),
+            signal: this.decisionAbort.signal,
+        })
     }
 
     /** Run an async decision under the `deciding` lock (keeps the preview up, blocks new gestures). */

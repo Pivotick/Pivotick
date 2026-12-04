@@ -16,6 +16,7 @@ export const contextMenuMessages = {
     'contextMenu.node.connect': 'Connect to...',
     'contextMenu.node.connect.picker': 'Select the target node to link with',
     'contextMenu.node.connect.pickerNode': '"{node}"',
+    'contextMenu.node.connect.invalid': 'Cannot connect to this node',
     'contextMenu.node.expand': 'Expand Node',
     'contextMenu.node.inspect': 'Inspect Properties',
     'contextMenu.node.delete': 'Delete Node',

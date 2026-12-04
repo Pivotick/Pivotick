@@ -8,7 +8,7 @@ import type {
 import type { NodeStyle } from '../interfaces/RendererOptions'
 import { Node, type NodeData } from '../Node'
 import { generateSafeDomId } from '../utils/ElementCreation'
-import { runHook, type PromptWrap } from './HookBusy'
+import { promptingOf, runHook, type PromptWrap } from './HookBusy'
 import { promptData } from './PromptModal'
 
 /** What an affordance asks the library to create. */
@@ -79,6 +79,7 @@ function buildContext(graph: Graph, request: NodeCreateRequest, wrap: PromptWrap
         origin: request.origin,
         promptData: wrap((options: NodePromptDataOptions) =>
             promptData<NodeData>(graph, options, { title: graph.i18n.t('prompt.nodeTitle') })),
+        prompting: promptingOf(wrap),
     }
 }
 

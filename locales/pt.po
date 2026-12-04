@@ -786,250 +786,255 @@ msgid "\"{node}\""
 msgstr "“{node}”"
 
 #: src/i18n/en/contextMenu.ts:19
+msgctxt "contextMenu.node.connect.invalid"
+msgid "Cannot connect to this node"
+msgstr "Não é possível conectar a este nó"
+
+#: src/i18n/en/contextMenu.ts:20
 msgctxt "contextMenu.node.expand"
 msgid "Expand Node"
 msgstr "Expandir nó"
 
-#: src/i18n/en/contextMenu.ts:20
+#: src/i18n/en/contextMenu.ts:21
 msgctxt "contextMenu.node.inspect"
 msgid "Inspect Properties"
 msgstr "Inspecionar propriedades"
 
-#: src/i18n/en/contextMenu.ts:21
+#: src/i18n/en/contextMenu.ts:22
 msgctxt "contextMenu.node.delete"
 msgid "Delete Node"
 msgstr "Excluir nó"
 
-#: src/i18n/en/contextMenu.ts:24
+#: src/i18n/en/contextMenu.ts:25
 msgctxt "contextMenu.group.pin"
 msgid "Pin Group"
 msgstr "Fixar grupo"
 
-#: src/i18n/en/contextMenu.ts:25
+#: src/i18n/en/contextMenu.ts:26
 msgctxt "contextMenu.group.unpin"
 msgid "Unpin Group"
 msgstr "Desafixar grupo"
 
-#: src/i18n/en/contextMenu.ts:26
+#: src/i18n/en/contextMenu.ts:27
 msgctxt "contextMenu.group.focus"
 msgid "Focus Group"
 msgstr "Focar grupo"
 
-#: src/i18n/en/contextMenu.ts:27
+#: src/i18n/en/contextMenu.ts:28
 msgctxt "contextMenu.group.selectNeighbors.title"
 msgid "Select the nodes this group links to"
 msgstr "Selecionar os nós conectados a este grupo"
 
-#: src/i18n/en/contextMenu.ts:28
+#: src/i18n/en/contextMenu.ts:29
 msgctxt "contextMenu.group.open"
 msgid "Open group"
 msgstr "Abrir grupo"
 
-#: src/i18n/en/contextMenu.ts:29
+#: src/i18n/en/contextMenu.ts:30
 msgctxt "contextMenu.group.open.title"
 msgid "Put the members back on the canvas"
 msgstr "Colocar os membros de volta na tela"
 
-#: src/i18n/en/contextMenu.ts:30
+#: src/i18n/en/contextMenu.ts:31
 msgctxt "contextMenu.group.selectMembers"
 msgid "Select members"
 msgstr "Selecionar membros"
 
-#: src/i18n/en/contextMenu.ts:31
+#: src/i18n/en/contextMenu.ts:32
 msgctxt "contextMenu.group.selectMembers.title"
 msgid "Select the nodes in this group"
 msgstr "Selecionar os nós deste grupo"
 
-#: src/i18n/en/contextMenu.ts:32
+#: src/i18n/en/contextMenu.ts:33
 msgctxt "contextMenu.group.viewInTable"
 msgid "View members in table"
 msgstr "Ver membros na tabela"
 
-#: src/i18n/en/contextMenu.ts:33
+#: src/i18n/en/contextMenu.ts:34
 msgctxt "contextMenu.group.viewInTable.title"
 msgid "List the members in the data dock, to filter and search them"
 msgstr "Listar os membros no painel de dados para filtrar e pesquisar"
 
-#: src/i18n/en/contextMenu.ts:34
+#: src/i18n/en/contextMenu.ts:35
 msgctxt "contextMenu.group.rename"
 msgid "Rename group"
 msgstr "Renomear grupo"
 
-#: src/i18n/en/contextMenu.ts:35
+#: src/i18n/en/contextMenu.ts:36
 msgctxt "contextMenu.group.rename.title"
 msgid "Give this group a title"
 msgstr "Dar um título a este grupo"
 
-#: src/i18n/en/contextMenu.ts:36
+#: src/i18n/en/contextMenu.ts:37
 msgctxt "contextMenu.group.ungroup.title"
 msgid "Draw the members as they were before this group"
 msgstr "Exibir os membros como eram antes deste grupo"
 
-#: src/i18n/en/contextMenu.ts:37
+#: src/i18n/en/contextMenu.ts:38
 msgctxt "contextMenu.group.deleteMembers"
 msgid "Delete members"
 msgstr "Excluir membros"
 
-#: src/i18n/en/contextMenu.ts:38
+#: src/i18n/en/contextMenu.ts:39
 msgctxt "contextMenu.group.deleteMembers.title"
 msgid "Delete every node in this group"
 msgstr "Excluir todos os nós deste grupo"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:41
+#: src/i18n/en/contextMenu.ts:42
 msgctxt "contextMenu.selection.count"
 msgid "{count} selected"
 msgstr "{count} selecionados"
 
-#: src/i18n/en/contextMenu.ts:42
+#: src/i18n/en/contextMenu.ts:43
 msgctxt "contextMenu.selection.pin"
 msgid "Pin Selected"
 msgstr "Fixar selecionados"
 
-#: src/i18n/en/contextMenu.ts:43
+#: src/i18n/en/contextMenu.ts:44
 msgctxt "contextMenu.selection.unpin"
 msgid "Unpin Selected"
 msgstr "Desafixar selecionados"
 
-#: src/i18n/en/contextMenu.ts:44
+#: src/i18n/en/contextMenu.ts:45
 msgctxt "contextMenu.selection.hide"
 msgid "Hide Selected"
 msgstr "Ocultar selecionados"
 
-#: src/i18n/en/contextMenu.ts:45
+#: src/i18n/en/contextMenu.ts:46
 msgctxt "contextMenu.selection.selectNeighbors.title"
 msgid "Select the nodes linked to the selection"
 msgstr "Selecionar os nós conectados à seleção"
 
-#: src/i18n/en/contextMenu.ts:46
+#: src/i18n/en/contextMenu.ts:47
 msgctxt "contextMenu.selection.group"
 msgid "Group selected nodes"
 msgstr "Agrupar nós selecionados"
 
-#: src/i18n/en/contextMenu.ts:47
+#: src/i18n/en/contextMenu.ts:48
 msgctxt "contextMenu.selection.group.title"
 msgid "Fold the selection into one group with a title"
 msgstr "Reunir a seleção em um grupo com título"
 
-#: src/i18n/en/contextMenu.ts:48
+#: src/i18n/en/contextMenu.ts:49
 msgctxt "contextMenu.selection.ungroup.title"
 msgid "Draw the members of these hand-made groups as they were"
 msgstr "Exibir os membros destes grupos manuais como antes"
 
-#: src/i18n/en/contextMenu.ts:49
+#: src/i18n/en/contextMenu.ts:50
 msgctxt "contextMenu.selection.delete"
 msgid "Delete Selected"
 msgstr "Excluir selecionados"
 
-#: src/i18n/en/contextMenu.ts:50
+#: src/i18n/en/contextMenu.ts:51
 msgctxt "contextMenu.selection.delete.title"
 msgid "Delete every selected node"
 msgstr "Excluir todos os nós selecionados"
 
-#: src/i18n/en/contextMenu.ts:53
+#: src/i18n/en/contextMenu.ts:54
 msgctxt "contextMenu.membership.pullOut"
 msgid "Pull out of group"
 msgstr "Retirar do grupo"
 
-#: src/i18n/en/contextMenu.ts:54
+#: src/i18n/en/contextMenu.ts:55
 msgctxt "contextMenu.membership.pullOut.title"
 msgid "Keep these nodes out of their groups"
 msgstr "Manter estes nós fora dos grupos"
 
-#: src/i18n/en/contextMenu.ts:55
+#: src/i18n/en/contextMenu.ts:56
 msgctxt "contextMenu.membership.putBack"
 msgid "Put back in group"
 msgstr "Devolver ao grupo"
 
-#: src/i18n/en/contextMenu.ts:56
+#: src/i18n/en/contextMenu.ts:57
 msgctxt "contextMenu.membership.putBack.title"
 msgid "Let these nodes be grouped again"
 msgstr "Permitir que estes nós sejam agrupados novamente"
 
-#: src/i18n/en/contextMenu.ts:59
+#: src/i18n/en/contextMenu.ts:60
 msgctxt "contextMenu.edge.edit"
 msgid "Edit Edge"
 msgstr "Editar aresta"
 
-#: src/i18n/en/contextMenu.ts:60
+#: src/i18n/en/contextMenu.ts:61
 msgctxt "contextMenu.edge.delete"
 msgid "Delete Edge"
 msgstr "Excluir aresta"
 
-#: src/i18n/en/contextMenu.ts:63
+#: src/i18n/en/contextMenu.ts:64
 msgctxt "contextMenu.note.hide"
 msgid "Hide Note"
 msgstr "Ocultar nota"
 
-#: src/i18n/en/contextMenu.ts:64
+#: src/i18n/en/contextMenu.ts:65
 msgctxt "contextMenu.note.remove"
 msgid "Remove Note"
 msgstr "Remover nota"
 
-#: src/i18n/en/contextMenu.ts:67
+#: src/i18n/en/contextMenu.ts:68
 msgctxt "contextMenu.canvas.pinAll"
 msgid "Pin All"
 msgstr "Fixar tudo"
 
-#: src/i18n/en/contextMenu.ts:68
+#: src/i18n/en/contextMenu.ts:69
 msgctxt "contextMenu.canvas.unpinAll"
 msgid "Unpin All"
 msgstr "Desafixar tudo"
 
-#: src/i18n/en/contextMenu.ts:69
+#: src/i18n/en/contextMenu.ts:70
 msgctxt "contextMenu.canvas.addNode"
 msgid "Add Node Here"
 msgstr "Adicionar nó aqui"
 
-#: src/i18n/en/contextMenu.ts:70
+#: src/i18n/en/contextMenu.ts:71
 msgctxt "contextMenu.canvas.addNote"
 msgid "Add Note"
 msgstr "Adicionar nota"
 
-#: src/i18n/en/contextMenu.ts:71
+#: src/i18n/en/contextMenu.ts:72
 msgctxt "contextMenu.canvas.releasePinned"
 msgid "Release pinned nodes"
 msgstr "Liberar nós fixados"
 
-#: src/i18n/en/contextMenu.ts:72
+#: src/i18n/en/contextMenu.ts:73
 msgctxt "contextMenu.canvas.releasePinned.title"
 msgid "Unpin every pinned node so the layout can move them again"
 msgstr "Desafixar todos os nós fixados para que o layout possa movê-los novamente"
 
-#: src/i18n/en/contextMenu.ts:75
+#: src/i18n/en/contextMenu.ts:76
 msgctxt "contextMenu.pivot"
 msgid "Pivot"
 msgstr "Pivô"
 
-#: src/i18n/en/contextMenu.ts:76
+#: src/i18n/en/contextMenu.ts:77
 msgctxt "contextMenu.pivot.openPanel"
 msgid "Open pivot panel…"
 msgstr "Abrir painel de pivôs…"
 
-#: src/i18n/en/contextMenu.ts:77
+#: src/i18n/en/contextMenu.ts:78
 msgctxt "contextMenu.pivot.openPanel.title"
 msgid "Read the counts, narrow, then run"
 msgstr "Confira as contagens, refine e execute"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:78
+#: src/i18n/en/contextMenu.ts:79
 msgctxt "contextMenu.pivot.peek"
 msgid "~{count}"
 msgstr "~{count}"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:79
+#: src/i18n/en/contextMenu.ts:80
 msgctxt "contextMenu.pivot.peek.title"
 msgid "About {count} out there"
 msgstr "Cerca de {count} disponíveis"
 
 #. Preserve placeholders: {count}, {nodes}
-#: src/i18n/en/contextMenu.ts:80
+#: src/i18n/en/contextMenu.ts:81
 msgctxt "contextMenu.pivot.peek.titleAcross"
 msgid "About {count} across {nodes}"
 msgstr "Cerca de {count} em {nodes}"
 
-#: src/i18n/en/contextMenu.ts:81
+#: src/i18n/en/contextMenu.ts:82
 msgctxt "contextMenu.pivot.peek.failed.title"
 msgid "This pivot could not say what is out there"
 msgstr "Este pivô não conseguiu estimar os resultados disponíveis"

@@ -85,6 +85,8 @@ export type EdgeHookBehavior =
     | 'slow-prompt-slow'
     // Wait, then throw.
     | 'reject-async'
+    // Await a dialog of the host's own (a wait) through `ctx.prompting`, then accept.
+    | 'own-dialog'
 
 /** Named `isValidConnection` live-predicate behaviours. */
 export type ValidConnBehavior = 'reject-all' | 'reject-target-b'
@@ -1675,6 +1677,8 @@ export interface HarnessApi {
     startClickConnect(): void
     /** Pick a node as source/target while in click-to-connect mode. */
     pickConnectNode(id: string): void
+    /** Whether a connection is armed (click-to-connect mode, or a gesture under way). */
+    connectArmed(): boolean
     /**
      * Enter the node→edge connection mode (the toolbar's "Add Edge"): wires the
      * node pointer-down handler so a real *drag* from a node begins a connection
@@ -3475,6 +3479,10 @@ class Harness implements HarnessApi {
         if (node) this.g.editing.connectManager.selectOrConnectNode(node)
     }
 
+    connectArmed(): boolean {
+        return this.g.editing.connectManager.isActive()
+    }
+
     startEdgeConnect(): void {
         this.g.editing.connectManager.startNodeClickConnection()
         // The renderer disables canvas panning while a connection is in progress
@@ -4789,6 +4797,10 @@ class Harness implements HarnessApi {
                 this.seenHookContexts.push({ origin: ctx.origin, kind: ctx.kind })
                 if (behavior.endsWith('-async')) await sleep(delay)
                 if (behavior === 'reject-async') throw new Error('hook failed')
+                if (behavior === 'own-dialog') {
+                    await ctx.prompting(sleep(delay))
+                    return true
+                }
                 if (behavior === 'slow-prompt-slow') {
                     await sleep(delay)
                     const values = await ctx.promptData({ fields: [{ key: 'label', label: 'Label', type: 'text' }] })

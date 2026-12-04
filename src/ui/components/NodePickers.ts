@@ -1,4 +1,4 @@
-import { SearchBox } from '../elements/Mainheader/SearchBox'
+import { SearchBox, type SearchBoxOptions } from '../elements/Mainheader/SearchBox'
 import type { UIManager } from '../UIManager'
 import { Node } from '../../Node'
 
@@ -7,16 +7,21 @@ export type SearchOutcome =
     | { kind: 'pick', node: Node }
     | { kind: 'showAll', nodes: Node[], query: string }
 
-export function pickNode(uiManager: UIManager, title?: string | HTMLElement): Promise<Node | null> {
-    return openSearch(uiManager, title, false).then(outcome => outcome?.kind === 'pick' ? outcome.node : null)
+/** Pick one node. `options` can leave nodes out of the results, or list them greyed out. */
+export function pickNode(
+    uiManager: UIManager,
+    title?: string | HTMLElement,
+    options: Pick<SearchBoxOptions, 'exclude' | 'disabled' | 'disabledTitle'> = {},
+): Promise<Node | null> {
+    return openSearch(uiManager, title, { ...options, showAll: false }).then(outcome => outcome?.kind === 'pick' ? outcome.node : null)
 }
 
 /** The header's search: pick one node, or show every match on the canvas. */
 export function searchGraph(uiManager: UIManager): Promise<SearchOutcome | null> {
-    return openSearch(uiManager, undefined, true)
+    return openSearch(uiManager, undefined, { showAll: true })
 }
 
-function openSearch(uiManager: UIManager, title: string | HTMLElement | undefined, showAll: boolean): Promise<SearchOutcome | null> {
+function openSearch(uiManager: UIManager, title: string | HTMLElement | undefined, options: SearchBoxOptions): Promise<SearchOutcome | null> {
 
     return new Promise(resolve => {
 
@@ -35,7 +40,7 @@ function openSearch(uiManager: UIManager, title: string | HTMLElement | undefine
 
         modal.modal?.addEventListener('pvt-modal-show', () => {
 
-            const searchBox = new SearchBox(uiManager, title, { showAll })
+            const searchBox = new SearchBox(uiManager, title, options)
 
             modal.setBody(searchBox.build())
 

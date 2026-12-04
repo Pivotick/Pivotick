@@ -195,6 +195,7 @@ export const messagesDe: Messages = {
     "contextMenu.node.connect": "Verbinden mit…",
     "contextMenu.node.connect.picker": "Zielknoten für die Verbindung auswählen",
     "contextMenu.node.connect.pickerNode": "„{node}“",
+    "contextMenu.node.connect.invalid": "Verbindung mit diesem Knoten nicht möglich",
     "contextMenu.node.expand": "Knoten aufklappen",
     "contextMenu.node.inspect": "Eigenschaften untersuchen",
     "contextMenu.node.delete": "Knoten löschen",

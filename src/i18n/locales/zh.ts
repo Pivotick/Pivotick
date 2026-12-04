@@ -178,6 +178,7 @@ export const messagesZh: Messages = {
     "contextMenu.node.connect": "连接到…",
     "contextMenu.node.connect.picker": "选择要连接的目标节点",
     "contextMenu.node.connect.pickerNode": "“{node}”",
+    "contextMenu.node.connect.invalid": "无法连接到此节点",
     "contextMenu.node.expand": "展开节点",
     "contextMenu.node.inspect": "检查属性",
     "contextMenu.node.delete": "删除节点",

@@ -786,250 +786,255 @@ msgid "\"{node}\""
 msgstr "„{node}“"
 
 #: src/i18n/en/contextMenu.ts:19
+msgctxt "contextMenu.node.connect.invalid"
+msgid "Cannot connect to this node"
+msgstr "Verbindung mit diesem Knoten nicht möglich"
+
+#: src/i18n/en/contextMenu.ts:20
 msgctxt "contextMenu.node.expand"
 msgid "Expand Node"
 msgstr "Knoten aufklappen"
 
-#: src/i18n/en/contextMenu.ts:20
+#: src/i18n/en/contextMenu.ts:21
 msgctxt "contextMenu.node.inspect"
 msgid "Inspect Properties"
 msgstr "Eigenschaften untersuchen"
 
-#: src/i18n/en/contextMenu.ts:21
+#: src/i18n/en/contextMenu.ts:22
 msgctxt "contextMenu.node.delete"
 msgid "Delete Node"
 msgstr "Knoten löschen"
 
-#: src/i18n/en/contextMenu.ts:24
+#: src/i18n/en/contextMenu.ts:25
 msgctxt "contextMenu.group.pin"
 msgid "Pin Group"
 msgstr "Gruppe anheften"
 
-#: src/i18n/en/contextMenu.ts:25
+#: src/i18n/en/contextMenu.ts:26
 msgctxt "contextMenu.group.unpin"
 msgid "Unpin Group"
 msgstr "Gruppe lösen"
 
-#: src/i18n/en/contextMenu.ts:26
+#: src/i18n/en/contextMenu.ts:27
 msgctxt "contextMenu.group.focus"
 msgid "Focus Group"
 msgstr "Gruppe fokussieren"
 
-#: src/i18n/en/contextMenu.ts:27
+#: src/i18n/en/contextMenu.ts:28
 msgctxt "contextMenu.group.selectNeighbors.title"
 msgid "Select the nodes this group links to"
 msgstr "Die mit dieser Gruppe verbundenen Knoten auswählen"
 
-#: src/i18n/en/contextMenu.ts:28
+#: src/i18n/en/contextMenu.ts:29
 msgctxt "contextMenu.group.open"
 msgid "Open group"
 msgstr "Gruppe öffnen"
 
-#: src/i18n/en/contextMenu.ts:29
+#: src/i18n/en/contextMenu.ts:30
 msgctxt "contextMenu.group.open.title"
 msgid "Put the members back on the canvas"
 msgstr "Mitglieder wieder auf der Arbeitsfläche anzeigen"
 
-#: src/i18n/en/contextMenu.ts:30
+#: src/i18n/en/contextMenu.ts:31
 msgctxt "contextMenu.group.selectMembers"
 msgid "Select members"
 msgstr "Mitglieder auswählen"
 
-#: src/i18n/en/contextMenu.ts:31
+#: src/i18n/en/contextMenu.ts:32
 msgctxt "contextMenu.group.selectMembers.title"
 msgid "Select the nodes in this group"
 msgstr "Die Knoten dieser Gruppe auswählen"
 
-#: src/i18n/en/contextMenu.ts:32
+#: src/i18n/en/contextMenu.ts:33
 msgctxt "contextMenu.group.viewInTable"
 msgid "View members in table"
 msgstr "Mitglieder in der Tabelle anzeigen"
 
-#: src/i18n/en/contextMenu.ts:33
+#: src/i18n/en/contextMenu.ts:34
 msgctxt "contextMenu.group.viewInTable.title"
 msgid "List the members in the data dock, to filter and search them"
 msgstr "Mitglieder zum Filtern und Suchen im Datenbereich auflisten"
 
-#: src/i18n/en/contextMenu.ts:34
+#: src/i18n/en/contextMenu.ts:35
 msgctxt "contextMenu.group.rename"
 msgid "Rename group"
 msgstr "Gruppe umbenennen"
 
-#: src/i18n/en/contextMenu.ts:35
+#: src/i18n/en/contextMenu.ts:36
 msgctxt "contextMenu.group.rename.title"
 msgid "Give this group a title"
 msgstr "Dieser Gruppe einen Titel geben"
 
-#: src/i18n/en/contextMenu.ts:36
+#: src/i18n/en/contextMenu.ts:37
 msgctxt "contextMenu.group.ungroup.title"
 msgid "Draw the members as they were before this group"
 msgstr "Mitglieder wie vor der Gruppierung darstellen"
 
-#: src/i18n/en/contextMenu.ts:37
+#: src/i18n/en/contextMenu.ts:38
 msgctxt "contextMenu.group.deleteMembers"
 msgid "Delete members"
 msgstr "Mitglieder löschen"
 
-#: src/i18n/en/contextMenu.ts:38
+#: src/i18n/en/contextMenu.ts:39
 msgctxt "contextMenu.group.deleteMembers.title"
 msgid "Delete every node in this group"
 msgstr "Alle Knoten dieser Gruppe löschen"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:41
+#: src/i18n/en/contextMenu.ts:42
 msgctxt "contextMenu.selection.count"
 msgid "{count} selected"
 msgstr "{count} ausgewählt"
 
-#: src/i18n/en/contextMenu.ts:42
+#: src/i18n/en/contextMenu.ts:43
 msgctxt "contextMenu.selection.pin"
 msgid "Pin Selected"
 msgstr "Auswahl anheften"
 
-#: src/i18n/en/contextMenu.ts:43
+#: src/i18n/en/contextMenu.ts:44
 msgctxt "contextMenu.selection.unpin"
 msgid "Unpin Selected"
 msgstr "Auswahl lösen"
 
-#: src/i18n/en/contextMenu.ts:44
+#: src/i18n/en/contextMenu.ts:45
 msgctxt "contextMenu.selection.hide"
 msgid "Hide Selected"
 msgstr "Auswahl ausblenden"
 
-#: src/i18n/en/contextMenu.ts:45
+#: src/i18n/en/contextMenu.ts:46
 msgctxt "contextMenu.selection.selectNeighbors.title"
 msgid "Select the nodes linked to the selection"
 msgstr "Die mit der Auswahl verbundenen Knoten auswählen"
 
-#: src/i18n/en/contextMenu.ts:46
+#: src/i18n/en/contextMenu.ts:47
 msgctxt "contextMenu.selection.group"
 msgid "Group selected nodes"
 msgstr "Ausgewählte Knoten gruppieren"
 
-#: src/i18n/en/contextMenu.ts:47
+#: src/i18n/en/contextMenu.ts:48
 msgctxt "contextMenu.selection.group.title"
 msgid "Fold the selection into one group with a title"
 msgstr "Auswahl in einer Gruppe mit Titel zusammenfassen"
 
-#: src/i18n/en/contextMenu.ts:48
+#: src/i18n/en/contextMenu.ts:49
 msgctxt "contextMenu.selection.ungroup.title"
 msgid "Draw the members of these hand-made groups as they were"
 msgstr "Mitglieder dieser manuellen Gruppen wie zuvor darstellen"
 
-#: src/i18n/en/contextMenu.ts:49
+#: src/i18n/en/contextMenu.ts:50
 msgctxt "contextMenu.selection.delete"
 msgid "Delete Selected"
 msgstr "Auswahl löschen"
 
-#: src/i18n/en/contextMenu.ts:50
+#: src/i18n/en/contextMenu.ts:51
 msgctxt "contextMenu.selection.delete.title"
 msgid "Delete every selected node"
 msgstr "Alle ausgewählten Knoten löschen"
 
-#: src/i18n/en/contextMenu.ts:53
+#: src/i18n/en/contextMenu.ts:54
 msgctxt "contextMenu.membership.pullOut"
 msgid "Pull out of group"
 msgstr "Aus Gruppe herausnehmen"
 
-#: src/i18n/en/contextMenu.ts:54
+#: src/i18n/en/contextMenu.ts:55
 msgctxt "contextMenu.membership.pullOut.title"
 msgid "Keep these nodes out of their groups"
 msgstr "Diese Knoten außerhalb ihrer Gruppen belassen"
 
-#: src/i18n/en/contextMenu.ts:55
+#: src/i18n/en/contextMenu.ts:56
 msgctxt "contextMenu.membership.putBack"
 msgid "Put back in group"
 msgstr "In Gruppe zurücklegen"
 
-#: src/i18n/en/contextMenu.ts:56
+#: src/i18n/en/contextMenu.ts:57
 msgctxt "contextMenu.membership.putBack.title"
 msgid "Let these nodes be grouped again"
 msgstr "Diese Knoten wieder gruppieren lassen"
 
-#: src/i18n/en/contextMenu.ts:59
+#: src/i18n/en/contextMenu.ts:60
 msgctxt "contextMenu.edge.edit"
 msgid "Edit Edge"
 msgstr "Kante bearbeiten"
 
-#: src/i18n/en/contextMenu.ts:60
+#: src/i18n/en/contextMenu.ts:61
 msgctxt "contextMenu.edge.delete"
 msgid "Delete Edge"
 msgstr "Kante löschen"
 
-#: src/i18n/en/contextMenu.ts:63
+#: src/i18n/en/contextMenu.ts:64
 msgctxt "contextMenu.note.hide"
 msgid "Hide Note"
 msgstr "Notiz ausblenden"
 
-#: src/i18n/en/contextMenu.ts:64
+#: src/i18n/en/contextMenu.ts:65
 msgctxt "contextMenu.note.remove"
 msgid "Remove Note"
 msgstr "Notiz entfernen"
 
-#: src/i18n/en/contextMenu.ts:67
+#: src/i18n/en/contextMenu.ts:68
 msgctxt "contextMenu.canvas.pinAll"
 msgid "Pin All"
 msgstr "Alle anheften"
 
-#: src/i18n/en/contextMenu.ts:68
+#: src/i18n/en/contextMenu.ts:69
 msgctxt "contextMenu.canvas.unpinAll"
 msgid "Unpin All"
 msgstr "Alle lösen"
 
-#: src/i18n/en/contextMenu.ts:69
+#: src/i18n/en/contextMenu.ts:70
 msgctxt "contextMenu.canvas.addNode"
 msgid "Add Node Here"
 msgstr "Hier Knoten hinzufügen"
 
-#: src/i18n/en/contextMenu.ts:70
+#: src/i18n/en/contextMenu.ts:71
 msgctxt "contextMenu.canvas.addNote"
 msgid "Add Note"
 msgstr "Notiz hinzufügen"
 
-#: src/i18n/en/contextMenu.ts:71
+#: src/i18n/en/contextMenu.ts:72
 msgctxt "contextMenu.canvas.releasePinned"
 msgid "Release pinned nodes"
 msgstr "Angeheftete Knoten freigeben"
 
-#: src/i18n/en/contextMenu.ts:72
+#: src/i18n/en/contextMenu.ts:73
 msgctxt "contextMenu.canvas.releasePinned.title"
 msgid "Unpin every pinned node so the layout can move them again"
 msgstr "Alle angehefteten Knoten lösen, damit das Layout sie wieder bewegen kann"
 
-#: src/i18n/en/contextMenu.ts:75
+#: src/i18n/en/contextMenu.ts:76
 msgctxt "contextMenu.pivot"
 msgid "Pivot"
 msgstr "Pivot"
 
-#: src/i18n/en/contextMenu.ts:76
+#: src/i18n/en/contextMenu.ts:77
 msgctxt "contextMenu.pivot.openPanel"
 msgid "Open pivot panel…"
 msgstr "Pivot-Panel öffnen…"
 
-#: src/i18n/en/contextMenu.ts:77
+#: src/i18n/en/contextMenu.ts:78
 msgctxt "contextMenu.pivot.openPanel.title"
 msgid "Read the counts, narrow, then run"
 msgstr "Anzahlen prüfen, eingrenzen und ausführen"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:78
+#: src/i18n/en/contextMenu.ts:79
 msgctxt "contextMenu.pivot.peek"
 msgid "~{count}"
 msgstr "~{count}"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:79
+#: src/i18n/en/contextMenu.ts:80
 msgctxt "contextMenu.pivot.peek.title"
 msgid "About {count} out there"
 msgstr "Etwa {count} verfügbar"
 
 #. Preserve placeholders: {count}, {nodes}
-#: src/i18n/en/contextMenu.ts:80
+#: src/i18n/en/contextMenu.ts:81
 msgctxt "contextMenu.pivot.peek.titleAcross"
 msgid "About {count} across {nodes}"
 msgstr "Etwa {count} über {nodes}"
 
-#: src/i18n/en/contextMenu.ts:81
+#: src/i18n/en/contextMenu.ts:82
 msgctxt "contextMenu.pivot.peek.failed.title"
 msgid "This pivot could not say what is out there"
 msgstr "Dieser Pivot konnte die verfügbaren Ergebnisse nicht ermitteln"
