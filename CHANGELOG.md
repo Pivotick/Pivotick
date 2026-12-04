@@ -20,6 +20,10 @@
   own ids, and used to stay behind after the container left, so the next container bringing
   the same children lost every one of them (an object re-added to the canvas showed none of
   its attributes). The children and every edge touching them now go in the same change batch.
+- **Destroying a graph right after an animated zoom no longer throws.** A zoom transition asked
+  for in the same frame as `graph.destroy()` started on the next one and read the size of the
+  detached SVG: an uncaught "Could not resolve relative length" in a host that switches
+  graphs. `destroy()` now cancels it.
 - **Escape leaves connect mode in every UI mode.** It only worked where the tool panel is
   drawn (`full`, `light`); in `viewer` or under a host's own chrome an armed connection, or a
   pending `onBeforeEdgeCreate` decision, could only be left with a right-click.

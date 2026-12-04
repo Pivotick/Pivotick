@@ -314,6 +314,9 @@ export class GraphSvgRenderer extends GraphRenderer {
 
     /** Release renderer-owned resources so observers can't fire on a removed canvas. */
     public override destroy(): void {
+        // A zoom transition asked for in this frame starts on the next, when d3-zoom reads
+        // the size of an SVG the teardown has detached, and throws. Cancel it first.
+        this.svg?.interrupt()
         this.sizeObserver?.disconnect()
         this.sizeObserver = null
         this.canvasSizeObserver?.disconnect()
