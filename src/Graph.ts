@@ -573,7 +573,7 @@ export class Graph {
     public removeChildNode(parent: Node, childId: string): void {
         const child = parent.removeChildById(childId)
         if (!child) return
-        for (const node of [child, ...child.descendants()]) this.removeNode(node.id)
+        this.removeNode(child.id)
         parent.markDirty()
         this.onChange()
     }
@@ -637,7 +637,9 @@ export class Graph {
             for (const node of vouchedNodes) {
                 if (!node.dropSource(source)) continue
                 nodes.push(node)
-                this.dropNode(node)
+                // Already gone with a container removed before it: dropping it again would
+                // take it out of that container's children, which an undo puts back whole.
+                if (this.nodes.get(node.id) === node) this.dropNode(node)
             }
         })
         return { nodes, edges }
@@ -961,29 +963,27 @@ export class Graph {
     /**
      * Removes a node from the graph by its ID.
      * 
-     * Also removes any edges connected to the node.
+     * A container goes with its children at every depth: they are registered under their
+     * own ids, and left behind they would hold those ids against the next node that
+     * brings them. Also removes every edge touching any of them, in the same change batch.
      * 
      * @param id The ID of the node to remove.
      * Triggers `onChange` after the node and its edges are removed.
      */
     removeNode(id: string): void {
-        if (!this.nodes.has(id)) return
-        this.dataBatchChanged([{
-            type: 'node:remove',
-            node: this.nodes.get(id)
-        } as GraphDataChange])
-        this.nodes.delete(id)
+        const node = this.nodes.get(id)
+        if (!node) return
+        // A descendant is the container's to take only if the graph holds that very object.
+        const leaving = [node, ...node.descendants().filter(child => this.nodes.get(child.id) === child)]
+        const ids = new Set(leaving.map(each => each.id))
+        const edges = [...this.edges.values()].filter(edge => ids.has(edge.from.id) || ids.has(edge.to.id))
 
-        // Remove edges connected to this node
-        for (const [edgeId, edge] of this.edges) {
-            if (edge.from.id === id || edge.to.id === id) {
-                this.dataBatchChanged([{
-                    type: 'edge:remove',
-                    edge: this.edges.get(edgeId)
-                } as GraphDataChange])
-                this.edges.delete(edgeId)
-            }
-        }
+        this.dataBatchChanged([
+            ...leaving.map(each => ({ type: 'node:remove', node: each }) as GraphDataChange),
+            ...edges.map(edge => ({ type: 'edge:remove', edge }) as GraphDataChange),
+        ])
+        for (const each of leaving) this.nodes.delete(each.id)
+        for (const edge of edges) this.edges.delete(edge.id)
         this.onChange()
     }
 

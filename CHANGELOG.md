@@ -16,6 +16,10 @@
   then `onBeforeEdgeCreate` with `ctx.origin: 'menu'` or the static label prompt, skips a
   duplicate as the gestures do, and records the edge in the history, so it undoes. It used to
   add a bare edge with none of that.
+- **`graph.removeNode` takes a container's children with it.** They are registered under their
+  own ids, and used to stay behind after the container left, so the next container bringing
+  the same children lost every one of them (an object re-added to the canvas showed none of
+  its attributes). The children and every edge touching them now go in the same change batch.
 - **Escape leaves connect mode in every UI mode.** It only worked where the tool panel is
   drawn (`full`, `light`); in `viewer` or under a host's own chrome an armed connection, or a
   pending `onBeforeEdgeCreate` decision, could only be left with a right-click.
