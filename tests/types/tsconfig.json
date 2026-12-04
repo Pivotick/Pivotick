@@ -1,0 +1,18 @@
+// How a consumer reads the published declarations. skipLibCheck is off so an
+// import that fails to resolve is an error, not a silent `any`; side-effect
+// imports are checked as TS 7 does by default. test:types runs this under
+// nodenext, node16 and bundler resolution.
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "noUncheckedSideEffectImports": true,
+    "types": []
+  },
+  "files": ["consumer.mts"]
+}

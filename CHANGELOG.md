@@ -39,6 +39,12 @@
   one layout for all of them instead of one each. On a pinned 100-node map with its node labels
   the gate-crossing frame drops from about 60 ms to under 20 ms, and no frame of a hard pan and
   zoom passes 50 ms. `renderer.getVisibleBounds()` is now part of the renderer contract.
+- **The published types resolve under `node16` and `nodenext` module resolution** (#41). Those
+  read `dist/types` as ES modules, where a relative import needs its extension; none had one,
+  so every export of `pivotick` was `any`, silently unless `skipLibCheck` was off. Each relative
+  import now ends in `.js` or `/index.js`, and the declarations no longer import stylesheets
+  the package does not ship, which TypeScript 7 reports by default. `npm run build` now checks
+  the types as a `nodenext`, `node16` and bundler consumer would.
 
 ## 3.0.0 — 2026-10-16
 
