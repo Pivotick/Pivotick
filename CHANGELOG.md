@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Four more languages
+
+- **Dutch (`nl`), Japanese (`ja`), Arabic (`ar`) and Spanish (`es`) are bundled**, complete,
+  beside Chinese, French, German and Portuguese: selected by `i18n.locale`, exported as
+  `messagesNl`, `messagesJa`, `messagesAr` and `messagesEs` and in `bundledMessages`, and
+  shipped as PO catalogues in `locales/`. Arabic is translated text only; the layout stays left
+  to right. The documentation site is offered in the same four languages.
+
 ### A hook's own dialog
 
 - **`ctx.prompting(promise)` pauses the busy cue while a dialog of the host's own is open.**
@@ -27,7 +35,6 @@
 - **Escape leaves connect mode in every UI mode.** It only worked where the tool panel is
   drawn (`full`, `light`); in `viewer` or under a host's own chrome an armed connection, or a
   pending `onBeforeEdgeCreate` decision, could only be left with a right-click.
-
 - **A run with nothing to move ends at its first frame.** When every node is pinned (`fx` and
   `fy`), the simulation no longer cools down for about 45 frames, redrawing the whole graph
   each time: the opening run of a saved layout, a reheat and a data change over a pinned graph
@@ -45,6 +52,21 @@
   import now ends in `.js` or `/index.js`, and the declarations no longer import stylesheets
   the package does not ship, which TypeScript 7 reports by default. `npm run build` now checks
   the types as a `nodenext`, `node16` and bundler consumer would.
+- **An HTML card drawn over a shape is what edges and collision use.** For a node added once the
+  graph was on screen, the shape behind a `style.html` card measured itself in the same frame
+  as the card and overwrote its size, so edges stopped inside the card and neighbours were
+  spaced for the shape.
+- **Tooltips open beside their node on a scrolled page** (#42). A tooltip is placed on the page
+  but was given the node's position in the window, so on a page scrolled down it opened away
+  from its node, a pinned tooltip's connector missed the node, and the tooltip could not be
+  dragged to the bottom of the graph.
+- **Floated label backgrounds sit behind their text in Firefox while the graph loads** (#40).
+  Firefox measures no text inside a `display: none` element, which is how the graph was hidden
+  during its first layout, so a label's background was drawn as a small box at the node's
+  centre until the next redraw. The loading graph is now hidden with `visibility: hidden`.
+- **The stylesheet no longer contains an invalid `var()`.** The default dropdown item passed a
+  colour where a custom property name belongs; browsers ignored the declaration, but Vite 8's
+  CSS minifier rejects it in a host that bundles `pivotick.css`.
 
 ## 3.0.0 — 2026-10-16
 
