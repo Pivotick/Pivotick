@@ -3790,5 +3790,20 @@
   "8a885994e9030a2f41b91e91": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧",
   "bbf585bee73a59c85a972cef": "Definido em: i18n/locales/ja.ts:5",
   "ca1bad360aca2b30d314dfb6": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧",
-  "d8c75e803533d7a6c87fa186": "Definido em: i18n/locales/nl.ts:5"
+  "d8c75e803533d7a6c87fa186": "Definido em: i18n/locales/nl.ts:5",
+  "022ddec4dde0fc055f22da93": "Um prompt que o hook abre pelo seu contexto (⟦0⟧, ⟦1⟧, ⟦2⟧) recolhe o indicador de ocupado enquanto está na tela, e a espera depois que ele fecha recebe o mesmo tratamento, de modo que um hook que pergunta e depois salva só aparece ocupado enquanto realmente está. Um hook que abre um diálogo próprio entrega sua promise a ⟦3⟧, que todos esses contextos trazem, e obtém a mesma pausa:",
+  "5100aec678342c4616e3f687": "Escape sai do modo de conexão em todos os modos de interface e, durante a espera de um gesto de conexão, também recolhe o indicador de ocupado; um hook que aceita depois disso ainda recebe sua aresta, já que pode tê-la salvo.",
+  "36de91fa3132370c6de00f0d": "O ⟦0⟧Conectar a…⟦1⟧ do menu do nó passa pelos mesmos passos que um gesto: ⟦2⟧ (um destino recusado aparece esmaecido e a origem não é listada), depois o hook com ⟦3⟧ definido como ⟦4⟧, a verificação de duplicados e uma entrada no ⟦5⟧histórico⟦6⟧, de modo que Ctrl+Z remove a aresta.",
+  "fa39253e820ea4cd16d1b5e4": "Um gesto de conexão ou o ⟦0⟧Conectar a…⟦1⟧ do menu do nó resolveu um destino, antes de a aresta existir",
+  "253d9b7965748d9396bba872": "⟦0⟧ marca o destino como inválido — o hook de antes da criação não é consultado; ⟦1⟧Conectar a…⟦2⟧ o lista esmaecido",
+  "cb4b99f11817fd9c6b8684f4": "Um contêiner sai junto com seus filhos em todos os níveis: eles são registrados com seus próprios ids e, se ficassem para trás, ocupariam esses ids diante do próximo nó que os trouxesse. Também remove todas as arestas que tocam qualquer um deles, no mesmo lote de alterações.",
+  "aa3f0b410b333d8445093ee8": "A parte do espaço do grafo visível na tela, em coordenadas do grafo, ou ⟦0⟧ enquanto o canvas não tem tamanho. Não lê o layout, então chamá-lo a cada quadro não custa nada.",
+  "4f90370f9be2a874daf75212": "Aguarda ⟦0⟧ com o indicador de ocupado pausado, como acontece com os prompts do próprio contexto. Passe a promise do seu próprio diálogo, para que o spinner e o cursor de progresso fiquem desligados enquanto o usuário o preenche; o indicador volta, após seu atraso, quando ⟦1⟧ for concluída. Resolve ou rejeita com ⟦2⟧.",
+  "0f122ed99ae539ec00c6aff1": "O que todo hook aguardado sob o indicador de ocupado pode fazer com esse indicador.",
+  "abd5e371359ef3195651f74b": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧⟦3⟧⟦4⟧ / ⟦5⟧",
+  "c517217101f8d0ddfe21e3a9": "Predicado de validade avaliado ao vivo ⟦0⟧durante⟦1⟧ o gesto de conexão, enquanto o cursor passa sobre os destinos candidatos (como o ⟦2⟧ do React Flow). Retorne ⟦3⟧ para marcar o destino sob o cursor como inválido: a aresta-sombra é desenhada com estilo inválido, e soltar ou clicar sobre ela não cria nada (nesse caso, ⟦4⟧⟦5⟧⟦6⟧ não é consultado). O seletor ⟦7⟧Conectar a…⟦8⟧ do menu do nó lista esse destino esmaecido. Executa a cada movimento do ponteiro, por isso deve ser síncrono e barato.",
+  "f63e81122a538bf0c2618612": "Pode ser assíncrono (por exemplo, persistir num backend antes de decidir); a pré-visualização da aresta-sombra permanece até a promise ser concluída, e nenhum novo gesto de conexão é aceito enquanto ela estiver pendente. Dispara para conectar por clique e por arraste e para o ⟦0⟧Conectar a…⟦1⟧ do menu do nó (⟦2⟧⟦3⟧.origin⟦4⟧ ⟦5⟧). Também dispara para links nota→nó (⟦6⟧⟦7⟧.kind⟦8⟧ ⟦9⟧), em que os campos específicos de aresta da decisão são ignorados.",
+  "082de47dbcebcf13dab1c7a4": "Se uma conexão foi desenhada por clique ou por arraste, ou escolhida no ⟦0⟧Conectar a…⟦1⟧ do menu do nó.",
+  "0a0fbe87693b80d843ebd66e": "Uma execução em que todos os nós estão fixados (⟦0⟧ e ⟦1⟧ definidos) não tem nada para mover, então termina após um quadro: ⟦2⟧ dispara uma vez e depois ⟦3⟧. Um layout salvo reaberto com todos os nós fixados e ⟦4⟧ fica ⟦5⟧ imediatamente, e um reaquecimento ou mudança de dados posterior custa um quadro. Um único nó livre deixa a execução esfriar como de costume.",
+  "9dfea9f7b64904260638fa0c": "Grafos fixados"
 }

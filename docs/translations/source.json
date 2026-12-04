@@ -192,9 +192,12 @@
       "reference/pivotick/namespaces/I18nOptions/interfaces/I18nOptions.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/DeleteContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/HookBusyContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/IngestContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/InterractionCallbacks.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeEditCommitContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/PromptDataOptions.md",
       "reference/pivotick/namespaces/Pivot/interfaces/PivotContext.md",
       "reference/pivotick/namespaces/Pivot/interfaces/PivotDefinition.md",
@@ -393,8 +396,20 @@
       "callbacks.md"
     ]
   },
-  "3cb2730df72cb5600a562954": {
-    "source": "A prompt the hook opens through its context (`promptLabel`, `promptData`, `confirm`)\ntakes the cue down while it is on screen, and the wait after it closes gets the same\ntreatment, so a hook that asks and then saves reads as busy only while it is busy.\nEscape during a connect gesture's wait leaves connect mode and takes the cue down; a hook\nthat accepts after that still gets its edge, since it may already have saved it.",
+  "022ddec4dde0fc055f22da93": {
+    "source": "A prompt the hook opens through its context (`promptLabel`, `promptData`, `confirm`)\ntakes the cue down while it is on screen, and the wait after it closes gets the same\ntreatment, so a hook that asks and then saves reads as busy only while it is busy. A hook\nthat opens a dialog of its own hands its promise to `ctx.prompting`, which every one of\nthese contexts carries, and gets the same pause:",
+    "pages": [
+      "callbacks.md"
+    ]
+  },
+  "5100aec678342c4616e3f687": {
+    "source": "Escape leaves connect mode in every UI mode, and during a connect gesture's wait it takes\nthe cue down too; a hook that accepts after that still gets its edge, since it may already\nhave saved it.",
+    "pages": [
+      "callbacks.md"
+    ]
+  },
+  "36de91fa3132370c6de00f0d": {
+    "source": "The node menu's *Connect to…* goes through the same steps as a gesture:\n`isValidConnection` (a refused target is listed greyed out, and the source is not listed),\nthen the hook with `ctx.origin` set to `'menu'`, the duplicate check, and an entry in the\n[history](/history), so Ctrl+Z takes the edge back out.",
     "pages": [
       "callbacks.md"
     ]
@@ -521,9 +536,12 @@
       "reference/pivotick/namespaces/I18nOptions/interfaces/I18nOptions.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/DeleteContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/HookBusyContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/IngestContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/InterractionCallbacks.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeEditCommitContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/PromptDataOptions.md",
       "reference/pivotick/namespaces/Pivot/interfaces/PivotDefinition.md",
       "reference/pivotick/namespaces/Pivot/interfaces/PivotManagerLike.md",
@@ -700,8 +718,8 @@
       "callbacks.md"
     ]
   },
-  "10fa7cac819e72d830051380": {
-    "source": "A connect gesture resolved a target, before the edge exists",
+  "fa39253e820ea4cd16d1b5e4": {
+    "source": "A connect gesture or the node menu's *Connect to…* resolved a target, before the edge exists",
     "pages": [
       "callbacks.md"
     ]
@@ -718,8 +736,8 @@
       "callbacks.md"
     ]
   },
-  "ccf0c7742f34f3076506b6a0": {
-    "source": "`false` marks the target invalid — the before-create hook is not consulted",
+  "253d9b7965748d9396bba872": {
+    "source": "`false` marks the target invalid — the before-create hook is not consulted; *Connect to…* lists it greyed out",
     "pages": [
       "callbacks.md"
     ]
@@ -7733,7 +7751,7 @@
     ]
   },
   "daae2f446ae522a9ef31778f": {
-    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/e89e5c064833c8fc91cdb727b5356317fc594628/src/Edge.ts#L48)",
+    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/d49a572a7ce15e5731ebbb660fc06d1124b44336/src/Edge.ts#L48)",
     "pages": [
       "reference/classes/Edge.md",
       "reference/classes/Flyout.md",
@@ -7861,6 +7879,7 @@
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeCreateContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeLabelPromptOptions.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/HookBusyContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/IngestContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/InterractionCallbacks.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeCreateContext.md",
@@ -7968,9 +7987,13 @@
       "reference/variables/defaultLabelStyleValue.md",
       "reference/variables/defaultMarkerStyleMap.md",
       "reference/variables/defaultNodeStyleValue.md",
+      "reference/variables/messagesAr.md",
       "reference/variables/messagesDe.md",
       "reference/variables/messagesEn.md",
+      "reference/variables/messagesEs.md",
       "reference/variables/messagesFr.md",
+      "reference/variables/messagesJa.md",
+      "reference/variables/messagesNl.md",
       "reference/variables/messagesPt.md",
       "reference/variables/messagesZh.md",
       "reference/variables/PHYSICS_KNOB_RANGES.md",
@@ -8291,6 +8314,7 @@
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeCreateContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeLabelPromptOptions.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/HookBusyContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/IngestContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/InterractionCallbacks.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeCreateContext.md",
@@ -8408,6 +8432,12 @@
       "reference/pivotick/namespaces/GraphUI/interfaces/RegisteredExtraPanel.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/TableColumn.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/TopBar.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/DeleteContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/IngestContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeEditCommitContext.md",
       "reference/pivotick/namespaces/LayoutOptions/interfaces/EgoTreeLayoutOptions.md",
       "reference/pivotick/namespaces/LayoutOptions/interfaces/ForceLayoutOptions.md",
       "reference/pivotick/namespaces/LayoutOptions/interfaces/StructuredLayoutOptions.md",
@@ -8427,6 +8457,12 @@
       "reference/pivotick/namespaces/GraphUI/interfaces/RegisteredExtraPanel.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/TableColumn.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/TopBar.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/DeleteContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/IngestContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeEditCommitContext.md",
       "reference/pivotick/namespaces/LayoutOptions/interfaces/EgoTreeLayoutOptions.md",
       "reference/pivotick/namespaces/Pivot/interfaces/PivotContext.md"
     ]
@@ -9172,7 +9208,14 @@
       "reference/pivotick/namespaces/GraphUI/interfaces/TableColumn.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/TopBarActionContext.md",
       "reference/pivotick/namespaces/GraphUI/type-aliases/MenuActionItemOptions.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/DeleteContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/HookBusyContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/IngestContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/InterractionCallbacks.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeEditCommitContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/PromptDataOptions.md",
       "reference/pivotick/namespaces/Pivot/interfaces/PivotSaveContext.md",
       "reference/type-aliases/DeepPartial.md"
@@ -9250,8 +9293,8 @@
       "reference/classes/Pivotick.md"
     ]
   },
-  "a91e853df70cbba9ed899dd0": {
-    "source": "Also removes any edges connected to the node.",
+  "cb4b99f11817fd9c6b8684f4": {
+    "source": "A container goes with its children at every depth: they are registered under their\nown ids, and left behind they would hold those ids against the next node that\nbrings them. Also removes every edge touching any of them, in the same change batch.",
     "pages": [
       "reference/classes/Pivotick.md"
     ]
@@ -9481,6 +9524,7 @@
       "reference/pivotick/namespaces/GraphUI/interfaces/ExtraPanel.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/FeatureToggle.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/LegendSection.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/HookBusyContext.md",
       "reference/pivotick/namespaces/LayoutOptions/interfaces/BaseLayoutOptions.md"
     ]
   },
@@ -9690,6 +9734,7 @@
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeCreateContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeLabelPromptOptions.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/HookBusyContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/IngestContext.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/InterractionCallbacks.md",
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeCreateContext.md",
@@ -9981,6 +10026,12 @@
   },
   "4bd9f7f76187fa7e63b5086a": {
     "source": "Graph-space point where the preview edge ends, or `null` while none is drawn.",
+    "pages": [
+      "reference/interfaces/GraphRenderer.md"
+    ]
+  },
+  "aa3f0b410b333d8445093ee8": {
+    "source": "The part of graph space on screen, in graph coordinates, or `null` while the canvas\nhas no size. Reads no layout, so a per-frame caller costs nothing.",
     "pages": [
       "reference/interfaces/GraphRenderer.md"
     ]
@@ -14597,6 +14648,18 @@
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/DeleteContext.md"
     ]
   },
+  "4f90370f9be2a874daf75212": {
+    "source": "Await `work` with the busy cue paused, as it is for the context's own prompts.\nPass the promise of your own dialog, so the spinner and the progress cursor stay\noff while the user fills it in; the cue comes back, after its delay, once `work`\nsettles. Resolves or rejects with `work`.",
+    "pages": [
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/DeleteContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/HookBusyContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/IngestContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeCreateContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeEditCommitContext.md"
+    ]
+  },
   "66d55f270ea4399ca485471b": {
     "source": "[pivotick](../../../../globals.md) / [InterractionCallbacks](../README.md) / DeleteOutcome",
     "pages": [
@@ -14687,6 +14750,14 @@
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md"
     ]
   },
+  "0f122ed99ae539ec00c6aff1": {
+    "source": "What every hook awaited under the busy cue can do about the cue.",
+    "pages": [
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeEditCommitContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/HookBusyContext.md",
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/NodeEditCommitContext.md"
+    ]
+  },
   "c23d7d18261f5864c169fdbc": {
     "source": "[pivotick](../../../../globals.md) / [InterractionCallbacks](../README.md) / EdgeLabelPromptOptions",
     "pages": [
@@ -14721,6 +14792,12 @@
     "source": "Modal header (modal mode only).",
     "pages": [
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/EdgeLabelPromptOptions.md"
+    ]
+  },
+  "abd5e371359ef3195651f74b": {
+    "source": "[pivotick](../../../../globals.md) / [InterractionCallbacks](../README.md) / HookBusyContext",
+    "pages": [
+      "reference/pivotick/namespaces/InterractionCallbacks/interfaces/HookBusyContext.md"
     ]
   },
   "26d1dea337e1fd186a8ad0c0": {
@@ -14772,8 +14849,8 @@
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/InterractionCallbacks.md"
     ]
   },
-  "3dc6bde3f115f38cb6c24724": {
-    "source": "Live validity predicate evaluated *during* the connect gesture as the cursor\nhovers candidate targets (à la React Flow's `isValidConnection`). Return\n`false` to mark the hovered target invalid: the shadow edge renders in an\ninvalid style, and releasing / clicking on it creates nothing (in that case\n[onBeforeEdgeCreate](#onbeforeedgecreate) is not consulted). Runs on every pointer move, so\nit must be synchronous and cheap.",
+  "c517217101f8d0ddfe21e3a9": {
+    "source": "Live validity predicate evaluated *during* the connect gesture as the cursor\nhovers candidate targets (à la React Flow's `isValidConnection`). Return\n`false` to mark the hovered target invalid: the shadow edge renders in an\ninvalid style, and releasing / clicking on it creates nothing (in that case\n[onBeforeEdgeCreate](#onbeforeedgecreate) is not consulted). The node menu's *Connect to…* picker\nlists such a target greyed out. Runs on every pointer move, so it must be\nsynchronous and cheap.",
     "pages": [
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/InterractionCallbacks.md"
     ]
@@ -14850,8 +14927,8 @@
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/InterractionCallbacks.md"
     ]
   },
-  "4f99928354a4dec094c28df3": {
-    "source": "May be async (e.g. persist to a backend before deciding); the shadow-edge\npreview persists until the promise settles, and no new connect gesture is\naccepted while it is pending. Fires for both click- and drag-to-connect.\nAlso fires for note→node links ([EdgeCreateContext.kind](EdgeCreateContext.md#kind) `'note-link'`),\nwhere the edge-specific fields of the decision are ignored.",
+  "f63e81122a538bf0c2618612": {
+    "source": "May be async (e.g. persist to a backend before deciding); the shadow-edge\npreview persists until the promise settles, and no new connect gesture is\naccepted while it is pending. Fires for click- and drag-to-connect and for the\nnode menu's *Connect to…* ([EdgeCreateContext.origin](EdgeCreateContext.md#origin) `'menu'`).\nAlso fires for note→node links ([EdgeCreateContext.kind](EdgeCreateContext.md#kind) `'note-link'`),\nwhere the edge-specific fields of the decision are ignored.",
     "pages": [
       "reference/pivotick/namespaces/InterractionCallbacks/interfaces/InterractionCallbacks.md"
     ]
@@ -15335,8 +15412,8 @@
       "reference/pivotick/namespaces/InterractionCallbacks/type-aliases/EdgeCreateOrigin.md"
     ]
   },
-  "d1e00b3e276b800cf312cb40": {
-    "source": "Whether a connection was drawn by click-to-connect or drag-to-connect.",
+  "082de47dbcebcf13dab1c7a4": {
+    "source": "Whether a connection was drawn by click- or drag-to-connect, or picked from the node menu's *Connect to…*.",
     "pages": [
       "reference/pivotick/namespaces/InterractionCallbacks/type-aliases/EdgeCreateOrigin.md"
     ]
@@ -18757,12 +18834,6 @@
       "reference/variables/messagesAr.md"
     ]
   },
-  "0d4c9d636788906c5b929ce1": {
-    "source": "Defined in: i18n/locales/ar.ts:5",
-    "pages": [
-      "reference/variables/messagesAr.md"
-    ]
-  },
   "da66a800162e5b86a8f8b756": {
     "source": "[pivotick](../globals.md) / messagesDe",
     "pages": [
@@ -18787,12 +18858,6 @@
       "reference/variables/messagesEs.md"
     ]
   },
-  "c9ac3aabecd3905d1daff4bb": {
-    "source": "Defined in: i18n/locales/es.ts:5",
-    "pages": [
-      "reference/variables/messagesEs.md"
-    ]
-  },
   "30508b4200ce353fcabef1b4": {
     "source": "[pivotick](../globals.md) / messagesFr",
     "pages": [
@@ -18805,20 +18870,8 @@
       "reference/variables/messagesJa.md"
     ]
   },
-  "bbf585bee73a59c85a972cef": {
-    "source": "Defined in: i18n/locales/ja.ts:5",
-    "pages": [
-      "reference/variables/messagesJa.md"
-    ]
-  },
   "ca1bad360aca2b30d314dfb6": {
     "source": "[pivotick](../globals.md) / messagesNl",
-    "pages": [
-      "reference/variables/messagesNl.md"
-    ]
-  },
-  "d8c75e803533d7a6c87fa186": {
-    "source": "Defined in: i18n/locales/nl.ts:5",
     "pages": [
       "reference/variables/messagesNl.md"
     ]
@@ -20661,6 +20714,12 @@
       "simulation.md"
     ]
   },
+  "0a0fbe87693b80d843ebd66e": {
+    "source": "A run in which every node is pinned (both `fx` and `fy` set) has nothing to move, so it ends\nafter one frame: `onTick` fires once, then `onStop`. A saved layout reopened with every node\npinned and `warmupTicks: 0` is `ready` at once, and a later reheat or data change over it costs\none frame. A single free node lets the run cool down as usual.",
+    "pages": [
+      "simulation.md"
+    ]
+  },
   "38ffde74e592cbaead122490": {
     "source": "Other D3 force parameters like `d3AlphaDecay`, `d3ManyBodyStrength`, `d3CollideRadius` are available and [documented in the API reference](/api/html/interfaces/SimulationOptions.SimulationOptions.html).",
     "pages": [
@@ -20789,6 +20848,12 @@
   },
   "7e551062fa4bc59844d717c4": {
     "source": "Hooks for responding to simulation events.",
+    "pages": [
+      "simulation.md"
+    ]
+  },
+  "9dfea9f7b64904260638fa0c": {
+    "source": "Pinned graphs",
     "pages": [
       "simulation.md"
     ]
