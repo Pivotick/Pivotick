@@ -1548,6 +1548,11 @@ export interface HarnessApi {
      */
     addCardWhileZoomed(id: string, scale: number): Promise<{ cardBox: { width: number; height: number } | null; zoom: number }>
     /**
+     * Add an `htmlCard`-styled node (a 180×60 card over a small square) to a graph
+     * already on screen, and report what it ended up anchored as.
+     */
+    addHtmlCardAfterLoad(id: string): Promise<{ circleRadius: number; borderBox: { halfWidth: number; halfHeight: number } | null }>
+    /**
      * Re-draw all edge positions `ticks` times and report how many node styles
      * that cost. Edge anchoring must read cached geometry, so this has to stay 0:
      * resolving a style per edge end per frame also drags user style callbacks
@@ -2821,6 +2826,21 @@ class Harness implements HarnessApi {
                 ? { width: Number(card.getAttribute('width')), height: Number(card.getAttribute('height')) }
                 : null,
             zoom: renderer.getZoomTransform().k,
+        }
+    }
+
+    async addHtmlCardAfterLoad(id: string): Promise<{ circleRadius: number; borderBox: { halfWidth: number; halfHeight: number } | null }> {
+        const style = Harness.ANCHOR_SUBJECTS.find((s) => s.subject === 'htmlCard')!.style
+        const node = new Node(id, { label: '' }, style as never, id)
+        node.x = 600; node.y = 400; node.fx = 600; node.fy = 400
+        this.g.addNode(node)
+        await this.whenAnchorGeometrySettled([id])
+
+        const added = this.g.getMutableNode(id)!
+        const border = added.getBorderBox()
+        return {
+            circleRadius: added.getCircleRadius(),
+            borderBox: border ? { halfWidth: border.halfWidth, halfHeight: border.halfHeight } : null,
         }
     }
 

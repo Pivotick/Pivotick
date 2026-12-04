@@ -227,6 +227,19 @@ test.describe('edge anchoring', () => {
         expect(measured.cardBox).toEqual({ width: 180, height: 60 })
     })
 
+    test('a card over a shape, added once the graph is shown, still anchors on the card', async ({ page }) => {
+        await gotoHarness(page)
+        const added = await page.evaluate(async () => {
+            await window.__pivotick.loadAnchorMatrix('shapes')
+            return window.__pivotick.addHtmlCardAfterLoad('late-html-card')
+        })
+
+        // The square behind it measures in the same frame as the card; its 20×20 box
+        // must not be what the node is left with.
+        expect(added.borderBox).toEqual({ halfWidth: 90, halfHeight: 30 })
+        expect(added.circleRadius).toBe(90)
+    })
+
     test('re-drawing edges resolves no node styles', async ({ page }) => {
         await gotoHarness(page)
         const perTick = await page.evaluate(async () => {

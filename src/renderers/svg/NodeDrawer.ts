@@ -103,10 +103,11 @@ export class NodeDrawer {
             this.fitCardToContent(fo, node, 0)
 
         } else {
-            this.genericNodeRender(theNodeSelection, style, node)
             // A shapeless node's geometry belongs to its content, which measures itself. The
             // block below reads the drawn shape's box, and with no shape to read falls back
             // to a 50x50 guess — which would overwrite whatever the card measured.
+            // Queued before genericNodeRender so it runs ahead of the card's measure in the
+            // same frame: the card takes the shape as its floor and must have the last word.
             if (style.shape !== 'none') requestAnimationFrame(() => {
                 const nodeElement = theNodeSelection.node()
                 if (!nodeElement) return
@@ -132,6 +133,7 @@ export class NodeDrawer {
                 // After the radius: setting it clears any border the shape had.
                 this.applyShapeBorder(node, style.shape as NodeShape, bbox)
             })
+            this.genericNodeRender(theNodeSelection, style, node)
         }
 
         // Published so a tier swap is assertable without reading pixels, and legible in the
@@ -203,9 +205,9 @@ export class NodeDrawer {
         shapeHalfExtent: number,
         writesGeometry = true
     ): void {
-        // During the initial layout the graph's .zoom-layer is display:none, so the
-        // content measures 0×0 — retry on later frames until it has real dimensions
-        // (bounded), else the card would stay locked at its placeholder size.
+        // A graph inside a display:none container measures 0×0: retry on later frames
+        // until the card has real dimensions (bounded), else it would stay locked at
+        // its placeholder size.
         const maxMeasureAttempts = 300
         const measureAndSize = (attempt: number): void => {
             const foNode = fo.node()
@@ -245,11 +247,10 @@ export class NodeDrawer {
                 const measuredRadius = Math.max(halfWidth, halfHeight)
                 if (node.getCircleRadius() !== measuredRadius) {
                     node.setCircleRadius(measuredRadius)
-                    // Measurement only lands once the card is on-screen — the zoom
-                    // layer is display:none during the initial layout, so this runs
-                    // after the sim has cooled. Nudge it once so collision re-spaces
-                    // the freshly-sized cards. A node with a declared footprint spaces
-                    // by that instead, so the measurement changes nothing to re-space.
+                    // The sim may already have spaced the node by its placeholder size.
+                    // Nudge it once so collision re-spaces the freshly-sized cards. A
+                    // node with a declared footprint spaces by that instead, so the
+                    // measurement changes nothing to re-space.
                     if (node.getLayoutSize() === undefined) this.scheduleCollisionReheat()
                 }
                 // Anchor on the card only when it reaches past the shape behind it;
