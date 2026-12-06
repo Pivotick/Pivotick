@@ -426,6 +426,9 @@ test.describe('edge creation — label prompt (ctx.promptLabel + static option)'
     })
 })
 
+const pickerInput = (page: Page) => page.locator('.pvt-edge-prompt-modal-body .pvt-picker__input')
+const pickerOptions = (page: Page) => page.locator('.pvt-picker__dropdown .pvt-picker__option')
+
 // Mirrors the `label-edge-on-create` gallery card: the before-create hook chooses the
 // UI by gesture — a drag gets the inline free-text field, a click-click connect gets a
 // modal with a dropdown of predefined labels. Uses the real drag setup (dragEnabled
@@ -463,6 +466,57 @@ test.describe('edge creation — label prompt chosen per gesture origin', () => 
 
         await expect.poll(() => edgeCount(page)).toBe(1)
         expect((await recordedEdges(page))[0].data.label).toBe('mentors')
+    })
+
+    test('typing narrows the dropdown, and the keys pick from what it shows', async ({ page }) => {
+        await clickConnect(page, 'a', 'b')
+        await expect(pickerInput(page)).toBeFocused()
+
+        await page.keyboard.type('r')
+        await expect(pickerOptions(page)).toHaveText(['mentors', 'reports to'])
+        await page.keyboard.press('ArrowDown')
+        await expect(page.locator('.pvt-picker__option.focused')).toHaveText('reports to')
+
+        // Enter takes the highlighted row and leaves the dialog open; the next one submits.
+        await page.keyboard.press('Enter')
+        await expect(pickerInput(page)).toHaveValue('reports to')
+        await expect(pickerOptions(page)).toHaveCount(0)
+        await expect(page.locator('.pvt-edge-prompt-modal-body')).toBeVisible()
+        expect(await edgeCount(page)).toBe(0)
+        await page.keyboard.press('Enter')
+
+        await expect.poll(() => edgeCount(page)).toBe(1)
+        expect((await recordedEdges(page))[0].data.label).toBe('reports to')
+    })
+
+    test('Escape closes the open dropdown, not the dialog', async ({ page }) => {
+        await clickConnect(page, 'a', 'b')
+        await expect(pickerInput(page)).toBeFocused()
+
+        await page.keyboard.type('man')
+        await expect(pickerOptions(page)).toHaveText(['manages'])
+        await page.keyboard.press('Escape')
+
+        await expect(pickerOptions(page)).toHaveCount(0)
+        await expect(page.locator('.pvt-edge-prompt-modal-body')).toBeVisible()
+        await expect(pickerInput(page)).toHaveValue('mentors')
+        await page.locator('.pvt-modal__footer button', { hasText: 'Add' }).click()
+
+        await expect.poll(() => edgeCount(page)).toBe(1)
+        expect((await recordedEdges(page))[0].data.label).toBe('mentors')
+    })
+
+    test('clearing the dropdown leaves no value rather than the first option', async ({ page }) => {
+        await clickConnect(page, 'a', 'b')
+
+        await page.locator('.pvt-edge-prompt-modal-body .pvt-picker__control').click()
+        await pickerOptions(page).filter({ hasText: 'manages' }).click()
+        await page.locator('.pvt-edge-prompt-modal-body .pvt-picker__single-close').click()
+        await expect(pickerInput(page)).toHaveValue('')
+        await page.locator('.pvt-modal__footer button', { hasText: 'Add' }).click()
+
+        await expect.poll(() => edgeCount(page)).toBe(1)
+        expect((await recordedEdges(page))[0].data.label).toBeUndefined()
     })
 
     test('drag-to-connect opens the inline free-text field instead', async ({ page }) => {

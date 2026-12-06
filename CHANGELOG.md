@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- **A select's picker acts on the options it shows.** Typing in a single select filtered the
+  list on screen while the arrow keys and Enter still walked the whole one, so Enter could take
+  an option that was not showing, or submit a prompt with the preselected value. Typing now
+  opens the list with the first match highlighted; Enter takes the highlighted row and leaves
+  the prompt open, and Escape closes the list without cancelling the prompt. Clearing a single
+  select (its × or Backspace) leaves it empty instead of falling back to its first option.
+
 ## 3.0.1 — 2026-12-04
 
 The interface is now bundled in Dutch, Japanese, Arabic and Spanish, and the published types
