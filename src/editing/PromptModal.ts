@@ -64,6 +64,7 @@ export function runModal<T>(
 
         body.addEventListener('keydown', (e) => {
             e.stopPropagation() // shield the graph key handlers while typing
+            if (e.defaultPrevented) return
             if (e.key === 'Escape') { e.preventDefault(); finish(null) }
             // Submit on Enter from a single-line input (leaves textarea newlines alone).
             else if (e.key === 'Enter' && (e.target as HTMLElement)?.tagName === 'INPUT') {

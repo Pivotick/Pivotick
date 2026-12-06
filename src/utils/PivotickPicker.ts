@@ -20,6 +20,7 @@ export class PivotickPicker {
     private root: HTMLElement
     private select: HTMLSelectElement
     private options: Option[] = []
+    private visibleOptions: Option[] = []
     private selected: Set<string> = new Set()
     private mode: PickerMode
     private searchable: boolean
@@ -287,8 +288,10 @@ export class PivotickPicker {
             // Single-select: keyboard nav on the main input
             this.input.addEventListener('keydown', onKeyDown)
             this.input.addEventListener('input', () => {
-                this.focusedIndex = -1
+                this.focusedIndex = 0
                 this.renderList(this.input.value)
+                this.openDropdown()
+                this.updateFocusedOption()
             })
             this.input.addEventListener('keydown', (e) => {
                 if (e.key === 'Backspace' && this.input.value && this.selected.size === 1) {
@@ -348,6 +351,7 @@ export class PivotickPicker {
                 filter ? o.label.toLowerCase().includes(filter.toLowerCase()) : true
             )
             : this.options
+        this.visibleOptions = filtered
 
         if (filtered.length === 0) {
             const msg = document.createElement('div')
@@ -405,14 +409,7 @@ export class PivotickPicker {
     private handleKeyDown(e: KeyboardEvent) {
         if (!this.opened) return
 
-        const filtered = this.searchable
-            ? this.options.filter((o) =>
-                this.searchInput?.value
-                    ? o.label.toLowerCase().includes(this.searchInput.value.toLowerCase())
-                    : true
-            )
-            : this.options
-
+        const filtered = this.visibleOptions
         const visibleCount = filtered.length
 
         switch (e.key) {
@@ -427,7 +424,7 @@ export class PivotickPicker {
                             break
                         }
                     }
-                } else {
+                } else if (visibleCount) {
                     this.focusedIndex = (this.focusedIndex + 1) % visibleCount
                     this.updateFocusedOption()
                 }
@@ -451,8 +448,8 @@ export class PivotickPicker {
                 }
                 break
             case 'Enter':
+                e.preventDefault()
                 if (this.focusedIndex >= 0 && this.focusedIndex < visibleCount) {
-                    e.preventDefault()
                     const opt = filtered[this.focusedIndex]
                     if (!opt.disabled) {
                         // Prevent re-selecting same option in multi-select mode
@@ -490,6 +487,7 @@ export class PivotickPicker {
             case 'Escape':
                 e.preventDefault()
                 this.closeDropdown()
+                if (this.mode === 'single') this.syncFromSelect()
                 break
         }
     }
@@ -560,9 +558,13 @@ export class PivotickPicker {
     }
 
     private syncToSelect() {
-        Array.from(this.select.options).forEach((opt) => {
-            opt.selected = this.selected.has(opt.value)
-        })
+        if (this.mode === 'single') {
+            this.select.value = this.selected.values().next().value ?? ''
+        } else {
+            Array.from(this.select.options).forEach((opt) => {
+                opt.selected = this.selected.has(opt.value)
+            })
+        }
         this.select.dispatchEvent(new Event('change', { bubbles: true }))
     }
 
