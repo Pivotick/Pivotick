@@ -7757,7 +7757,7 @@
     ]
   },
   "daae2f446ae522a9ef31778f": {
-    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/81a18dffe3adb5fcdefae0d2c1202cdd96d9078e/src/Edge.ts#L48)",
+    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/99e8429bb87c0da81e721aa125be57808da237f8/src/Edge.ts#L48)",
     "pages": [
       "reference/classes/Edge.md",
       "reference/classes/Flyout.md",
@@ -9473,8 +9473,8 @@
       "reference/classes/Pivotick.md"
     ]
   },
-  "3aceb3b01f2ed7109a5db4c7": {
-    "source": "Writes what the canvas draws to a file: a standalone SVG, or a PNG / JPEG / WebP of it.",
+  "299b77c886a55a84b0d601f2": {
+    "source": "Writes what the canvas draws to a file: a standalone SVG, or a PNG / JPEG of it.",
     "pages": [
       "reference/classes/Pivotick.md"
     ]
@@ -9877,8 +9877,8 @@
       "reference/interfaces/GraphExport.md"
     ]
   },
-  "518e68d4c3365ae22e1e71f0": {
-    "source": "Turn what the canvas draws into a file: a standalone SVG, or a PNG / JPEG / WebP of it.",
+  "199562fe6358052699c6fec9": {
+    "source": "Turn what the canvas draws into a file: a standalone SVG, or a PNG / JPEG of it.",
     "pages": [
       "reference/interfaces/GraphExport.md"
     ]
@@ -11814,8 +11814,8 @@
       "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
     ]
   },
-  "7de8df1c9527121eff23039f": {
-    "source": "Encoder quality for `jpeg` and `webp`, from 0 to 1.",
+  "b8236d94fcd61a67fc454ba2": {
+    "source": "Encoder quality for `jpeg`, from 0 to 1.",
     "pages": [
       "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
     ]
@@ -11885,8 +11885,8 @@
       "reference/pivotick/namespaces/Export/type-aliases/ExportFormat.md"
     ]
   },
-  "e4a7b63e17b5b927a3bf95cc": {
-    "source": "The file formats [GraphExport](../../../../interfaces/GraphExport.md) writes. `svg` stays vector and editable; the other\nthree are the same drawing rasterised by the browser.",
+  "8b9fe48b96ddf4c908cfee5c": {
+    "source": "The file formats [GraphExport](../../../../interfaces/GraphExport.md) writes. `svg` stays vector and editable; the other\ntwo are the same drawing rasterised by the browser.",
     "pages": [
       "reference/pivotick/namespaces/Export/type-aliases/ExportFormat.md"
     ]
@@ -24259,8 +24259,8 @@
       "ui.md"
     ]
   },
-  "3869879b8ff1b6bbe8fefe6b": {
-    "source": "`'png'`, `'jpeg'`, `'webp'` or `'svg'`.",
+  "6d3b4f02755b3bf7f9809789": {
+    "source": "`'png'`, `'jpeg'` or `'svg'`.",
     "pages": [
       "ui.md"
     ]
@@ -24289,8 +24289,8 @@
       "ui.md"
     ]
   },
-  "847617ef456954c823260886": {
-    "source": "JPEG and WebP encoder quality, from 0 to 1.",
+  "092ea24b62740d062d211863": {
+    "source": "JPEG encoder quality, from 0 to 1.",
     "pages": [
       "ui.md"
     ]

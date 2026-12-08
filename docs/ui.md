@@ -224,12 +224,12 @@ const svg = await graph.exporter.toSvg({ background: 'transparent' })
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| `format` | `'png'` | `'png'`, `'jpeg'`, `'webp'` or `'svg'`. |
+| `format` | `'png'` | `'png'`, `'jpeg'` or `'svg'`. |
 | `area` | `'graph'` | `'graph'` frames everything drawn; `'viewport'` is what the canvas shows. |
 | `scale` | `1` | Size relative to the screen. A raster is also multiplied by `devicePixelRatio`. |
 | `padding` | `24` | Room around the whole graph, in screen pixels. |
 | `background` | `'canvas'` | `'canvas'`, `'transparent'` or a CSS colour. A JPEG is never transparent. |
-| `quality` | `0.92` | JPEG and WebP encoder quality, from 0 to 1. |
+| `quality` | `0.92` | JPEG encoder quality, from 0 to 1. |
 | `filename` | the app id | The downloaded file's name, without its extension. |
 
 The export is a picture of the graph as it is drawn: the theme, the styles your stylesheet

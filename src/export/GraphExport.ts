@@ -27,10 +27,9 @@ const MIME: Record<ExportFormat, string> = {
     svg: 'image/svg+xml',
     png: 'image/png',
     jpeg: 'image/jpeg',
-    webp: 'image/webp',
 }
 
-const EXTENSION: Record<ExportFormat, string> = { svg: 'svg', png: 'png', jpeg: 'jpg', webp: 'webp' }
+const EXTENSION: Record<ExportFormat, string> = { svg: 'svg', png: 'png', jpeg: 'jpg' }
 
 /** What a browser canvas holds at most: 16384px a side, and about 268 million pixels. */
 const MAX_CANVAS_SIDE = 16384
@@ -46,7 +45,7 @@ interface Snapshot {
 }
 
 /**
- * Turn what the canvas draws into a file: a standalone SVG, or a PNG / JPEG / WebP of it.
+ * Turn what the canvas draws into a file: a standalone SVG, or a PNG / JPEG of it.
  *
  * The export is built from the live drawing rather than redrawn from the data, so it is
  * exactly what the renderer made — every style, theme colour, label, badge, cluster, note
