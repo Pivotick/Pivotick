@@ -7757,7 +7757,7 @@
     ]
   },
   "daae2f446ae522a9ef31778f": {
-    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/46d9427cd06011429585a413a408dffe8410ee86/src/Edge.ts#L48)",
+    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/f581d5e80564a69d7b3a45d2735a0446c963b9e4/src/Edge.ts#L48)",
     "pages": [
       "reference/classes/Edge.md",
       "reference/classes/Flyout.md",
@@ -14003,8 +14003,8 @@
       "reference/pivotick/namespaces/GraphUI/interfaces/TopBarAction.md"
     ]
   },
-  "ecab68985c1325a70c9920e8": {
-    "source": "Rows behind a caret: the pill becomes a split button, the label running `onclick`\nand the caret opening these. The same row type as the context menus, with one level\nof `submenu` (a submenu's own rows open nothing further). The function form gets the context, so a row can prompt too; it is called\non every refresh and every open, and no rows means no caret.",
+  "6665d1697ce8a1654a9b3783": {
+    "source": "Rows behind a caret: the pill becomes a split button, the label running `onclick`\nand the caret opening these. The same row type as the context menus, with one level\nof `submenu` (a submenu's own rows open nothing further). A row that returns a\npromise disables the pill until it settles, as `onclick` does. The function form gets\nthe context, so a row can prompt too; it is called on every refresh and every open,\nand no rows means no caret.",
     "pages": [
       "reference/pivotick/namespaces/GraphUI/interfaces/TopBarAction.md"
     ]
@@ -23941,8 +23941,8 @@
       "ui.md"
     ]
   },
-  "0cdd2778bc9a01498829ca40": {
-    "source": "**What it says.** `text`, `title`, `visible` and `enabled` take a value or a function of\nthe graph. The functions are read again after every data change, on\n`graph.UIManager.refreshTopBar()`, and once a promise returned by `onclick` settles.\nWhile that promise is out the pill is disabled, so a slow save cannot be started twice.",
+  "fc04ec33ece5b161a8a46dc0": {
+    "source": "**What it says.** `text`, `title`, `visible` and `enabled` take a value or a function of\nthe graph. The functions are read again after every data change, on\n`graph.UIManager.refreshTopBar()`, and once a promise returned by `onclick` or by a menu\nrow settles. While that promise is out the pill is disabled, so a slow save cannot be\nstarted twice.",
     "pages": [
       "ui.md"
     ]

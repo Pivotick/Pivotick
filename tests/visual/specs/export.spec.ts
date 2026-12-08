@@ -403,6 +403,20 @@ test.describe('image export: the top bar button', () => {
         }
     })
 
+    test('a format from the menu keeps the pill busy until its file is written', async ({ page }) => {
+        // Every busy state the pill goes through, recorded in the page: an export of a small
+        // graph is over within a few frames.
+        await pill(page).evaluate((element) => {
+            const states: boolean[] = []
+            ;(window as unknown as { busyStates: boolean[] }).busyStates = states
+            new MutationObserver(() => states.push(element.hasAttribute('aria-busy')))
+                .observe(element, { attributes: true, attributeFilter: ['aria-busy'] })
+        })
+        await downloadVia(page, 'SVG vector file', 'Whole graph')
+        await expect(pill(page)).not.toHaveAttribute('aria-busy')
+        expect(await page.evaluate(() => (window as unknown as { busyStates: boolean[] }).busyStates)).toEqual([true, false])
+    })
+
     test('exports at twice the screen size; the switch takes the background away', async ({ page }) => {
         const plain = await pngOf(page, await downloadVia(page, 'PNG image', 'Whole graph'))
         const direct = await page.evaluate(() => window.__pivotick.exportImage({ format: 'png' }))

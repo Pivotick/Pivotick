@@ -305,11 +305,14 @@ export class Mainheader extends UIComponent {
         if (pill.disabled || !pill.action.onclick) return
         this.actionMenu?.close()
         const result: unknown = pill.action.onclick(event, this.actionContext(() => pill.text))
-        if (!(result instanceof Promise)) return
-        const { id } = pill.action
+        if (result instanceof Promise) this.showBusy(pill.action.id, result)
+    }
+
+    /** Keep the pill disabled and busy until `work` settles, then refresh every action. */
+    private showBusy(id: string, work: Promise<unknown>): void {
         this.busyActions.add(id)
         this.refreshActions()
-        result
+        work
             .catch(error => console.error(`Pivotick: top-bar action "${id}" failed.`, error))
             .finally(() => {
                 this.busyActions.delete(id)
@@ -325,7 +328,12 @@ export class Mainheader extends UIComponent {
             return
         }
         this.historyMenu?.close()
-        this.actionMenu.open(caret, pill.root, this.menuRows(action, this.actionContext(() => pill.text)))
+        this.actionMenu.open(
+            caret,
+            pill.root,
+            this.menuRows(action, this.actionContext(() => pill.text)),
+            work => this.showBusy(action.id, work),
+        )
     }
 
     private menuRows(action: TopBarAction, ctx: TopBarActionContext): MenuActionItemOptions[] {

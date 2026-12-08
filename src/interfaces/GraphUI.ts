@@ -79,8 +79,10 @@ export interface TopBarAction {
     /**
      * Rows behind a caret: the pill becomes a split button, the label running `onclick`
      * and the caret opening these. The same row type as the context menus, with one level
-     * of `submenu` (a submenu's own rows open nothing further). The function form gets the context, so a row can prompt too; it is called
-     * on every refresh and every open, and no rows means no caret.
+     * of `submenu` (a submenu's own rows open nothing further). A row that returns a
+     * promise disables the pill until it settles, as `onclick` does. The function form gets
+     * the context, so a row can prompt too; it is called on every refresh and every open,
+     * and no rows means no caret.
      */
     menu?: MenuActionItemOptions[] | ((ctx: TopBarActionContext) => MenuActionItemOptions[])
     /** Shown as a badge on the pill. Visual only: the binding is the host's to register. */

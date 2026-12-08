@@ -15,6 +15,8 @@ export class TopBarActionMenu {
     private panel?: HTMLDivElement
     /** The open submenu, and the row it hangs off. */
     private flyout?: { panel: HTMLDivElement, row: HTMLDivElement }
+    /** Handed the promise a row returns, so the pill shows itself busy until it settles. */
+    private onBusy?: (work: Promise<unknown>) => void
     private caret?: HTMLButtonElement
     private readonly root: HTMLElement
     private readonly thisContext: UIElement
@@ -32,9 +34,15 @@ export class TopBarActionMenu {
     }
 
     /** Open below `anchor`, the whole pill, so the panel lines up with it rather than the caret. */
-    public open(caret: HTMLButtonElement, anchor: HTMLElement, rows: MenuActionItemOptions[]): void {
+    public open(
+        caret: HTMLButtonElement,
+        anchor: HTMLElement,
+        rows: MenuActionItemOptions[],
+        onBusy?: (work: Promise<unknown>) => void,
+    ): void {
         this.close()
         if (!rows.length) return
+        this.onBusy = onBusy
 
         const panel = this.buildPanel(rows, (row, action) => {
             row.addEventListener('pointerenter', () => {
@@ -68,6 +76,7 @@ export class TopBarActionMenu {
         this.caret?.setAttribute('aria-expanded', 'false')
         this.panel = undefined
         this.caret = undefined
+        this.onBusy = undefined
         document.removeEventListener('pointerdown', this.onOutsidePointerDown, true)
         document.removeEventListener('keydown', this.onKeydown, true)
     }
@@ -120,12 +129,16 @@ export class TopBarActionMenu {
     private wrapRow(row: MenuActionItemOptions): MenuActionItemOptions {
         const onclick = row.onclick
         if (!onclick) return row
+        // Read now: the click that runs the row closes the menu, which forgets it.
+        const onBusy = this.onBusy
         return {
             ...row,
             onclick: (event) => {
                 const result: unknown = onclick.call(this.thisContext, event, null)
                 this.onRowRun()
-                if (result instanceof Promise) result.finally(() => this.onRowRun())
+                if (!(result instanceof Promise)) return
+                if (onBusy) onBusy(result)
+                else result.finally(() => this.onRowRun()).catch(() => undefined)
             },
         }
     }

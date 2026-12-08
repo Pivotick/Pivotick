@@ -88,7 +88,8 @@ export function exportTopBarAction(graph: Graph): TopBarAction {
             text: t(framing.key),
             title: t(`${framing.key}.title` as MessageKey),
             svgIcon: framing.icon,
-            onclick: () => { void run({ ...format.options, ...framing.options }) },
+            // Returned, so the pill stays busy, and disabled, until the file is written.
+            onclick: () => run({ ...format.options, ...framing.options }),
         })),
     })
 

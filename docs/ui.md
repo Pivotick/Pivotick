@@ -181,8 +181,9 @@ const options = {
   they were declared in.
 - **What it says.** `text`, `title`, `visible` and `enabled` take a value or a function of
   the graph. The functions are read again after every data change, on
-  `graph.UIManager.refreshTopBar()`, and once a promise returned by `onclick` settles.
-  While that promise is out the pill is disabled, so a slow save cannot be started twice.
+  `graph.UIManager.refreshTopBar()`, and once a promise returned by `onclick` or by a menu
+  row settles. While that promise is out the pill is disabled, so a slow save cannot be
+  started twice.
 - **What it gets.** `onclick(event, ctx)` receives the graph and two helpers that open the
   library's modal: `ctx.promptData({ fields })` resolves to the values or `null` on
   cancel, and `ctx.confirm({ body })` resolves `true` only on the confirm button.

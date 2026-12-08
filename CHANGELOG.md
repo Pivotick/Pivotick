@@ -9,7 +9,8 @@
   graph or the visible area, and a No background switch for all of them. The menu exports at
   twice the screen size.
 - **A top-bar action's menu rows may have one level of `submenu`**, drawn beside the row
-  as the context menu draws it.
+  as the context menu draws it. A row that returns a promise disables its pill until it
+  settles, as the pill's own `onclick` does.
 - **`graph.exporter`** does the same from code: `download(options)`, `toBlob(options)`,
   `toSvg(options)` and `copyToClipboard(options)`, with `format`, `area`, `scale`, `padding`,
   `background`, `quality` and `filename`. See [Exporting an image](https://pivotick.github.io/Pivotick/ui#export).
