@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Exporting the graph as an image
+
+- **An Export button beside undo and redo** downloads a PNG of the whole graph. Its arrow
+  offers a PNG at twice the size, a PNG with a transparent background, a JPEG, an SVG, the
+  visible area only, and a copy to the clipboard. `UI.export.enabled: false` takes it away.
+- **`graph.exporter`** does the same from code: `download(options)`, `toBlob(options)`,
+  `toSvg(options)` and `copyToClipboard(options)`, with `format`, `area`, `scale`, `padding`,
+  `background`, `quality` and `filename`. See [Exporting an image](https://pivotick.github.io/Pivotick/ui#export).
+- **The file looks like the canvas.** It is built from what the renderer drew, so the theme,
+  a page stylesheet's rules, labels, badges, clusters, notes and HTML cards all carry over;
+  styles are written into the file and pictures and icon fonts embedded, so an SVG needs
+  nothing from the page. The grid and the editing chrome are left out.
+
 ### Fixes
 
 - **A select's picker acts on the options it shows.** Typing in a single select filtered the

@@ -1,0 +1,175 @@
+/* The lab page itself. The scenes' own looks are at the bottom, one block per scene. */
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.lab-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px 24px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.lab-header h1 { margin: 0 0 4px; font-size: 20px; }
+.lab-header p { margin: 0; max-width: 760px; color: #475569; font-size: 14px; }
+
+.lab-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.lab-scenes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
+    gap: 20px;
+    padding: 20px 24px;
+}
+
+.lab-scene {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.lab-scene-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.lab-scene-head h2 { margin: 0; font-size: 15px; }
+.lab-scene-head p { margin: 2px 0 0; color: #64748b; font-size: 12px; }
+
+.lab-scene-actions { display: flex; gap: 6px; flex: none; }
+
+.lab-scene-actions button,
+.lab-header-actions button {
+    padding: 4px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.lab-scene-actions button:hover,
+.lab-header-actions button:hover { background: #f1f5f9; }
+
+.lab-graph { height: 360px; }
+
+.lab-previews {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid #e2e8f0;
+    /* A checkerboard, so a transparent export shows as transparent. */
+    background: repeating-conic-gradient(#e2e8f0 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+}
+
+.lab-previews[hidden] { display: none; }
+
+.lab-preview figure { margin: 0; }
+.lab-preview img { width: 100%; height: 240px; object-fit: contain; display: block; }
+.lab-preview figcaption {
+    margin-top: 4px;
+    padding: 2px 6px;
+    background: #fffc;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #334155;
+}
+.lab-preview .lab-error { color: #b91c1c; }
+
+/* ---------- scene: neon brand theme (variables + CSS filters) ---------- */
+
+.lab-neon .pivotick {
+    --pvt-bg: #141038;
+    --pvt-graph-grid-color: #241d5c;
+    --pvt-node-color: #ff5d8f;
+    --pvt-node-stroke: #ffd166;
+    --pvt-node-stroke-width: 2.5;
+    --pvt-node-text-color: #ffffff;
+    --pvt-edge-stroke: #8b7dff;
+}
+.lab-neon .pvt-node .node { filter: drop-shadow(0 0 5px rgba(255, 93, 143, 0.75)); }
+.lab-neon .pvt-node-label { font-weight: 800; letter-spacing: 0.6px; }
+.lab-neon .pvt-edge-group path {
+    stroke-dasharray: 6 5;
+    filter: drop-shadow(0 0 2px rgba(139, 125, 255, 0.9));
+}
+
+/* ---------- scene: page stylesheet overriding the library's classes ---------- */
+
+.lab-page-css .pivotick {
+    --pvt-bg: #fdf6e3;
+    --pvt-node-color: #fdf6e3;
+    --pvt-node-stroke: #586e75;
+    --pvt-edge-stroke: #93a1a1;
+}
+.lab-page-css .pvt-node .node { stroke-dasharray: 3 2; stroke-width: 2px; }
+.lab-page-css .pvt-node-label {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    text-transform: uppercase;
+    fill: #b58900;
+}
+.lab-page-css .pvt-edge-group path { stroke-linecap: round; stroke-width: 3px; opacity: 0.7; }
+
+/* ---------- scene: HTML cards ---------- */
+
+.lab-card {
+    min-width: 120px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+    font-size: 12px;
+    line-height: 1.3;
+}
+.lab-card strong { display: block; font-size: 14px; }
+.lab-card .lab-card-tag {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 1px 6px;
+    border: 1px solid #fff8;
+    border-radius: 999px;
+    font-size: 10px;
+}
+.lab-card .lab-card-tag::before { content: '● '; color: #a7f3d0; }
+.lab-card.lab-card-warn { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+
+/* ---------- scene: icon glyph from the page's icon CSS (the iconClass contract) ---------- */
+
+/* What an icon library such as Font Awesome ships: the glyph in `--fa`, drawn by ::before. */
+.lab-glyph::before { content: var(--fa); }
+.lab-glyph-star { --fa: "\2605"; }
+
+/* ---------- scene: a web font, which the export has to embed ---------- */
+
+/* Inter, served from the docs' own dependency: the dev server serves node_modules. */
+@font-face {
+    font-family: 'Lab Inter Italic';
+    font-style: italic;
+    src: url('/node_modules/vitepress/dist/client/theme-default/fonts/inter-italic-latin.woff2') format('woff2');
+}
+.lab-webfont .pvt-node-label,
+.lab-webfont .pvt-edge-label {
+    font-family: 'Lab Inter Italic', cursive;
+    font-style: italic;
+    font-size: 15px;
+}

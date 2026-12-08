@@ -167,6 +167,15 @@ export interface GraphUI {
      */
     history?: FeatureToggle,
     /**
+     * The top bar's **Export** button, beside undo and redo: a PNG of the whole graph, and
+     * behind its arrow the other formats (JPEG, SVG, high resolution, transparent, the
+     * visible area) and a copy to the clipboard.
+     *
+     * Only the button: `graph.exporter` works either way, for a host with its own chrome.
+     * @default { enabled: true }
+     */
+    export?: FeatureToggle,
+    /**
      * The inspect-properties modal — the node menu's **Inspect Properties** entry and
      * the `I` shortcut.
      * @default { enabled: true }

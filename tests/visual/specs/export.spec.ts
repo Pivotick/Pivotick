@@ -1,0 +1,337 @@
+import { test, expect, gotoHarness, loadFixture, harness, waitForViewSettled } from '../helpers'
+import type { Page } from '@playwright/test'
+import type { FixtureName } from '../harness/fixtures'
+
+/**
+ * Image export (`graph.exporter`): the SVG, PNG and JPEG it writes must look like the canvas.
+ *
+ * Every styling scene of the suite is exported three ways and compared, pixel by pixel:
+ *
+ * - the PNG against a screenshot of the live canvas — the export is what the user sees;
+ * - the SVG, drawn by the browser, against the PNG — the formats agree with each other;
+ * - the JPEG against the PNG, more loosely — JPEG is lossy.
+ *
+ * Scenes are loaded in `static` mode, which draws no chrome over the canvas, with the
+ * canvas grid switched off: the export leaves the grid out, as it leaves out all chrome.
+ */
+
+/** Per-channel difference under which two pixels count as the same (anti-aliasing). */
+const CHANNEL_TOLERANCE = 48
+
+/**
+ * The share of the *drawn* pixels that may differ. Measured against the drawing rather than
+ * the whole image, so a missing label or icon — a few hundred pixels on a 1280×800 canvas —
+ * fails the test instead of vanishing in the empty background.
+ */
+const LIVE_RATIO = 0.03
+const FORMAT_RATIO = 0.01
+const JPEG_RATIO = 0.06
+
+/** The scenes: every node and edge style the styling spec covers, plus notes, clusters and cards. */
+const SCENES: FixtureName[] = [
+    'nodeShapes',
+    'nodeStyles',
+    'nodeIcons',
+    'svgIconTextGlyph',
+    'imageNode',
+    'nodeLabels',
+    'labelSizes',
+    'edgeCurves',
+    'selfLoop',
+    'edgeMarkers',
+    'edgeDashed',
+    'edgeLabels',
+    'badges',
+    'withNote',
+    'withLinkedNote',
+    'clustered',
+    'facetShapes',
+    'tree',
+]
+
+async function loadScene(page: Page, name: FixtureName): Promise<void> {
+    // The icon-font contract `iconClass` relies on: the glyph in `--fa`, drawn by `::before`,
+    // as an icon library such as Font Awesome writes it (★).
+    await page.addStyleTag({ content: '.test-glyph { --fa: "\\2605"; } .test-glyph::before { content: var(--fa); }' })
+    await loadFixture(page, name, { UI: { mode: 'static' } })
+    await harness(page, 'pin')
+    await waitForViewSettled(page)
+    await page.locator('.pvt-canvas').first().evaluate(el => el.classList.add('pvt-bg-none'))
+    await page.evaluate(() => document.fonts.ready)
+}
+
+/** The live canvas as a PNG `data:` URL. */
+async function liveCanvas(page: Page): Promise<string> {
+    const shot = await page.locator('svg.pvt-canvas-element').screenshot()
+    return `data:image/png;base64,${shot.toString('base64')}`
+}
+
+/**
+ * How much of the drawing differs between two images of the same size, decoded in the page:
+ * the differing pixels over the pixels that are not background in either. Throws when the
+ * sizes differ — an export framed wrong is not "close".
+ */
+async function mismatch(page: Page, a: string, b: string): Promise<number> {
+    return page.evaluate(async ([first, second, tolerance]) => {
+        // Raw pixels, without colour management: a Playwright screenshot carries a colour
+        // profile and a canvas PNG does not, and converting one would shift every pixel.
+        const decode = async (src: string) => {
+            const blob = await (await fetch(src)).blob()
+            const bitmap = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+            const canvas = document.createElement('canvas')
+            canvas.width = bitmap.width
+            canvas.height = bitmap.height
+            const context = canvas.getContext('2d')!
+            context.drawImage(bitmap, 0, 0)
+            return context.getImageData(0, 0, canvas.width, canvas.height)
+        }
+        const [x, y] = await Promise.all([decode(first), decode(second)])
+        if (x.width !== y.width || x.height !== y.height) {
+            throw new Error(`size ${x.width}x${x.height} vs ${y.width}x${y.height}`)
+        }
+        // Compared by luminance (and opacity): one rasteriser smooths text with coloured
+        // sub-pixel fringes and the other in grey, which is the same glyph to the eye.
+        const luma = (p: Uint8ClampedArray, i: number) => 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]
+        const differs = (p: Uint8ClampedArray, i: number, q: Uint8ClampedArray, j: number) =>
+            Math.abs(luma(p, i) - luma(q, j)) > tolerance || Math.abs(p[i + 3] - q[j + 3]) > tolerance
+        // A pixel matches when the other image has the same colour at most one pixel away:
+        // the screen and a canvas smooth a glyph's edge differently, never by more.
+        const matchesNear = (index: number) => {
+            const px = (index / 4) % x.width
+            const py = Math.floor(index / 4 / x.width)
+            for (let dy = -1; dy <= 1; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                    const nx = px + dx
+                    const ny = py + dy
+                    if (nx < 0 || ny < 0 || nx >= x.width || ny >= x.height) continue
+                    if (!differs(x.data, index, y.data, (ny * x.width + nx) * 4)) return true
+                }
+            }
+            return false
+        }
+
+        let drawn = 0
+        let different = 0
+        for (let i = 0; i < x.data.length; i += 4) {
+            // The top-left pixel is background in every scene: the frame has padding.
+            if (!differs(x.data, i, x.data, 0) && !differs(y.data, i, y.data, 0)) continue
+            drawn++
+            if (!matchesNear(i)) different++
+        }
+        return drawn === 0 ? 0 : different / drawn
+    }, [a, b, CHANNEL_TOLERANCE] as const)
+}
+
+/** Draw SVG markup the way a browser shows the file, as a PNG `data:` URL. */
+async function svgAsPng(page: Page, markup: string): Promise<string> {
+    return page.evaluate(async (svg) => {
+        const image = new Image()
+        image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+        await image.decode()
+        const canvas = document.createElement('canvas')
+        canvas.width = image.naturalWidth
+        canvas.height = image.naturalHeight
+        canvas.getContext('2d')!.drawImage(image, 0, 0)
+        return canvas.toDataURL('image/png')
+    }, markup)
+}
+
+/** The size and one pixel of an image `data:` URL. */
+async function probe(page: Page, src: string, x = 0, y = 0): Promise<{ width: number, height: number, pixel: number[] }> {
+    return page.evaluate(async ([url, px, py]) => {
+        const image = new Image()
+        image.src = url
+        await image.decode()
+        const canvas = document.createElement('canvas')
+        canvas.width = image.naturalWidth
+        canvas.height = image.naturalHeight
+        const context = canvas.getContext('2d')!
+        context.drawImage(image, 0, 0)
+        return {
+            width: canvas.width,
+            height: canvas.height,
+            pixel: Array.from(context.getImageData(px, py, 1, 1).data),
+        }
+    }, [src, x, y] as const)
+}
+
+function fromDataUrl(dataUrl: string): Buffer {
+    return Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64')
+}
+
+test.describe('image export: every format looks like the canvas', () => {
+    test.beforeEach(async ({ page }) => {
+        await gotoHarness(page)
+    })
+
+    for (const scene of SCENES) {
+        test(scene, async ({ page }) => {
+            await loadScene(page, scene)
+            const viewport = { area: 'viewport', scale: 1 }
+
+            const live = await liveCanvas(page)
+            const png = await harness(page, 'exportImage', { ...viewport, format: 'png' }) as string
+            const svg = await harness(page, 'exportSvg', viewport) as string
+            const jpeg = await harness(page, 'exportImage', { ...viewport, format: 'jpeg', quality: 1 }) as string
+
+            // Kept in the report, so a failure can be looked at rather than guessed at.
+            await test.info().attach('live canvas', { body: fromDataUrl(live), contentType: 'image/png' })
+            await test.info().attach('exported png', { body: fromDataUrl(png), contentType: 'image/png' })
+
+            expect(await mismatch(page, live, png), 'PNG vs live canvas').toBeLessThan(LIVE_RATIO)
+            expect(await mismatch(page, await svgAsPng(page, svg), png), 'SVG vs PNG').toBeLessThan(FORMAT_RATIO)
+            expect(await mismatch(page, jpeg, png), 'JPEG vs PNG').toBeLessThan(JPEG_RATIO)
+
+            // The whole-graph export, kept as a baseline a reviewer can look at.
+            const whole = await harness(page, 'exportImage', { format: 'png' }) as string
+            expect(fromDataUrl(whole)).toMatchSnapshot(`${scene}.png`)
+        })
+    }
+})
+
+test.describe('image export: options', () => {
+    test.beforeEach(async ({ page }) => {
+        await gotoHarness(page)
+    })
+
+    test('the SVG stands alone: no stylesheet, no link out, no chrome', async ({ page }) => {
+        await loadScene(page, 'imageNodeServed')
+        // Leave interaction chrome on the canvas that a careless export would pick up.
+        await harness(page, 'selectNode', 'shot')
+        const svg = await harness(page, 'exportSvg') as string
+
+        const report = await page.evaluate((markup) => {
+            const doc = new DOMParser().parseFromString(markup, 'image/svg+xml')
+            const hrefs = Array.from(doc.querySelectorAll('image'), image =>
+                image.getAttribute('href') ?? image.getAttribute('xlink:href') ?? '')
+            return {
+                parses: !doc.querySelector('parsererror'),
+                viewBox: doc.documentElement.getAttribute('viewBox'),
+                hrefs,
+                links: doc.querySelectorAll('link').length,
+                chrome: doc.querySelectorAll('.shadow-edges, .connection-handle-layer, .selection-box, .pvt-lasso-overlay').length,
+                classless: !doc.querySelector('style') || !/\.pvt-node/.test(doc.querySelector('style')!.textContent ?? ''),
+            }
+        }, svg)
+
+        expect(report.parses).toBe(true)
+        expect(report.viewBox).toMatch(/^-?[\d.]+ -?[\d.]+ [\d.]+ [\d.]+$/)
+        expect(report.hrefs.length).toBeGreaterThan(0)
+        for (const href of report.hrefs) expect(href.startsWith('data:')).toBe(true)
+        expect(report.links).toBe(0)
+        expect(report.chrome).toBe(0)
+        expect(report.classless).toBe(true)
+    })
+
+    test('the whole graph is framed even where the view does not reach', async ({ page }) => {
+        await loadScene(page, 'nodeShapes')
+        const before = await probe(page, await harness(page, 'exportImage', { format: 'png' }) as string)
+        // Pan far away: the canvas shows nothing, the whole-graph export must not change.
+        await harness(page, 'setViewport', { x: 10_000, y: 10_000 })
+        await waitForViewSettled(page)
+        const after = await probe(page, await harness(page, 'exportImage', { format: 'png' }) as string)
+        const empty = await harness(page, 'exportImage', { format: 'png', area: 'viewport' }) as string
+
+        expect(after.width).toBe(before.width)
+        expect(after.height).toBe(before.height)
+        // …while the viewport export is what the canvas shows: nothing.
+        expect((await probe(page, empty, 640, 400)).pixel).toEqual((await probe(page, empty)).pixel)
+    })
+
+    test('scale multiplies the size; padding grows the frame', async ({ page }) => {
+        await loadScene(page, 'nodeShapes')
+        const one = await probe(page, await harness(page, 'exportImage', { format: 'png', padding: 0 }) as string)
+        const two = await probe(page, await harness(page, 'exportImage', { format: 'png', padding: 0, scale: 2 }) as string)
+        const padded = await probe(page, await harness(page, 'exportImage', { format: 'png', padding: 50 }) as string)
+
+        expect(Math.abs(two.width - 2 * one.width)).toBeLessThanOrEqual(2)
+        expect(Math.abs(two.height - 2 * one.height)).toBeLessThanOrEqual(2)
+        expect(padded.width).toBeGreaterThan(one.width + 90)
+    })
+
+    test('backgrounds: canvas colour, transparent, a colour; JPEG is never transparent', async ({ page }) => {
+        await loadScene(page, 'nodeShapes')
+        await page.locator('.pvt-canvas').first().evaluate(el => (el as HTMLElement).style.setProperty('--pvt-bg', '#123456'))
+
+        const corner = async (options: object) =>
+            (await probe(page, await harness(page, 'exportImage', options) as string)).pixel
+        // Colour conversion may round a channel by one or two.
+        const near = (pixel: number[], expected: number[]) =>
+            pixel.forEach((channel, c) => expect(Math.abs(channel - expected[c])).toBeLessThanOrEqual(2))
+
+        near(await corner({ format: 'png' }), [0x12, 0x34, 0x56, 255])
+        expect((await corner({ format: 'png', background: 'transparent' }))[3]).toBe(0)
+        near(await corner({ format: 'png', background: '#ff0000' }), [255, 0, 0, 255])
+        const jpeg = await corner({ format: 'jpeg', background: 'transparent' })
+        expect(jpeg[3]).toBe(255)
+        expect(Math.min(...jpeg.slice(0, 3))).toBeGreaterThan(245)
+    })
+
+    test('download names the file after the graph, with the format\'s extension', async ({ page }) => {
+        await loadScene(page, 'basic')
+        for (const [format, extension] of [['svg', 'svg'], ['png', 'png'], ['jpeg', 'jpg']]) {
+            const [download] = await Promise.all([
+                page.waitForEvent('download'),
+                harness(page, 'exportDownload', { format, filename: 'my-graph' }),
+            ])
+            expect(download.suggestedFilename()).toBe(`my-graph.${extension}`)
+        }
+    })
+})
+
+test.describe('image export: the top bar button', () => {
+    const pill = (page: Page) => page.locator('.pvt-topbar-action[data-action="pvt-export"]')
+    const row = (page: Page, text: string) => page.locator('.pvt-topbar-menu').getByText(text, { exact: true })
+
+    test.beforeEach(async ({ page }) => {
+        await gotoHarness(page)
+        await loadFixture(page, 'basic')
+    })
+
+    test('sits beside undo and redo, with its choices behind the arrow', async ({ page }) => {
+        await expect(pill(page)).toBeVisible()
+        await expect(page.locator('.pvt-right')).toHaveScreenshot('export-pill.png')
+
+        await pill(page).locator('.pvt-topbar-caret').click()
+        await expect(page.locator('.pvt-topbar-menu')).toHaveScreenshot('export-menu.png')
+    })
+
+    test('the button downloads a PNG; a row downloads its own format', async ({ page }) => {
+        const [png] = await Promise.all([page.waitForEvent('download'), pill(page).locator('.action-text').click()])
+        expect(png.suggestedFilename()).toMatch(/\.png$/)
+
+        for (const [text, extension] of [['JPEG image', 'jpg'], ['SVG vector file', 'svg']]) {
+            await pill(page).locator('.pvt-topbar-caret').click()
+            const [file] = await Promise.all([page.waitForEvent('download'), row(page, text).click()])
+            expect(file.suggestedFilename()).toMatch(new RegExp(`\\.${extension}$`))
+        }
+    })
+
+    test('high resolution is twice the size of the plain PNG', async ({ page }) => {
+        const size = async (text: string) => {
+            await pill(page).locator('.pvt-topbar-caret').click()
+            const [file] = await Promise.all([page.waitForEvent('download'), row(page, text).click()])
+            const bytes = Buffer.concat(await (await file.createReadStream()).toArray())
+            return probe(page, `data:image/png;base64,${bytes.toString('base64')}`)
+        }
+        const plain = await size('PNG image')
+        const large = await size('PNG image, high resolution')
+        expect(Math.abs(large.width - 2 * plain.width)).toBeLessThanOrEqual(2)
+    })
+
+    test('copies a PNG to the clipboard', async ({ page, context }) => {
+        await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+        await pill(page).locator('.pvt-topbar-caret').click()
+        await row(page, 'Copy image').click()
+        await expect(page.locator('.pivotick-toast-success')).toBeVisible()
+
+        const types = await page.evaluate(async () => (await navigator.clipboard.read())[0]?.types ?? [])
+        expect(types).toContain('image/png')
+    })
+
+    test('UI.export.enabled: false takes the button away', async ({ page }) => {
+        await loadFixture(page, 'basic', { UI: { export: { enabled: false } } })
+        await expect(page.locator('.pvt-right')).toBeVisible()
+        await expect(pill(page)).toHaveCount(0)
+    })
+})

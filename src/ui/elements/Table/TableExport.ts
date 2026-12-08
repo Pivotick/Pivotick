@@ -1,6 +1,7 @@
 import type { Edge } from '../../../Edge'
 import type { Node } from '../../../Node'
 import type { TableColumn } from '../../../interfaces/GraphUI'
+import { downloadBlob } from '../../../utils/download'
 
 type Element = Node | Edge
 
@@ -55,29 +56,7 @@ function scalar(value: unknown): string {
     return String(value)
 }
 
-/**
- * Hand the file to the browser.
- *
- * Returns `false` when the download could not be started — a sandboxed iframe (which is
- * how the docs gallery embeds examples) can block `<a download>` outright, and a button
- * that silently does nothing is worse than one that says so.
- */
+/** Hand a text file to the browser's download; `false` when the page refused it. */
 export function downloadText(filename: string, mime: string, text: string): boolean {
-    try {
-        const blob = new Blob([text], { type: `${mime};charset=utf-8` })
-        const url = URL.createObjectURL(blob)
-        const anchor = document.createElement('a')
-        anchor.href = url
-        anchor.download = filename
-        anchor.style.display = 'none'
-        document.body.appendChild(anchor)
-        anchor.click()
-        anchor.remove()
-        // Revoked on a later task so the navigation has taken the URL first.
-        setTimeout(() => URL.revokeObjectURL(url), 0)
-        return true
-    } catch (error) {
-        console.warn('Pivotick: the table export could not start a download.', error)
-        return false
-    }
+    return downloadBlob(filename, new Blob([text], { type: `${mime};charset=utf-8` }))
 }

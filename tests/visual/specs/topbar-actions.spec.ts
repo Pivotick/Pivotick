@@ -42,6 +42,8 @@ test.describe('top-bar actions', () => {
             'pvt-searchbox-button', 'pvt-filter-button', 'pvt-notes-button',
             'export',
             'lock', 'save',
+            // The library's own Export button comes after every host pill, beside history.
+            'pvt-export',
             'history',
         ])
     })
@@ -121,6 +123,7 @@ test.describe('top-bar actions', () => {
             'pvt-searchbox-button', 'pvt-filter-button', 'pvt-notes-button',
             'export',
             'lock', 'save', 'plugin-action',
+            'pvt-export',
             'history',
         ])
         await pill(page, 'plugin-action').click()

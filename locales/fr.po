@@ -729,6 +729,111 @@ msgctxt "topBar.promptSubmit"
 msgid "OK"
 msgstr "OK"
 
+#: src/i18n/en/shell.ts:162
+msgctxt "topBar.export"
+msgid "Export"
+msgstr "Exporter"
+
+#: src/i18n/en/shell.ts:163
+msgctxt "topBar.export.title"
+msgid "Download an image of the whole graph. The arrow offers the other formats."
+msgstr "Télécharger une image du graphe entier. La flèche propose les autres formats."
+
+#: src/i18n/en/shell.ts:164
+msgctxt "topBar.export.png"
+msgid "PNG image"
+msgstr "Image PNG"
+
+#: src/i18n/en/shell.ts:165
+msgctxt "topBar.export.png.title"
+msgid "The whole graph, for documents and slides."
+msgstr "Le graphe entier, pour les documents et les présentations."
+
+#: src/i18n/en/shell.ts:166
+msgctxt "topBar.export.pngLarge"
+msgid "PNG image, high resolution"
+msgstr "Image PNG, haute résolution"
+
+#: src/i18n/en/shell.ts:167
+msgctxt "topBar.export.pngLarge.title"
+msgid "Twice the size, to print or to zoom into."
+msgstr "Deux fois plus grande, pour imprimer ou zoomer."
+
+#: src/i18n/en/shell.ts:168
+msgctxt "topBar.export.pngTransparent"
+msgid "PNG image, transparent background"
+msgstr "Image PNG, fond transparent"
+
+#: src/i18n/en/shell.ts:169
+msgctxt "topBar.export.pngTransparent.title"
+msgid "Without the canvas colour behind the graph."
+msgstr "Sans la couleur du canevas derrière le graphe."
+
+#: src/i18n/en/shell.ts:170
+msgctxt "topBar.export.jpeg"
+msgid "JPEG image"
+msgstr "Image JPEG"
+
+#: src/i18n/en/shell.ts:171
+msgctxt "topBar.export.jpeg.title"
+msgid "A smaller file, without transparency."
+msgstr "Un fichier plus léger, sans transparence."
+
+#: src/i18n/en/shell.ts:172
+msgctxt "topBar.export.svg"
+msgid "SVG vector file"
+msgstr "Fichier vectoriel SVG"
+
+#: src/i18n/en/shell.ts:173
+msgctxt "topBar.export.svg.title"
+msgid "Sharp at any size, and editable."
+msgstr "Net à toutes les tailles, et modifiable."
+
+#: src/i18n/en/shell.ts:174
+msgctxt "topBar.export.viewport"
+msgid "Visible area only (PNG)"
+msgstr "Zone visible seulement (PNG)"
+
+#: src/i18n/en/shell.ts:175
+msgctxt "topBar.export.viewport.title"
+msgid "Exactly what the canvas shows now."
+msgstr "Exactement ce que le canevas affiche maintenant."
+
+#: src/i18n/en/shell.ts:176
+msgctxt "topBar.export.copy"
+msgid "Copy image"
+msgstr "Copier l’image"
+
+#: src/i18n/en/shell.ts:177
+msgctxt "topBar.export.copy.title"
+msgid "Copy a PNG of the whole graph to the clipboard."
+msgstr "Copier un PNG du graphe entier dans le presse-papiers."
+
+#: src/i18n/en/shell.ts:178
+msgctxt "topBar.export.copied"
+msgid "Image copied to the clipboard"
+msgstr "Image copiée dans le presse-papiers"
+
+#: src/i18n/en/shell.ts:179
+msgctxt "topBar.export.copyFailed"
+msgid "This browser did not allow copying the image."
+msgstr "Ce navigateur n’a pas permis de copier l’image."
+
+#: src/i18n/en/shell.ts:180
+msgctxt "topBar.export.failed"
+msgid "The export failed"
+msgstr "L’export a échoué"
+
+#: src/i18n/en/shell.ts:181
+msgctxt "topBar.export.blocked"
+msgid "Download blocked"
+msgstr "Téléchargement bloqué"
+
+#: src/i18n/en/shell.ts:182
+msgctxt "topBar.export.blocked.message"
+msgid "This page does not allow downloads."
+msgstr "Cette page n’autorise pas les téléchargements."
+
 #: src/i18n/en/contextMenu.ts:6
 msgctxt "contextMenu.selectNeighbors"
 msgid "Select Neighbors"

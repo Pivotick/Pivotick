@@ -81,6 +81,8 @@ export type {
     SimplifyOptions, SimplifyRule, NeighboursRule, ChainsRule, DegreeRule, KCoreRule, CommunitiesRule, LandingsRule, ManualRule, ManualGroupRecord, CustomRule, SimplifyRuleSetting, GroupInfo, GraphView, SimplifyRuleStatus,
 } from './interfaces/Simplify'
 export type { Simplification } from './Simplification/Simplification'
+export type { GraphExport } from './export/GraphExport'
+export type { ExportArea, ExportFormat, ExportOptions } from './interfaces/Export'
 export type { IngestContext, IngestDecision } from './interfaces/InterractionCallbacks'
 export type { I18n } from './i18n/I18n'
 export type { I18nOptions, Messages, MessageKey, MessageValue, MessageParams, PluralForms } from './interfaces/I18n'
