@@ -304,7 +304,7 @@ test.describe('image export: the top bar button', () => {
 
     test.beforeEach(async ({ page }) => {
         await gotoHarness(page)
-        await loadFixture(page, 'basic')
+        await loadFixture(page, 'basic', { UI: { export: { enabled: true } } })
     })
 
     test('sits beside undo and redo; each format opens the whole graph or the visible area', async ({ page }) => {
@@ -373,8 +373,8 @@ test.describe('image export: the top bar button', () => {
         expect(types).toContain('image/png')
     })
 
-    test('UI.export.enabled: false takes the button away', async ({ page }) => {
-        await loadFixture(page, 'basic', { UI: { export: { enabled: false } } })
+    test('the button is off unless UI.export.enabled is true', async ({ page }) => {
+        await loadFixture(page, 'basic')
         await expect(page.locator('.pvt-right')).toBeVisible()
         await expect(pill(page)).toHaveCount(0)
     })

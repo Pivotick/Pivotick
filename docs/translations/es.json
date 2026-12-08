@@ -3827,14 +3827,11 @@
   "c98f1eedf81cc1f395f68358": "⟦0⟧: exactamente lo que muestra ahora el lienzo, a su tamaño.",
   "ea2884068b8de0c37581ef12": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧Export⟦3⟧ / ⟦4⟧",
   "9635c3df4f998bd6dd4a7022": "El botón ⟦0⟧Exportar⟦1⟧ de la barra superior, junto a deshacer y rehacer: un PNG del grafo completo y, tras su flecha, PNG, JPEG, ⟦2⟧ y una copia al portapapeles, cada uno del grafo completo o del área visible, con un interruptor para quitar el fondo.",
-  "3ea91d3fd1ce9b59635e9076": "Solo el botón: ⟦0⟧ funciona en cualquier caso, para un anfitrión con su propia interfaz.",
   "ecab68985c1325a70c9920e8": "Filas tras una flecha: la píldora se convierte en un botón dividido; la etiqueta ejecuta ⟦0⟧ y la flecha abre estas filas. El mismo tipo de fila que los menús contextuales, con un nivel de ⟦1⟧ (las filas de un submenú no abren nada más). La forma de función recibe el contexto, así que una fila también puede preguntar; se llama en cada actualización y cada apertura, y sin filas no hay flecha.",
   "136248b6485f86ddcd1aa38a": "Exportar una imagen ⟦0⟧",
-  "3e3bc2126d54ec144ea5301e": "El botón ⟦0⟧Exportar⟦1⟧, junto a deshacer y rehacer, descarga un PNG del grafo completo. Su flecha lista PNG, JPEG, ⟦2⟧ y ⟦3⟧Copiar imagen⟦4⟧, que pone un PNG en el portapapeles; cada uno ofrece el grafo completo o solo el área visible. Un interruptor ⟦5⟧Sin fondo⟦6⟧ debajo se aplica a todas las exportaciones del menú (un JPEG conserva un fondo blanco). El menú exporta al doble del tamaño de pantalla, lo bastante nítido para imprimir o ampliar.",
   "1bc5c1e6a89ec09d0dea2535": "La misma exportación está disponible desde el código como ⟦0⟧, para un anfitrión con sus propios botones o que envía el archivo a otro sitio en lugar de descargarlo:",
   "fcf8933d4060b8f7c9075988": "La exportación es una imagen del grafo tal como está dibujado: el tema, los estilos que su hoja de estilos da a las clases de la biblioteca, etiquetas, insignias, grupos, notas y tarjetas ⟦0⟧. Los estilos se escriben en el archivo y las imágenes y fuentes se incrustan, así que se ve igual abierto en cualquier sitio. Lo que rodea queda fuera: la cuadrícula, las barras de herramientas, un enlace a medio trazar.",
   "05340d772dfce865b0079310": "Una imagen o una fuente que la página no puede leer (otro origen sin cabecera CORS) no se puede incrustar: el ⟦0⟧ conserva su enlace y un ráster la omite.",
-  "355d341bcb358556c02b7223": "El botón Exportar junto a deshacer / rehacer y su menú. ⟦0⟧ sigue exportando desde el código.",
   "563b8f628889187ed842534b": "⟦0⟧ encuadra todo lo dibujado; ⟦1⟧ es lo que muestra el lienzo.",
   "7b21ff696cfae950757ffb70": "Tamaño respecto a la pantalla. Un ráster también se multiplica por ⟦0⟧.",
   "03740c5c8998d7035baf6282": "Margen alrededor del grafo completo, en píxeles de pantalla.",
@@ -3846,5 +3843,7 @@
   "b8236d94fcd61a67fc454ba2": "Calidad de codificación para ⟦0⟧, de 0 a 1.",
   "8b9fe48b96ddf4c908cfee5c": "Los formatos de archivo que escribe ⟦0⟧⟦1⟧⟦2⟧. ⟦3⟧ sigue siendo vectorial y editable; los otros dos son el mismo dibujo rasterizado por el navegador.",
   "6d3b4f02755b3bf7f9809789": "⟦0⟧, ⟦1⟧ o ⟦2⟧.",
-  "092ea24b62740d062d211863": "Calidad de codificación JPEG, de 0 a 1."
+  "092ea24b62740d062d211863": "Calidad de codificación JPEG, de 0 a 1.",
+  "b6b0fd4cc857147ecdf5347a": "Desactivado salvo con ⟦0⟧. Solo el botón: ⟦1⟧ funciona en cualquier caso, para un anfitrión con su propia interfaz.",
+  "aea5f868ff3f135cb2df7e26": "⟦0⟧ añade un botón ⟦1⟧Exportar⟦2⟧ junto a deshacer y rehacer; está desactivado por defecto. El botón descarga un PNG del grafo completo. Su flecha lista PNG, JPEG, ⟦3⟧ y ⟦4⟧Copiar imagen⟦5⟧, que pone un PNG en el portapapeles; cada uno ofrece el grafo completo o solo el área visible. Un interruptor ⟦6⟧Sin fondo⟦7⟧ debajo se aplica a todas las exportaciones del menú (un JPEG conserva un fondo blanco). El menú exporta al doble del tamaño de pantalla, lo bastante nítido para imprimir o ampliar."
 }

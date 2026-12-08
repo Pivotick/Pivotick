@@ -113,7 +113,6 @@ const options = {
 | `UI.filter.enabled` | The Filter Graph pill, its panel and `Shift+K`. `graph.queryEngine` still filters from code. |
 | `UI.notes.enabled` | The Notes pill and panel, `Shift+N`, the Add note tool, the canvas menu's Add Note, `N`, the note context menu, and `noteManager.addNote`, which refuses. |
 | `UI.history.enabled` | The undo / redo buttons, their history dropdown and `Mod+Z` / `Mod+Shift+Z`. `graph.history` goes on recording. |
-| `UI.export.enabled` | The Export button beside undo / redo and its menu. `graph.exporter` still exports from code. |
 | `UI.inspector.enabled` | The node menu's Inspect Properties entry and `I`. |
 | `UI.notifications.enabled` | Toasts. `graph.notifier.*` becomes a no-op returning `undefined`. |
 | `UI.sidebar.enabled` | The whole side column, and the width it took. |
@@ -202,11 +201,12 @@ mode, and none with `UI.topBar.enabled: false`.
 
 ## Exporting an image {#export}
 
-The **Export** button, beside undo and redo, downloads a PNG of the whole graph. Its arrow
-lists PNG, JPEG, SVG and **Copy image**, which puts a PNG on the clipboard; each offers the
-whole graph or the visible area only. A **No background** switch under them applies to
-every export from the menu (a JPEG keeps a white one). The menu exports at twice the
-screen size, sharp enough to print or zoom into.
+`UI.export.enabled: true` adds an **Export** button beside undo and redo; it is off by
+default. The button downloads a PNG of the whole graph. Its arrow lists PNG, JPEG, SVG and
+**Copy image**, which puts a PNG on the clipboard; each offers the whole graph or the
+visible area only. A **No background** switch under them applies to every export from the
+menu (a JPEG keeps a white one). The menu exports at twice the screen size, sharp enough to
+print or zoom into.
 
 The same export is open to code as `graph.exporter`, for a host with its own buttons or
 one that sends the file somewhere instead of downloading it:

@@ -3827,14 +3827,11 @@
   "c98f1eedf81cc1f395f68358": "⟦0⟧ — precies wat het canvas nu toont, op zijn grootte.",
   "ea2884068b8de0c37581ef12": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧Export⟦3⟧ / ⟦4⟧",
   "9635c3df4f998bd6dd4a7022": "De knop ⟦0⟧Exporteren⟦1⟧ in de bovenbalk, naast ongedaan maken en opnieuw: een PNG van de hele graaf en achter zijn pijl PNG, JPEG, ⟦2⟧ en een kopie naar het klembord, elk van de hele graaf of van het zichtbare gebied, met een schakelaar om de achtergrond weg te laten.",
-  "3ea91d3fd1ce9b59635e9076": "Alleen de knop: ⟦0⟧ werkt hoe dan ook, voor een host met zijn eigen interface.",
   "ecab68985c1325a70c9920e8": "Rijen achter een pijl: de pil wordt een gesplitste knop, het label voert ⟦0⟧ uit en de pijl opent deze rijen. Hetzelfde rijtype als de contextmenu's, met één niveau ⟦1⟧ (de rijen van een submenu openen niets verder). De functievorm krijgt de context, zodat een rij ook kan vragen; ze wordt bij elke verversing en elke opening aangeroepen, en geen rijen betekent geen pijl.",
   "136248b6485f86ddcd1aa38a": "Een afbeelding exporteren ⟦0⟧",
-  "3e3bc2126d54ec144ea5301e": "De knop ⟦0⟧Exporteren⟦1⟧, naast ongedaan maken en opnieuw, downloadt een PNG van de hele graaf. Zijn pijl toont PNG, JPEG, ⟦2⟧ en ⟦3⟧Afbeelding kopiëren⟦4⟧, dat een PNG op het klembord zet; elk biedt de hele graaf of alleen het zichtbare gebied. Een schakelaar ⟦5⟧Zonder achtergrond⟦6⟧ eronder geldt voor elke export uit het menu (een JPEG houdt een witte). Het menu exporteert op twee keer de schermgrootte, scherp genoeg om af te drukken of in te zoomen.",
   "1bc5c1e6a89ec09d0dea2535": "Dezelfde export is vanuit code beschikbaar als ⟦0⟧, voor een host met eigen knoppen of een die het bestand ergens heen stuurt in plaats van het te downloaden:",
   "fcf8933d4060b8f7c9075988": "De export is een afbeelding van de graaf zoals hij getekend is: het thema, de stijlen die uw stylesheet aan de klassen van de bibliotheek geeft, labels, badges, clusters, notities en ⟦0⟧-kaarten. Stijlen worden in het bestand geschreven en afbeeldingen en lettertypen ingesloten, zodat het er overal hetzelfde uitziet. De interface blijft buiten: het raster, de werkbalken, een verbinding die getekend wordt.",
   "05340d772dfce865b0079310": "Een afbeelding of lettertype dat de pagina niet mag lezen (een andere oorsprong zonder CORS-header) kan niet worden ingesloten: de ⟦0⟧ houdt zijn link, een rasterafbeelding laat het weg.",
-  "355d341bcb358556c02b7223": "De knop Exporteren naast ongedaan maken / opnieuw en zijn menu. ⟦0⟧ exporteert nog steeds vanuit code.",
   "563b8f628889187ed842534b": "⟦0⟧ omkadert alles wat getekend is; ⟦1⟧ is wat het canvas toont.",
   "7b21ff696cfae950757ffb70": "Grootte ten opzichte van het scherm. Een rasterafbeelding wordt ook vermenigvuldigd met ⟦0⟧.",
   "03740c5c8998d7035baf6282": "Ruimte rond de hele graaf, in schermpixels.",
@@ -3846,5 +3843,7 @@
   "b8236d94fcd61a67fc454ba2": "Encoderkwaliteit voor ⟦0⟧, van 0 tot 1.",
   "8b9fe48b96ddf4c908cfee5c": "De bestandsformaten die ⟦0⟧⟦1⟧⟦2⟧ schrijft. ⟦3⟧ blijft vector en bewerkbaar; de andere twee zijn dezelfde tekening, door de browser gerasterd.",
   "6d3b4f02755b3bf7f9809789": "⟦0⟧, ⟦1⟧ of ⟦2⟧.",
-  "092ea24b62740d062d211863": "JPEG-encoderkwaliteit, van 0 tot 1."
+  "092ea24b62740d062d211863": "JPEG-encoderkwaliteit, van 0 tot 1.",
+  "b6b0fd4cc857147ecdf5347a": "Uit, tenzij ⟦0⟧. Alleen de knop: ⟦1⟧ werkt hoe dan ook, voor een host met zijn eigen interface.",
+  "aea5f868ff3f135cb2df7e26": "⟦0⟧ voegt een knop ⟦1⟧Exporteren⟦2⟧ toe naast ongedaan maken en opnieuw; standaard staat die uit. De knop downloadt een PNG van de hele graaf. Zijn pijl toont PNG, JPEG, ⟦3⟧ en ⟦4⟧Afbeelding kopiëren⟦5⟧, dat een PNG op het klembord zet; elk biedt de hele graaf of alleen het zichtbare gebied. Een schakelaar ⟦6⟧Zonder achtergrond⟦7⟧ eronder geldt voor elke export uit het menu (een JPEG houdt een witte). Het menu exporteert op twee keer de schermgrootte, scherp genoeg om af te drukken of in te zoomen."
 }

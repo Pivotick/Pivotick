@@ -171,8 +171,9 @@ export interface GraphUI {
      * behind its arrow PNG, JPEG, SVG and a copy to the clipboard, each of the whole graph
      * or the visible area, with a switch to leave the background out.
      *
-     * Only the button: `graph.exporter` works either way, for a host with its own chrome.
-     * @default { enabled: true }
+     * Off unless `enabled: true`. Only the button: `graph.exporter` works either way, for a
+     * host with its own chrome.
+     * @default { enabled: false }
      */
     export?: FeatureToggle,
     /**

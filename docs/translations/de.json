@@ -3830,14 +3830,11 @@
   "c98f1eedf81cc1f395f68358": "⟦0⟧ — genau das, was die Zeichenfläche gerade zeigt, in ihrer Größe.",
   "ea2884068b8de0c37581ef12": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧Export⟦3⟧ / ⟦4⟧",
   "9635c3df4f998bd6dd4a7022": "Die Schaltfläche ⟦0⟧Exportieren⟦1⟧ der oberen Leiste, neben Rückgängig und Wiederholen: ein PNG des ganzen Graphen und hinter ihrem Pfeil PNG, JPEG, ⟦2⟧ und eine Kopie in die Zwischenablage, jeweils vom ganzen Graphen oder vom sichtbaren Bereich, mit einem Schalter, um den Hintergrund wegzulassen.",
-  "3ea91d3fd1ce9b59635e9076": "Nur die Schaltfläche: ⟦0⟧ funktioniert in jedem Fall, für einen Host mit eigener Oberfläche.",
   "ecab68985c1325a70c9920e8": "Zeilen hinter einem Pfeil: die Pille wird zur geteilten Schaltfläche, das Label führt ⟦0⟧ aus und der Pfeil öffnet diese. Derselbe Zeilentyp wie in den Kontextmenüs, mit einer Ebene ⟦1⟧ (die Zeilen eines Untermenüs öffnen nichts weiter). Die Funktionsform erhält den Kontext, sodass eine Zeile auch nachfragen kann; sie wird bei jeder Aktualisierung und jedem Öffnen aufgerufen, und keine Zeilen bedeutet keinen Pfeil.",
   "136248b6485f86ddcd1aa38a": "Ein Bild exportieren ⟦0⟧",
-  "3e3bc2126d54ec144ea5301e": "Die Schaltfläche ⟦0⟧Exportieren⟦1⟧ neben Rückgängig und Wiederholen lädt ein PNG des ganzen Graphen herunter. Ihr Pfeil listet PNG, JPEG, ⟦2⟧ und ⟦3⟧Bild kopieren⟦4⟧, das ein PNG in die Zwischenablage legt; jedes bietet den ganzen Graphen oder nur den sichtbaren Bereich. Ein Schalter ⟦5⟧Ohne Hintergrund⟦6⟧ darunter gilt für jeden Export aus dem Menü (ein JPEG behält einen weißen). Das Menü exportiert in doppelter Bildschirmgröße, scharf genug zum Drucken oder Hineinzoomen.",
   "1bc5c1e6a89ec09d0dea2535": "Derselbe Export steht dem Code als ⟦0⟧ offen, für einen Host mit eigenen Schaltflächen oder einen, der die Datei anderswohin schickt, statt sie herunterzuladen:",
   "fcf8933d4060b8f7c9075988": "Der Export ist ein Bild des Graphen, wie er gezeichnet ist: das Thema, die Stile, die Ihr Stylesheet den Klassen der Bibliothek gibt, Labels, Abzeichen, Cluster, Notizen und ⟦0⟧-Karten. Stile werden in die Datei geschrieben und Bilder und Schriften eingebettet, sodass sie überall gleich aussieht. Die Oberfläche bleibt draußen: das Raster, die Werkzeugleisten, eine gerade gezogene Verbindung.",
   "05340d772dfce865b0079310": "Ein Bild oder eine Schrift, die die Seite nicht lesen darf (ein anderer Ursprung ohne CORS-Header), kann nicht eingebettet werden: das ⟦0⟧ behält seinen Link, ein Rasterbild lässt es weg.",
-  "355d341bcb358556c02b7223": "Die Schaltfläche Exportieren neben Rückgängig / Wiederholen und ihr Menü. ⟦0⟧ exportiert weiterhin aus dem Code.",
   "563b8f628889187ed842534b": "⟦0⟧ rahmt alles Gezeichnete ein; ⟦1⟧ ist, was die Zeichenfläche zeigt.",
   "7b21ff696cfae950757ffb70": "Größe relativ zum Bildschirm. Ein Rasterbild wird außerdem mit ⟦0⟧ multipliziert.",
   "03740c5c8998d7035baf6282": "Rand um den ganzen Graphen, in Bildschirmpixeln.",
@@ -3849,5 +3846,7 @@
   "b8236d94fcd61a67fc454ba2": "Encoder-Qualität für ⟦0⟧, von 0 bis 1.",
   "8b9fe48b96ddf4c908cfee5c": "Die Dateiformate, die ⟦0⟧⟦1⟧⟦2⟧ schreibt. ⟦3⟧ bleibt vektoriell und bearbeitbar; die anderen beiden sind dieselbe Zeichnung, vom Browser gerastert.",
   "6d3b4f02755b3bf7f9809789": "⟦0⟧, ⟦1⟧ oder ⟦2⟧.",
-  "092ea24b62740d062d211863": "Encoder-Qualität für JPEG, von 0 bis 1."
+  "092ea24b62740d062d211863": "Encoder-Qualität für JPEG, von 0 bis 1.",
+  "b6b0fd4cc857147ecdf5347a": "Aus, außer mit ⟦0⟧. Nur die Schaltfläche: ⟦1⟧ funktioniert in jedem Fall, für einen Host mit eigener Oberfläche.",
+  "aea5f868ff3f135cb2df7e26": "⟦0⟧ fügt neben Rückgängig und Wiederholen eine Schaltfläche ⟦1⟧Exportieren⟦2⟧ hinzu; standardmäßig ist sie aus. Die Schaltfläche lädt ein PNG des ganzen Graphen herunter. Ihr Pfeil listet PNG, JPEG, ⟦3⟧ und ⟦4⟧Bild kopieren⟦5⟧, das ein PNG in die Zwischenablage legt; jedes bietet den ganzen Graphen oder nur den sichtbaren Bereich. Ein Schalter ⟦6⟧Ohne Hintergrund⟦7⟧ darunter gilt für jeden Export aus dem Menü (ein JPEG behält einen weißen). Das Menü exportiert in doppelter Bildschirmgröße, scharf genug zum Drucken oder Hineinzoomen."
 }

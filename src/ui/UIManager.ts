@@ -135,6 +135,7 @@ export const DEFAULT_UI_OPTIONS: GraphUI = {
     notes: { enabled: true },
     search: { enabled: true },
     history: { enabled: true },
+    export: { enabled: false },
     inspector: { enabled: true },
     notifications: { enabled: true },
     viewFlyout: { enabled: true },

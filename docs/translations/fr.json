@@ -3830,14 +3830,11 @@
   "c98f1eedf81cc1f395f68358": "⟦0⟧ — exactement ce que le canevas montre maintenant, à sa taille.",
   "ea2884068b8de0c37581ef12": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧Export⟦3⟧ / ⟦4⟧",
   "9635c3df4f998bd6dd4a7022": "Le bouton ⟦0⟧Exporter⟦1⟧ de la barre du haut, à côté d’annuler et rétablir : un PNG du graphe entier et, derrière sa flèche, PNG, JPEG, ⟦2⟧ et une copie dans le presse-papiers, chacun du graphe entier ou de la zone visible, avec un interrupteur pour retirer le fond.",
-  "3ea91d3fd1ce9b59635e9076": "Seulement le bouton : ⟦0⟧ fonctionne dans tous les cas, pour un hôte avec sa propre interface.",
   "ecab68985c1325a70c9920e8": "Lignes derrière une flèche : la pastille devient un bouton partagé, le libellé lançant ⟦0⟧ et la flèche ouvrant celles-ci. Le même type de ligne que les menus contextuels, avec un niveau de ⟦1⟧ (les lignes d’un sous-menu n’ouvrent rien de plus). La forme fonction reçoit le contexte, donc une ligne peut aussi poser une question ; elle est appelée à chaque rafraîchissement et à chaque ouverture, et aucune ligne signifie aucune flèche.",
   "136248b6485f86ddcd1aa38a": "Exporter une image ⟦0⟧",
-  "3e3bc2126d54ec144ea5301e": "Le bouton ⟦0⟧Exporter⟦1⟧, à côté d’annuler et rétablir, télécharge un PNG du graphe entier. Sa flèche liste PNG, JPEG, ⟦2⟧ et ⟦3⟧Copier l’image⟦4⟧, qui met un PNG dans le presse-papiers ; chacun propose le graphe entier ou seulement la zone visible. Un interrupteur ⟦5⟧Sans fond⟦6⟧ en dessous s’applique à tous les exports du menu (un JPEG garde un fond blanc). Le menu exporte au double de la taille d’écran, assez net pour imprimer ou zoomer.",
   "1bc5c1e6a89ec09d0dea2535": "Le même export est accessible depuis le code via ⟦0⟧, pour un hôte avec ses propres boutons ou qui envoie le fichier ailleurs au lieu de le télécharger :",
   "fcf8933d4060b8f7c9075988": "L’export est une image du graphe tel qu’il est dessiné : le thème, les styles que votre feuille de style donne aux classes de la bibliothèque, les libellés, badges, groupes, notes et cartes ⟦0⟧. Les styles sont écrits dans le fichier et les images et polices intégrées, si bien qu’il s’affiche pareil partout. L’habillage est laissé de côté : la grille, les barres d’outils, un lien en cours de tracé.",
   "05340d772dfce865b0079310": "Une image ou une police que la page ne peut pas lire (une autre origine sans en-tête CORS) ne peut pas être intégrée : le ⟦0⟧ garde son lien, et une image matricielle l’omet.",
-  "355d341bcb358556c02b7223": "Le bouton Exporter à côté d’annuler / rétablir et son menu. ⟦0⟧ exporte toujours depuis le code.",
   "563b8f628889187ed842534b": "⟦0⟧ cadre tout ce qui est dessiné ; ⟦1⟧ est ce que montre le canevas.",
   "7b21ff696cfae950757ffb70": "Taille par rapport à l’écran. Une image matricielle est aussi multipliée par ⟦0⟧.",
   "03740c5c8998d7035baf6282": "Marge autour du graphe entier, en pixels d’écran.",
@@ -3849,5 +3846,7 @@
   "b8236d94fcd61a67fc454ba2": "Qualité d’encodage pour ⟦0⟧, de 0 à 1.",
   "8b9fe48b96ddf4c908cfee5c": "Les formats de fichier qu’écrit ⟦0⟧⟦1⟧⟦2⟧. ⟦3⟧ reste vectoriel et modifiable ; les deux autres sont le même dessin, matricialisé par le navigateur.",
   "6d3b4f02755b3bf7f9809789": "⟦0⟧, ⟦1⟧ ou ⟦2⟧.",
-  "092ea24b62740d062d211863": "Qualité d’encodage JPEG, de 0 à 1."
+  "092ea24b62740d062d211863": "Qualité d’encodage JPEG, de 0 à 1.",
+  "b6b0fd4cc857147ecdf5347a": "Désactivé sauf avec ⟦0⟧. Seulement le bouton : ⟦1⟧ fonctionne dans tous les cas, pour un hôte avec sa propre interface.",
+  "aea5f868ff3f135cb2df7e26": "⟦0⟧ ajoute un bouton ⟦1⟧Exporter⟦2⟧ à côté d’annuler et rétablir ; il est désactivé par défaut. Le bouton télécharge un PNG du graphe entier. Sa flèche liste PNG, JPEG, ⟦3⟧ et ⟦4⟧Copier l’image⟦5⟧, qui met un PNG dans le presse-papiers ; chacun propose le graphe entier ou seulement la zone visible. Un interrupteur ⟦6⟧Sans fond⟦7⟧ en dessous s’applique à tous les exports du menu (un JPEG garde un fond blanc). Le menu exporte au double de la taille d’écran, assez net pour imprimer ou zoomer."
 }
