@@ -5,8 +5,11 @@
 ### Exporting the graph as an image
 
 - **An Export button beside undo and redo** downloads a PNG of the whole graph. Its arrow
-  offers a PNG at twice the size, a PNG with a transparent background, a JPEG, an SVG, the
-  visible area only, and a copy to the clipboard. `UI.export.enabled: false` takes it away.
+  lists PNG, PNG at twice the size, JPEG, SVG and Copy image, each with the whole graph or
+  the visible area, on the canvas colour or with no background. `UI.export.enabled: false`
+  takes it away.
+- **A top-bar action's menu rows may have one level of `submenu`**, drawn beside the row
+  as the context menu draws it.
 - **`graph.exporter`** does the same from code: `download(options)`, `toBlob(options)`,
   `toSvg(options)` and `copyToClipboard(options)`, with `format`, `area`, `scale`, `padding`,
   `background`, `quality` and `filename`. See [Exporting an image](https://pivotick.github.io/Pivotick/ui#export).

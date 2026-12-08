@@ -203,8 +203,10 @@ mode, and none with `UI.topBar.enabled: false`.
 ## Exporting an image {#export}
 
 The **Export** button, beside undo and redo, downloads a PNG of the whole graph. Its arrow
-offers the other files: a PNG at twice the size, a PNG without the canvas colour behind
-it, a JPEG, an SVG, the visible area only, and a copy of the image to the clipboard.
+lists the formats (PNG, PNG at twice the size, JPEG, SVG) and **Copy image**, which puts a
+PNG on the clipboard. Each opens the same choices: the whole graph or the visible area
+only, on the canvas colour or with no background. JPEG has no transparency, so it offers
+only the first two.
 
 The same export is open to code as `graph.exporter`, for a host with its own buttons or
 one that sends the file somewhere instead of downloading it:

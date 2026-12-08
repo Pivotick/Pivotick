@@ -281,48 +281,79 @@ test.describe('image export: options', () => {
 
 test.describe('image export: the top bar button', () => {
     const pill = (page: Page) => page.locator('.pvt-topbar-action[data-action="pvt-export"]')
-    const row = (page: Page, text: string) => page.locator('.pvt-topbar-menu').getByText(text, { exact: true })
+    const menu = (page: Page) => page.locator('.pvt-topbar-menu')
+    const submenu = (page: Page) => page.locator('.pvt-topbar-submenu')
+
+    /** Open the arrow, then `format`'s submenu, and click `framing` in it. */
+    const pick = async (page: Page, format: string, framing: string) => {
+        await pill(page).locator('.pvt-topbar-caret').click()
+        await menu(page).getByText(format, { exact: true }).hover()
+        await submenu(page).getByText(framing, { exact: true }).click()
+    }
+
+    const downloadVia = async (page: Page, format: string, framing: string) => {
+        const [file] = await Promise.all([page.waitForEvent('download'), pick(page, format, framing)])
+        return file
+    }
+
+    /** A downloaded PNG's size and its top-left pixel. */
+    const pngOf = async (page: Page, file: Awaited<ReturnType<typeof downloadVia>>) => {
+        const bytes = Buffer.concat(await (await file.createReadStream()).toArray())
+        return probe(page, `data:image/png;base64,${bytes.toString('base64')}`)
+    }
 
     test.beforeEach(async ({ page }) => {
         await gotoHarness(page)
         await loadFixture(page, 'basic')
     })
 
-    test('sits beside undo and redo, with its choices behind the arrow', async ({ page }) => {
+    test('sits beside undo and redo; each format opens its framings', async ({ page }) => {
         await expect(pill(page)).toBeVisible()
         await expect(page.locator('.pvt-right')).toHaveScreenshot('export-pill.png')
 
         await pill(page).locator('.pvt-topbar-caret').click()
-        await expect(page.locator('.pvt-topbar-menu')).toHaveScreenshot('export-menu.png')
+        await expect(menu(page)).toHaveScreenshot('export-menu.png')
+
+        await menu(page).getByText('PNG image', { exact: true }).hover()
+        await expect(submenu(page)).toHaveScreenshot('export-submenu.png')
+        await expect(submenu(page).locator('.pvt-action-item')).toHaveCount(4)
+
+        // JPEG cannot be transparent, so it offers no "no background" row.
+        await menu(page).getByText('JPEG image', { exact: true }).hover()
+        await expect(submenu(page).getByText('Whole graph', { exact: true })).toBeVisible()
+        await expect(submenu(page).locator('.pvt-action-item')).toHaveCount(2)
     })
 
-    test('the button downloads a PNG; a row downloads its own format', async ({ page }) => {
+    test('the button downloads a PNG; a format downloads its own file', async ({ page }) => {
         const [png] = await Promise.all([page.waitForEvent('download'), pill(page).locator('.action-text').click()])
         expect(png.suggestedFilename()).toMatch(/\.png$/)
 
-        for (const [text, extension] of [['JPEG image', 'jpg'], ['SVG vector file', 'svg']]) {
-            await pill(page).locator('.pvt-topbar-caret').click()
-            const [file] = await Promise.all([page.waitForEvent('download'), row(page, text).click()])
+        for (const [format, extension] of [['JPEG image', 'jpg'], ['SVG vector file', 'svg']]) {
+            const file = await downloadVia(page, format, 'Whole graph')
             expect(file.suggestedFilename()).toMatch(new RegExp(`\\.${extension}$`))
         }
     })
 
-    test('high resolution is twice the size of the plain PNG', async ({ page }) => {
-        const size = async (text: string) => {
-            await pill(page).locator('.pvt-topbar-caret').click()
-            const [file] = await Promise.all([page.waitForEvent('download'), row(page, text).click()])
-            const bytes = Buffer.concat(await (await file.createReadStream()).toArray())
-            return probe(page, `data:image/png;base64,${bytes.toString('base64')}`)
-        }
-        const plain = await size('PNG image')
-        const large = await size('PNG image, high resolution')
+    test('high resolution is twice the size; no background is transparent', async ({ page }) => {
+        const plain = await pngOf(page, await downloadVia(page, 'PNG image', 'Whole graph'))
+        const large = await pngOf(page, await downloadVia(page, 'PNG image, high resolution', 'Whole graph'))
         expect(Math.abs(large.width - 2 * plain.width)).toBeLessThanOrEqual(2)
+        expect(plain.pixel[3]).toBe(255)
+
+        const bare = await pngOf(page, await downloadVia(page, 'PNG image', 'Whole graph, no background'))
+        expect(bare.pixel[3]).toBe(0)
+    })
+
+    test('visible area only is the canvas size', async ({ page }) => {
+        const view = await pngOf(page, await downloadVia(page, 'PNG image', 'Visible area only'))
+        const box = (await page.locator('svg.pvt-canvas-element').boundingBox())!
+        const ratio = await page.evaluate(() => window.devicePixelRatio)
+        expect(Math.abs(view.width - box.width * ratio)).toBeLessThanOrEqual(2)
     })
 
     test('copies a PNG to the clipboard', async ({ page, context }) => {
         await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-        await pill(page).locator('.pvt-topbar-caret').click()
-        await row(page, 'Copy image').click()
+        await pick(page, 'Copy image', 'Visible area only, no background')
         await expect(page.locator('.pivotick-toast-success')).toBeVisible()
 
         const types = await page.evaluate(async () => (await navigator.clipboard.read())[0]?.types ?? [])

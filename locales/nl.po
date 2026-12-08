@@ -736,8 +736,8 @@ msgstr "Exporteren"
 
 #: src/i18n/en/shell.ts:163
 msgctxt "topBar.export.title"
-msgid "Download an image of the whole graph. The arrow offers the other formats."
-msgstr "Een afbeelding van de hele graaf downloaden. De pijl biedt de andere formaten."
+msgid "Download a PNG of the whole graph. The arrow offers the other formats."
+msgstr "Een PNG van de hele graaf downloaden. De pijl biedt de andere formaten."
 
 #: src/i18n/en/shell.ts:164
 msgctxt "topBar.export.png"
@@ -746,8 +746,8 @@ msgstr "PNG-afbeelding"
 
 #: src/i18n/en/shell.ts:165
 msgctxt "topBar.export.png.title"
-msgid "The whole graph, for documents and slides."
-msgstr "De hele graaf, voor documenten en dia’s."
+msgid "For documents and slides."
+msgstr "Voor documenten en dia’s."
 
 #: src/i18n/en/shell.ts:166
 msgctxt "topBar.export.pngLarge"
@@ -760,76 +760,96 @@ msgid "Twice the size, to print or to zoom into."
 msgstr "Twee keer zo groot, om af te drukken of in te zoomen."
 
 #: src/i18n/en/shell.ts:168
-msgctxt "topBar.export.pngTransparent"
-msgid "PNG image, transparent background"
-msgstr "PNG-afbeelding, transparante achtergrond"
-
-#: src/i18n/en/shell.ts:169
-msgctxt "topBar.export.pngTransparent.title"
-msgid "Without the canvas colour behind the graph."
-msgstr "Zonder de canvaskleur achter de graaf."
-
-#: src/i18n/en/shell.ts:170
 msgctxt "topBar.export.jpeg"
 msgid "JPEG image"
 msgstr "JPEG-afbeelding"
 
-#: src/i18n/en/shell.ts:171
+#: src/i18n/en/shell.ts:169
 msgctxt "topBar.export.jpeg.title"
-msgid "A smaller file, without transparency."
-msgstr "Een kleiner bestand, zonder transparantie."
+msgid "A smaller file, always on a background."
+msgstr "Een kleiner bestand, altijd met achtergrond."
 
-#: src/i18n/en/shell.ts:172
+#: src/i18n/en/shell.ts:170
 msgctxt "topBar.export.svg"
 msgid "SVG vector file"
 msgstr "SVG-vectorbestand"
 
-#: src/i18n/en/shell.ts:173
+#: src/i18n/en/shell.ts:171
 msgctxt "topBar.export.svg.title"
 msgid "Sharp at any size, and editable."
 msgstr "Scherp op elk formaat en bewerkbaar."
 
-#: src/i18n/en/shell.ts:174
-msgctxt "topBar.export.viewport"
-msgid "Visible area only (PNG)"
-msgstr "Alleen zichtbaar gebied (PNG)"
-
-#: src/i18n/en/shell.ts:175
-msgctxt "topBar.export.viewport.title"
-msgid "Exactly what the canvas shows now."
-msgstr "Precies wat het canvas nu toont."
-
-#: src/i18n/en/shell.ts:176
+#: src/i18n/en/shell.ts:172
 msgctxt "topBar.export.copy"
 msgid "Copy image"
 msgstr "Afbeelding kopiëren"
 
-#: src/i18n/en/shell.ts:177
+#: src/i18n/en/shell.ts:173
 msgctxt "topBar.export.copy.title"
-msgid "Copy a PNG of the whole graph to the clipboard."
-msgstr "Een PNG van de hele graaf naar het klembord kopiëren."
+msgid "Put a PNG on the clipboard, to paste into a document or a chat."
+msgstr "Een PNG op het klembord zetten, om in een document of chat te plakken."
+
+#: src/i18n/en/shell.ts:174
+msgctxt "topBar.export.graph"
+msgid "Whole graph"
+msgstr "Hele graaf"
+
+#: src/i18n/en/shell.ts:175
+msgctxt "topBar.export.graph.title"
+msgid "Everything drawn, on the canvas colour."
+msgstr "Alles wat getekend is, op de canvaskleur."
+
+#: src/i18n/en/shell.ts:176
+msgctxt "topBar.export.graphTransparent"
+msgid "Whole graph, no background"
+msgstr "Hele graaf, zonder achtergrond"
+
+#: src/i18n/en/shell.ts:177
+msgctxt "topBar.export.graphTransparent.title"
+msgid "Everything drawn, with nothing behind it."
+msgstr "Alles wat getekend is, met niets erachter."
 
 #: src/i18n/en/shell.ts:178
+msgctxt "topBar.export.viewport"
+msgid "Visible area only"
+msgstr "Alleen zichtbaar gebied"
+
+#: src/i18n/en/shell.ts:179
+msgctxt "topBar.export.viewport.title"
+msgid "Exactly what the canvas shows now, on the canvas colour."
+msgstr "Precies wat het canvas nu toont, op zijn kleur."
+
+#: src/i18n/en/shell.ts:180
+msgctxt "topBar.export.viewportTransparent"
+msgid "Visible area only, no background"
+msgstr "Alleen zichtbaar gebied, zonder achtergrond"
+
+#: src/i18n/en/shell.ts:181
+msgctxt "topBar.export.viewportTransparent.title"
+msgid "Exactly what the canvas shows now, with nothing behind it."
+msgstr "Precies wat het canvas nu toont, met niets erachter."
+
+#: src/i18n/en/shell.ts:182
 msgctxt "topBar.export.copied"
 msgid "Image copied to the clipboard"
 msgstr "Afbeelding naar het klembord gekopieerd"
 
-#: src/i18n/en/shell.ts:179
+#: src/i18n/en/shell.ts:183
 msgctxt "topBar.export.copyFailed"
 msgid "This browser did not allow copying the image."
 msgstr "Deze browser stond het kopiëren van de afbeelding niet toe."
 
-#: src/i18n/en/shell.ts:180
+#: src/i18n/en/shell.ts:184
 msgctxt "topBar.export.failed"
 msgid "The export failed"
 msgstr "Het exporteren is mislukt"
 
-#: src/i18n/en/shell.ts:181
+#: src/i18n/en/shell.ts:185
 msgctxt "topBar.export.blocked"
 msgid "Download blocked"
 msgstr "Download geblokkeerd"
 
-#: src/i18n/en/shell.ts:182
+#: src/i18n/en/shell.ts:186
 msgctxt "topBar.export.blocked.message"
 msgid "This page does not allow downloads."
 msgstr "Deze pagina staat geen downloads toe."

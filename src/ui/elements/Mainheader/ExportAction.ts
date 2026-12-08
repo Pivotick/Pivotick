@@ -7,21 +7,26 @@ import { download } from '../../icons'
 /** The built-in action's id: its pill's `data-action`. */
 export const EXPORT_ACTION_ID = 'pvt-export'
 
-/** One row of the menu: its words, and the export it runs. */
-interface ExportChoice {
+/** A row of the menu: its words, and the part of the options it decides. */
+interface Choice {
     key: MessageKey
     options: ExportOptions
-    dividerBefore?: boolean
 }
 
-/** What the arrow offers, most asked-for first. The button itself runs the first. */
-const CHOICES: ExportChoice[] = [
+/** The files the arrow offers, each opening the framings below. */
+const FORMATS: Choice[] = [
     { key: 'topBar.export.png', options: { format: 'png' } },
     { key: 'topBar.export.pngLarge', options: { format: 'png', scale: 2 } },
-    { key: 'topBar.export.pngTransparent', options: { format: 'png', background: 'transparent' } },
     { key: 'topBar.export.jpeg', options: { format: 'jpeg' } },
     { key: 'topBar.export.svg', options: { format: 'svg' } },
-    { key: 'topBar.export.viewport', options: { format: 'png', area: 'viewport' }, dividerBefore: true },
+]
+
+/** What each format frames, and on what. The button itself runs the first PNG. */
+const FRAMINGS: Choice[] = [
+    { key: 'topBar.export.graph', options: { area: 'graph' } },
+    { key: 'topBar.export.graphTransparent', options: { area: 'graph', background: 'transparent' } },
+    { key: 'topBar.export.viewport', options: { area: 'viewport' } },
+    { key: 'topBar.export.viewportTransparent', options: { area: 'viewport', background: 'transparent' } },
 ]
 
 /** Whether the browser can put an image on the clipboard at all. */
@@ -29,7 +34,8 @@ const canCopyImages = () => typeof ClipboardItem !== 'undefined' && Boolean(navi
 
 /**
  * The top bar's **Export** button, beside undo and redo: a click downloads a PNG of the
- * whole graph, and the arrow lists the other formats and the clipboard.
+ * whole graph, and the arrow lists each format, and the clipboard, with its framings (the
+ * whole graph or the visible area, with or without the background).
  *
  * A {@link TopBarAction} like any host's, drawn by the same code: it goes through the
  * public `graph.exporter`, so it can do nothing a host's own button could not.
@@ -54,28 +60,35 @@ export function exportTopBarAction(graph: Graph): TopBarAction {
         }
     }
 
-    const copy = async () => {
+    const copy = async (options: ExportOptions) => {
         try {
-            if (await graph.exporter.copyToClipboard()) graph.notifier?.success(t('topBar.export.copied'))
+            if (await graph.exporter.copyToClipboard(options)) graph.notifier?.success(t('topBar.export.copied'))
             else graph.notifier?.warning(t('topBar.export.copyFailed'))
         } catch (error) {
             notifyFailure(error)
         }
     }
 
+    /** A format's row, its submenu holding one row per framing that suits it. */
+    const formatRow = (format: Choice, run: (options: ExportOptions) => Promise<void>): MenuActionItemOptions => ({
+        text: t(format.key),
+        title: t(`${format.key}.title` as MessageKey),
+        submenu: FRAMINGS
+            // JPEG has no transparency: a transparent row would quietly give a white one.
+            .filter(framing => format.options.format !== 'jpeg' || framing.options.background !== 'transparent')
+            .map(framing => ({
+                text: t(framing.key),
+                title: t(`${framing.key}.title` as MessageKey),
+                onclick: () => { void run({ ...format.options, ...framing.options }) },
+            })),
+    })
+
     const menu = (): MenuActionItemOptions[] => {
-        const rows: MenuActionItemOptions[] = CHOICES.map(choice => ({
-            text: t(choice.key),
-            title: t(`${choice.key}.title` as MessageKey),
-            dividerBefore: choice.dividerBefore,
-            onclick: () => { void downloadAs(choice.options) },
-        }))
+        const rows = FORMATS.map(format => formatRow(format, downloadAs))
         if (canCopyImages()) {
             rows.push({
-                text: t('topBar.export.copy'),
-                title: t('topBar.export.copy.title'),
+                ...formatRow({ key: 'topBar.export.copy', options: { format: 'png' } }, copy),
                 dividerBefore: true,
-                onclick: () => { void copy() },
             })
         }
         return rows
@@ -88,7 +101,7 @@ export function exportTopBarAction(graph: Graph): TopBarAction {
         svgIcon: download,
         placement: 'end',
         // The promise keeps the pill disabled while a large graph rasterises.
-        onclick: () => downloadAs(CHOICES[0].options),
+        onclick: () => downloadAs({ ...FORMATS[0].options, ...FRAMINGS[0].options }),
         menu,
     }
 }

@@ -736,7 +736,7 @@ msgstr ""
 
 #: src/i18n/en/shell.ts:163
 msgctxt "topBar.export.title"
-msgid "Download an image of the whole graph. The arrow offers the other formats."
+msgid "Download a PNG of the whole graph. The arrow offers the other formats."
 msgstr ""
 
 #: src/i18n/en/shell.ts:164
@@ -746,7 +746,7 @@ msgstr ""
 
 #: src/i18n/en/shell.ts:165
 msgctxt "topBar.export.png.title"
-msgid "The whole graph, for documents and slides."
+msgid "For documents and slides."
 msgstr ""
 
 #: src/i18n/en/shell.ts:166
@@ -760,76 +760,96 @@ msgid "Twice the size, to print or to zoom into."
 msgstr ""
 
 #: src/i18n/en/shell.ts:168
-msgctxt "topBar.export.pngTransparent"
-msgid "PNG image, transparent background"
-msgstr ""
-
-#: src/i18n/en/shell.ts:169
-msgctxt "topBar.export.pngTransparent.title"
-msgid "Without the canvas colour behind the graph."
-msgstr ""
-
-#: src/i18n/en/shell.ts:170
 msgctxt "topBar.export.jpeg"
 msgid "JPEG image"
 msgstr ""
 
-#: src/i18n/en/shell.ts:171
+#: src/i18n/en/shell.ts:169
 msgctxt "topBar.export.jpeg.title"
-msgid "A smaller file, without transparency."
+msgid "A smaller file, always on a background."
 msgstr ""
 
-#: src/i18n/en/shell.ts:172
+#: src/i18n/en/shell.ts:170
 msgctxt "topBar.export.svg"
 msgid "SVG vector file"
 msgstr ""
 
-#: src/i18n/en/shell.ts:173
+#: src/i18n/en/shell.ts:171
 msgctxt "topBar.export.svg.title"
 msgid "Sharp at any size, and editable."
 msgstr ""
 
-#: src/i18n/en/shell.ts:174
-msgctxt "topBar.export.viewport"
-msgid "Visible area only (PNG)"
-msgstr ""
-
-#: src/i18n/en/shell.ts:175
-msgctxt "topBar.export.viewport.title"
-msgid "Exactly what the canvas shows now."
-msgstr ""
-
-#: src/i18n/en/shell.ts:176
+#: src/i18n/en/shell.ts:172
 msgctxt "topBar.export.copy"
 msgid "Copy image"
 msgstr ""
 
-#: src/i18n/en/shell.ts:177
+#: src/i18n/en/shell.ts:173
 msgctxt "topBar.export.copy.title"
-msgid "Copy a PNG of the whole graph to the clipboard."
+msgid "Put a PNG on the clipboard, to paste into a document or a chat."
+msgstr ""
+
+#: src/i18n/en/shell.ts:174
+msgctxt "topBar.export.graph"
+msgid "Whole graph"
+msgstr ""
+
+#: src/i18n/en/shell.ts:175
+msgctxt "topBar.export.graph.title"
+msgid "Everything drawn, on the canvas colour."
+msgstr ""
+
+#: src/i18n/en/shell.ts:176
+msgctxt "topBar.export.graphTransparent"
+msgid "Whole graph, no background"
+msgstr ""
+
+#: src/i18n/en/shell.ts:177
+msgctxt "topBar.export.graphTransparent.title"
+msgid "Everything drawn, with nothing behind it."
 msgstr ""
 
 #: src/i18n/en/shell.ts:178
+msgctxt "topBar.export.viewport"
+msgid "Visible area only"
+msgstr ""
+
+#: src/i18n/en/shell.ts:179
+msgctxt "topBar.export.viewport.title"
+msgid "Exactly what the canvas shows now, on the canvas colour."
+msgstr ""
+
+#: src/i18n/en/shell.ts:180
+msgctxt "topBar.export.viewportTransparent"
+msgid "Visible area only, no background"
+msgstr ""
+
+#: src/i18n/en/shell.ts:181
+msgctxt "topBar.export.viewportTransparent.title"
+msgid "Exactly what the canvas shows now, with nothing behind it."
+msgstr ""
+
+#: src/i18n/en/shell.ts:182
 msgctxt "topBar.export.copied"
 msgid "Image copied to the clipboard"
 msgstr ""
 
-#: src/i18n/en/shell.ts:179
+#: src/i18n/en/shell.ts:183
 msgctxt "topBar.export.copyFailed"
 msgid "This browser did not allow copying the image."
 msgstr ""
 
-#: src/i18n/en/shell.ts:180
+#: src/i18n/en/shell.ts:184
 msgctxt "topBar.export.failed"
 msgid "The export failed"
 msgstr ""
 
-#: src/i18n/en/shell.ts:181
+#: src/i18n/en/shell.ts:185
 msgctxt "topBar.export.blocked"
 msgid "Download blocked"
 msgstr ""
 
-#: src/i18n/en/shell.ts:182
+#: src/i18n/en/shell.ts:186
 msgctxt "topBar.export.blocked.message"
 msgid "This page does not allow downloads."
 msgstr ""
