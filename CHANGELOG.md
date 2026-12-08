@@ -17,6 +17,8 @@
   a page stylesheet's rules, labels, badges, clusters, notes and HTML cards all carry over;
   styles are written into the file and pictures and icon fonts embedded, so an SVG needs
   nothing from the page. The grid and the editing chrome are left out.
+- **The whole graph is exported as a fit shows it**, whatever the zoom, and the view comes
+  back after. A visible-area export holds only what the canvas shows.
 
 ### Fixes
 

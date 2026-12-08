@@ -225,8 +225,8 @@ const svg = await graph.exporter.toSvg({ background: 'transparent' })
 | Option | Default | What it does |
 | --- | --- | --- |
 | `format` | `'png'` | `'png'`, `'jpeg'` or `'svg'`. |
-| `area` | `'graph'` | `'graph'` frames everything drawn; `'viewport'` is what the canvas shows. |
-| `scale` | `1` | Size relative to the screen. A raster is also multiplied by `devicePixelRatio`. |
+| `area` | `'graph'` | `'graph'` frames everything drawn, as a fit shows it; `'viewport'` is what the canvas shows. |
+| `scale` | `1` | Size relative to the graph on screen, after a fit for `'graph'`. A raster is also multiplied by `devicePixelRatio`. |
 | `padding` | `24` | Room around the whole graph, in screen pixels. |
 | `background` | `'canvas'` | `'canvas'`, `'transparent'` or a CSS colour. A JPEG is never transparent. |
 | `quality` | `0.92` | JPEG encoder quality, from 0 to 1. |
@@ -236,6 +236,11 @@ The export is a picture of the graph as it is drawn: the theme, the styles your 
 gives the library's classes, labels, badges, clusters, notes and HTML cards. Styles are
 written into the file and pictures and fonts are embedded, so it looks the same opened
 anywhere. Chrome is left out: the grid, the toolbars, a link being drawn.
+
+The whole graph is exported as a fit shows it: the view fits the graph for the capture and
+then goes back, so the file has the same size, labels and level of detail whatever the
+zoom was. The visible area holds only what the canvas shows, and a node off screen is not
+in the file at all.
 
 A picture or a font the page may not read (another origin that sends no CORS header) cannot
 be embedded: the SVG keeps its link, and a raster leaves it out.

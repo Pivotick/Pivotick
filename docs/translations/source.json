@@ -7757,7 +7757,7 @@
     ]
   },
   "daae2f446ae522a9ef31778f": {
-    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/1ae819c3d4221b2252fb062ac3cb463e0f5e60f1/src/Edge.ts#L48)",
+    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/46d9427cd06011429585a413a408dffe8410ee86/src/Edge.ts#L48)",
     "pages": [
       "reference/classes/Edge.md",
       "reference/classes/Flyout.md",
@@ -11790,8 +11790,8 @@
       "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
     ]
   },
-  "028ec73fc896f286c2750201": {
-    "source": "The export is a picture of the graph *as it is drawn*: the current styles, theme, level\nof detail, selection and filters. Chrome around the graph (the grid, the toolbars, a\nshadow edge mid-drag, the selection box) is left out.",
+  "625f25811cedefee9ef715a3": {
+    "source": "The export is a picture of the graph *as it is drawn*: the current styles, theme,\nselection and filters, at the level of detail of the view it frames. Chrome around the\ngraph (the grid, the toolbars, a shadow edge mid-drag, the selection box) is left out.",
     "pages": [
       "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
     ]
@@ -11820,8 +11820,8 @@
       "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
     ]
   },
-  "64870836a1e7a9c6708e5f58": {
-    "source": "Size of the output relative to the screen: `1` is the size the graph is drawn at now,\n`2` twice that. A raster format is also multiplied by `devicePixelRatio`, so a PNG\ntaken on a high-density screen is as sharp as the screen.",
+  "2cd8507758c4dae79a1f168c": {
+    "source": "Size of the output relative to the screen: `1` is the size the graph is drawn at on\nscreen, after a fit for `area: 'graph'`, and `2` twice that. A raster format is also multiplied by `devicePixelRatio`, so a PNG\ntaken on a high-density screen is as sharp as the screen.",
     "pages": [
       "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
     ]
@@ -11867,14 +11867,14 @@
       "reference/pivotick/namespaces/Export/type-aliases/ExportArea.md"
     ]
   },
-  "4bac4a4463b7a22798cebdc8": {
-    "source": "`'graph'` — everything drawn, whatever is on screen, with [ExportOptions.padding](../interfaces/ExportOptions.md#padding) around it.",
+  "e9aabd51c3191bbb130214ea": {
+    "source": "`'graph'` — everything drawn, with [ExportOptions.padding](../interfaces/ExportOptions.md#padding) around it, as a fit shows\nit: the size, the labels and the level of detail are the fitted view's, whatever the zoom\nis now. The view moves to the fit for the capture and comes back.",
     "pages": [
       "reference/pivotick/namespaces/Export/type-aliases/ExportArea.md"
     ]
   },
-  "c98f1eedf81cc1f395f68358": {
-    "source": "`'viewport'` — exactly what the canvas shows right now, at its size.",
+  "21cfb4450ee1fb9460fb1227": {
+    "source": "`'viewport'` — exactly what the canvas shows right now, at its size. A node, an edge or\na note wholly off the canvas is left out of the file.",
     "pages": [
       "reference/pivotick/namespaces/Export/type-aliases/ExportArea.md"
     ]
@@ -23995,6 +23995,12 @@
       "ui.md"
     ]
   },
+  "e0c324edbf8e0d3ca97267b8": {
+    "source": "The whole graph is exported as a fit shows it: the view fits the graph for the capture and\nthen goes back, so the file has the same size, labels and level of detail whatever the\nzoom was. The visible area holds only what the canvas shows, and a node off screen is not\nin the file at all.",
+    "pages": [
+      "ui.md"
+    ]
+  },
   "05340d772dfce865b0079310": {
     "source": "A picture or a font the page may not read (another origin that sends no CORS header) cannot\nbe embedded: the SVG keeps its link, and a raster leaves it out.",
     "pages": [
@@ -24259,14 +24265,14 @@
       "ui.md"
     ]
   },
-  "563b8f628889187ed842534b": {
-    "source": "`'graph'` frames everything drawn; `'viewport'` is what the canvas shows.",
+  "a9f9d877d69a3da024b5ccf9": {
+    "source": "`'graph'` frames everything drawn, as a fit shows it; `'viewport'` is what the canvas shows.",
     "pages": [
       "ui.md"
     ]
   },
-  "7b21ff696cfae950757ffb70": {
-    "source": "Size relative to the screen. A raster is also multiplied by `devicePixelRatio`.",
+  "ddd2f6439620d35f0fe7ae87": {
+    "source": "Size relative to the graph on screen, after a fit for `'graph'`. A raster is also multiplied by `devicePixelRatio`.",
     "pages": [
       "ui.md"
     ]

@@ -1,6 +1,7 @@
 import type { Graph } from '../Graph'
-import type { GraphBounds } from '../GraphRenderer'
+import type { GraphBounds, ViewportTarget } from '../GraphRenderer'
 import type { ExportFormat, ExportOptions } from '../interfaces/Export'
+import { GraphSvgRenderer } from '../renderers/svg/GraphSvgRenderer'
 import { downloadBlob } from '../utils/download'
 import { inlineStyles } from './inlineStyles'
 import { embedFonts, embedImages } from './embedResources'
@@ -31,9 +32,26 @@ const MIME: Record<ExportFormat, string> = {
 
 const EXTENSION: Record<ExportFormat, string> = { svg: 'svg', png: 'png', jpeg: 'jpg' }
 
+/**
+ * Frames to wait before a capture: the detail pass runs on the frame after a zoom, and a
+ * card it redraws measures itself on the frames after that.
+ */
+const SETTLE_FRAMES = 3
+
+/** Screen pixels past the canvas edge within which a drawing still counts as on screen. */
+const ON_SCREEN_MARGIN = 4
+
 /** What a browser canvas holds at most: 16384px a side, and about 268 million pixels. */
 const MAX_CANVAS_SIDE = 16384
 const MAX_CANVAS_AREA = 268_000_000
+
+/** The drawing copied out of the page, before its fonts and pictures are embedded. */
+interface Capture {
+    root: SVGSVGElement
+    width: number
+    height: number
+    fontFamilies: Set<string>
+}
 
 /** A self-contained SVG document, and the size it should be drawn at. */
 interface Snapshot {
@@ -62,6 +80,8 @@ interface Snapshot {
  */
 export class GraphExport {
     private readonly graph: Graph
+    /** The export under way. One at a time: a whole-graph export moves the view and back. */
+    private queue: Promise<unknown> = Promise.resolve()
 
     constructor(graph: Graph) {
         this.graph = graph
@@ -111,15 +131,50 @@ export class GraphExport {
 
     /* ---------- building the SVG ---------- */
 
-    private async snapshot(options: ExportOptions): Promise<Snapshot> {
-        const svg = this.liveSvg()
-        const zoomLayer = svg.querySelector<SVGGElement>('g.zoom-layer')
-        if (!zoomLayer) throw new Error('Pivotick: there is no drawing to export yet.')
+    private snapshot(options: ExportOptions): Promise<Snapshot> {
+        const run = this.queue.then(() => this.takeSnapshot(options))
+        this.queue = run.catch(() => undefined)
+        return run
+    }
 
+    private async takeSnapshot(options: ExportOptions): Promise<Snapshot> {
+        const renderer = this.svgRenderer()
+        const zoomLayer = renderer.getZoomGroup()
+        const svg = zoomLayer?.ownerSVGElement
+        if (!zoomLayer || !svg) throw new Error('Pivotick: there is no drawing to export yet.')
+
+        // The whole graph is the screenshot after a fit: its size, labels and detail tiers
+        // are the fitted view's, whatever the zoom is now. The view comes back after.
+        const fit = options.area === 'viewport' ? null : renderer.getFitViewport()
+        const before = fit ? this.currentViewport(renderer) : null
+        const moves = before !== null && fit !== null && !sameViewport(before, fit)
+        if (moves) renderer.setViewport(fit)
+
+        let capture: Capture
+        try {
+            await settle(zoomLayer)
+            capture = this.capture(renderer, svg, zoomLayer, options)
+        } finally {
+            if (moves) renderer.setViewport(before)
+        }
+
+        const { root, width, height, fontFamilies } = capture
+        const fonts = await embedFonts(fontFamilies)
+        if (fonts.length) {
+            const style = root.querySelector(':scope > style') ?? root.insertBefore(document.createElementNS(SVG_NS, 'style'), root.firstChild)
+            style.textContent = [...fonts, style.textContent].join('\n')
+        }
+        const { unreachable } = await embedImages(root)
+        const markup = new XMLSerializer().serializeToString(root)
+        return { markup, width, height, unreachable }
+    }
+
+    /** Copy the drawing as it stands into a standalone `<svg>`, styles inlined. */
+    private capture(renderer: GraphSvgRenderer, svg: SVGSVGElement, zoomLayer: SVGGElement, options: ExportOptions): Capture {
         // The zoom is the layer's own scale: one graph unit is this many screen pixels.
         const zoom = zoomLayer.transform.baseVal.consolidate()?.matrix.a ?? 1
         const scale = options.scale ?? 1
-        const bounds = this.frame(zoomLayer, options, zoom)
+        const bounds = this.frame(renderer, zoomLayer, options, zoom)
         // The screen size of the framed area: what "scale 1 is what you see" means.
         const width = Math.max(1, Math.round(bounds.width * zoom * scale))
         const height = Math.max(1, Math.round(bounds.height * zoom * scale))
@@ -133,7 +188,8 @@ export class GraphExport {
         // The layer is styled from the top with nothing to inherit, so it carries the
         // theme's font and colours itself rather than relying on the page around the canvas.
         const layer = zoomLayer.cloneNode(true) as SVGGElement
-        const styled = inlineStyles(zoomLayer, layer, element => element.matches(NOT_THE_GRAPH))
+        const offCanvas = options.area === 'viewport' ? this.offCanvas(svg, zoomLayer) : () => false
+        const styled = inlineStyles(zoomLayer, layer, element => element.matches(NOT_THE_GRAPH) || offCanvas(element))
         // The view's pan and zoom are what the viewBox now says.
         layer.removeAttribute('transform')
 
@@ -156,33 +212,54 @@ export class GraphExport {
             root.appendChild(rect)
         }
 
-        const fonts = await embedFonts(styled.fontFamilies)
-        const css = [...fonts, ...styled.rules]
-        if (css.length) {
+        if (styled.rules.length) {
             const style = document.createElementNS(SVG_NS, 'style')
-            style.textContent = css.join('\n')
+            style.textContent = styled.rules.join('\n')
             root.appendChild(style)
         }
         if (defs) root.appendChild(defs)
         root.appendChild(layer)
-
-        const { unreachable } = await embedImages(root)
-        const markup = new XMLSerializer().serializeToString(root)
-        return { markup, width, height, unreachable }
+        return { root, width, height, fontFamilies: styled.fontFamilies }
     }
 
-    private liveSvg(): SVGSVGElement {
-        const svg = this.graph.renderer.getZoomGroup()?.closest('svg')
-        if (!(svg instanceof SVGSVGElement)) {
+    private svgRenderer(): GraphSvgRenderer {
+        const renderer = this.graph.renderer
+        if (!(renderer instanceof GraphSvgRenderer)) {
             throw new Error('Pivotick: exporting an image needs the SVG renderer.')
         }
-        return svg
+        return renderer
+    }
+
+    /** Where the view is now, as {@link GraphSvgRenderer.setViewport} takes it back. */
+    private currentViewport(renderer: GraphSvgRenderer): ViewportTarget | null {
+        const visible = renderer.getVisibleBounds()
+        if (!visible) return null
+        return {
+            x: visible.x + visible.width / 2,
+            y: visible.y + visible.height / 2,
+            scale: renderer.getZoomTransform().k,
+        }
+    }
+
+    /**
+     * For a visible-area export: whether `element`, one drawing of a layer (a node, an edge,
+     * a note), is wholly off the canvas. Left out, the file holds what the picture shows and
+     * nothing a reader could pan to.
+     */
+    private offCanvas(svg: SVGSVGElement, zoomLayer: SVGGElement): (element: Element) => boolean {
+        const canvas = svg.getBoundingClientRect()
+        return element => {
+            if (element.parentNode?.parentNode !== zoomLayer) return false
+            const box = element.getBoundingClientRect()
+            return box.right < canvas.left - ON_SCREEN_MARGIN || box.left > canvas.right + ON_SCREEN_MARGIN
+                || box.bottom < canvas.top - ON_SCREEN_MARGIN || box.top > canvas.bottom + ON_SCREEN_MARGIN
+        }
     }
 
     /** The area to export, in graph coordinates. */
-    private frame(zoomLayer: SVGGElement, options: ExportOptions, zoomK: number): GraphBounds {
+    private frame(renderer: GraphSvgRenderer, zoomLayer: SVGGElement, options: ExportOptions, zoomK: number): GraphBounds {
         if (options.area === 'viewport') {
-            const visible = this.graph.renderer.getVisibleBounds()
+            const visible = renderer.getVisibleBounds()
             if (visible) return visible
         }
 
@@ -255,4 +332,32 @@ export class GraphExport {
         console.warn('Pivotick: the export is larger than a browser canvas can hold; it was scaled down to fit.')
         return allowed
     }
+}
+
+function sameViewport(a: ViewportTarget, b: ViewportTarget): boolean {
+    return Math.abs((a.scale ?? 1) - (b.scale ?? 1)) < 1e-6 && Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b.y) < 0.5
+}
+
+/**
+ * Wait for the drawing to catch up with the view, then jump every fade to its end: a
+ * capture taken mid-fade would keep a label or a tier half transparent.
+ */
+async function settle(layer: SVGGElement): Promise<void> {
+    for (let i = 0; i < SETTLE_FRAMES; i++) await nextFrame()
+    for (const animation of layer.getAnimations({ subtree: true })) {
+        // An endless animation has no end to jump to.
+        if (animation.effect?.getComputedTiming().endTime === Infinity) continue
+        animation.finish()
+    }
+}
+
+function nextFrame(): Promise<void> {
+    return new Promise(resolve => {
+        // A hidden tab runs no frames: the timer keeps an export from code from waiting forever.
+        const timer = setTimeout(resolve, 100)
+        requestAnimationFrame(() => {
+            clearTimeout(timer)
+            resolve()
+        })
+    })
 }

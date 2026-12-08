@@ -9,8 +9,11 @@ export type ExportFormat = 'svg' | 'png' | 'jpeg'
 /**
  * Which part of the graph an export frames.
  *
- * - `'graph'` — everything drawn, whatever is on screen, with {@link ExportOptions.padding} around it.
- * - `'viewport'` — exactly what the canvas shows right now, at its size.
+ * - `'graph'` — everything drawn, with {@link ExportOptions.padding} around it, as a fit shows
+ *   it: the size, the labels and the level of detail are the fitted view's, whatever the zoom
+ *   is now. The view moves to the fit for the capture and comes back.
+ * - `'viewport'` — exactly what the canvas shows right now, at its size. A node, an edge or
+ *   a note wholly off the canvas is left out of the file.
  *
  * @category Main Options
  */
@@ -19,9 +22,9 @@ export type ExportArea = 'graph' | 'viewport'
 /**
  * `graph.exporter.toBlob(options)` and its siblings — what to write and how.
  *
- * The export is a picture of the graph *as it is drawn*: the current styles, theme, level
- * of detail, selection and filters. Chrome around the graph (the grid, the toolbars, a
- * shadow edge mid-drag, the selection box) is left out.
+ * The export is a picture of the graph *as it is drawn*: the current styles, theme,
+ * selection and filters, at the level of detail of the view it frames. Chrome around the
+ * graph (the grid, the toolbars, a shadow edge mid-drag, the selection box) is left out.
  *
  * @category Main Options
  */
@@ -31,8 +34,8 @@ export interface ExportOptions {
     /** @default 'graph' */
     area?: ExportArea
     /**
-     * Size of the output relative to the screen: `1` is the size the graph is drawn at now,
-     * `2` twice that. A raster format is also multiplied by `devicePixelRatio`, so a PNG
+     * Size of the output relative to the screen: `1` is the size the graph is drawn at on
+     * screen, after a fit for `area: 'graph'`, and `2` twice that. A raster format is also multiplied by `devicePixelRatio`, so a PNG
      * taken on a high-density screen is as sharp as the screen.
      *
      * A raster is capped at what a browser canvas can hold (16384px a side); a larger

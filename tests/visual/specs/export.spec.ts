@@ -159,6 +159,35 @@ function fromDataUrl(dataUrl: string): Buffer {
     return Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64')
 }
 
+/** The ids of the nodes an exported SVG holds. */
+async function nodesIn(page: Page, markup: string): Promise<string[]> {
+    return page.evaluate(svg => Array.from(
+        new DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('g.pvt-node'),
+        node => node.id,
+    ), markup)
+}
+
+/** How many labels an exported SVG draws, and the size it declares. */
+async function labelsAndSize(page: Page, markup: string): Promise<{ labels: number, width: string | null, height: string | null }> {
+    return page.evaluate((svg) => {
+        const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement
+        return { labels: root.querySelectorAll('text').length, width: root.getAttribute('width'), height: root.getAttribute('height') }
+    }, markup)
+}
+
+/** How many labels the canvas draws right now, leaving out those fading away. */
+async function liveLabels(page: Page): Promise<number> {
+    return page.locator('.zoom-layer .nodes text, .zoom-layer .edges text').count()
+}
+
+/** The view's pan and zoom, as the zoom layer's matrix. */
+async function view(page: Page): Promise<{ k: number, x: number, y: number }> {
+    return page.locator('.zoom-layer').first().evaluate((layer) => {
+        const matrix = (layer as SVGGElement).transform.baseVal.consolidate()!.matrix
+        return { k: matrix.a, x: matrix.e, y: matrix.f }
+    })
+}
+
 test.describe('image export: every format looks like the canvas', () => {
     test.beforeEach(async ({ page }) => {
         await gotoHarness(page)
@@ -236,6 +265,37 @@ test.describe('image export: options', () => {
         expect(after.height).toBe(before.height)
         // …while the viewport export is what the canvas shows: nothing.
         expect((await probe(page, empty, 640, 400)).pixel).toEqual((await probe(page, empty)).pixel)
+    })
+
+    test('the whole graph is exported as a fit shows it, and the view comes back', async ({ page }) => {
+        await loadScene(page, 'labelSizes')
+        const fitted = await labelsAndSize(page, await harness(page, 'exportSvg') as string)
+        expect(fitted.labels).toBeGreaterThan(0)
+
+        // Zoomed far out, the canvas draws no label at all.
+        await harness(page, 'setViewport', { x: 0, y: 0, scale: 0.2 })
+        await waitForViewSettled(page)
+        expect(await liveLabels(page)).toBe(0)
+        const before = await view(page)
+
+        // The whole-graph export still has the fitted view's labels, at its size…
+        expect(await labelsAndSize(page, await harness(page, 'exportSvg') as string)).toEqual(fitted)
+        // …and the view is back where it was.
+        const after = await view(page)
+        expect(after.k).toBeCloseTo(before.k, 6)
+        expect(after.x).toBeCloseTo(before.x, 1)
+        expect(after.y).toBeCloseTo(before.y, 1)
+    })
+
+    test('a visible-area SVG holds only what the canvas shows', async ({ page }) => {
+        await loadScene(page, 'nodeShapes')
+        // Close on the middle node: its four neighbours are off the canvas.
+        await harness(page, 'setViewport', { x: 0, y: 0, scale: 8 })
+        await waitForViewSettled(page)
+
+        expect(await nodesIn(page, await harness(page, 'exportSvg', { area: 'viewport' }) as string))
+            .toEqual([expect.stringContaining('triangle')])
+        expect(await nodesIn(page, await harness(page, 'exportSvg') as string)).toHaveLength(5)
     })
 
     test('scale multiplies the size; padding grows the frame', async ({ page }) => {
