@@ -168,8 +168,8 @@ export interface GraphUI {
     history?: FeatureToggle,
     /**
      * The top bar's **Export** button, beside undo and redo: a PNG of the whole graph, and
-     * behind its arrow the other formats (JPEG, SVG, high resolution, transparent, the
-     * visible area) and a copy to the clipboard.
+     * behind its arrow PNG, JPEG, SVG and a copy to the clipboard, each of the whole graph
+     * or the visible area, with a switch to leave the background out.
      *
      * Only the button: `graph.exporter` works either way, for a host with its own chrome.
      * @default { enabled: true }

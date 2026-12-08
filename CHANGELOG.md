@@ -5,9 +5,9 @@
 ### Exporting the graph as an image
 
 - **An Export button beside undo and redo** downloads a PNG of the whole graph. Its arrow
-  lists PNG, PNG at twice the size, JPEG, SVG and Copy image, each with the whole graph or
-  the visible area, on the canvas colour or with no background. `UI.export.enabled: false`
-  takes it away.
+  lists PNG, JPEG, SVG and Copy image, each with the whole graph or the visible area, and a
+  No background switch for all of them. The menu exports at twice the screen size.
+  `UI.export.enabled: false` takes it away.
 - **A top-bar action's menu rows may have one level of `submenu`**, drawn beside the row
   as the context menu draws it.
 - **`graph.exporter`** does the same from code: `download(options)`, `toBlob(options)`,

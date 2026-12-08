@@ -307,21 +307,30 @@ test.describe('image export: the top bar button', () => {
         await loadFixture(page, 'basic')
     })
 
-    test('sits beside undo and redo; each format opens its framings', async ({ page }) => {
+    test('sits beside undo and redo; each format opens the whole graph or the visible area', async ({ page }) => {
         await expect(pill(page)).toBeVisible()
         await expect(page.locator('.pvt-right')).toHaveScreenshot('export-pill.png')
 
         await pill(page).locator('.pvt-topbar-caret').click()
         await expect(menu(page)).toHaveScreenshot('export-menu.png')
 
+        for (const format of ['PNG image', 'JPEG image', 'SVG vector file', 'Copy image']) {
+            await menu(page).getByText(format, { exact: true }).hover()
+            await expect(submenu(page).locator('.pvt-action-item')).toHaveCount(2)
+        }
         await menu(page).getByText('PNG image', { exact: true }).hover()
         await expect(submenu(page)).toHaveScreenshot('export-submenu.png')
-        await expect(submenu(page).locator('.pvt-action-item')).toHaveCount(4)
+    })
 
-        // JPEG cannot be transparent, so it offers no "no background" row.
-        await menu(page).getByText('JPEG image', { exact: true }).hover()
-        await expect(submenu(page).getByText('Whole graph', { exact: true })).toBeVisible()
-        await expect(submenu(page).locator('.pvt-action-item')).toHaveCount(2)
+    test('the switch flips in place and leaves the menu open', async ({ page }) => {
+        await pill(page).locator('.pvt-topbar-caret').click()
+        const knob = menu(page).locator('.pvt-topbar-switch')
+        await expect(knob).toHaveAttribute('aria-checked', 'false')
+        await menu(page).getByText('No background', { exact: true }).click()
+        await expect(knob).toHaveAttribute('aria-checked', 'true')
+        await expect(menu(page)).toHaveScreenshot('export-menu-switched-hover.png')
+        await menu(page).getByText('PNG image', { exact: true }).hover()
+        await expect(menu(page)).toHaveScreenshot('export-menu-switched.png')
     })
 
     test('the button downloads a PNG; a format downloads its own file', async ({ page }) => {
@@ -334,13 +343,17 @@ test.describe('image export: the top bar button', () => {
         }
     })
 
-    test('high resolution is twice the size; no background is transparent', async ({ page }) => {
+    test('exports at twice the screen size; the switch takes the background away', async ({ page }) => {
         const plain = await pngOf(page, await downloadVia(page, 'PNG image', 'Whole graph'))
-        const large = await pngOf(page, await downloadVia(page, 'PNG image, high resolution', 'Whole graph'))
-        expect(Math.abs(large.width - 2 * plain.width)).toBeLessThanOrEqual(2)
+        const direct = await page.evaluate(() => window.__pivotick.exportImage({ format: 'png' }))
+        const screen = await probe(page, direct)
+        expect(Math.abs(plain.width - 2 * screen.width)).toBeLessThanOrEqual(2)
         expect(plain.pixel[3]).toBe(255)
 
-        const bare = await pngOf(page, await downloadVia(page, 'PNG image', 'Whole graph, no background'))
+        await pill(page).locator('.pvt-topbar-caret').click()
+        await menu(page).getByText('No background', { exact: true }).click()
+        await page.keyboard.press('Escape')
+        const bare = await pngOf(page, await downloadVia(page, 'PNG image', 'Whole graph'))
         expect(bare.pixel[3]).toBe(0)
     })
 
@@ -348,12 +361,12 @@ test.describe('image export: the top bar button', () => {
         const view = await pngOf(page, await downloadVia(page, 'PNG image', 'Visible area only'))
         const box = (await page.locator('svg.pvt-canvas-element').boundingBox())!
         const ratio = await page.evaluate(() => window.devicePixelRatio)
-        expect(Math.abs(view.width - box.width * ratio)).toBeLessThanOrEqual(2)
+        expect(Math.abs(view.width - 2 * box.width * ratio)).toBeLessThanOrEqual(2)
     })
 
     test('copies a PNG to the clipboard', async ({ page, context }) => {
         await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-        await pick(page, 'Copy image', 'Visible area only, no background')
+        await pick(page, 'Copy image', 'Visible area only')
         await expect(page.locator('.pivotick-toast-success')).toBeVisible()
 
         const types = await page.evaluate(async () => (await navigator.clipboard.read())[0]?.types ?? [])

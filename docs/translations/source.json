@@ -157,6 +157,7 @@
       "reference/classes/UIComponent.md",
       "reference/functions/minimap.md",
       "reference/interfaces/AbstractSelectionBox.md",
+      "reference/interfaces/GraphExport.md",
       "reference/interfaces/GraphHistory.md",
       "reference/interfaces/GraphRenderer.md",
       "reference/interfaces/I18n.md",
@@ -457,6 +458,7 @@
       "callbacks.md",
       "configuration.md",
       "reference/functions/minimap.md",
+      "reference/interfaces/GraphExport.md",
       "reference/interfaces/Simulation.md",
       "reference/pivotick/namespaces/AsyncContent/interfaces/AsyncContentOptions.md",
       "reference/pivotick/namespaces/AsyncContent/interfaces/RenderContext.md",
@@ -505,6 +507,7 @@
       "reference/classes/Pivotick.md",
       "reference/classes/UIComponent.md",
       "reference/functions/minimap.md",
+      "reference/interfaces/GraphExport.md",
       "reference/interfaces/GraphHistory.md",
       "reference/interfaces/GraphRenderer.md",
       "reference/interfaces/I18n.md",
@@ -1112,6 +1115,7 @@
       "reference/interfaces/MinimapOptions.md",
       "reference/interfaces/ViewportTarget.md",
       "reference/pivotick/namespaces/AsyncContent/interfaces/AsyncContentOptions.md",
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md",
       "reference/pivotick/namespaces/GraphOptions/interfaces/GraphOptions.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/BusyIndicatorOptions.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/DockOptions.md",
@@ -1183,7 +1187,8 @@
       "simulation.md",
       "ui-context-menu.md",
       "ui-legend.md",
-      "ui-table.md"
+      "ui-table.md",
+      "ui.md"
     ]
   },
   "f53b872509cf243375031be3": {
@@ -1714,7 +1719,8 @@
       "reference/README.md",
       "simplify.md",
       "ui-legend.md",
-      "ui-table.md"
+      "ui-table.md",
+      "ui.md"
     ]
   },
   "f5988816c40c76a0594775f1": {
@@ -7751,7 +7757,7 @@
     ]
   },
   "daae2f446ae522a9ef31778f": {
-    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/d49a572a7ce15e5731ebbb660fc06d1124b44336/src/Edge.ts#L48)",
+    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/81a18dffe3adb5fcdefae0d2c1202cdd96d9078e/src/Edge.ts#L48)",
     "pages": [
       "reference/classes/Edge.md",
       "reference/classes/Flyout.md",
@@ -7766,6 +7772,7 @@
       "reference/interfaces/ForecastEdge.md",
       "reference/interfaces/ForecastNode.md",
       "reference/interfaces/GraphBounds.md",
+      "reference/interfaces/GraphExport.md",
       "reference/interfaces/GraphForecast.md",
       "reference/interfaces/GraphHistory.md",
       "reference/interfaces/GraphRenderer.md",
@@ -7793,6 +7800,9 @@
       "reference/pivotick/namespaces/AsyncContent/type-aliases/FallbackRenderResult.md",
       "reference/pivotick/namespaces/AsyncContent/type-aliases/Renderable.md",
       "reference/pivotick/namespaces/AsyncContent/type-aliases/RenderResult.md",
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md",
+      "reference/pivotick/namespaces/Export/type-aliases/ExportArea.md",
+      "reference/pivotick/namespaces/Export/type-aliases/ExportFormat.md",
       "reference/pivotick/namespaces/GraphInteractions/classes/GraphInteractions.md",
       "reference/pivotick/namespaces/GraphInteractionsI/interfaces/EdgeSelection.md",
       "reference/pivotick/namespaces/GraphInteractionsI/interfaces/GraphInteractionContext.md",
@@ -8108,6 +8118,7 @@
       "reference/classes/Pivotick.md",
       "reference/classes/UIComponent.md",
       "reference/interfaces/AbstractSelectionBox.md",
+      "reference/interfaces/GraphExport.md",
       "reference/interfaces/GraphHistory.md",
       "reference/interfaces/GraphRenderer.md",
       "reference/interfaces/I18n.md",
@@ -8255,6 +8266,7 @@
       "reference/interfaces/ViewportTarget.md",
       "reference/pivotick/namespaces/AsyncContent/interfaces/AsyncContentOptions.md",
       "reference/pivotick/namespaces/AsyncContent/interfaces/RenderContext.md",
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md",
       "reference/pivotick/namespaces/GraphInteractionsI/interfaces/EdgeSelection.md",
       "reference/pivotick/namespaces/GraphInteractionsI/interfaces/GraphInteractionContext.md",
       "reference/pivotick/namespaces/GraphInteractionsI/interfaces/NodeSelection.md",
@@ -9461,6 +9473,12 @@
       "reference/classes/Pivotick.md"
     ]
   },
+  "3aceb3b01f2ed7109a5db4c7": {
+    "source": "Writes what the canvas draws to a file: a standalone SVG, or a PNG / JPEG / WebP of it.",
+    "pages": [
+      "reference/classes/Pivotick.md"
+    ]
+  },
   "60c81f3fe95bc777ffc84026": {
     "source": "What the canvas holds and shows, and how it came to: every ingest, deletion,\ndurable hide and hand-drawn element, contiguously reversible. Bounded and\nsession-scoped — it does not survive a reload.",
     "pages": [
@@ -9570,6 +9588,12 @@
       "reference/pivotick/namespaces/SimulationOptions/README.md"
     ]
   },
+  "1bac00ad2e1e02b70662637d": {
+    "source": "[Export](pivotick/namespaces/Export/README.md)",
+    "pages": [
+      "reference/globals.md"
+    ]
+  },
   "e0bd5a38d7228792187fcafb": {
     "source": "[History](pivotick/namespaces/History/README.md)",
     "pages": [
@@ -9657,6 +9681,7 @@
       "reference/interfaces/ForecastEdge.md",
       "reference/interfaces/ForecastNode.md",
       "reference/interfaces/GraphBounds.md",
+      "reference/interfaces/GraphExport.md",
       "reference/interfaces/GraphForecast.md",
       "reference/interfaces/GraphHistory.md",
       "reference/interfaces/I18n.md",
@@ -9679,6 +9704,7 @@
       "reference/interfaces/ViewportTarget.md",
       "reference/pivotick/namespaces/AsyncContent/interfaces/AsyncContentOptions.md",
       "reference/pivotick/namespaces/AsyncContent/interfaces/RenderContext.md",
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md",
       "reference/pivotick/namespaces/GraphInteractionsI/interfaces/EdgeSelection.md",
       "reference/pivotick/namespaces/GraphInteractionsI/interfaces/GraphInteractionContext.md",
       "reference/pivotick/namespaces/GraphInteractionsI/interfaces/NodeSelection.md",
@@ -9843,6 +9869,54 @@
     "source": "A rectangle in graph coordinates.",
     "pages": [
       "reference/interfaces/GraphBounds.md"
+    ]
+  },
+  "648ab7c61c3393069d09eaf6": {
+    "source": "[pivotick](../globals.md) / GraphExport",
+    "pages": [
+      "reference/interfaces/GraphExport.md"
+    ]
+  },
+  "518e68d4c3365ae22e1e71f0": {
+    "source": "Turn what the canvas draws into a file: a standalone SVG, or a PNG / JPEG / WebP of it.",
+    "pages": [
+      "reference/interfaces/GraphExport.md"
+    ]
+  },
+  "22a9e3aa7f220f9610e209e1": {
+    "source": "The export is built from the live drawing rather than redrawn from the data, so it is\nexactly what the renderer made — every style, theme colour, label, badge, cluster, note\nand HTML card, in the state they are in now. Styles are copied inline and pictures and\nicon fonts embedded, so the file needs nothing from the page to look the same.",
+    "pages": [
+      "reference/interfaces/GraphExport.md"
+    ]
+  },
+  "2cd9f258c54568458437e8c2": {
+    "source": "Reached as `graph.exporter`. Needs the SVG renderer, the default.",
+    "pages": [
+      "reference/interfaces/GraphExport.md"
+    ]
+  },
+  "819fb058b2eb63e76dceaa4a": {
+    "source": "Put a PNG of the export on the clipboard, ready to paste in a document or a chat.\nResolves `false` where the browser offers no image clipboard or refuses it.",
+    "pages": [
+      "reference/interfaces/GraphExport.md"
+    ]
+  },
+  "08781a94b5286afd8fd79a6c": {
+    "source": "Save the export through the browser's download. Resolves `false` when the page does not\nallow downloads — a sandboxed iframe can refuse them.",
+    "pages": [
+      "reference/interfaces/GraphExport.md"
+    ]
+  },
+  "618fc872e2ba81968cea0c19": {
+    "source": "The export as a file's contents, in `options.format`.",
+    "pages": [
+      "reference/interfaces/GraphExport.md"
+    ]
+  },
+  "c63fb424254c76b17920bcc0": {
+    "source": "The export as SVG markup.",
+    "pages": [
+      "reference/interfaces/GraphExport.md"
     ]
   },
   "7c7fb6217b63e226481c16a3": {
@@ -11577,6 +11651,8 @@
       "reference/pivotick/namespaces/AsyncContent/type-aliases/FallbackRenderResult.md",
       "reference/pivotick/namespaces/AsyncContent/type-aliases/Renderable.md",
       "reference/pivotick/namespaces/AsyncContent/type-aliases/RenderResult.md",
+      "reference/pivotick/namespaces/Export/type-aliases/ExportArea.md",
+      "reference/pivotick/namespaces/Export/type-aliases/ExportFormat.md",
       "reference/pivotick/namespaces/GraphInteractionsI/type-aliases/GraphInteractionEvents.md",
       "reference/pivotick/namespaces/GraphOptions/type-aliases/GraphDataChange.md",
       "reference/pivotick/namespaces/GraphOptions/type-aliases/GraphEvents.md",
@@ -11702,6 +11778,119 @@
       "reference/pivotick/namespaces/AsyncContent/type-aliases/RenderResult.md"
     ]
   },
+  "1805a6cf758e06e203e8a14a": {
+    "source": "[pivotick](../../../../globals.md) / [Export](../README.md) / ExportOptions",
+    "pages": [
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
+    ]
+  },
+  "e76a797fd79ceeb91ef53057": {
+    "source": "`graph.exporter.toBlob(options)` and its siblings — what to write and how.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
+    ]
+  },
+  "028ec73fc896f286c2750201": {
+    "source": "The export is a picture of the graph *as it is drawn*: the current styles, theme, level\nof detail, selection and filters. Chrome around the graph (the grid, the toolbars, a\nshadow edge mid-drag, the selection box) is left out.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
+    ]
+  },
+  "2b887c3a8455457e6ecf4d38": {
+    "source": "What is behind the graph. `'canvas'` is the canvas colour the theme (or the View\nflyout) paints; `'transparent'` is nothing; any other string is a CSS colour.\nJPEG has no transparency, so `'transparent'` writes white there.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
+    ]
+  },
+  "c9625c7f1240e50f485a4fe5": {
+    "source": "The file name `download` gives the browser, without the extension.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
+    ]
+  },
+  "ed3a639789758c7dadb0ef79": {
+    "source": "Room around the graph, in screen pixels. Ignored for `area: 'viewport'`.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
+    ]
+  },
+  "7de8df1c9527121eff23039f": {
+    "source": "Encoder quality for `jpeg` and `webp`, from 0 to 1.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
+    ]
+  },
+  "64870836a1e7a9c6708e5f58": {
+    "source": "Size of the output relative to the screen: `1` is the size the graph is drawn at now,\n`2` twice that. A raster format is also multiplied by `devicePixelRatio`, so a PNG\ntaken on a high-density screen is as sharp as the screen.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
+    ]
+  },
+  "373aa1183916dba5fce7cfdf": {
+    "source": "A raster is capped at what a browser canvas can hold (16384px a side); a larger\nrequest is scaled down to fit, with a console warning.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
+    ]
+  },
+  "9f2c942007a7d6fccbf3839f": {
+    "source": "[pivotick](../../../globals.md) / Export",
+    "pages": [
+      "reference/pivotick/namespaces/Export/README.md"
+    ]
+  },
+  "3664895579f0a7e68c4aa09c": {
+    "source": "Export",
+    "pages": [
+      "reference/pivotick/namespaces/Export/README.md"
+    ]
+  },
+  "d1ddfaf1f96001e7c28e5ce6": {
+    "source": "Main Options",
+    "pages": [
+      "reference/pivotick/namespaces/Export/README.md",
+      "reference/pivotick/namespaces/GraphInteractionsI/README.md",
+      "reference/pivotick/namespaces/GraphOptions/README.md",
+      "reference/pivotick/namespaces/GraphUI/README.md",
+      "reference/pivotick/namespaces/RendererOptions/README.md",
+      "reference/pivotick/namespaces/SimulationOptions/README.md"
+    ]
+  },
+  "25814e5734e7facfaed347e6": {
+    "source": "[pivotick](../../../../globals.md) / [Export](../README.md) / ExportArea",
+    "pages": [
+      "reference/pivotick/namespaces/Export/type-aliases/ExportArea.md"
+    ]
+  },
+  "0ea2cbd8f7d729b200d30d17": {
+    "source": "Which part of the graph an export frames.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/type-aliases/ExportArea.md"
+    ]
+  },
+  "4bac4a4463b7a22798cebdc8": {
+    "source": "`'graph'` — everything drawn, whatever is on screen, with [ExportOptions.padding](../interfaces/ExportOptions.md#padding) around it.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/type-aliases/ExportArea.md"
+    ]
+  },
+  "c98f1eedf81cc1f395f68358": {
+    "source": "`'viewport'` — exactly what the canvas shows right now, at its size.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/type-aliases/ExportArea.md"
+    ]
+  },
+  "ea2884068b8de0c37581ef12": {
+    "source": "[pivotick](../../../../globals.md) / [Export](../README.md) / ExportFormat",
+    "pages": [
+      "reference/pivotick/namespaces/Export/type-aliases/ExportFormat.md"
+    ]
+  },
+  "e4a7b63e17b5b927a3bf95cc": {
+    "source": "The file formats [GraphExport](../../../../interfaces/GraphExport.md) writes. `svg` stays vector and editable; the other\nthree are the same drawing rasterised by the browser.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/type-aliases/ExportFormat.md"
+    ]
+  },
   "16076b3d1f232a26bb3f2c83": {
     "source": "[pivotick](../../../../globals.md) / [GraphInteractions](../README.md) / GraphInteractions",
     "pages": [
@@ -11760,16 +11949,6 @@
     "source": "[pivotick](../../../globals.md) / GraphInteractionsI",
     "pages": [
       "reference/pivotick/namespaces/GraphInteractionsI/README.md"
-    ]
-  },
-  "d1ddfaf1f96001e7c28e5ce6": {
-    "source": "Main Options",
-    "pages": [
-      "reference/pivotick/namespaces/GraphInteractionsI/README.md",
-      "reference/pivotick/namespaces/GraphOptions/README.md",
-      "reference/pivotick/namespaces/GraphUI/README.md",
-      "reference/pivotick/namespaces/RendererOptions/README.md",
-      "reference/pivotick/namespaces/SimulationOptions/README.md"
     ]
   },
   "44cbc4e4795d2abe314299b7": {
@@ -12590,6 +12769,18 @@
   },
   "13d71b2562441561503c427e": {
     "source": "Left out, or `true`, it reads \"Nothing on the canvas yet\". `false` shows nothing.\nDeclare `render` to say something of your own. See [EmptyStateOptions](EmptyStateOptions.md).",
+    "pages": [
+      "reference/pivotick/namespaces/GraphUI/interfaces/GraphUI.md"
+    ]
+  },
+  "9635c3df4f998bd6dd4a7022": {
+    "source": "The top bar's **Export** button, beside undo and redo: a PNG of the whole graph, and\nbehind its arrow PNG, JPEG, SVG and a copy to the clipboard, each of the whole graph\nor the visible area, with a switch to leave the background out.",
+    "pages": [
+      "reference/pivotick/namespaces/GraphUI/interfaces/GraphUI.md"
+    ]
+  },
+  "3ea91d3fd1ce9b59635e9076": {
+    "source": "Only the button: `graph.exporter` works either way, for a host with its own chrome.",
     "pages": [
       "reference/pivotick/namespaces/GraphUI/interfaces/GraphUI.md"
     ]
@@ -13812,8 +14003,8 @@
       "reference/pivotick/namespaces/GraphUI/interfaces/TopBarAction.md"
     ]
   },
-  "6767e1416884318f4ff13ccb": {
-    "source": "Rows behind a caret: the pill becomes a split button, the label running `onclick`\nand the caret opening these. The same row type as the context menus, without\n`submenu`. The function form gets the context, so a row can prompt too; it is called\non every refresh and every open, and no rows means no caret.",
+  "ecab68985c1325a70c9920e8": {
+    "source": "Rows behind a caret: the pill becomes a split button, the label running `onclick`\nand the caret opening these. The same row type as the context menus, with one level\nof `submenu` (a submenu's own rows open nothing further). The function form gets the context, so a row can prompt too; it is called\non every refresh and every open, and no rows means no caret.",
     "pages": [
       "reference/pivotick/namespaces/GraphUI/interfaces/TopBarAction.md"
     ]
@@ -23780,6 +23971,36 @@
       "ui.md"
     ]
   },
+  "136248b6485f86ddcd1aa38a": {
+    "source": "Exporting an image {#export}",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "3e3bc2126d54ec144ea5301e": {
+    "source": "The **Export** button, beside undo and redo, downloads a PNG of the whole graph. Its arrow\nlists PNG, JPEG, SVG and **Copy image**, which puts a PNG on the clipboard; each offers the\nwhole graph or the visible area only. A **No background** switch under them applies to\nevery export from the menu (a JPEG keeps a white one). The menu exports at twice the\nscreen size, sharp enough to print or zoom into.",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "1bc5c1e6a89ec09d0dea2535": {
+    "source": "The same export is open to code as `graph.exporter`, for a host with its own buttons or\none that sends the file somewhere instead of downloading it:",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "fcf8933d4060b8f7c9075988": {
+    "source": "The export is a picture of the graph as it is drawn: the theme, the styles your stylesheet\ngives the library's classes, labels, badges, clusters, notes and HTML cards. Styles are\nwritten into the file and pictures and fonts are embedded, so it looks the same opened\nanywhere. Chrome is left out: the grid, the toolbars, a link being drawn.",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "05340d772dfce865b0079310": {
+    "source": "A picture or a font the page may not read (another origin that sends no CORS header) cannot\nbe embedded: the SVG keeps its link, and a raster leaves it out.",
+    "pages": [
+      "ui.md"
+    ]
+  },
   "3da7ec796ee5e851ab7775bc": {
     "source": "An empty canvas {#empty-state}",
     "pages": [
@@ -23936,6 +24157,12 @@
       "ui.md"
     ]
   },
+  "355d341bcb358556c02b7223": {
+    "source": "The Export button beside undo / redo and its menu. `graph.exporter` still exports from code.",
+    "pages": [
+      "ui.md"
+    ]
+  },
   "aef56b841e8e6cd566413eee": {
     "source": "The node menu's Inspect Properties entry and `I`.",
     "pages": [
@@ -24028,6 +24255,54 @@
   },
   "9bfc94e946a784ede57668fd": {
     "source": "The Create mode follows its tools",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "3869879b8ff1b6bbe8fefe6b": {
+    "source": "`'png'`, `'jpeg'`, `'webp'` or `'svg'`.",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "563b8f628889187ed842534b": {
+    "source": "`'graph'` frames everything drawn; `'viewport'` is what the canvas shows.",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "7b21ff696cfae950757ffb70": {
+    "source": "Size relative to the screen. A raster is also multiplied by `devicePixelRatio`.",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "03740c5c8998d7035baf6282": {
+    "source": "Room around the whole graph, in screen pixels.",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "cba850b81ae9941262768d7d": {
+    "source": "`'canvas'`, `'transparent'` or a CSS colour. A JPEG is never transparent.",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "847617ef456954c823260886": {
+    "source": "JPEG and WebP encoder quality, from 0 to 1.",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "90107ed9c0173aebfa050f50": {
+    "source": "the app id",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "f7bdfe7c49a454321351902f": {
+    "source": "The downloaded file's name, without its extension.",
     "pages": [
       "ui.md"
     ]

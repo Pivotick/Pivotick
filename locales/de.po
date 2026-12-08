@@ -735,121 +735,101 @@ msgid "Export"
 msgstr "Exportieren"
 
 #: src/i18n/en/shell.ts:163
-msgctxt "topBar.export.title"
-msgid "Download a PNG of the whole graph. The arrow offers the other formats."
-msgstr "Ein PNG des ganzen Graphen herunterladen. Der Pfeil bietet die anderen Formate."
-
-#: src/i18n/en/shell.ts:164
 msgctxt "topBar.export.png"
 msgid "PNG image"
 msgstr "PNG-Bild"
 
-#: src/i18n/en/shell.ts:165
+#: src/i18n/en/shell.ts:164
 msgctxt "topBar.export.png.title"
 msgid "For documents and slides."
 msgstr "Für Dokumente und Folien."
 
-#: src/i18n/en/shell.ts:166
-msgctxt "topBar.export.pngLarge"
-msgid "PNG image, high resolution"
-msgstr "PNG-Bild, hohe Auflösung"
-
-#: src/i18n/en/shell.ts:167
-msgctxt "topBar.export.pngLarge.title"
-msgid "Twice the size, to print or to zoom into."
-msgstr "Doppelt so groß, zum Drucken oder Hineinzoomen."
-
-#: src/i18n/en/shell.ts:168
+#: src/i18n/en/shell.ts:165
 msgctxt "topBar.export.jpeg"
 msgid "JPEG image"
 msgstr "JPEG-Bild"
 
-#: src/i18n/en/shell.ts:169
-msgctxt "topBar.export.jpeg.title"
-msgid "A smaller file, always on a background."
-msgstr "Eine kleinere Datei, immer mit Hintergrund."
-
-#: src/i18n/en/shell.ts:170
+#: src/i18n/en/shell.ts:166
 msgctxt "topBar.export.svg"
 msgid "SVG vector file"
 msgstr "SVG-Vektordatei"
 
-#: src/i18n/en/shell.ts:171
+#: src/i18n/en/shell.ts:167
 msgctxt "topBar.export.svg.title"
 msgid "Sharp at any size, and editable."
 msgstr "In jeder Größe scharf und bearbeitbar."
 
-#: src/i18n/en/shell.ts:172
+#: src/i18n/en/shell.ts:168
 msgctxt "topBar.export.copy"
 msgid "Copy image"
 msgstr "Bild kopieren"
 
-#: src/i18n/en/shell.ts:173
+#: src/i18n/en/shell.ts:169
 msgctxt "topBar.export.copy.title"
 msgid "Put a PNG on the clipboard, to paste into a document or a chat."
 msgstr "Ein PNG in die Zwischenablage legen, zum Einfügen in ein Dokument oder einen Chat."
 
-#: src/i18n/en/shell.ts:174
+#: src/i18n/en/shell.ts:170
 msgctxt "topBar.export.graph"
 msgid "Whole graph"
 msgstr "Ganzer Graph"
 
-#: src/i18n/en/shell.ts:175
-msgctxt "topBar.export.graph.title"
-msgid "Everything drawn, on the canvas colour."
-msgstr "Alles Gezeichnete, auf der Farbe der Zeichenfläche."
-
-#: src/i18n/en/shell.ts:176
-msgctxt "topBar.export.graphTransparent"
-msgid "Whole graph, no background"
-msgstr "Ganzer Graph, ohne Hintergrund"
-
-#: src/i18n/en/shell.ts:177
-msgctxt "topBar.export.graphTransparent.title"
-msgid "Everything drawn, with nothing behind it."
-msgstr "Alles Gezeichnete, ohne etwas dahinter."
-
-#: src/i18n/en/shell.ts:178
+#: src/i18n/en/shell.ts:171
 msgctxt "topBar.export.viewport"
 msgid "Visible area only"
 msgstr "Nur sichtbarer Bereich"
 
-#: src/i18n/en/shell.ts:179
+#: src/i18n/en/shell.ts:172
+msgctxt "topBar.export.title"
+msgid "Download a PNG of the whole graph. The arrow offers the other formats."
+msgstr "Ein PNG des ganzen Graphen herunterladen. Der Pfeil bietet die anderen Formate."
+
+#: src/i18n/en/shell.ts:173
+msgctxt "topBar.export.jpeg.title"
+msgid "A smaller file, always on a background."
+msgstr "Eine kleinere Datei, immer mit Hintergrund."
+
+#: src/i18n/en/shell.ts:174
+msgctxt "topBar.export.graph.title"
+msgid "Everything drawn."
+msgstr "Alles Gezeichnete."
+
+#: src/i18n/en/shell.ts:175
 msgctxt "topBar.export.viewport.title"
-msgid "Exactly what the canvas shows now, on the canvas colour."
-msgstr "Genau das, was die Zeichenfläche jetzt zeigt, auf ihrer Farbe."
+msgid "Exactly what the canvas shows now."
+msgstr "Genau das, was die Zeichenfläche jetzt zeigt."
 
-#: src/i18n/en/shell.ts:180
-msgctxt "topBar.export.viewportTransparent"
-msgid "Visible area only, no background"
-msgstr "Nur sichtbarer Bereich, ohne Hintergrund"
+#: src/i18n/en/shell.ts:176
+msgctxt "topBar.export.noBackground"
+msgid "No background"
+msgstr "Ohne Hintergrund"
 
-#: src/i18n/en/shell.ts:181
-msgctxt "topBar.export.viewportTransparent.title"
-msgid "Exactly what the canvas shows now, with nothing behind it."
-msgstr "Genau das, was die Zeichenfläche jetzt zeigt, ohne etwas dahinter."
+#: src/i18n/en/shell.ts:177
+msgctxt "topBar.export.noBackground.title"
+msgid "Nothing behind the graph; a JPEG keeps a white one. Applies to every export from this menu."
+msgstr "Nichts hinter dem Graphen; ein JPEG behält einen weißen. Gilt für jeden Export aus diesem Menü."
 
-#: src/i18n/en/shell.ts:182
+#: src/i18n/en/shell.ts:178
 msgctxt "topBar.export.copied"
 msgid "Image copied to the clipboard"
 msgstr "Bild in die Zwischenablage kopiert"
 
-#: src/i18n/en/shell.ts:183
+#: src/i18n/en/shell.ts:179
 msgctxt "topBar.export.copyFailed"
 msgid "This browser did not allow copying the image."
 msgstr "Dieser Browser hat das Kopieren des Bildes nicht erlaubt."
 
-#: src/i18n/en/shell.ts:184
+#: src/i18n/en/shell.ts:180
 msgctxt "topBar.export.failed"
 msgid "The export failed"
 msgstr "Der Export ist fehlgeschlagen"
 
-#: src/i18n/en/shell.ts:185
+#: src/i18n/en/shell.ts:181
 msgctxt "topBar.export.blocked"
 msgid "Download blocked"
 msgstr "Download blockiert"
 
-#: src/i18n/en/shell.ts:186
+#: src/i18n/en/shell.ts:182
 msgctxt "topBar.export.blocked.message"
 msgid "This page does not allow downloads."
 msgstr "Diese Seite erlaubt keine Downloads."
