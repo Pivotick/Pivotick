@@ -29,10 +29,44 @@ const INHERITED = new Set([
     'stroke-miterlimit', 'stroke-opacity', 'stroke-width', 'text-align', 'text-anchor',
     'text-indent', 'text-rendering', 'text-shadow', 'text-transform', 'visibility',
     'white-space', 'word-break', 'word-spacing', 'overflow-wrap', 'dominant-baseline',
-    'writing-mode', 'hyphens', 'tab-size', 'quotes',
+    'writing-mode', 'hyphens', 'tab-size', 'quotes', 'clip-rule', 'image-rendering',
+    'color-interpolation', 'color-interpolation-filters', 'font-variation-settings',
 ])
 
+/**
+ * The property families that can change how an SVG shape, text or group draws: all an SVG
+ * element reads. A browser computes some 370 properties per element, and reading every one
+ * was most of an export's time. Families rather than names, so `font-synthesis` or a
+ * `text-decoration` longhand added later is read without being listed.
+ */
+const SVG_RELEVANT = /^(display|visibility|opacity|color|overflow|fill|stroke|paint-order|vector-effect|marker|clip|mask|filter|mix-blend-mode|isolation|transform|shape-rendering|text|image-rendering|stop-|flood-|lighting-color|font|letter-spacing|word-spacing|dominant-baseline|alignment-baseline|baseline-shift|white-space|writing-mode|direction|unicode-bidi)/
+
 type ComputedValues = Map<string, string>
+
+/** Every property this browser computes, minus the ignored ones and logical aliases. */
+let allProperties: string[] | undefined
+/** The subset of {@link allProperties} an SVG element reads. */
+let svgProperties: string[] | undefined
+
+/**
+ * The properties to read for `element`. An SVG element drawn inside SVG reads the SVG
+ * families. HTML reads them all, and so do the SVG elements laid out as CSS boxes: a
+ * `foreignObject`, whose rounded corners and shadow the browser draws, and an `<svg>`
+ * placed in HTML.
+ */
+function propertiesOf(element: Element): readonly string[] {
+    if (!allProperties) {
+        const style = getComputedStyle(document.documentElement)
+        allProperties = []
+        for (let i = 0; i < style.length; i++) {
+            if (!IGNORED.test(style[i]) && !LOGICAL.test(style[i])) allProperties.push(style[i])
+        }
+        svgProperties = allProperties.filter(property => SVG_RELEVANT.test(property))
+    }
+    const drawnInSvg = element.namespaceURI === SVG_NS && element.localName !== 'foreignObject'
+        && element.parentElement?.namespaceURI === SVG_NS
+    return drawnInSvg ? svgProperties! : allProperties
+}
 
 /**
  * What every element looks like with no stylesheet at all, per tag, read in a blank iframe.
@@ -53,7 +87,8 @@ class StyleDefaults {
     }
 
     public of(element: Element): ComputedValues {
-        const key = `${element.namespaceURI}|${element.localName}`
+        const properties = propertiesOf(element)
+        const key = `${element.namespaceURI}|${element.localName}|${properties.length}`
         let values = this.cache.get(key)
         if (values) return values
 
@@ -63,7 +98,7 @@ class StyleDefaults {
         const host = element.namespaceURI === SVG_NS ? doc.createElementNS(SVG_NS, 'svg') : doc.body
         if (host !== doc.body) doc.body.appendChild(host)
         host.appendChild(blank)
-        values = readComputed(doc.defaultView!.getComputedStyle(blank))
+        values = readComputed(doc.defaultView!.getComputedStyle(blank), properties)
         if (host !== doc.body) host.remove()
         else blank.remove()
 
@@ -76,13 +111,9 @@ class StyleDefaults {
     }
 }
 
-function readComputed(style: CSSStyleDeclaration): ComputedValues {
+function readComputed(style: CSSStyleDeclaration, properties: readonly string[]): ComputedValues {
     const values: ComputedValues = new Map()
-    for (let i = 0; i < style.length; i++) {
-        const property = style[i]
-        if (IGNORED.test(property) || LOGICAL.test(property)) continue
-        values.set(property, style.getPropertyValue(property))
-    }
+    for (const property of properties) values.set(property, style.getPropertyValue(property))
     return values
 }
 
@@ -109,7 +140,8 @@ function declarations(
         // What the element would get with nothing written: an inherited property comes from
         // the parent as the export draws it, anything else from the tag's own default.
         const unwritten = inherited && INHERITED.has(property) ? inherited.get(property) : defaults.get(property)
-        if (value === unwritten) continue
+        // Empty is a property this browser does not compute: nothing to write.
+        if (!value || value === unwritten) continue
         if (isSvg && SVG_GEOMETRY.has(property)) continue
         // The attribute already says it; the CSS form would only repeat the matrix.
         if (isSvg && property === 'transform' && element.hasAttribute('transform')) continue
@@ -142,7 +174,7 @@ export function inlineStyles(source: Element, clone: Element, skip: (element: El
     let pseudoCount = 0
 
     const visit = (live: Element, copy: Element, inherited: ComputedValues | undefined): void => {
-        const computed = readComputed(getComputedStyle(live))
+        const computed = readComputed(getComputedStyle(live), propertiesOf(live))
         const style = declarations(live, computed, defaults.of(live), inherited)
         if (style.length) copy.setAttribute('style', style.join(';'))
         else copy.removeAttribute('style')
@@ -158,7 +190,7 @@ export function inlineStyles(source: Element, clone: Element, skip: (element: El
                 const pseudoStyle = getComputedStyle(live, pseudo)
                 const content = pseudoStyle.getPropertyValue('content')
                 if (!content || content === 'none' || content === 'normal') continue
-                const values = readComputed(pseudoStyle)
+                const values = readComputed(pseudoStyle, propertiesOf(live))
                 const body = declarations(live, values, defaults.of(document.createElement('span')), computed)
                 const marker = `pvt-export-pseudo-${pseudoCount++}`
                 copy.classList.add(marker)
