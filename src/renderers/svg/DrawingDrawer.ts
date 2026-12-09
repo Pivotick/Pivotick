@@ -35,6 +35,7 @@ interface ArrowGeometry {
 
 /** What the drawer tells the Draw mode: a pick, and an edit the user asked for. */
 export interface DrawingDrawerListener {
+    /** The selection moved; `drawing` is it when exactly one drawing is selected. */
     selectionChange?: (drawing: Drawing | null) => void
     edit?: (drawing: Drawing) => void
 }
@@ -66,7 +67,7 @@ export class DrawingDrawer {
     private readonly preview: SVGGElement
     /** What an arrow end would attach to, outlined while one is drawn or dragged. */
     private readonly targets: SVGGElement
-    private selectedId: string | null = null
+    private selectedIds: string[] = []
     private listeners: DrawingDrawerListener[] = []
     private frame = 0
 
@@ -94,18 +95,42 @@ export class DrawingDrawer {
         return () => { this.listeners = this.listeners.filter(l => l !== listener) }
     }
 
+    /** The selected drawing when exactly one is: what the Draw panel edits. */
     public getSelected(): Drawing | null {
-        return this.selectedId ? this.graph.drawingManager.getDrawing(this.selectedId) ?? null : null
+        return this.selectedIds.length === 1 ? this.graph.drawingManager.getDrawing(this.selectedIds[0]) ?? null : null
+    }
+
+    /** Every selected drawing: one picked by hand, or all a lasso caught. */
+    public getSelection(): Drawing[] {
+        return this.selectedIds.flatMap(id => this.graph.drawingManager.getDrawing(id) ?? [])
     }
 
     /** Select a drawing, or nothing. */
     public select(drawing: Drawing | null): void {
-        const id = drawing?.id ?? null
-        if (id === this.selectedId) return
-        this.selectedId = id
+        this.selectMany(drawing ? [drawing] : [])
+    }
+
+    public selectMany(drawings: Drawing[]): void {
+        const ids = drawings.map(drawing => drawing.id)
+        if (ids.length === this.selectedIds.length && ids.every((id, i) => id === this.selectedIds[i])) return
+        this.selectedIds = ids
         this.render()
         const selected = this.getSelected()
         this.listeners.forEach(l => l.selectionChange?.(selected))
+    }
+
+    /**
+     * Select the drawings a selection gesture caught — the lasso, the selection box —
+     * by where each one's middle lies, as nodes are caught by their centre.
+     */
+    public selectWhere(inside: (p: Point) => boolean): void {
+        if (!this.editable()) return
+        this.selectMany(this.graph.drawingManager.getVisibleDrawings().filter(drawing => {
+            const box = drawing.getBox()
+            if (box) return inside(center(box))
+            const geometry = this.arrowGeometry(drawing)
+            return !!geometry && inside({ x: (geometry.ends[0].x + geometry.ends[1].x) / 2, y: (geometry.ends[0].y + geometry.ends[1].y) / 2 })
+        }))
     }
 
     /**
@@ -167,9 +192,11 @@ export class DrawingDrawer {
 
     /** Redraw everything: after the drawings changed. */
     public render(): void {
-        if (this.selectedId && !this.graph.drawingManager.getDrawing(this.selectedId)?.visible) {
-            this.selectedId = null
-            this.listeners.forEach(l => l.selectionChange?.(null))
+        const kept = this.selectedIds.filter(id => this.graph.drawingManager.getDrawing(id)?.visible)
+        if (kept.length !== this.selectedIds.length) {
+            this.selectedIds = kept
+            const selected = this.getSelected()
+            this.listeners.forEach(l => l.selectionChange?.(selected))
         }
         const drawings = this.graph.drawingManager.getVisibleDrawings()
         const editable = this.editable()
@@ -210,7 +237,7 @@ export class DrawingDrawer {
 
     private drawBody(drawing: Drawing, editable: boolean): SVGGElement | null {
         const g = svg('g', { class: `pvt-drawing pvt-drawing-${drawing.kind}`, 'data-drawing': drawing.domID })
-        g.classList.toggle('is-selected', drawing.id === this.selectedId)
+        g.classList.toggle('is-selected', this.selectedIds.includes(drawing.id))
         if (drawing.opacity !== 1) g.style.opacity = String(drawing.opacity)
         if (drawing.kind === 'arrow') {
             if (!this.paintArrow(g, drawing, editable)) return null

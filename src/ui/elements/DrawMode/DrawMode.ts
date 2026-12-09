@@ -81,9 +81,9 @@ export class DrawMode extends UIComponent {
         const drawer = this.drawer
         if (!drawer) return
         this.track(drawer.subscribe({
-            selectionChange: drawing => {
+            selectionChange: () => {
                 this.panel?.refresh()
-                this.bindSelectionKeys(drawing)
+                this.bindSelectionKeys(drawer.getSelection().length > 0)
             },
             edit: () => {
                 if (this.store.getMode() !== DRAW_MODE) this.store.setMode(DRAW_MODE)
@@ -120,7 +120,7 @@ export class DrawMode extends UIComponent {
         this.exit()
         this.dispose?.()
         this.dispose = undefined
-        this.bindSelectionKeys(null)
+        this.bindSelectionKeys(false)
     }
 
     /* ---------- the mode ---------- */
@@ -178,19 +178,23 @@ export class DrawMode extends UIComponent {
         if (this.tool() !== 'pointer') this.store.armTool(DRAW_MODE, 'pointer')
     }
 
-    /** Delete removes the selected drawing — bound only while one is, so it hides nodes the rest of the time. */
-    private bindSelectionKeys(drawing: Drawing | null): void {
+    /**
+     * Delete erases the selected drawings, in one step to undo — bound only while some
+     * are selected, so it hides nodes the rest of the time.
+     */
+    private bindSelectionKeys(any: boolean): void {
         this.selectionKeys.forEach(dispose => dispose())
         this.selectionKeys = []
-        if (!drawing) return
+        if (!any) return
         const remove = () => {
-            const selected = this.drawer?.getSelected()
-            if (selected) this.uiManager.graph.removeDrawing(selected)
+            const selection = this.drawer?.getSelection() ?? []
+            this.drawer?.select(null)
+            this.uiManager.graph.drawingManager.removeDrawings(selection)
         }
         const keys = this.uiManager.keyManager
         this.selectionKeys = [
-            keys.register({ key: 'Delete', shadows: true, description: 'Delete the selected drawing', callback: remove }),
-            keys.register({ key: 'Backspace', shadows: true, description: 'Delete the selected drawing', callback: remove }),
+            keys.register({ key: 'Delete', shadows: true, description: 'Delete the selected drawings', callback: remove }),
+            keys.register({ key: 'Backspace', shadows: true, description: 'Delete the selected drawings', callback: remove }),
         ]
     }
 

@@ -103,6 +103,10 @@ export class SelectionBox extends AbstractSelectionBox {
 
         if (this.selectionMode == 'start') {
             this.renderer.getGraphInteraction().selectNodes(selectedNodes)
+            // The drawings inside the box too, by the same graph-space rectangle.
+            const from = this.renderer.screenToGraphCoordinates(bbox.left, bbox.top)
+            const to = this.renderer.screenToGraphCoordinates(bbox.right, bbox.bottom)
+            this.renderer.drawingDrawer?.selectWhere(p => p.x >= from.x && p.x <= to.x && p.y >= from.y && p.y <= to.y)
         } else if (this.selectionMode == 'add') {
             this.renderer.getGraphInteraction().addNodesToSelection(selectedNodes)
         } else if (this.selectionMode == 'remove') {
