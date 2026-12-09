@@ -4,7 +4,7 @@
  *
  * @category Main Options
  */
-export type ExportFormat = 'svg' | 'png' | 'jpeg' | 'webp'
+export type ExportFormat = 'svg' | 'png' | 'jpeg'
 
 /**
  * Which part of the graph an export frames.
@@ -53,7 +53,7 @@ export interface ExportOptions {
      */
     background?: 'canvas' | 'transparent' | string
     /**
-     * Encoder quality for `jpeg` and `webp`, from 0 to 1.
+     * Encoder quality for `jpeg`, from 0 to 1.
      * @default 0.92
      */
     quality?: number

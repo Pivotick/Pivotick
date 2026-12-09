@@ -62,7 +62,7 @@ export class Graph {
      */
     public readonly simplify: Simplification
     /**
-     * Writes what the canvas draws to a file: a standalone SVG, or a PNG / JPEG / WebP of it.
+     * Writes what the canvas draws to a file: a standalone SVG, or a PNG or JPEG of it.
      */
     public readonly exporter: GraphExport
     /**

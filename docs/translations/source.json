@@ -9473,8 +9473,8 @@
       "reference/classes/Pivotick.md"
     ]
   },
-  "3aceb3b01f2ed7109a5db4c7": {
-    "source": "Writes what the canvas draws to a file: a standalone SVG, or a PNG / JPEG / WebP of it.",
+  "c5c747cb5547f9538907265b": {
+    "source": "Writes what the canvas draws to a file: a standalone SVG, or a PNG or JPEG of it.",
     "pages": [
       "reference/classes/Pivotick.md"
     ]
@@ -9877,8 +9877,8 @@
       "reference/interfaces/GraphExport.md"
     ]
   },
-  "518e68d4c3365ae22e1e71f0": {
-    "source": "Turn what the canvas draws into a file: a standalone SVG, or a PNG / JPEG / WebP of it.",
+  "b3352cbf5e1db141a4bc26cc": {
+    "source": "Turn what the canvas draws into a file: a standalone SVG, or a PNG or JPEG of it.",
     "pages": [
       "reference/interfaces/GraphExport.md"
     ]
@@ -11814,8 +11814,8 @@
       "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
     ]
   },
-  "7de8df1c9527121eff23039f": {
-    "source": "Encoder quality for `jpeg` and `webp`, from 0 to 1.",
+  "b8236d94fcd61a67fc454ba2": {
+    "source": "Encoder quality for `jpeg`, from 0 to 1.",
     "pages": [
       "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
     ]
@@ -24259,8 +24259,8 @@
       "ui.md"
     ]
   },
-  "3869879b8ff1b6bbe8fefe6b": {
-    "source": "`'png'`, `'jpeg'`, `'webp'` or `'svg'`.",
+  "6d3b4f02755b3bf7f9809789": {
+    "source": "`'png'`, `'jpeg'` or `'svg'`.",
     "pages": [
       "ui.md"
     ]
@@ -24289,8 +24289,8 @@
       "ui.md"
     ]
   },
-  "847617ef456954c823260886": {
-    "source": "JPEG and WebP encoder quality, from 0 to 1.",
+  "092ea24b62740d062d211863": {
+    "source": "JPEG encoder quality, from 0 to 1.",
     "pages": [
       "ui.md"
     ]
