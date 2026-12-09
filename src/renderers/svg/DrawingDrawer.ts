@@ -243,7 +243,12 @@ export class DrawingDrawer {
             const height = field.scrollHeight
             const width = field.scrollWidth
             field.style.height = '100%'
-            const over = { x: Math.max(0, width - area.width), y: Math.max(0, height - area.height) }
+            // A section's title has the whole section to fill before it pushes it out; a
+            // shape's text, the room the shape gives it.
+            const room = drawing.kind === 'section'
+                ? { width: drawing.width - 28, height: drawing.height - 24 }
+                : area
+            const over = { x: Math.max(0, width - room.width), y: Math.max(0, height - room.height) }
             if (drawing.isBox() && (over.x || over.y)) {
                 drawing.width = Math.ceil(drawing.width + over.x)
                 drawing.height = Math.ceil(drawing.height + over.y)
@@ -492,8 +497,9 @@ export class DrawingDrawer {
             const geometry = this.arrowGeometry(arrow)
             if (geometry) children.push(this.arrowLabel(arrow, geometry.middle, editable))
         }
+        // While its text is written, the field is what is outlined: not the whole drawing too.
         const selected = editable ? this.getSelected() : null
-        if (selected) children.push(...this.handles(selected))
+        if (selected && !this.writing(selected)) children.push(...this.handles(selected))
         this.front.replaceChildren(...children)
         // A label's background is sized from its text, once the text is in the document.
         this.front.querySelectorAll<SVGGElement>('.pvt-drawing-label').forEach(label => {
