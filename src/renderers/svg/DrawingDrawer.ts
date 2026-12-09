@@ -1,0 +1,893 @@
+import type { Graph } from '../../Graph'
+import type { Node } from '../../Node'
+import { arrowEndTarget, type ArrowEnd, type Drawing } from '../../Drawing'
+import type { NodeDrawer } from './NodeDrawer'
+import { layerOf } from '../../DrawingManager'
+import { createSvgElement as svg } from '../../utils/ElementCreation'
+import {
+    anchorOnBorder, arrowHeads, boxBorder, center, contains, curveControl, curvePath, elbowRoute, facingBorder,
+    outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, smoothPath, textBox,
+    type Box, type Point,
+} from '../../utils/DrawingGeometry'
+
+const XHTML_NS = 'http://www.w3.org/1999/xhtml'
+/** Corner handle of a box, in screen pixels: the zoom divides it back. */
+const HANDLE = 12
+const MIN_SIZE = 24
+/** The rail mode drawings are made in. */
+export const DRAW_MODE = 'draw'
+
+/** A stroke of this many points or fewer is drawn as straight lines, not smoothed. */
+const STRAIGHT_STROKE = 4
+
+/** The drawer of a graph, while `UI.draw` is on and the renderer is the SVG one. */
+export function drawingDrawerOf(graph: Graph): DrawingDrawer | undefined {
+    return (graph.renderer as { drawingDrawer?: DrawingDrawer } | undefined)?.drawingDrawer
+}
+
+/** Where an arrow is: its two ends, the route between them, and its middle for the label. */
+interface ArrowGeometry {
+    ends: [Point, Point]
+    d: string
+    /** The last segment at each end, for the heads: [from, tip]. */
+    tips: { start: [Point, Point], end: [Point, Point] }
+    middle: Point
+}
+
+/** What the drawer tells the Draw mode: a pick, and an edit the user asked for. */
+export interface DrawingDrawerListener {
+    /** The selection moved; `drawing` is it when exactly one drawing is selected. */
+    selectionChange?: (drawing: Drawing | null) => void
+    edit?: (drawing: Drawing) => void
+}
+
+function setAttrs<E extends Element>(el: E, attrs: Record<string, string | number>): E {
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value))
+    return el
+}
+
+/** `text` as one `tspan` per line, `leading` apart, each starting at `x`. */
+function textLines(el: SVGTextElement, text: string, x: number, first: string | number, leading: string | number): SVGTextElement {
+    text.split('\n').forEach((line, i) => {
+        const span = svg('tspan', { x, dy: i === 0 ? first : leading })
+        span.textContent = line
+        el.append(span)
+    })
+    return el
+}
+
+/** How a drawing's line is painted: its colour, width and dashes. */
+function lineStyle(el: SVGElement, { color, lineWidth, dashed }: { color: string, lineWidth: number, dashed?: boolean }): void {
+    el.style.stroke = color
+    el.style.strokeWidth = `${lineWidth}px`
+    if (dashed) el.style.strokeDasharray = `${lineWidth * 3} ${lineWidth * 2.5}`
+}
+
+/**
+ * Draws the graph's drawings in the zoom layer, so they pan and zoom with the graph and
+ * go into an image export.
+ *
+ * Two layers: under the graph, the sections, shapes, strokes and arrow lines — an
+ * annotation must not hide a node — and over it, the arrow labels and the selected
+ * drawing's handles, which must stay reachable.
+ *
+ * While the graph is editable, a drawing is selected by a click, moved by a drag, and a box
+ * resized by its corner; the selected arrow's ends drag onto a node, a note, another
+ * drawing or empty space.
+ */
+export class DrawingDrawer {
+    private readonly graph: Graph
+    private readonly nodeDrawer: NodeDrawer
+    private readonly back: SVGGElement
+    private readonly over: SVGGElement
+    private readonly front: SVGGElement
+    /** What a Draw tool shows while its gesture is under way: a stroke, a box, an arrow. */
+    private readonly preview: SVGGElement
+    /** What an arrow end would attach to, outlined while one is drawn or dragged. */
+    private readonly targets: SVGGElement
+    /** The text being written on the canvas, over the drawing it belongs to. */
+    private readonly editLayer: SVGGElement
+    private editor: { drawing: Drawing, close: () => void, follow: () => void } | null = null
+    private selectedIds: string[] = []
+    private listeners: DrawingDrawerListener[] = []
+    private frame = 0
+
+    public constructor(graph: Graph, nodeDrawer: NodeDrawer, zoomLayer: SVGGElement, frontBefore: SVGGElement) {
+        this.graph = graph
+        this.nodeDrawer = nodeDrawer
+        this.back = svg('g', { class: 'pvt-drawings' })
+        this.over = svg('g', { class: 'pvt-drawings pvt-drawings-over' })
+        this.front = svg('g', { class: 'pvt-drawings-front' })
+        this.preview = svg('g', { class: 'pvt-drawings-preview' })
+        this.targets = svg('g', { class: 'pvt-drawings-targets' })
+        zoomLayer.prepend(this.back)
+        zoomLayer.insertBefore(this.over, frontBefore)
+        zoomLayer.insertBefore(this.front, frontBefore)
+        zoomLayer.insertBefore(this.preview, frontBefore)
+        zoomLayer.insertBefore(this.targets, frontBefore)
+        this.editLayer = svg('g', { class: 'pvt-drawings-editor' })
+        zoomLayer.insertBefore(this.editLayer, frontBefore)
+    }
+
+    /** Whether drawings can be picked, moved and edited here. */
+    private editable(): boolean {
+        const ui = this.graph.UIManager
+        return Boolean(ui?.isFeatureEnabled('draw')) && ['full', 'light'].includes(ui.getOptions().mode ?? 'full')
+    }
+
+    public subscribe(listener: DrawingDrawerListener): () => void {
+        this.listeners.push(listener)
+        return () => { this.listeners = this.listeners.filter(l => l !== listener) }
+    }
+
+    /** The selected drawing when exactly one is: what the Draw panel edits. */
+    public getSelected(): Drawing | null {
+        return this.selectedIds.length === 1 ? this.graph.drawingManager.getDrawing(this.selectedIds[0]) ?? null : null
+    }
+
+    /** Every selected drawing: one picked by hand, or all a lasso caught. */
+    public getSelection(): Drawing[] {
+        return this.selectedIds.flatMap(id => this.graph.drawingManager.getDrawing(id) ?? [])
+    }
+
+    /** Select a drawing, or nothing. */
+    public select(drawing: Drawing | null): void {
+        this.selectMany(drawing ? [drawing] : [])
+    }
+
+    public selectMany(drawings: Drawing[]): void {
+        const ids = drawings.map(drawing => drawing.id)
+        if (this.editor && !ids.includes(this.editor.drawing.id)) this.editor.close()
+        if (ids.length === this.selectedIds.length && ids.every((id, i) => id === this.selectedIds[i])) return
+        this.selectedIds = ids
+        this.render()
+        const selected = this.getSelected()
+        this.listeners.forEach(l => l.selectionChange?.(selected))
+    }
+
+    /**
+     * Select the drawings a selection gesture caught — the lasso, the selection box —
+     * by where each one's middle lies, as nodes are caught by their centre.
+     */
+    public selectWhere(inside: (p: Point) => boolean): void {
+        if (!this.editable()) return
+        this.selectMany(this.graph.drawingManager.getVisibleDrawings().filter(drawing => {
+            const box = drawing.getBox()
+            if (box) return inside(center(box))
+            const geometry = this.arrowGeometry(drawing)
+            return !!geometry && inside({ x: (geometry.ends[0].x + geometry.ends[1].x) / 2, y: (geometry.ends[0].y + geometry.ends[1].y) / 2 })
+        }))
+    }
+
+    /**
+     * Show what a gesture would draw — a path in graph units, styled like a drawing — or
+     * nothing with `null`.
+     */
+    public setPreview(d: string | null, style?: { color: string, lineWidth: number, dashed?: boolean }, at?: Point): void {
+        if (d === null) {
+            this.preview.replaceChildren()
+            return
+        }
+        const path = svg('path', { class: 'pvt-drawing-line pvt-drawing-preview', d })
+        // A path drawn at 0, 0 — a shape's outline — placed where it would land.
+        if (at) path.setAttribute('transform', `translate(${at.x},${at.y})`)
+        if (style) lineStyle(path, style)
+        this.preview.replaceChildren(path)
+    }
+
+    /**
+     * Outline what these arrow ends attach to, so it shows before the pointer is
+     * released; free points are left out. The canvas cursor says whether the pointer is
+     * over something to attach to. `[]` clears both.
+     */
+    public showTargets(ends: Array<ArrowEnd | null | undefined>): void {
+        const scale = this.zoomScale()
+        const pad = 5 / scale
+        const rings = ends.flatMap(end => {
+            const target = end ? this.targetBox(end) : null
+            if (!target) return []
+            const { x, y, width, height } = target.box
+            return [svg(target.node ? 'ellipse' : 'rect', target.node
+                ? { class: 'pvt-drawing-target', cx: x + width / 2, cy: y + height / 2, rx: width / 2 + pad, ry: height / 2 + pad }
+                : { class: 'pvt-drawing-target', x: x - pad, y: y - pad, width: width + pad * 2, height: height + pad * 2, rx: 6 / scale })]
+        })
+        rings.forEach(ring => ring.style.strokeWidth = `${2 / scale}px`)
+        this.targets.replaceChildren(...rings)
+        const last = ends[ends.length - 1]
+        this.setCursor(ends.length ? (last && arrowEndTarget(last) ? 'attach' : null) : null)
+    }
+
+    /** The section lighting up for a moment: something went in. */
+    public welcome(section: Drawing): void {
+        const flash = svg('rect', { class: 'pvt-drawing-welcome-section', x: section.x, y: section.y, width: section.width, height: section.height, rx: 16 })
+        flash.style.strokeWidth = `${3 / this.zoomScale()}px`
+        this.targets.append(flash)
+        // Gone with its animation, whatever the target layer does in between.
+        flash.addEventListener('animationend', () => flash.remove(), { once: true })
+    }
+
+    /**
+     * Override the cursor over the whole graph while a gesture runs, since the pointer
+     * leaves the element that started it: `attach` over a target, `grabbing` while an
+     * end is carried, `move` while a drawing is. `null` gives the cursors back.
+     */
+    public setCursor(cursor: 'attach' | 'grabbing' | 'move' | null): void {
+        const root = this.back.ownerSVGElement
+        if (cursor) root?.setAttribute('data-draw-cursor', cursor)
+        else root?.removeAttribute('data-draw-cursor')
+    }
+
+    /** Let go of what an arrow end is attached to: it stays where it is, as a free point. */
+    public detach(arrow: Drawing, key: 'from' | 'to'): void {
+        const geometry = this.arrowGeometry(arrow)
+        if (!geometry) return
+        const p = geometry.ends[key === 'from' ? 0 : 1]
+        arrow[key] = { x: Math.round(p.x), y: Math.round(p.y) }
+        this.graph.drawingManager.editDrawing(arrow)
+    }
+
+    /**
+     * Write the drawing's text where it shows, as a double-click on it does: a field over
+     * the text, in its size and colour, growing with its lines. Escape, Ctrl+Enter or a
+     * click elsewhere ends it; every keystroke is the drawing's text at once.
+     */
+    public edit(drawing: Drawing): void {
+        if (drawing.kind === 'stroke' || (drawing.kind === 'section' && !drawing.titled) || !this.editable()) return
+        this.select(drawing)
+        this.editor?.close()
+        let area = this.textArea(drawing)
+        if (!area) return
+        const fo = svg('foreignObject', { x: area.x, y: area.y, width: area.width, height: area.height, class: 'pvt-drawing-editor' })
+        const field = document.createElementNS(XHTML_NS, 'textarea') as HTMLTextAreaElement
+        field.className = 'pvt-drawing-editor-field'
+        field.value = drawing.text
+        field.style.fontSize = `${drawing.textSize}px`
+        field.style.color = drawing.kind === 'shape' && drawing.shape !== 'text' && !drawing.image ? '' : drawing.color
+        // A section's title and a text read left to right from the top; a shape's text sits centred.
+        const plain = drawing.kind === 'shape' && drawing.shape === 'text'
+        field.style.textAlign = drawing.kind === 'section' || plain ? 'left' : 'center'
+        field.classList.toggle('is-plain', plain)
+        field.setAttribute('aria-label', this.graph.i18n.t('draw.panel.text'))
+        fo.append(field)
+        // Lines are broken only where the writer breaks them. Text that runs past its room
+        // pushes the box out, right and down, never in; an arrow's label just grows.
+        field.wrap = 'off'
+        const fit = () => {
+            if (!area) return
+            field.style.height = '0'
+            const height = field.scrollHeight
+            const width = field.scrollWidth
+            field.style.height = '100%'
+            // A section's title has the whole section to fill before it pushes it out; a
+            // shape's text, the room the shape gives it.
+            const room = drawing.kind === 'section'
+                ? { width: drawing.width - 28, height: drawing.height - 24 }
+                : area
+            const over = { x: Math.max(0, width - room.width), y: Math.max(0, height - room.height) }
+            if (drawing.isBox() && (over.x || over.y)) {
+                drawing.width = Math.ceil(drawing.width + over.x)
+                drawing.height = Math.ceil(drawing.height + over.y)
+                area = this.textArea(drawing) ?? area
+                this.render()
+            }
+            setAttrs(fo, { x: area.x, y: area.y, width: Math.max(area.width, width), height: Math.max(area.height, height) })
+        }
+        // Keep the canvas, the zoom and the shortcuts out of the typing.
+        for (const type of ['pointerdown', 'mousedown', 'click', 'dblclick', 'keydown', 'wheel']) {
+            field.addEventListener(type, e => e.stopPropagation())
+        }
+        field.addEventListener('input', () => {
+            drawing.text = field.value
+            fit()
+            this.graph.drawingManager.editDrawing(drawing)
+        })
+        field.addEventListener('keydown', event => {
+            if (event.key === 'Escape' || (event.key === 'Enter' && (event.ctrlKey || event.metaKey))) {
+                event.preventDefault()
+                close()
+            }
+        })
+        const close = () => {
+            if (this.editor?.drawing !== drawing) return
+            this.editor = null
+            // Focus back to the graph, or its shortcuts — Ctrl+Z first — stop answering.
+            const refocus = document.activeElement === field || document.activeElement === document.body
+            fo.remove()
+            if (refocus) this.back.ownerSVGElement?.closest<HTMLElement>('[tabindex]')?.focus({ preventScroll: true })
+            this.render()
+        }
+        field.addEventListener('blur', close)
+        // A drawing moved while its text is written takes the field with it.
+        const follow = () => {
+            const moved = this.textArea(drawing)
+            if (!moved) return
+            area = moved
+            setAttrs(fo, { x: moved.x, y: moved.y })
+        }
+        this.editor = { drawing, close, follow }
+        this.editLayer.replaceChildren(fo)
+        this.render()
+        fit()
+        // The caret at the end of the text, ready to go on writing.
+        field.focus({ preventScroll: true })
+        field.setSelectionRange(field.value.length, field.value.length)
+        this.listeners.forEach(l => l.edit?.(drawing))
+    }
+
+    /** Where a drawing's text is written, in graph units: its title band, its room, its label. */
+    private textArea(drawing: Drawing): Box | null {
+        const line = drawing.textSize * 1.5
+        if (drawing.kind === 'section') return { x: drawing.x + 14, y: drawing.y + 12, width: Math.max(80, drawing.width - 28), height: line }
+        if (drawing.kind === 'shape') {
+            const { width: w, height: h } = drawing
+            const caption = drawing.shape !== 'text' && !!drawing.image
+            const room = caption ? { x: 0, y: h + 4, width: w, height: line } : textBox(drawing.shape, w, h)
+            return { x: drawing.x + room.x, y: drawing.y + room.y, width: room.width, height: room.height }
+        }
+        const geometry = this.arrowGeometry(drawing)
+        if (!geometry) return null
+        const [dx, dy] = drawing.labelOffset ?? [0, 0]
+        const width = 220
+        return { x: geometry.middle.x + dx - width / 2, y: geometry.middle.y + dy - line / 2, width, height: line }
+    }
+
+    /** Whether this drawing's text is being written on the canvas, so it is not drawn twice. */
+    private writing(drawing: Drawing): boolean {
+        return this.editor?.drawing === drawing
+    }
+
+    /** Redraw everything: after the drawings changed. */
+    public render(): void {
+        const kept = this.selectedIds.filter(id => this.graph.drawingManager.getDrawing(id)?.visible)
+        if (kept.length !== this.selectedIds.length) {
+            this.selectedIds = kept
+            const selected = this.getSelected()
+            this.listeners.forEach(l => l.selectionChange?.(selected))
+        }
+        const drawings = this.graph.drawingManager.getVisibleDrawings()
+        const editable = this.editable()
+        // Sections first, the furthest back; then shapes and strokes in drawing order; arrows on top of them.
+        const sorted = [...drawings].sort((a, b) => layerOf(a) - layerOf(b))
+        // Behind the graph, or over it when brought all the way to the front.
+        const bodies = (over: boolean) => sorted.filter(d => d.overGraph === over).map(d => this.drawBody(d, editable)).filter((g): g is SVGGElement => g !== null)
+        this.back.replaceChildren(...bodies(false))
+        this.over.replaceChildren(...bodies(true))
+        drawings.forEach(d => d.clearDirty())
+        this.editor?.follow()
+        this.renderFront(editable)
+    }
+
+    /** Move the arrows to where their ends are now: on every tick, a node may have moved. */
+    public tick(): void {
+        if (this.frame) return
+        this.frame = requestAnimationFrame(() => {
+            this.frame = 0
+            const arrows = this.graph.drawingManager.getVisibleDrawings().filter(d => d.kind === 'arrow' && d.isAttached())
+            if (!arrows.length) return
+            for (const arrow of arrows) {
+                const g = (arrow.overGraph ? this.over : this.back).querySelector<SVGGElement>(`g[data-drawing="${arrow.domID}"]`)
+                if (g) this.paintArrow(g, arrow, this.editable())
+            }
+            this.renderFront(this.editable())
+        })
+    }
+
+    public destroy(): void {
+        cancelAnimationFrame(this.frame)
+        this.back.remove()
+        this.over.remove()
+        this.front.remove()
+        this.preview.remove()
+        this.targets.remove()
+        this.editor?.close()
+        this.editLayer.remove()
+        this.setCursor(null)
+        this.listeners = []
+    }
+
+    /* ---------- bodies ---------- */
+
+    private drawBody(drawing: Drawing, editable: boolean): SVGGElement | null {
+        const g = svg('g', { class: `pvt-drawing pvt-drawing-${drawing.kind}`, 'data-drawing': drawing.domID })
+        g.classList.toggle('is-selected', this.selectedIds.includes(drawing.id))
+        if (drawing.opacity !== 1) g.style.opacity = String(drawing.opacity)
+        if (drawing.kind === 'arrow') {
+            if (!this.paintArrow(g, drawing, editable)) return null
+        } else if (drawing.kind === 'stroke') {
+            this.paintStroke(g, drawing)
+        } else {
+            g.setAttribute('transform', `translate(${drawing.x},${drawing.y})`)
+            if (drawing.kind === 'section') this.paintSection(g, drawing)
+            else this.paintShape(g, drawing)
+        }
+        if (editable) this.bindBody(g, drawing)
+        return g
+    }
+
+    private paintSection(g: SVGGElement, drawing: Drawing): void {
+        const frame = svg('rect', { class: 'pvt-drawing-section-frame', width: drawing.width, height: drawing.height, rx: 16 })
+        frame.style.fill = drawing.fill
+        lineStyle(frame, drawing)
+        g.append(frame)
+        if (!drawing.titled || !drawing.text || this.writing(drawing)) return
+        // The title keeps its line breaks, and the rule goes under its last line.
+        const pad = 20
+        const leading = drawing.textSize * 1.25
+        const title = textLines(svg('text', { class: 'pvt-drawing-section-title', x: pad, y: pad + drawing.textSize * 0.85 }), drawing.text, pad, 0, leading)
+        title.style.fontSize = `${drawing.textSize}px`
+        title.style.fill = drawing.color
+        const rule = pad + drawing.textSize + 8 + (drawing.text.split('\n').length - 1) * leading
+        const underline = svg('line', { class: 'pvt-drawing-section-underline', x1: pad, x2: Math.max(pad, drawing.width - pad), y1: rule, y2: rule })
+        underline.style.stroke = drawing.color
+        g.append(title, underline)
+    }
+
+    private paintShape(g: SVGGElement, drawing: Drawing): void {
+        const { width: w, height: h } = drawing
+        // The whole box takes the pointer, even where the outline is thin or absent.
+        g.append(svg('rect', { class: 'pvt-drawing-hit', width: w, height: h }))
+        if (drawing.shape !== 'text') {
+            const outline = svg('path', { class: 'pvt-drawing-outline', d: outlinePath(drawing.shape, w, h) })
+            outline.style.fill = drawing.fill
+            lineStyle(outline, drawing)
+            g.append(outline)
+            if (drawing.image && drawing.imageFit === 'fill') {
+                // The whole shape covered, cut to its outline, and the outline drawn again over it.
+                const clip = svg('clipPath', { id: `${drawing.domID}-clip` })
+                clip.append(svg('path', { d: outlinePath(drawing.shape, w, h) }))
+                const picture = svg('image', { href: drawing.image, width: w, height: h, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#${drawing.domID}-clip)` })
+                const rim = outline.cloneNode() as SVGPathElement
+                rim.style.fill = 'none'
+                g.append(clip, picture, rim)
+            } else if (drawing.image) {
+                // A picture inside the shape, in the room its text would have had.
+                g.append(this.picture(drawing, textBox(drawing.shape, w, h)))
+            }
+        }
+        if (!drawing.text || this.writing(drawing)) return
+        // Under a picture as a caption; inside any other shape, wrapped to its room.
+        const caption = drawing.shape !== 'text' && !!drawing.image
+        const box = caption ? { x: 0, y: h + 4, width: w, height: drawing.textSize * 3 } : textBox(drawing.shape, w, h)
+        const fo = svg('foreignObject', { x: box.x, y: box.y, width: box.width, height: box.height, class: 'pvt-drawing-text-box' })
+        const div = document.createElementNS(XHTML_NS, 'div') as HTMLDivElement
+        div.className = 'pvt-drawing-text'
+        div.classList.toggle('is-plain', drawing.shape === 'text')
+        div.classList.toggle('is-caption', caption)
+        div.style.fontSize = `${drawing.textSize}px`
+        div.style.color = drawing.shape === 'text' ? drawing.color : ''
+        div.textContent = drawing.text
+        fo.append(div)
+        g.append(fo)
+    }
+
+    /** The shape's picture, scaled by `imageScale` about the middle of its room. */
+    private picture(drawing: Drawing, room: Box): SVGImageElement {
+        const s = drawing.imageScale
+        const width = room.width * s
+        const height = room.height * s
+        return svg('image', {
+            href: drawing.image ?? '',
+            x: room.x + (room.width - width) / 2, y: room.y + (room.height - height) / 2, width, height,
+            preserveAspectRatio: 'xMidYMid meet',
+        })
+    }
+
+    private paintStroke(g: SVGGElement, drawing: Drawing): void {
+        // A hand's many points are smoothed; a few placed on purpose stay straight lines.
+        const d = drawing.points.length > STRAIGHT_STROKE ? smoothPath(drawing.points) : polylinePath(drawing.points.map(([x, y]) => ({ x, y })))
+        const line = svg('path', { class: 'pvt-drawing-line', d })
+        lineStyle(line, drawing)
+        g.append(svg('path', { class: 'pvt-drawing-line-hit', d }), line)
+    }
+
+    /** Draw an arrow into `g`. `false` when an end is gone. */
+    private paintArrow(g: SVGGElement, drawing: Drawing, editable: boolean): boolean {
+        const geometry = this.arrowGeometry(drawing)
+        if (!geometry) {
+            g.replaceChildren()
+            return false
+        }
+        const line = svg('path', { class: 'pvt-drawing-line', d: geometry.d })
+        lineStyle(line, drawing)
+        line.classList.toggle('is-sketchy', drawing.sketchy)
+        const heads = svg('path', {
+            class: 'pvt-drawing-heads',
+            d: arrowHeads(drawing.heads, geometry.tips.start, geometry.tips.end, 8 + drawing.lineWidth * 2.5, drawing.sketchy),
+        })
+        heads.style.stroke = drawing.color
+        heads.style.strokeWidth = `${drawing.lineWidth}px`
+        heads.style.fill = drawing.sketchy ? 'none' : drawing.color
+        g.replaceChildren(...(editable ? [svg('path', { class: 'pvt-drawing-line-hit', d: geometry.d })] : []), line, heads)
+        return true
+    }
+
+    /* ---------- the front: labels and handles ---------- */
+
+    private renderFront(editable: boolean): void {
+        const children: SVGElement[] = []
+        for (const arrow of this.graph.drawingManager.getVisibleDrawings()) {
+            if (arrow.kind !== 'arrow' || !arrow.text || this.writing(arrow)) continue
+            const geometry = this.arrowGeometry(arrow)
+            if (geometry) children.push(this.arrowLabel(arrow, geometry.middle, editable))
+        }
+        // While its text is written, the field is what is outlined: not the whole drawing too.
+        const selected = editable ? this.getSelected() : null
+        if (selected && !this.writing(selected)) children.push(...this.handles(selected))
+        this.front.replaceChildren(...children)
+        // A label's background is sized from its text, once the text is in the document.
+        this.front.querySelectorAll<SVGGElement>('.pvt-drawing-label').forEach(label => {
+            const box = label.querySelector('text')?.getBBox()
+            const bg = label.querySelector('rect')
+            if (box?.width && bg) setAttrs(bg, { x: box.x - 6, y: box.y - 3, width: box.width + 12, height: box.height + 6 })
+        })
+    }
+
+    private arrowLabel(arrow: Drawing, middle: Point, editable: boolean): SVGGElement {
+        const [dx, dy] = arrow.labelOffset ?? [0, 0]
+        const g = svg('g', { class: 'pvt-drawing-label', 'data-drawing': arrow.domID, transform: `translate(${middle.x + dx},${middle.y + dy})` })
+        const count = arrow.text.split('\n').length
+        const text = textLines(svg('text', { 'text-anchor': 'middle' }), arrow.text, 0, `${(-(count - 1) / 2) * 1.25 + 0.35}em`, '1.25em')
+        text.style.fontSize = `${arrow.textSize}px`
+        text.style.fill = arrow.color
+        g.append(svg('rect', { rx: 4 }), text)
+        if (editable) {
+            this.drag(g, () => {
+                this.select(arrow)
+                const from = arrow.labelOffset ?? [0, 0]
+                return {
+                    move: (mx, my) => {
+                        arrow.labelOffset = [Math.round(from[0] + mx), Math.round(from[1] + my)]
+                        g.setAttribute('transform', `translate(${middle.x + arrow.labelOffset[0]},${middle.y + arrow.labelOffset[1]})`)
+                    },
+                    end: () => this.graph.drawingManager.editDrawing(arrow),
+                }
+            })
+            g.addEventListener('dblclick', event => this.requestEdit(event, arrow))
+        }
+        return g
+    }
+
+    /** The selected drawing's handles: a box's corner, an arrow's two ends. */
+    private handles(drawing: Drawing): SVGElement[] {
+        const scale = this.zoomScale()
+        if (drawing.isBox()) {
+            const size = HANDLE / scale
+            // The box itself, outlined: a text or a picture has no frame of its own.
+            const pad = 4 / scale
+            const frame = svg('rect', {
+                class: 'pvt-drawing-selection',
+                x: drawing.x - pad, y: drawing.y - pad, width: drawing.width + pad * 2, height: drawing.height + pad * 2, rx: 4 / scale,
+            })
+            frame.style.strokeWidth = `${1.5 / scale}px`
+            frame.style.strokeDasharray = `${5 / scale} ${3 / scale}`
+            const handle = svg('rect', {
+                class: 'pvt-drawing-handle pvt-drawing-resize',
+                x: drawing.x + drawing.width - size / 2, y: drawing.y + drawing.height - size / 2, width: size, height: size, rx: size / 4,
+            })
+            this.drag(handle, () => {
+                const from = { width: drawing.width, height: drawing.height, textSize: drawing.textSize }
+                // A section cannot shrink past what it holds: read once, as the drag starts.
+                const least = this.contentsExtent(drawing)
+                // Its text grows and shrinks with its height, whatever the box.
+                return {
+                    move: (dx, dy) => {
+                        drawing.width = Math.round(Math.max(MIN_SIZE, least.width, from.width + dx))
+                        drawing.height = Math.round(Math.max(MIN_SIZE, least.height, from.height + dy))
+                        drawing.textSize = scaledText(from.textSize, from.height, drawing.height)
+                        this.render()
+                    },
+                    end: () => {
+                        // Made bigger, it takes in what it now covers.
+                        this.graph.drawingManager.capture(drawing)
+                        this.graph.drawingManager.settle(drawing)
+                    },
+                }
+            })
+            return [frame, handle]
+        }
+        if (drawing.kind !== 'arrow') return []
+        const geometry = this.arrowGeometry(drawing)
+        if (!geometry) return []
+        const ends = (['from', 'to'] as const).map((key, i) => {
+            const p = geometry.ends[i]
+            const handle = svg('circle', { class: 'pvt-drawing-handle pvt-drawing-end', cx: p.x, cy: p.y, r: 6 / scale })
+            this.drag(handle, () => ({
+                move: (_dx, _dy, event) => {
+                    // While dragged, the end follows the pointer, and what it would land on shows.
+                    const p = this.toGraph(event)
+                    drawing[key] = p
+                    this.render()
+                    this.showTargets([this.endAt(p, drawing.id)])
+                    if (this.back.ownerSVGElement?.dataset.drawCursor !== 'attach') this.setCursor('grabbing')
+                },
+                end: event => {
+                    drawing[key] = this.endAt(this.toGraph(event), drawing.id)
+                    this.showTargets([])
+                    this.graph.drawingManager.settle(drawing)
+                },
+            }))
+            return handle
+        })
+        return [...ends, ...this.bendHandles(drawing, geometry.ends, scale)]
+    }
+
+    /**
+     * How far right and down a section's contents reach from its corner, with a margin:
+     * the size it cannot be made smaller than. Only what lies wholly inside counts: a
+     * smaller section half out does not hold it open. Nothing for a shape, or an empty section.
+     */
+    private contentsExtent(section: Drawing): { width: number, height: number } {
+        const manager = this.graph.drawingManager
+        if (section.kind !== 'section') return { width: 0, height: 0 }
+        const pad = 12
+        const boxes = [
+            ...manager.contentsOf(section).flatMap(d => d.getBox() ?? []),
+            ...manager.nodesIn(section).map(node => this.nodeBox(node)),
+            ...manager.notesIn(section),
+        ]
+        const within = (box: Box) => box.x >= section.x && box.y >= section.y
+            && box.x + box.width <= section.x + section.width && box.y + box.height <= section.y + section.height
+        return boxes.filter(within).reduce((least, box) => ({
+            width: Math.max(least.width, box.x + box.width - section.x + pad),
+            height: Math.max(least.height, box.y + box.height - section.y + pad),
+        }), { width: 0, height: 0 })
+    }
+
+    /**
+     * An arrow's bends, to drag or double-click away, and between each two points a
+     * smaller one: dragged, it puts in a new bend there.
+     */
+    private bendHandles(arrow: Drawing, [a, b]: [Point, Point], scale: number): SVGElement[] {
+        const points = [a, ...arrow.bends.map(([x, y]) => ({ x, y })), b]
+        const bends = arrow.bends.map(([x, y], i) => {
+            const handle = svg('circle', { class: 'pvt-drawing-handle pvt-drawing-bend', cx: x, cy: y, r: 5 / scale })
+            this.drag(handle, () => this.bendDrag(arrow, i))
+            handle.addEventListener('dblclick', () => {
+                arrow.bends.splice(i, 1)
+                this.graph.drawingManager.editDrawing(arrow)
+            })
+            return handle
+        })
+        const ghosts = points.slice(1).map((q, i) => {
+            const p = points[i]
+            const handle = svg('circle', { class: 'pvt-drawing-handle pvt-drawing-bend-new', cx: (p.x + q.x) / 2, cy: (p.y + q.y) / 2, r: 4 / scale })
+            this.drag(handle, () => {
+                arrow.bends.splice(i, 0, [Math.round((p.x + q.x) / 2), Math.round((p.y + q.y) / 2)])
+                return this.bendDrag(arrow, i)
+            })
+            return handle
+        })
+        return [...ghosts, ...bends]
+    }
+
+    /** Carry bend `i` with the pointer, in whole graph units. */
+    private bendDrag(arrow: Drawing, i: number): { move: (dx: number, dy: number, event: PointerEvent) => void, end: () => void } {
+        return {
+            move: (_dx, _dy, event) => {
+                const p = this.toGraph(event)
+                arrow.bends[i] = [p.x, p.y]
+                this.render()
+                this.setCursor('grabbing')
+            },
+            end: () => {
+                this.setCursor(null)
+                this.graph.drawingManager.editDrawing(arrow)
+            },
+        }
+    }
+
+    /* ---------- gestures ---------- */
+
+    private bindBody(g: SVGGElement, drawing: Drawing): void {
+        this.drag(g, () => {
+            this.select(drawing)
+            const manager = this.graph.drawingManager
+            // A section carries what lies inside it, read once as the drag starts.
+            const carried = [drawing, ...manager.contentsOf(drawing)]
+            // And the nodes standing in it, pinned so the layout leaves them there.
+            const nodes = manager.nodesIn(drawing)
+            nodes.forEach(node => node.freeze())
+            const notes = manager.notesIn(drawing)
+            let moved: [number, number] = [0, 0]
+            return {
+                move: (dx, dy) => {
+                    // In whole graph units, so the drawing's data stays readable.
+                    const step: [number, number] = [Math.round(dx), Math.round(dy)]
+                    carried.forEach(d => d.translate(step[0] - moved[0], step[1] - moved[1]))
+                    for (const node of nodes) {
+                        node.x = node.fx = (node.x ?? 0) + step[0] - moved[0]
+                        node.y = node.fy = (node.y ?? 0) + step[1] - moved[1]
+                    }
+                    if (nodes.length) this.graph.nextTickFor(nodes)
+                    for (const note of notes) {
+                        note.setPosition(note.x + step[0] - moved[0], note.y + step[1] - moved[1])
+                        this.graph.noteManager.editNote(note)
+                    }
+                    moved = step
+                    this.render()
+                    // The section a drawing would drop into. What a section carries just moves
+                    // with it, and passing over things does not take them in: outlining it
+                    // all would read as a selection.
+                    const section = drawing.kind === 'section' ? undefined : manager.landingSection(drawing)
+                    this.showTargets(section ? [{ drawing: section.id }] : [])
+                    this.setCursor('move')
+                },
+                end: () => {
+                    this.showTargets([])
+                    this.setCursor(null)
+                    // Dropped, it goes in the section it lands in; what it carries stays its own.
+                    manager.settle(drawing, carried)
+                },
+            }
+        })
+        g.addEventListener('dblclick', event => this.requestEdit(event, drawing))
+        // A right-click opens the drawings' menu: for the selection if it holds this one.
+        g.addEventListener('contextmenu', event => {
+            const menu = this.graph.UIManager?.contextMenu
+            if (!menu) return
+            event.preventDefault()
+            event.stopPropagation()
+            if (!this.selectedIds.includes(drawing.id)) this.select(drawing)
+            menu.openForDrawings(event, this.getSelection())
+        })
+    }
+
+    private requestEdit(event: MouseEvent, drawing: Drawing): void {
+        event.stopPropagation()
+        this.edit(drawing)
+    }
+
+    /**
+     * A pointer drag in graph units. `begin` runs on the press; `move` and `end` only once
+     * the pointer has moved, so a click stays a click.
+     */
+    private drag(target: SVGElement, begin: () => { move: (dx: number, dy: number, event: PointerEvent) => void, end: (event: PointerEvent) => void }): void {
+        // Keep the zoom, the lasso and the canvas click from seeing a gesture on a drawing.
+        for (const type of ['mousedown', 'touchstart', 'click', 'dblclick']) target.addEventListener(type, e => e.stopPropagation())
+        target.addEventListener('pointerdown', (event: PointerEvent) => {
+            if (event.button !== 0 || this.toolArmed()) return
+            event.stopPropagation()
+            event.preventDefault()
+            const scale = this.zoomScale()
+            const start = { x: event.clientX, y: event.clientY }
+            const gesture = begin()
+            let moved = false
+            // On the window: the target is redrawn while it is dragged.
+            const listening = new AbortController()
+            const { signal } = listening
+            window.addEventListener('pointermove', e => {
+                const dx = (e.clientX - start.x) / scale
+                const dy = (e.clientY - start.y) / scale
+                moved ||= Math.abs(dx) + Math.abs(dy) > 0
+                if (moved) gesture.move(dx, dy, e)
+            }, { signal })
+            const up = (e: PointerEvent) => {
+                listening.abort()
+                if (moved) gesture.end(e)
+            }
+            window.addEventListener('pointerup', up, { signal })
+            window.addEventListener('pointercancel', up, { signal })
+        })
+    }
+
+    /** Whether a Draw tool other than the pointer is armed: the canvas gesture is the tool's then. */
+    private toolArmed(): boolean {
+        const store = this.graph.UIManager?.modeStore
+        if (!store || store.getMode() !== DRAW_MODE) return false
+        const tool = store.getArmedTool(DRAW_MODE)
+        return tool !== null && tool !== 'pointer'
+    }
+
+    private zoomScale(): number {
+        return this.back.getScreenCTM()?.a || 1
+    }
+
+    /** A pointer event's position, in graph units. */
+    public toGraph(event: { clientX: number, clientY: number }): Point {
+        const ctm = this.back.getScreenCTM()
+        if (!ctm) return { x: 0, y: 0 }
+        const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(ctm.inverse())
+        return { x: Math.round(p.x), y: Math.round(p.y) }
+    }
+
+    /* ---------- where things are ---------- */
+
+    /** A node's box, from its real border. */
+    private nodeBox(node: Node): Box {
+        const halfWidth = this.nodeDrawer.borderReach(node, 1, 0)
+        const halfHeight = this.nodeDrawer.borderReach(node, 0, 1)
+        return { x: (node.x ?? 0) - halfWidth, y: (node.y ?? 0) - halfHeight, width: halfWidth * 2, height: halfHeight * 2 }
+    }
+
+    /** The box an arrow end is attached to, `null` for a free point or a target that is gone. */
+    private targetBox(end: ArrowEnd): { box: Box, node?: Node, drawing?: Drawing } | null {
+        const target = arrowEndTarget(end)
+        if (!target) return null
+        if (target.type === 'node') {
+            const node = this.graph.getMutableNode(target.id)
+            return node?.onCanvas ? { box: this.nodeBox(node), node } : null
+        }
+        if (target.type === 'note') {
+            const note = this.graph.getNote(target.id)
+            return note?.visible ? { box: note } : null
+        }
+        const drawing = this.graph.drawingManager.getDrawing(target.id)
+        const box = drawing?.visible ? drawing.getBox() : null
+        return box && drawing ? { box, drawing } : null
+    }
+
+    /** Where an arrow is, or `null` when one of its ends is gone. */
+    private arrowGeometry(arrow: Drawing): ArrowGeometry | null {
+        if (!arrow.from || !arrow.to) return null
+        const ends = [arrow.from, arrow.to].map(end => ({ end, target: this.targetBox(end) }))
+        if (ends.some(({ end, target }) => !target && arrowEndTarget(end))) return null
+        const bends = arrow.bends.map(([x, y]) => ({ x, y }))
+        // An end aims at its nearest bend, if any, rather than at the other end.
+        const reference = ends.map(({ end, target }) => target ? center(target.box) : end as Point)
+        const aim = (i: number) => bends.length ? bends[i === 0 ? 0 : bends.length - 1] : reference[1 - i]
+        // Free points, anchored ends and drawings first; then nodes aim at them.
+        const points: Array<Point | null> = ends.map(({ end, target }, i) => {
+            if (!target) return { x: (end as Point).x, y: (end as Point).y }
+            if ('at' in end && end.at) return { x: target.box.x + end.at[0] * target.box.width, y: target.box.y + end.at[1] * target.box.height }
+            if (target.drawing?.kind === 'shape') return shapeBorder(target.drawing.shape, target.box, aim(i))
+            if (target.drawing?.kind === 'section') return facingBorder(target.box, aim(i))
+            return null
+        })
+        ends.forEach(({ target }, i) => {
+            if (points[i] || !target) return
+            const toward = bends.length ? aim(i) : points[1 - i] ?? reference[1 - i]
+            if (target.node) {
+                const c = center(target.box)
+                const length = Math.hypot(toward.x - c.x, toward.y - c.y) || 1
+                const ux = (toward.x - c.x) / length
+                const uy = (toward.y - c.y) / length
+                const reach = this.nodeDrawer.borderReach(target.node, ux, uy, 4)
+                points[i] = { x: c.x + ux * reach, y: c.y + uy * reach }
+            } else {
+                points[i] = boxBorder(target.box, toward)
+            }
+        })
+        const [a, b] = points as [Point, Point]
+        if (!bends.length && arrow.route === 'curved') {
+            const control = curveControl(a, b)
+            return {
+                ends: [a, b],
+                d: curvePath(a, control, b),
+                tips: { start: [control, a], end: [control, b] },
+                middle: { x: 0.25 * a.x + 0.5 * control.x + 0.25 * b.x, y: 0.25 * a.y + 0.5 * control.y + 0.25 * b.y },
+            }
+        }
+        const route = bends.length ? [a, ...bends, b] : arrow.route === 'elbow' ? elbowRoute(a, b, ends[0].target?.box ?? null) : [a, b]
+        return {
+            ends: [a, b],
+            d: arrow.sketchy ? sketchyPath(route, arrow.id) : polylinePath(route),
+            tips: { start: [route[1], route[0]], end: [route[route.length - 2], route[route.length - 1]] },
+            middle: routeMiddle(route),
+        }
+    }
+
+    /**
+     * What an arrow end dropped at `p` attaches to: the topmost node, note or drawing
+     * there — placed where it was dropped, on the border — or the point itself.
+     * `exclude` is the arrow being drawn, which must not attach to itself.
+     */
+    public endAt(p: Point, exclude?: string): ArrowEnd {
+        const nodes = this.graph.getCanvasNodes()
+        for (let i = nodes.length - 1; i >= 0; i--) {
+            const box = this.nodeBox(nodes[i])
+            if (contains(box, p)) return { node: nodes[i].id }
+        }
+        const notes = this.graph.noteManager.getVisibleNotes()
+        for (let i = notes.length - 1; i >= 0; i--) {
+            if (contains(notes[i], p)) return { note: notes[i].id, at: anchorOnBorder(notes[i], p) }
+        }
+        // Shapes and strokes over sections; the last drawn on top; the smallest section first.
+        const manager = this.graph.drawingManager
+        for (const d of manager.getVisibleDrawings().reverse()) {
+            const box = d.kind === 'shape' || d.kind === 'stroke' ? d.getBox() : null
+            if (box && d.id !== exclude && contains(box, p, d.kind === 'stroke' ? 6 : 0)) return { drawing: d.id, at: anchorOnBorder(box, p) }
+        }
+        const section = manager.sectionAt(p.x, p.y)
+        return section ? { drawing: section.id, at: anchorOnBorder(section, p) } : { x: p.x, y: p.y }
+    }
+}

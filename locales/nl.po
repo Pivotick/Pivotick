@@ -775,66 +775,76 @@ msgid "Put a PNG on the clipboard, to paste into a document or a chat."
 msgstr "Een PNG op het klembord zetten, om in een document of chat te plakken."
 
 #: src/i18n/en/shell.ts:171
+msgctxt "topBar.export.json"
+msgid "JSON data"
+msgstr "JSON-gegevens"
+
+#: src/i18n/en/shell.ts:172
+msgctxt "topBar.export.json.title"
+msgid "Every node, edge, note and drawing, to load back into a graph."
+msgstr "Elk knooppunt, elke verbinding, notitie en tekening, om opnieuw in een graaf te laden."
+
+#: src/i18n/en/shell.ts:173
 msgctxt "topBar.export.graph"
 msgid "Whole graph"
 msgstr "Hele graaf"
 
-#: src/i18n/en/shell.ts:172
+#: src/i18n/en/shell.ts:174
 msgctxt "topBar.export.viewport"
 msgid "Visible area only"
 msgstr "Alleen zichtbaar gebied"
 
-#: src/i18n/en/shell.ts:173
+#: src/i18n/en/shell.ts:175
 msgctxt "topBar.export.title"
 msgid "Download a PNG of the whole graph. The arrow offers the other formats."
 msgstr "Een PNG van de hele graaf downloaden. De pijl biedt de andere formaten."
 
-#: src/i18n/en/shell.ts:174
+#: src/i18n/en/shell.ts:176
 msgctxt "topBar.export.jpeg.title"
 msgid "A smaller file, always on a background."
 msgstr "Een kleiner bestand, altijd met achtergrond."
 
-#: src/i18n/en/shell.ts:175
+#: src/i18n/en/shell.ts:177
 msgctxt "topBar.export.graph.title"
 msgid "Everything drawn."
 msgstr "Alles wat getekend is."
 
-#: src/i18n/en/shell.ts:176
+#: src/i18n/en/shell.ts:178
 msgctxt "topBar.export.viewport.title"
 msgid "Exactly what the canvas shows now."
 msgstr "Precies wat het canvas nu toont."
 
-#: src/i18n/en/shell.ts:177
+#: src/i18n/en/shell.ts:179
 msgctxt "topBar.export.noBackground"
 msgid "No background"
 msgstr "Zonder achtergrond"
 
-#: src/i18n/en/shell.ts:178
+#: src/i18n/en/shell.ts:180
 msgctxt "topBar.export.noBackground.title"
 msgid "Nothing behind the graph; a JPEG keeps a white one. Applies to every export from this menu."
 msgstr "Niets achter de graaf; een JPEG houdt een witte. Geldt voor elke export uit dit menu."
 
-#: src/i18n/en/shell.ts:179
+#: src/i18n/en/shell.ts:181
 msgctxt "topBar.export.copied"
 msgid "Image copied to the clipboard"
 msgstr "Afbeelding naar het klembord gekopieerd"
 
-#: src/i18n/en/shell.ts:180
+#: src/i18n/en/shell.ts:182
 msgctxt "topBar.export.copyFailed"
 msgid "This browser did not allow copying the image."
 msgstr "Deze browser stond het kopiëren van de afbeelding niet toe."
 
-#: src/i18n/en/shell.ts:181
+#: src/i18n/en/shell.ts:183
 msgctxt "topBar.export.failed"
 msgid "The export failed"
 msgstr "Het exporteren is mislukt"
 
-#: src/i18n/en/shell.ts:182
+#: src/i18n/en/shell.ts:184
 msgctxt "topBar.export.blocked"
 msgid "Download blocked"
 msgstr "Download geblokkeerd"
 
-#: src/i18n/en/shell.ts:183
+#: src/i18n/en/shell.ts:185
 msgctxt "topBar.export.blocked.message"
 msgid "This page does not allow downloads."
 msgstr "Deze pagina staat geen downloads toe."
@@ -1081,70 +1091,112 @@ msgctxt "contextMenu.note.remove"
 msgid "Remove Note"
 msgstr "Notitie verwijderen"
 
+#: src/i18n/en/contextMenu.ts:66
+msgctxt "contextMenu.drawing.edit"
+msgid "Edit the text"
+msgstr "Tekst bewerken"
+
+#. Preserve placeholders: {name}
+#: src/i18n/en/contextMenu.ts:67
+msgctxt "contextMenu.drawing.detach"
+msgid "Detach from “{name}”"
+msgstr "Losmaken van ‘{name}’"
+
 #: src/i18n/en/contextMenu.ts:68
+msgctxt "contextMenu.drawing.aNote"
+msgid "the note"
+msgstr "de notitie"
+
+#: src/i18n/en/contextMenu.ts:69
+msgctxt "contextMenu.drawing.aDrawing"
+msgid "the drawing"
+msgstr "de tekening"
+
+#: src/i18n/en/contextMenu.ts:70
+msgctxt "contextMenu.drawing.takeIn"
+msgid "Take in everything inside"
+msgstr "Alles erin opnemen"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/contextMenu.ts:71
+msgctxt "contextMenu.drawing.duplicate"
+msgid "Duplicate"
+msgid_plural "Duplicate {count} drawings"
+msgstr[0] "Dupliceren"
+msgstr[1] "{count} tekeningen dupliceren"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/contextMenu.ts:72
+msgctxt "contextMenu.drawing.delete"
+msgid "Delete"
+msgid_plural "Delete {count} drawings"
+msgstr[0] "Verwijderen"
+msgstr[1] "{count} tekeningen verwijderen"
+
+#: src/i18n/en/contextMenu.ts:75
 msgctxt "contextMenu.canvas.pinAll"
 msgid "Pin All"
 msgstr "Alles vastzetten"
 
-#: src/i18n/en/contextMenu.ts:69
+#: src/i18n/en/contextMenu.ts:76
 msgctxt "contextMenu.canvas.unpinAll"
 msgid "Unpin All"
 msgstr "Alles losmaken"
 
-#: src/i18n/en/contextMenu.ts:70
+#: src/i18n/en/contextMenu.ts:77
 msgctxt "contextMenu.canvas.addNode"
 msgid "Add Node Here"
 msgstr "Hier een knoop toevoegen"
 
-#: src/i18n/en/contextMenu.ts:71
+#: src/i18n/en/contextMenu.ts:78
 msgctxt "contextMenu.canvas.addNote"
 msgid "Add Note"
 msgstr "Notitie toevoegen"
 
-#: src/i18n/en/contextMenu.ts:72
+#: src/i18n/en/contextMenu.ts:79
 msgctxt "contextMenu.canvas.releasePinned"
 msgid "Release pinned nodes"
 msgstr "Vastgezette knopen vrijgeven"
 
-#: src/i18n/en/contextMenu.ts:73
+#: src/i18n/en/contextMenu.ts:80
 msgctxt "contextMenu.canvas.releasePinned.title"
 msgid "Unpin every pinned node so the layout can move them again"
 msgstr "Alle vastgezette knopen losmaken zodat de indeling ze weer kan verplaatsen"
 
-#: src/i18n/en/contextMenu.ts:76
+#: src/i18n/en/contextMenu.ts:83
 msgctxt "contextMenu.pivot"
 msgid "Pivot"
 msgstr "Pivot"
 
-#: src/i18n/en/contextMenu.ts:77
+#: src/i18n/en/contextMenu.ts:84
 msgctxt "contextMenu.pivot.openPanel"
 msgid "Open pivot panel…"
 msgstr "Pivotpaneel openen…"
 
-#: src/i18n/en/contextMenu.ts:78
+#: src/i18n/en/contextMenu.ts:85
 msgctxt "contextMenu.pivot.openPanel.title"
 msgid "Read the counts, narrow, then run"
 msgstr "Bekijk de aantallen, verfijn en voer dan uit"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:79
+#: src/i18n/en/contextMenu.ts:86
 msgctxt "contextMenu.pivot.peek"
 msgid "~{count}"
 msgstr "~{count}"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:80
+#: src/i18n/en/contextMenu.ts:87
 msgctxt "contextMenu.pivot.peek.title"
 msgid "About {count} out there"
 msgstr "Ongeveer {count} beschikbaar"
 
 #. Preserve placeholders: {count}, {nodes}
-#: src/i18n/en/contextMenu.ts:81
+#: src/i18n/en/contextMenu.ts:88
 msgctxt "contextMenu.pivot.peek.titleAcross"
 msgid "About {count} across {nodes}"
 msgstr "Ongeveer {count} via {nodes}"
 
-#: src/i18n/en/contextMenu.ts:82
+#: src/i18n/en/contextMenu.ts:89
 msgctxt "contextMenu.pivot.peek.failed.title"
 msgid "This pivot could not say what is out there"
 msgstr "Deze pivot kon niet aangeven wat beschikbaar is"
@@ -2859,30 +2911,40 @@ msgid "Hide unconnected"
 msgstr "Niet-verbonden knopen verbergen"
 
 #: src/i18n/en/panels.ts:158
+msgctxt "viewFlyout.drawings"
+msgid "Show drawings"
+msgstr "Tekeningen tonen"
+
+#: src/i18n/en/panels.ts:159
+msgctxt "viewFlyout.drawings.title"
+msgid "Show the sections, arrows, shapes and strokes drawn on the graph."
+msgstr "De secties, pijlen, vormen en lijnen op de graaf tonen."
+
+#: src/i18n/en/panels.ts:160
 msgctxt "viewFlyout.orphans.title"
 msgid "Hide nodes that have no visible relation left. Unlike hiding a relationship layer, this moves the graph."
 msgstr "Knopen zonder zichtbare relaties verbergen. Anders dan bij het verbergen van een relatielaag wordt de grafiek hierdoor verplaatst."
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:159
+#: src/i18n/en/panels.ts:161
 msgctxt "viewFlyout.orphans.note.title"
 msgid "{count} unconnected node hidden"
 msgid_plural "{count} unconnected nodes hidden"
 msgstr[0] "{count} niet-verbonden knoop verborgen"
 msgstr[1] "{count} niet-verbonden knopen verborgen"
 
-#: src/i18n/en/panels.ts:162
+#: src/i18n/en/panels.ts:164
 msgctxt "simplifyFlyout.title"
 msgid "Simplify"
 msgstr "Vereenvoudigen"
 
-#: src/i18n/en/panels.ts:163
+#: src/i18n/en/panels.ts:165
 msgctxt "simplifyFlyout.onCanvas"
 msgid "On the canvas"
 msgstr "Op het canvas"
 
 #. Preserve placeholders: {count}, {shown}
-#: src/i18n/en/panels.ts:164
+#: src/i18n/en/panels.ts:166
 msgctxt "simplifyFlyout.shown"
 msgid "{shown} of {count} node"
 msgid_plural "{shown} of {count} nodes"
@@ -2890,7 +2952,7 @@ msgstr[0] "{shown} van {count} knoop"
 msgstr[1] "{shown} van {count} knopen"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:165
+#: src/i18n/en/panels.ts:167
 msgctxt "simplifyFlyout.groups"
 msgid "{count} group"
 msgid_plural "{count} groups"
@@ -2898,59 +2960,59 @@ msgstr[0] "{count} groep"
 msgstr[1] "{count} groepen"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:166
+#: src/i18n/en/panels.ts:168
 msgctxt "simplifyFlyout.folded"
 msgid "{count} folded"
 msgstr "{count} samengevouwen"
 
-#: src/i18n/en/panels.ts:167
+#: src/i18n/en/panels.ts:169
 msgctxt "simplifyFlyout.rule.app"
 msgid "app"
 msgstr "app"
 
-#: src/i18n/en/panels.ts:168
+#: src/i18n/en/panels.ts:170
 msgctxt "simplifyFlyout.smaller.aria"
 msgid "Smaller"
 msgstr "Kleiner"
 
-#: src/i18n/en/panels.ts:169
+#: src/i18n/en/panels.ts:171
 msgctxt "simplifyFlyout.larger.aria"
 msgid "Larger"
 msgstr "Groter"
 
-#: src/i18n/en/panels.ts:170
+#: src/i18n/en/panels.ts:172
 msgctxt "simplifyFlyout.slider.fine"
 msgid "Fine"
 msgstr "Fijn"
 
-#: src/i18n/en/panels.ts:171
+#: src/i18n/en/panels.ts:173
 msgctxt "simplifyFlyout.slider.coarse"
 msgid "Coarse"
 msgstr "Grof"
 
-#: src/i18n/en/panels.ts:172
+#: src/i18n/en/panels.ts:174
 msgctxt "simplifyFlyout.result.failed"
 msgid "This rule failed"
 msgstr "Deze regel is mislukt"
 
-#: src/i18n/en/panels.ts:173
+#: src/i18n/en/panels.ts:175
 msgctxt "simplifyFlyout.result.grouping"
 msgid "Grouping…"
 msgstr "Groeperen…"
 
-#: src/i18n/en/panels.ts:174
+#: src/i18n/en/panels.ts:176
 msgctxt "simplifyFlyout.result.nothing"
 msgid "Nothing to fold"
 msgstr "Niets om samen te vouwen"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:175
+#: src/i18n/en/panels.ts:177
 msgctxt "simplifyFlyout.result.nothingAt"
 msgid "Nothing to fold at {count} or more"
 msgstr "Niets om samen te vouwen bij {count} of meer"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:176
+#: src/i18n/en/panels.ts:178
 msgctxt "simplifyFlyout.result.nothingByDegree"
 msgid "Every node has {count} link or more"
 msgid_plural "Every node has {count} links or more"
@@ -2958,7 +3020,7 @@ msgstr[0] "Elke knoop heeft {count} verbinding of meer"
 msgstr[1] "Elke knoop heeft {count} verbindingen of meer"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:177
+#: src/i18n/en/panels.ts:179
 msgctxt "simplifyFlyout.result.nothingByCore"
 msgid "Every node is in the {count}-core"
 msgstr "Elke knoop bevindt zich in de {count}-kern"
@@ -3967,6 +4029,332 @@ msgctxt "pivot.triage.foot.note"
 msgid "closing this pane rejects nothing — leftovers are re-offered next run"
 msgstr "dit paneel sluiten wijst niets af — resterende kandidaten worden bij de volgende uitvoering opnieuw aangeboden"
 
+#: src/i18n/en/draw.ts:5
+msgctxt "draw.mode.label"
+msgid "Draw"
+msgstr "Tekenen"
+
+#: src/i18n/en/draw.ts:6
+msgctxt "draw.tool.pointer"
+msgid "Select"
+msgstr "Selecteren"
+
+#: src/i18n/en/draw.ts:7
+msgctxt "draw.tool.arrow"
+msgid "Arrow"
+msgstr "Pijl"
+
+#: src/i18n/en/draw.ts:8
+msgctxt "draw.tool.pen"
+msgid "Pen"
+msgstr "Pen"
+
+#: src/i18n/en/draw.ts:9
+msgctxt "draw.tool.section"
+msgid "Section"
+msgstr "Sectie"
+
+#: src/i18n/en/draw.ts:10
+msgctxt "draw.tool.shape"
+msgid "Shape"
+msgstr "Vorm"
+
+#: src/i18n/en/draw.ts:11
+msgctxt "draw.tool.text"
+msgid "Text"
+msgstr "Tekst"
+
+#: src/i18n/en/draw.ts:12
+msgctxt "draw.hint.pointer"
+msgid "Click to select · double-click to write"
+msgstr "Klik om te selecteren · dubbelklik om te schrijven"
+
+#: src/i18n/en/draw.ts:13
+msgctxt "draw.hint.arrow"
+msgid "Drag from one thing to another"
+msgstr "Sleep van het ene element naar het andere"
+
+#: src/i18n/en/draw.ts:14
+msgctxt "draw.hint.arrow.pending"
+msgid "Click where it ends · Esc cancels"
+msgstr "Klik waar hij eindigt · Esc annuleert"
+
+#: src/i18n/en/draw.ts:15
+msgctxt "draw.hint.pen"
+msgid "Drag to draw by hand"
+msgstr "Sleep om uit de vrije hand te tekenen"
+
+#: src/i18n/en/draw.ts:16
+msgctxt "draw.hint.box"
+msgid "Drag to draw, or click to place"
+msgstr "Sleep om te tekenen of klik om te plaatsen"
+
+#: src/i18n/en/draw.ts:17
+msgctxt "draw.panel.selected"
+msgid "Selected"
+msgstr "Geselecteerd"
+
+#: src/i18n/en/draw.ts:18
+msgctxt "draw.panel.next"
+msgid "Next drawing"
+msgstr "Volgende tekening"
+
+#: src/i18n/en/draw.ts:19
+msgctxt "draw.panel.text"
+msgid "Text"
+msgstr "Tekst"
+
+#: src/i18n/en/draw.ts:20
+msgctxt "draw.panel.title"
+msgid "Title"
+msgstr "Titel"
+
+#: src/i18n/en/draw.ts:21
+msgctxt "draw.panel.title.on"
+msgid "Show the section’s title"
+msgstr "De titel van de sectie tonen"
+
+#: src/i18n/en/draw.ts:22
+msgctxt "draw.panel.title.off"
+msgid "A bare frame, without a title"
+msgstr "Een kaal kader, zonder titel"
+
+#: src/i18n/en/draw.ts:23
+msgctxt "draw.panel.text.placeholder"
+msgid "Write here…"
+msgstr "Schrijf hier…"
+
+#: src/i18n/en/draw.ts:24
+msgctxt "draw.panel.arrow"
+msgid "Arrow"
+msgstr "Pijl"
+
+#. Preserve placeholders: {width}
+#: src/i18n/en/draw.ts:25
+msgctxt "draw.panel.width.title"
+msgid "{width} px line"
+msgstr "Lijn van {width} px"
+
+#: src/i18n/en/draw.ts:26
+msgctxt "draw.panel.colour"
+msgid "Colour"
+msgstr "Kleur"
+
+#: src/i18n/en/draw.ts:27
+msgctxt "draw.panel.fill"
+msgid "Fill"
+msgstr "Vulling"
+
+#: src/i18n/en/draw.ts:28
+msgctxt "draw.panel.fill.none"
+msgid "No fill"
+msgstr "Geen vulling"
+
+#: src/i18n/en/draw.ts:29
+msgctxt "draw.panel.opacity"
+msgid "Opacity"
+msgstr "Dekking"
+
+#: src/i18n/en/draw.ts:30
+msgctxt "draw.panel.opacity.title"
+msgid "How opaque the drawing is: 100 % hides what is under it"
+msgstr "Hoe dekkend de tekening is: 100 % verbergt wat eronder ligt"
+
+#: src/i18n/en/draw.ts:31
+msgctxt "draw.panel.width"
+msgid "Line"
+msgstr "Lijn"
+
+#: src/i18n/en/draw.ts:32
+msgctxt "draw.panel.textSize"
+msgid "Text"
+msgstr "Tekst"
+
+#: src/i18n/en/draw.ts:33
+msgctxt "draw.panel.dashed"
+msgid "Dashed"
+msgstr "Gestippeld"
+
+#: src/i18n/en/draw.ts:34
+msgctxt "draw.panel.sketchy.title"
+msgid "A slightly irregular line with an open head, never mistaken for an edge."
+msgstr "Een licht onregelmatige lijn met open punt, nooit te verwarren met een verbinding."
+
+#: src/i18n/en/draw.ts:35
+msgctxt "draw.panel.route.straight"
+msgid "Straight"
+msgstr "Recht"
+
+#: src/i18n/en/draw.ts:36
+msgctxt "draw.panel.route.curved"
+msgid "Curved"
+msgstr "Gebogen"
+
+#: src/i18n/en/draw.ts:37
+msgctxt "draw.panel.route.elbow"
+msgid "Elbow"
+msgstr "Haaks"
+
+#: src/i18n/en/draw.ts:38
+msgctxt "draw.panel.heads.end"
+msgid "End"
+msgstr "Einde"
+
+#: src/i18n/en/draw.ts:39
+msgctxt "draw.panel.heads.start"
+msgid "Start"
+msgstr "Begin"
+
+#: src/i18n/en/draw.ts:40
+msgctxt "draw.panel.heads.both"
+msgid "Both"
+msgstr "Beide"
+
+#: src/i18n/en/draw.ts:41
+msgctxt "draw.panel.heads.none"
+msgid "None"
+msgstr "Geen"
+
+#: src/i18n/en/draw.ts:42
+msgctxt "draw.panel.shape"
+msgid "Shape"
+msgstr "Vorm"
+
+#: src/i18n/en/draw.ts:43
+msgctxt "draw.panel.image"
+msgid "Picture"
+msgstr "Afbeelding"
+
+#: src/i18n/en/draw.ts:44
+msgctxt "draw.panel.image.pick"
+msgid "Choose a picture…"
+msgstr "Afbeelding kiezen…"
+
+#: src/i18n/en/draw.ts:45
+msgctxt "draw.panel.image.change"
+msgid "Change the picture"
+msgstr "Afbeelding wijzigen"
+
+#: src/i18n/en/draw.ts:46
+msgctxt "draw.panel.image.remove"
+msgid "Remove the picture"
+msgstr "Afbeelding verwijderen"
+
+#: src/i18n/en/draw.ts:47
+msgctxt "draw.panel.image.size"
+msgid "How much of the shape the picture fills"
+msgstr "Hoeveel van de vorm de afbeelding vult"
+
+#: src/i18n/en/draw.ts:48
+msgctxt "draw.panel.image.fit"
+msgid "Show the whole picture inside the shape"
+msgstr "De hele afbeelding in de vorm tonen"
+
+#: src/i18n/en/draw.ts:49
+msgctxt "draw.panel.image.fill"
+msgid "Fill the whole shape with the picture"
+msgstr "De hele vorm met de afbeelding vullen"
+
+#: src/i18n/en/draw.ts:50
+msgctxt "draw.panel.delete"
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: src/i18n/en/draw.ts:51
+msgctxt "draw.order.forward"
+msgid "Bring forward"
+msgstr "Naar voren"
+
+#: src/i18n/en/draw.ts:52
+msgctxt "draw.order.backward"
+msgid "Send backward"
+msgstr "Naar achteren"
+
+#: src/i18n/en/draw.ts:53
+msgctxt "draw.order.front"
+msgid "Bring to front"
+msgstr "Naar voorgrond"
+
+#: src/i18n/en/draw.ts:54
+msgctxt "draw.order.back"
+msgid "Send to back"
+msgstr "Naar achtergrond"
+
+#: src/i18n/en/draw.ts:55
+msgctxt "draw.shape.rect"
+msgid "Rectangle"
+msgstr "Rechthoek"
+
+#: src/i18n/en/draw.ts:56
+msgctxt "draw.shape.rounded"
+msgid "Rounded"
+msgstr "Afgerond"
+
+#: src/i18n/en/draw.ts:57
+msgctxt "draw.shape.ellipse"
+msgid "Ellipse"
+msgstr "Ellips"
+
+#: src/i18n/en/draw.ts:58
+msgctxt "draw.shape.diamond"
+msgid "Diamond"
+msgstr "Ruit"
+
+#: src/i18n/en/draw.ts:59
+msgctxt "draw.shape.triangle"
+msgid "Triangle"
+msgstr "Driehoek"
+
+#: src/i18n/en/draw.ts:60
+msgctxt "draw.shape.hexagon"
+msgid "Hexagon"
+msgstr "Zeshoek"
+
+#: src/i18n/en/draw.ts:61
+msgctxt "draw.shape.star"
+msgid "Star"
+msgstr "Ster"
+
+#: src/i18n/en/draw.ts:62
+msgctxt "draw.shape.cloud"
+msgid "Cloud"
+msgstr "Wolk"
+
+#: src/i18n/en/draw.ts:63
+msgctxt "draw.shape.cylinder"
+msgid "Cylinder"
+msgstr "Cilinder"
+
+#: src/i18n/en/draw.ts:64
+msgctxt "draw.shape.callout"
+msgid "Callout"
+msgstr "Tekstballon"
+
+#: src/i18n/en/draw.ts:65
+msgctxt "draw.kind.section"
+msgid "Section"
+msgstr "Sectie"
+
+#: src/i18n/en/draw.ts:66
+msgctxt "draw.kind.arrow"
+msgid "Arrow"
+msgstr "Pijl"
+
+#: src/i18n/en/draw.ts:67
+msgctxt "draw.kind.shape"
+msgid "Shape"
+msgstr "Vorm"
+
+#: src/i18n/en/draw.ts:68
+msgctxt "draw.kind.stroke"
+msgid "Drawing"
+msgstr "Tekening"
+
+#: src/i18n/en/draw.ts:69
+msgctxt "draw.kind.text"
+msgid "Text"
+msgstr "Tekst"
+
 #. Preserve placeholders: {count}
 #: src/i18n/en/core.ts:6
 msgctxt "history.entry.hid"
@@ -4063,171 +4451,200 @@ msgctxt "history.entry.renamed"
 msgid "Renamed to “{group}”"
 msgstr "Hernoemd naar “{group}”"
 
-#. Preserve placeholders: {count}, {type}
+#. Preserve placeholders: {count}
+#: src/i18n/en/core.ts:21
+msgctxt "history.entry.drew"
+msgid "Drew a drawing"
+msgid_plural "Drew {count} drawings"
+msgstr[0] "Een tekening getekend"
+msgstr[1] "{count} tekeningen getekend"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/core.ts:22
+msgctxt "history.entry.editedDrawing"
+msgid "Edited a drawing"
+msgid_plural "Edited {count} drawings"
+msgstr[0] "Een tekening bewerkt"
+msgstr[1] "{count} tekeningen bewerkt"
+
 #: src/i18n/en/core.ts:23
+msgctxt "history.entry.reordered"
+msgid "Changed which drawing is in front"
+msgstr "Gewijzigd welke tekening vooraan ligt"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/core.ts:24
+msgctxt "history.entry.erased"
+msgid "Erased a drawing"
+msgid_plural "Erased {count} drawings"
+msgstr[0] "Een tekening gewist"
+msgstr[1] "{count} tekeningen gewist"
+
+#. Preserve placeholders: {count}, {type}
+#: src/i18n/en/core.ts:27
 msgctxt "simplify.typeLabel"
 msgid "{count} × {type}"
 msgstr "{count} × {type}"
 
-#: src/i18n/en/core.ts:24
+#: src/i18n/en/core.ts:28
 msgctxt "simplify.untyped"
 msgid "node"
 msgstr "knoop"
 
-#: src/i18n/en/core.ts:27
+#: src/i18n/en/core.ts:31
 msgctxt "simplify.builtin.neighbours.label"
 msgid "Same neighbours"
 msgstr "Dezelfde buren"
 
-#: src/i18n/en/core.ts:28
+#: src/i18n/en/core.ts:32
 msgctxt "simplify.builtin.neighbours.description"
 msgid "Nodes of one type linked to exactly the same nodes."
 msgstr "Knopen van één type die met precies dezelfde knopen verbonden zijn."
 
-#: src/i18n/en/core.ts:29
+#: src/i18n/en/core.ts:33
 msgctxt "simplify.builtin.chains.label"
 msgid "Chains"
 msgstr "Ketens"
 
-#: src/i18n/en/core.ts:30
+#: src/i18n/en/core.ts:34
 msgctxt "simplify.builtin.chains.description"
 msgid "Nodes leading chains of the same shape, folded level by level."
 msgstr "Knopen aan het begin van ketens met dezelfde vorm, niveau voor niveau samengevouwen."
 
-#: src/i18n/en/core.ts:31
+#: src/i18n/en/core.ts:35
 msgctxt "simplify.builtin.degree.label"
 msgid "Few links"
 msgstr "Weinig verbindingen"
 
-#: src/i18n/en/core.ts:32
+#: src/i18n/en/core.ts:36
 msgctxt "simplify.builtin.degree.description"
 msgid "Nodes with fewer links than this fold into the nodes they hang from."
 msgstr "Knopen met minder verbindingen dan dit worden samengevouwen in de knopen waaraan ze hangen."
 
-#: src/i18n/en/core.ts:33
+#: src/i18n/en/core.ts:37
 msgctxt "simplify.builtin.kcore.label"
 msgid "Outside the core"
 msgstr "Buiten de kern"
 
-#: src/i18n/en/core.ts:34
+#: src/i18n/en/core.ts:38
 msgctxt "simplify.builtin.kcore.description"
 msgid "Peels off nodes with fewer links than this, again and again, into the core."
 msgstr "Knopen met minder verbindingen dan dit worden herhaaldelijk in de kern samengevouwen."
 
-#: src/i18n/en/core.ts:35
+#: src/i18n/en/core.ts:39
 msgctxt "simplify.builtin.communities.label"
 msgid "Communities"
 msgstr "Gemeenschappen"
 
-#: src/i18n/en/core.ts:36
+#: src/i18n/en/core.ts:40
 msgctxt "simplify.builtin.communities.description"
 msgid "Whole neighbourhoods into a few super-nodes."
 msgstr "Hele buurten samengevoegd tot enkele superknopen."
 
-#: src/i18n/en/core.ts:37
+#: src/i18n/en/core.ts:41
 msgctxt "simplify.builtin.landings.label"
 msgid "Pivot landings"
 msgstr "Pivotresultaten"
 
-#: src/i18n/en/core.ts:38
+#: src/i18n/en/core.ts:42
 msgctxt "simplify.builtin.landings.description"
 msgid "What a pivot brought in, one group per type."
 msgstr "Wat een pivot heeft opgehaald, één groep per type."
 
-#: src/i18n/en/core.ts:39
+#: src/i18n/en/core.ts:43
 msgctxt "simplify.builtin.manual.label"
 msgid "By hand"
 msgstr "Handmatig"
 
-#: src/i18n/en/core.ts:40
+#: src/i18n/en/core.ts:44
 msgctxt "simplify.builtin.manual.description"
 msgid "Groups made from a selection."
 msgstr "Groepen gemaakt van een selectie."
 
-#: src/i18n/en/core.ts:43
+#: src/i18n/en/core.ts:47
 msgctxt "simplify.setting.level"
 msgid "Level"
 msgstr "Niveau"
 
-#: src/i18n/en/core.ts:44
+#: src/i18n/en/core.ts:48
 msgctxt "simplify.setting.minSize"
 msgid "Smallest group"
 msgstr "Kleinste groep"
 
-#: src/i18n/en/core.ts:45
+#: src/i18n/en/core.ts:49
 msgctxt "simplify.setting.fewestLinks"
 msgid "Fewest links"
 msgstr "Minste verbindingen"
 
-#: src/i18n/en/core.ts:46
+#: src/i18n/en/core.ts:50
 msgctxt "simplify.setting.coreStrength"
 msgid "Core strength"
 msgstr "Kernsterkte"
 
-#: src/i18n/en/core.ts:49
+#: src/i18n/en/core.ts:53
 msgctxt "renderer.progress.simulating"
 msgid "Optimizing node positions..."
 msgstr "Knoopposities optimaliseren…"
 
-#: src/i18n/en/core.ts:50
+#: src/i18n/en/core.ts:54
 msgctxt "renderer.progress.rendering"
 msgid "Rendering in progress"
 msgstr "Bezig met tekenen"
 
 #. Preserve placeholders: {seconds}
-#: src/i18n/en/core.ts:51
+#: src/i18n/en/core.ts:55
 msgctxt "renderer.progress.elapsed"
 msgid "Elapsed time: {seconds} sec"
 msgstr "Verstreken tijd: {seconds} sec"
 
-#: src/i18n/en/core.ts:52
+#: src/i18n/en/core.ts:56
 msgctxt "renderer.progress.done"
 msgid "All done"
 msgstr "Klaar"
 
-#: src/i18n/en/core.ts:55
+#: src/i18n/en/core.ts:59
 msgctxt "simulation.slow.title"
 msgid "Physics engine running slow"
 msgstr "De fysica-engine is traag"
 
-#: src/i18n/en/core.ts:56
+#: src/i18n/en/core.ts:60
 msgctxt "simulation.slow.message"
 msgid "The physic has been disabled."
 msgstr "De fysica is uitgeschakeld."
 
-#: src/i18n/en/core.ts:59
+#: src/i18n/en/core.ts:63
 msgctxt "node.expand.title"
 msgid "Expand node"
 msgstr "Knoop uitvouwen"
 
-#: src/i18n/en/core.ts:60
+#: src/i18n/en/core.ts:64
 msgctxt "node.collapse.title"
 msgid "Collapse nodes"
 msgstr "Knopen samenvouwen"
 
-#: src/i18n/en/core.ts:61
+#: src/i18n/en/core.ts:65
 msgctxt "node.defaultLabel"
 msgid "New node"
 msgstr "Nieuwe knoop"
 
-#: src/i18n/en/core.ts:64
+#: src/i18n/en/core.ts:68
 msgctxt "groupOutline.drag.title"
 msgid "drag to move the group"
 msgstr "sleep om de groep te verplaatsen"
 
-#: src/i18n/en/core.ts:65
+#: src/i18n/en/core.ts:69
 msgctxt "groupOutline.close.title"
 msgid "Fold back into the group"
 msgstr "Weer samenvouwen in de groep"
 
 #. Preserve placeholders: {count}, {pivot}
-#: src/i18n/en/core.ts:68
+#: src/i18n/en/core.ts:72
 msgctxt "pivotBadge.title"
 msgid "~{count} · {pivot}"
 msgstr "~{count} · {pivot}"
 
 #. Preserve placeholders: {count}, {total}
-#: src/i18n/en/core.ts:69
+#: src/i18n/en/core.ts:73
 msgctxt "pivotBadge.summary.declared"
 msgid "~{total} across {count} pivot"
 msgid_plural "~{total} across {count} pivots"
@@ -4235,65 +4652,65 @@ msgstr[0] "~{total} via {count} pivot"
 msgstr[1] "~{total} via {count} pivots"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/core.ts:70
+#: src/i18n/en/core.ts:74
 msgctxt "pivotBadge.summary.applies"
 msgid "{count} pivot applies"
 msgid_plural "{count} pivots apply"
 msgstr[0] "{count} pivot beschikbaar"
 msgstr[1] "{count} pivots beschikbaar"
 
-#: src/i18n/en/core.ts:73
+#: src/i18n/en/core.ts:77
 msgctxt "noteCard.surfaceToggle.title"
 msgid "Toggle terminal look"
 msgstr "Terminalweergave wisselen"
 
-#: src/i18n/en/core.ts:74
+#: src/i18n/en/core.ts:78
 msgctxt "noteCard.edit.title"
 msgid "Edit the note"
 msgstr "De notitie bewerken"
 
-#: src/i18n/en/core.ts:75
+#: src/i18n/en/core.ts:79
 msgctxt "noteCard.save.title"
 msgid "Save changes"
 msgstr "Wijzigingen opslaan"
 
-#: src/i18n/en/core.ts:76
+#: src/i18n/en/core.ts:80
 msgctxt "noteCard.remove.title"
 msgid "Remove the note"
 msgstr "De notitie verwijderen"
 
-#: src/i18n/en/core.ts:77
+#: src/i18n/en/core.ts:81
 msgctxt "noteCard.link.search.title"
 msgid "Search for a note"
 msgstr "Een notitie zoeken"
 
-#: src/i18n/en/core.ts:78
+#: src/i18n/en/core.ts:82
 msgctxt "noteCard.link.pickTitle"
 msgid "Select a node to link to this note"
 msgstr "Selecteer een knoop om aan deze notitie te koppelen"
 
-#: src/i18n/en/core.ts:79
+#: src/i18n/en/core.ts:83
 msgctxt "noteCard.link.empty"
 msgid "Link this note to a node"
 msgstr "Deze notitie aan een knoop koppelen"
 
 #. Preserve placeholders: {id}
-#: src/i18n/en/core.ts:80
+#: src/i18n/en/core.ts:84
 msgctxt "noteCard.link.missing"
 msgid "Missing node: {id}"
 msgstr "Ontbrekende knoop: {id}"
 
-#: src/i18n/en/core.ts:81
+#: src/i18n/en/core.ts:85
 msgctxt "noteCard.reference.unresolved.title"
 msgid "Could not resolve node"
 msgstr "Knoop kon niet worden gevonden"
 
-#: src/i18n/en/core.ts:84
+#: src/i18n/en/core.ts:88
 msgctxt "minimap.expand.title"
 msgid "Show the minimap"
 msgstr "Minikaart tonen"
 
-#: src/i18n/en/core.ts:85
+#: src/i18n/en/core.ts:89
 msgctxt "minimap.collapse.title"
 msgid "Collapse the minimap"
 msgstr "Minikaart inklappen"

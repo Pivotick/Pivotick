@@ -1,6 +1,6 @@
 import { Flyout } from '../Flyout/Flyout'
 import type { FlyoutMode } from '../../ModeStore'
-import { show, snapGrid, grid, hide, pin, graphNavigationReset } from '../../icons'
+import { show, snapGrid, grid, hide, pin, graphNavigationReset, drawMode } from '../../icons'
 import { i18nAttr, i18nText } from '../../../i18n/dom'
 import type { MessageKey } from '../../../interfaces/I18n'
 import './viewflyout.scss'
@@ -106,6 +106,7 @@ export class ViewFlyout extends Flyout {
             + this.toggleRow('freeze', pin, t('viewFlyout.freeze'), t('viewFlyout.freeze.title'))
             + this.toggleRow('fit', graphNavigationReset, t('viewFlyout.fit'), t('viewFlyout.fit.title'))
             + this.toggleRow('orphans', hide, t('viewFlyout.orphans'), t('viewFlyout.orphans.title'))
+            + (this.uiManager.isFeatureEnabled('draw') ? this.toggleRow('drawings', drawMode, t('viewFlyout.drawings'), t('viewFlyout.drawings.title')) : '')
     }
 
     protected onGraphReady() {
@@ -126,6 +127,10 @@ export class ViewFlyout extends Flyout {
         this.wireToggle('freeze', () => this.sim.toggleFreezeNodesOnDrag(), () => this.sim.isFreezeNodesOnDrag())
         this.wireToggle('fit', () => this.sim.toggleFitViewOnExpandCollapse(), () => this.sim.isFitViewOnExpandCollapse())
         this.wireOrphans()
+        if (this.uiManager.isFeatureEnabled('draw')) {
+            const drawings = this.uiManager.graph.drawingManager
+            this.wireToggle('drawings', () => drawings.setShown(!drawings.isShown()), () => drawings.isShown())
+        }
         this.wireBackground()
     }
 

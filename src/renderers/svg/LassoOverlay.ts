@@ -135,5 +135,9 @@ export class LassoOverlay {
             .renderer
             .getGraphInteraction()
             .selectNodes(matchingNodes)
+
+        // The drawings caught too, so a lasso can clear many of them at once.
+        const points = [...this.points]
+        this.graphSvgRenderer.drawingDrawer?.selectWhere(p => isPointInsidePolygon(p.x, p.y, points))
     }
 }

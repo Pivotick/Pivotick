@@ -415,6 +415,12 @@ const data = {
         { 'id': 'note-3', content: '# Note #3', color: '#93C5FD', x: -217, y: 1050},
         { 'id': 'note-x', content: '[[Victor]] [[A1]] and [[Jane]]', color: '#FDE68A', x: 245, y: 1230},
   ],
+  drawings: [
+        // A section holding a note to self, and an arrow from a note to it.
+        { id: 'scene', kind: 'section', text: 'Example', x: 2100, y: 260, width: 420, height: 260, color: '#2563eb', fill: 'rgba(37, 99, 235, 0.04)' },
+        { id: 'bubble', kind: 'shape', shape: 'callout', text: 'I love Pivotick!', x: 2180, y: 340, width: 260, height: 110, color: '#e11d74', fill: '#fff1f7', textSize: 24 },
+        { id: 'note-link', kind: 'arrow', from: { note: 'note-2' }, to: { drawing: 'scene' }, text: 'see here', route: 'elbow', color: '#0f766e' },
+  ],
   'nodes': [
     { 'id': 'A1', 'data': {'label': 'Alice', 'group': 'A', 'gender': 'female', 'is_active': true, 'nested1': {'nested2': [1,2,3]}}},
     { 'id': 'A2', 'data': {'label': 'Bob', 'group': 'A', 'gender': 'male', 'is_active': true}},
@@ -542,6 +548,8 @@ const options = {
       mode: 'full',
       // Open the dock on load. The shipped default is folded to its bar.
       dock: { open: true },
+      draw: { enabled: true },
+      export: { enabled: true },
     },
     callbacks: {
         // onNodeEdit: (session) => {

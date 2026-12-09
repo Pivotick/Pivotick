@@ -3,7 +3,7 @@ import type { Node } from '../../../Node'
 import { knownTotal } from '../../../PivotManager'
 import type { PivotMenuChoice } from '../../../interfaces/Pivot'
 import { createActionList, createHtmlElement, createQuickActionList } from '../../../utils/ElementCreation'
-import { addCircle, dataTable, edit, expand, focusElement, fullscreen, graphEdgeIcon, groupNodes, hide, inspect, pin, selectNeighbor, sparkles, stickyNote, trash, ungroupNodes, unpin } from '../../icons'
+import { addCircle, dataTable, drawBack, drawSection, drawBackward, drawForward, drawFront, edit, expand, focusElement, fullscreen, graphEdgeIcon, groupNodes, hide, inspect, pin, selectNeighbor, sparkles, stickyNote, trash, ungroupNodes, unpin } from '../../icons'
 import type { UIElement, UIManager } from '../../UIManager'
 import { UIComponent } from '../../UIComponent'
 import type { I18n } from '../../../i18n/I18n'
@@ -14,6 +14,8 @@ import type { UIFeature } from '../../UIManager'
 import { createInspectModal } from '../modals/InspectNodeModal/InspectNodeModal'
 import { openImageLightbox } from '../modals/ImageLightboxModal/ImageLightboxModal'
 import { Note } from '../../../Note'
+import { Drawing, arrowEndTarget } from '../../../Drawing'
+import { drawingDrawerOf } from '../../../renderers/svg/DrawingDrawer'
 import { pickNode } from '../../components/NodePickers'
 import { nodeNameGetter } from '../../../utils/GraphGetters'
 import { getNodeImageHref } from '../../../utils/NodePreview'
@@ -1049,6 +1051,93 @@ export class ContextMenu extends UIComponent {
         mainMenu.innerHTML = ''
         topbar.appendChild(createQuickActionList<ContextMenu>(this, this.menuNote.topbar, this.element))
         mainMenu.appendChild(createActionList<ContextMenu>(this, this.menuNote.menu, this.element, this.rowWiring(0)))
+    }
+
+    /**
+     * Open the menu for drawings at the pointer, as a right-click on one does: the one
+     * clicked, or every drawing selected with it. Built on each open, since what it
+     * offers depends on how many there are.
+     */
+    public openForDrawings(event: MouseEvent, drawings: Drawing[]): void {
+        if (!this.menu || !drawings.length) return
+        const i18n = this.i18n
+        const graph = this.uiManager.graph
+        const drawer = drawingDrawerOf(graph)
+        const single = drawings.length === 1 ? drawings[0] : undefined
+        // An arrow's attached ends, each to let go of by name.
+        const detach: MenuActionItemOptions[] = single?.kind !== 'arrow' ? [] : (['from', 'to'] as const).flatMap(key => {
+            const target = arrowEndTarget(single[key])
+            if (!target) return []
+            const name = target.type === 'node'
+                ? nodeNameGetter(graph.getMutableNode(target.id)!, this.uiManager.getOptions().mainHeader, i18n)
+                : target.type === 'note' ? i18n.t('contextMenu.drawing.aNote')
+                    : graph.getDrawing(target.id)?.text.split('\n')[0] || i18n.t('contextMenu.drawing.aDrawing')
+            return [{ text: i18n.t('contextMenu.drawing.detach', { name }), svgIcon: graphEdgeIcon(18), onclick: () => drawer?.detach(single, key) }]
+        })
+        const entries: MenuActionItemOptions[] = [
+            ...detach,
+            {
+                text: i18n.t('contextMenu.drawing.edit'),
+                svgIcon: edit,
+                visible: !!single && single.kind !== 'stroke',
+                onclick: () => { if (single) drawer?.edit(single) },
+            },
+            {
+                // Moving a section over things does not take them in: this does.
+                text: i18n.t('contextMenu.drawing.takeIn'),
+                svgIcon: drawSection,
+                visible: single?.kind === 'section',
+                onclick: () => {
+                    if (!single) return
+                    graph.drawingManager.capture(single)
+                    graph.drawingManager.editDrawing(single)
+                    drawer?.welcome(single)
+                },
+            },
+            // Which is drawn over which, among drawings of the same layer.
+            ...(['forward', 'backward', 'front', 'back'] as const).map((where, i): MenuActionItemOptions => ({
+                text: i18n.t(`draw.order.${where}`),
+                svgIcon: { forward: drawForward, backward: drawBackward, front: drawFront, back: drawBack }[where],
+                dividerBefore: i === 0,
+                onclick: () => graph.drawingManager.reorder(drawings, where),
+            })),
+            {
+                text: i18n.t('contextMenu.drawing.duplicate', { count: drawings.length }),
+                dividerBefore: true,
+                svgIcon: addCircle,
+                onclick: () => {
+                    // Beside the originals; an arrow's free ends move, its attached ones stay put.
+                    const copies = drawings.map(drawing => {
+                        // A copied section takes in what lies under it where it lands, not what the original holds.
+                        const copy = new Drawing({ ...drawing.toJSON(), id: undefined, holds: undefined })
+                        copy.translate(24, 24)
+                        return graph.addDrawing(copy)
+                    }).filter((copy): copy is Drawing => !!copy)
+                    drawer?.selectMany(copies)
+                },
+            },
+            {
+                text: i18n.t('contextMenu.drawing.delete', { count: drawings.length }),
+                svgIcon: trash,
+                variant: 'outline-danger',
+                dividerBefore: true,
+                onclick: () => {
+                    drawer?.select(null)
+                    graph.drawingManager.removeDrawings(drawings)
+                },
+            },
+        ]
+        entries.forEach(entry => this.wrapOnclickAction(entry))
+
+        const topbar = this.menu.querySelector('.pvt-contextmenu-topbar')!
+        const mainMenu = this.menu.querySelector('.pvt-contextmenu-mainmenu')!
+        this.closeFlyouts(0)
+        topbar.innerHTML = ''
+        mainMenu.innerHTML = ''
+        this.element = null
+        mainMenu.appendChild(createActionList<ContextMenu>(this, entries, null, this.rowWiring(0)))
+        this.setPosition(event)
+        this.show()
     }
 
     private createCanvasMenu(): void {

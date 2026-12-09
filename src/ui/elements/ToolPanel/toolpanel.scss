@@ -117,6 +117,8 @@ $rail-gutter: var(--pvt-rail-gutter, 84px);
 
 .pvt-toolpanel-tool {
     display: flex;
+    // A long mode panel scrolls; its rows keep their height rather than being squeezed.
+    flex: none;
     align-items: center;
     gap: 10px;
     width: 100%;

@@ -775,66 +775,76 @@ msgid "Put a PNG on the clipboard, to paste into a document or a chat."
 msgstr "Poner un PNG en el portapapeles, para pegarlo en un documento o un chat."
 
 #: src/i18n/en/shell.ts:171
+msgctxt "topBar.export.json"
+msgid "JSON data"
+msgstr "Datos JSON"
+
+#: src/i18n/en/shell.ts:172
+msgctxt "topBar.export.json.title"
+msgid "Every node, edge, note and drawing, to load back into a graph."
+msgstr "Cada nodo, arista, nota y dibujo, para volver a cargarlos en un grafo."
+
+#: src/i18n/en/shell.ts:173
 msgctxt "topBar.export.graph"
 msgid "Whole graph"
 msgstr "Grafo completo"
 
-#: src/i18n/en/shell.ts:172
+#: src/i18n/en/shell.ts:174
 msgctxt "topBar.export.viewport"
 msgid "Visible area only"
 msgstr "Solo el área visible"
 
-#: src/i18n/en/shell.ts:173
+#: src/i18n/en/shell.ts:175
 msgctxt "topBar.export.title"
 msgid "Download a PNG of the whole graph. The arrow offers the other formats."
 msgstr "Descargar un PNG del grafo completo. La flecha ofrece los demás formatos."
 
-#: src/i18n/en/shell.ts:174
+#: src/i18n/en/shell.ts:176
 msgctxt "topBar.export.jpeg.title"
 msgid "A smaller file, always on a background."
 msgstr "Un archivo más ligero, siempre con fondo."
 
-#: src/i18n/en/shell.ts:175
+#: src/i18n/en/shell.ts:177
 msgctxt "topBar.export.graph.title"
 msgid "Everything drawn."
 msgstr "Todo lo dibujado."
 
-#: src/i18n/en/shell.ts:176
+#: src/i18n/en/shell.ts:178
 msgctxt "topBar.export.viewport.title"
 msgid "Exactly what the canvas shows now."
 msgstr "Exactamente lo que muestra ahora el lienzo."
 
-#: src/i18n/en/shell.ts:177
+#: src/i18n/en/shell.ts:179
 msgctxt "topBar.export.noBackground"
 msgid "No background"
 msgstr "Sin fondo"
 
-#: src/i18n/en/shell.ts:178
+#: src/i18n/en/shell.ts:180
 msgctxt "topBar.export.noBackground.title"
 msgid "Nothing behind the graph; a JPEG keeps a white one. Applies to every export from this menu."
 msgstr "Nada detrás del grafo; un JPEG conserva un fondo blanco. Se aplica a todas las exportaciones de este menú."
 
-#: src/i18n/en/shell.ts:179
+#: src/i18n/en/shell.ts:181
 msgctxt "topBar.export.copied"
 msgid "Image copied to the clipboard"
 msgstr "Imagen copiada al portapapeles"
 
-#: src/i18n/en/shell.ts:180
+#: src/i18n/en/shell.ts:182
 msgctxt "topBar.export.copyFailed"
 msgid "This browser did not allow copying the image."
 msgstr "Este navegador no permitió copiar la imagen."
 
-#: src/i18n/en/shell.ts:181
+#: src/i18n/en/shell.ts:183
 msgctxt "topBar.export.failed"
 msgid "The export failed"
 msgstr "La exportación falló"
 
-#: src/i18n/en/shell.ts:182
+#: src/i18n/en/shell.ts:184
 msgctxt "topBar.export.blocked"
 msgid "Download blocked"
 msgstr "Descarga bloqueada"
 
-#: src/i18n/en/shell.ts:183
+#: src/i18n/en/shell.ts:185
 msgctxt "topBar.export.blocked.message"
 msgid "This page does not allow downloads."
 msgstr "Esta página no permite descargas."
@@ -1081,70 +1091,112 @@ msgctxt "contextMenu.note.remove"
 msgid "Remove Note"
 msgstr "Eliminar nota"
 
+#: src/i18n/en/contextMenu.ts:66
+msgctxt "contextMenu.drawing.edit"
+msgid "Edit the text"
+msgstr "Editar el texto"
+
+#. Preserve placeholders: {name}
+#: src/i18n/en/contextMenu.ts:67
+msgctxt "contextMenu.drawing.detach"
+msgid "Detach from “{name}”"
+msgstr "Separar de «{name}»"
+
 #: src/i18n/en/contextMenu.ts:68
+msgctxt "contextMenu.drawing.aNote"
+msgid "the note"
+msgstr "la nota"
+
+#: src/i18n/en/contextMenu.ts:69
+msgctxt "contextMenu.drawing.aDrawing"
+msgid "the drawing"
+msgstr "el dibujo"
+
+#: src/i18n/en/contextMenu.ts:70
+msgctxt "contextMenu.drawing.takeIn"
+msgid "Take in everything inside"
+msgstr "Incluir todo lo que hay dentro"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/contextMenu.ts:71
+msgctxt "contextMenu.drawing.duplicate"
+msgid "Duplicate"
+msgid_plural "Duplicate {count} drawings"
+msgstr[0] "Duplicar"
+msgstr[1] "Duplicar {count} dibujos"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/contextMenu.ts:72
+msgctxt "contextMenu.drawing.delete"
+msgid "Delete"
+msgid_plural "Delete {count} drawings"
+msgstr[0] "Eliminar"
+msgstr[1] "Eliminar {count} dibujos"
+
+#: src/i18n/en/contextMenu.ts:75
 msgctxt "contextMenu.canvas.pinAll"
 msgid "Pin All"
 msgstr "Fijar todo"
 
-#: src/i18n/en/contextMenu.ts:69
+#: src/i18n/en/contextMenu.ts:76
 msgctxt "contextMenu.canvas.unpinAll"
 msgid "Unpin All"
 msgstr "Desfijar todo"
 
-#: src/i18n/en/contextMenu.ts:70
+#: src/i18n/en/contextMenu.ts:77
 msgctxt "contextMenu.canvas.addNode"
 msgid "Add Node Here"
 msgstr "Añadir nodo aquí"
 
-#: src/i18n/en/contextMenu.ts:71
+#: src/i18n/en/contextMenu.ts:78
 msgctxt "contextMenu.canvas.addNote"
 msgid "Add Note"
 msgstr "Añadir nota"
 
-#: src/i18n/en/contextMenu.ts:72
+#: src/i18n/en/contextMenu.ts:79
 msgctxt "contextMenu.canvas.releasePinned"
 msgid "Release pinned nodes"
 msgstr "Liberar nodos fijados"
 
-#: src/i18n/en/contextMenu.ts:73
+#: src/i18n/en/contextMenu.ts:80
 msgctxt "contextMenu.canvas.releasePinned.title"
 msgid "Unpin every pinned node so the layout can move them again"
 msgstr "Desfijar todos los nodos para que la distribución pueda moverlos de nuevo"
 
-#: src/i18n/en/contextMenu.ts:76
+#: src/i18n/en/contextMenu.ts:83
 msgctxt "contextMenu.pivot"
 msgid "Pivot"
 msgstr "Pivote"
 
-#: src/i18n/en/contextMenu.ts:77
+#: src/i18n/en/contextMenu.ts:84
 msgctxt "contextMenu.pivot.openPanel"
 msgid "Open pivot panel…"
 msgstr "Abrir panel de pivotes…"
 
-#: src/i18n/en/contextMenu.ts:78
+#: src/i18n/en/contextMenu.ts:85
 msgctxt "contextMenu.pivot.openPanel.title"
 msgid "Read the counts, narrow, then run"
 msgstr "Consulta los recuentos, filtra y ejecuta"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:79
+#: src/i18n/en/contextMenu.ts:86
 msgctxt "contextMenu.pivot.peek"
 msgid "~{count}"
 msgstr "~{count}"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:80
+#: src/i18n/en/contextMenu.ts:87
 msgctxt "contextMenu.pivot.peek.title"
 msgid "About {count} out there"
 msgstr "Unos {count} disponibles"
 
 #. Preserve placeholders: {count}, {nodes}
-#: src/i18n/en/contextMenu.ts:81
+#: src/i18n/en/contextMenu.ts:88
 msgctxt "contextMenu.pivot.peek.titleAcross"
 msgid "About {count} across {nodes}"
 msgstr "Unos {count} en {nodes}"
 
-#: src/i18n/en/contextMenu.ts:82
+#: src/i18n/en/contextMenu.ts:89
 msgctxt "contextMenu.pivot.peek.failed.title"
 msgid "This pivot could not say what is out there"
 msgstr "Este pivote no pudo indicar qué hay disponible"
@@ -2859,30 +2911,40 @@ msgid "Hide unconnected"
 msgstr "Ocultar desconectados"
 
 #: src/i18n/en/panels.ts:158
+msgctxt "viewFlyout.drawings"
+msgid "Show drawings"
+msgstr "Mostrar los dibujos"
+
+#: src/i18n/en/panels.ts:159
+msgctxt "viewFlyout.drawings.title"
+msgid "Show the sections, arrows, shapes and strokes drawn on the graph."
+msgstr "Mostrar las secciones, flechas, formas y trazos dibujados en el grafo."
+
+#: src/i18n/en/panels.ts:160
 msgctxt "viewFlyout.orphans.title"
 msgid "Hide nodes that have no visible relation left. Unlike hiding a relationship layer, this moves the graph."
 msgstr "Ocultar nodos sin relaciones visibles. A diferencia de ocultar una capa de relaciones, esto mueve el grafo."
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:159
+#: src/i18n/en/panels.ts:161
 msgctxt "viewFlyout.orphans.note.title"
 msgid "{count} unconnected node hidden"
 msgid_plural "{count} unconnected nodes hidden"
 msgstr[0] "{count} nodo desconectado oculto"
 msgstr[1] "{count} nodos desconectados ocultos"
 
-#: src/i18n/en/panels.ts:162
+#: src/i18n/en/panels.ts:164
 msgctxt "simplifyFlyout.title"
 msgid "Simplify"
 msgstr "Simplificar"
 
-#: src/i18n/en/panels.ts:163
+#: src/i18n/en/panels.ts:165
 msgctxt "simplifyFlyout.onCanvas"
 msgid "On the canvas"
 msgstr "En el lienzo"
 
 #. Preserve placeholders: {count}, {shown}
-#: src/i18n/en/panels.ts:164
+#: src/i18n/en/panels.ts:166
 msgctxt "simplifyFlyout.shown"
 msgid "{shown} of {count} node"
 msgid_plural "{shown} of {count} nodes"
@@ -2890,7 +2952,7 @@ msgstr[0] "{shown} de {count} nodo"
 msgstr[1] "{shown} de {count} nodos"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:165
+#: src/i18n/en/panels.ts:167
 msgctxt "simplifyFlyout.groups"
 msgid "{count} group"
 msgid_plural "{count} groups"
@@ -2898,59 +2960,59 @@ msgstr[0] "{count} grupo"
 msgstr[1] "{count} grupos"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:166
+#: src/i18n/en/panels.ts:168
 msgctxt "simplifyFlyout.folded"
 msgid "{count} folded"
 msgstr "{count} contraídos"
 
-#: src/i18n/en/panels.ts:167
+#: src/i18n/en/panels.ts:169
 msgctxt "simplifyFlyout.rule.app"
 msgid "app"
 msgstr "aplicación"
 
-#: src/i18n/en/panels.ts:168
+#: src/i18n/en/panels.ts:170
 msgctxt "simplifyFlyout.smaller.aria"
 msgid "Smaller"
 msgstr "Menor"
 
-#: src/i18n/en/panels.ts:169
+#: src/i18n/en/panels.ts:171
 msgctxt "simplifyFlyout.larger.aria"
 msgid "Larger"
 msgstr "Mayor"
 
-#: src/i18n/en/panels.ts:170
+#: src/i18n/en/panels.ts:172
 msgctxt "simplifyFlyout.slider.fine"
 msgid "Fine"
 msgstr "Fino"
 
-#: src/i18n/en/panels.ts:171
+#: src/i18n/en/panels.ts:173
 msgctxt "simplifyFlyout.slider.coarse"
 msgid "Coarse"
 msgstr "Grueso"
 
-#: src/i18n/en/panels.ts:172
+#: src/i18n/en/panels.ts:174
 msgctxt "simplifyFlyout.result.failed"
 msgid "This rule failed"
 msgstr "Esta regla falló"
 
-#: src/i18n/en/panels.ts:173
+#: src/i18n/en/panels.ts:175
 msgctxt "simplifyFlyout.result.grouping"
 msgid "Grouping…"
 msgstr "Agrupando…"
 
-#: src/i18n/en/panels.ts:174
+#: src/i18n/en/panels.ts:176
 msgctxt "simplifyFlyout.result.nothing"
 msgid "Nothing to fold"
 msgstr "Nada que contraer"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:175
+#: src/i18n/en/panels.ts:177
 msgctxt "simplifyFlyout.result.nothingAt"
 msgid "Nothing to fold at {count} or more"
 msgstr "Nada que contraer con {count} o más"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:176
+#: src/i18n/en/panels.ts:178
 msgctxt "simplifyFlyout.result.nothingByDegree"
 msgid "Every node has {count} link or more"
 msgid_plural "Every node has {count} links or more"
@@ -2958,7 +3020,7 @@ msgstr[0] "Cada nodo tiene {count} enlace o más"
 msgstr[1] "Cada nodo tiene {count} enlaces o más"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:177
+#: src/i18n/en/panels.ts:179
 msgctxt "simplifyFlyout.result.nothingByCore"
 msgid "Every node is in the {count}-core"
 msgstr "Cada nodo está en el núcleo de grado {count}"
@@ -3967,6 +4029,332 @@ msgctxt "pivot.triage.foot.note"
 msgid "closing this pane rejects nothing — leftovers are re-offered next run"
 msgstr "cerrar este panel no rechaza nada; los restantes se ofrecen en la próxima ejecución"
 
+#: src/i18n/en/draw.ts:5
+msgctxt "draw.mode.label"
+msgid "Draw"
+msgstr "Dibujo"
+
+#: src/i18n/en/draw.ts:6
+msgctxt "draw.tool.pointer"
+msgid "Select"
+msgstr "Seleccionar"
+
+#: src/i18n/en/draw.ts:7
+msgctxt "draw.tool.arrow"
+msgid "Arrow"
+msgstr "Flecha"
+
+#: src/i18n/en/draw.ts:8
+msgctxt "draw.tool.pen"
+msgid "Pen"
+msgstr "Lápiz"
+
+#: src/i18n/en/draw.ts:9
+msgctxt "draw.tool.section"
+msgid "Section"
+msgstr "Sección"
+
+#: src/i18n/en/draw.ts:10
+msgctxt "draw.tool.shape"
+msgid "Shape"
+msgstr "Forma"
+
+#: src/i18n/en/draw.ts:11
+msgctxt "draw.tool.text"
+msgid "Text"
+msgstr "Texto"
+
+#: src/i18n/en/draw.ts:12
+msgctxt "draw.hint.pointer"
+msgid "Click to select · double-click to write"
+msgstr "Clic para seleccionar · doble clic para escribir"
+
+#: src/i18n/en/draw.ts:13
+msgctxt "draw.hint.arrow"
+msgid "Drag from one thing to another"
+msgstr "Arrastra de un elemento a otro"
+
+#: src/i18n/en/draw.ts:14
+msgctxt "draw.hint.arrow.pending"
+msgid "Click where it ends · Esc cancels"
+msgstr "Haz clic donde termina · Esc cancela"
+
+#: src/i18n/en/draw.ts:15
+msgctxt "draw.hint.pen"
+msgid "Drag to draw by hand"
+msgstr "Arrastra para dibujar a mano alzada"
+
+#: src/i18n/en/draw.ts:16
+msgctxt "draw.hint.box"
+msgid "Drag to draw, or click to place"
+msgstr "Arrastra para dibujar o haz clic para colocar"
+
+#: src/i18n/en/draw.ts:17
+msgctxt "draw.panel.selected"
+msgid "Selected"
+msgstr "Seleccionado"
+
+#: src/i18n/en/draw.ts:18
+msgctxt "draw.panel.next"
+msgid "Next drawing"
+msgstr "Próximo dibujo"
+
+#: src/i18n/en/draw.ts:19
+msgctxt "draw.panel.text"
+msgid "Text"
+msgstr "Texto"
+
+#: src/i18n/en/draw.ts:20
+msgctxt "draw.panel.title"
+msgid "Title"
+msgstr "Título"
+
+#: src/i18n/en/draw.ts:21
+msgctxt "draw.panel.title.on"
+msgid "Show the section’s title"
+msgstr "Mostrar el título de la sección"
+
+#: src/i18n/en/draw.ts:22
+msgctxt "draw.panel.title.off"
+msgid "A bare frame, without a title"
+msgstr "Un marco simple, sin título"
+
+#: src/i18n/en/draw.ts:23
+msgctxt "draw.panel.text.placeholder"
+msgid "Write here…"
+msgstr "Escribe aquí…"
+
+#: src/i18n/en/draw.ts:24
+msgctxt "draw.panel.arrow"
+msgid "Arrow"
+msgstr "Flecha"
+
+#. Preserve placeholders: {width}
+#: src/i18n/en/draw.ts:25
+msgctxt "draw.panel.width.title"
+msgid "{width} px line"
+msgstr "Línea de {width} px"
+
+#: src/i18n/en/draw.ts:26
+msgctxt "draw.panel.colour"
+msgid "Colour"
+msgstr "Color"
+
+#: src/i18n/en/draw.ts:27
+msgctxt "draw.panel.fill"
+msgid "Fill"
+msgstr "Relleno"
+
+#: src/i18n/en/draw.ts:28
+msgctxt "draw.panel.fill.none"
+msgid "No fill"
+msgstr "Sin relleno"
+
+#: src/i18n/en/draw.ts:29
+msgctxt "draw.panel.opacity"
+msgid "Opacity"
+msgstr "Opacidad"
+
+#: src/i18n/en/draw.ts:30
+msgctxt "draw.panel.opacity.title"
+msgid "How opaque the drawing is: 100 % hides what is under it"
+msgstr "Opacidad del dibujo: al 100 % oculta lo que hay debajo"
+
+#: src/i18n/en/draw.ts:31
+msgctxt "draw.panel.width"
+msgid "Line"
+msgstr "Línea"
+
+#: src/i18n/en/draw.ts:32
+msgctxt "draw.panel.textSize"
+msgid "Text"
+msgstr "Texto"
+
+#: src/i18n/en/draw.ts:33
+msgctxt "draw.panel.dashed"
+msgid "Dashed"
+msgstr "Discontinua"
+
+#: src/i18n/en/draw.ts:34
+msgctxt "draw.panel.sketchy.title"
+msgid "A slightly irregular line with an open head, never mistaken for an edge."
+msgstr "Una línea algo irregular con punta abierta, que nunca se confunde con una arista."
+
+#: src/i18n/en/draw.ts:35
+msgctxt "draw.panel.route.straight"
+msgid "Straight"
+msgstr "Recta"
+
+#: src/i18n/en/draw.ts:36
+msgctxt "draw.panel.route.curved"
+msgid "Curved"
+msgstr "Curva"
+
+#: src/i18n/en/draw.ts:37
+msgctxt "draw.panel.route.elbow"
+msgid "Elbow"
+msgstr "En codo"
+
+#: src/i18n/en/draw.ts:38
+msgctxt "draw.panel.heads.end"
+msgid "End"
+msgstr "Final"
+
+#: src/i18n/en/draw.ts:39
+msgctxt "draw.panel.heads.start"
+msgid "Start"
+msgstr "Inicio"
+
+#: src/i18n/en/draw.ts:40
+msgctxt "draw.panel.heads.both"
+msgid "Both"
+msgstr "Ambos"
+
+#: src/i18n/en/draw.ts:41
+msgctxt "draw.panel.heads.none"
+msgid "None"
+msgstr "Ninguna"
+
+#: src/i18n/en/draw.ts:42
+msgctxt "draw.panel.shape"
+msgid "Shape"
+msgstr "Forma"
+
+#: src/i18n/en/draw.ts:43
+msgctxt "draw.panel.image"
+msgid "Picture"
+msgstr "Imagen"
+
+#: src/i18n/en/draw.ts:44
+msgctxt "draw.panel.image.pick"
+msgid "Choose a picture…"
+msgstr "Elegir una imagen…"
+
+#: src/i18n/en/draw.ts:45
+msgctxt "draw.panel.image.change"
+msgid "Change the picture"
+msgstr "Cambiar la imagen"
+
+#: src/i18n/en/draw.ts:46
+msgctxt "draw.panel.image.remove"
+msgid "Remove the picture"
+msgstr "Quitar la imagen"
+
+#: src/i18n/en/draw.ts:47
+msgctxt "draw.panel.image.size"
+msgid "How much of the shape the picture fills"
+msgstr "Cuánto de la forma ocupa la imagen"
+
+#: src/i18n/en/draw.ts:48
+msgctxt "draw.panel.image.fit"
+msgid "Show the whole picture inside the shape"
+msgstr "Mostrar la imagen entera dentro de la forma"
+
+#: src/i18n/en/draw.ts:49
+msgctxt "draw.panel.image.fill"
+msgid "Fill the whole shape with the picture"
+msgstr "Rellenar toda la forma con la imagen"
+
+#: src/i18n/en/draw.ts:50
+msgctxt "draw.panel.delete"
+msgid "Delete"
+msgstr "Eliminar"
+
+#: src/i18n/en/draw.ts:51
+msgctxt "draw.order.forward"
+msgid "Bring forward"
+msgstr "Traer adelante"
+
+#: src/i18n/en/draw.ts:52
+msgctxt "draw.order.backward"
+msgid "Send backward"
+msgstr "Enviar atrás"
+
+#: src/i18n/en/draw.ts:53
+msgctxt "draw.order.front"
+msgid "Bring to front"
+msgstr "Traer al frente"
+
+#: src/i18n/en/draw.ts:54
+msgctxt "draw.order.back"
+msgid "Send to back"
+msgstr "Enviar al fondo"
+
+#: src/i18n/en/draw.ts:55
+msgctxt "draw.shape.rect"
+msgid "Rectangle"
+msgstr "Rectángulo"
+
+#: src/i18n/en/draw.ts:56
+msgctxt "draw.shape.rounded"
+msgid "Rounded"
+msgstr "Redondeado"
+
+#: src/i18n/en/draw.ts:57
+msgctxt "draw.shape.ellipse"
+msgid "Ellipse"
+msgstr "Elipse"
+
+#: src/i18n/en/draw.ts:58
+msgctxt "draw.shape.diamond"
+msgid "Diamond"
+msgstr "Rombo"
+
+#: src/i18n/en/draw.ts:59
+msgctxt "draw.shape.triangle"
+msgid "Triangle"
+msgstr "Triángulo"
+
+#: src/i18n/en/draw.ts:60
+msgctxt "draw.shape.hexagon"
+msgid "Hexagon"
+msgstr "Hexágono"
+
+#: src/i18n/en/draw.ts:61
+msgctxt "draw.shape.star"
+msgid "Star"
+msgstr "Estrella"
+
+#: src/i18n/en/draw.ts:62
+msgctxt "draw.shape.cloud"
+msgid "Cloud"
+msgstr "Nube"
+
+#: src/i18n/en/draw.ts:63
+msgctxt "draw.shape.cylinder"
+msgid "Cylinder"
+msgstr "Cilindro"
+
+#: src/i18n/en/draw.ts:64
+msgctxt "draw.shape.callout"
+msgid "Callout"
+msgstr "Bocadillo"
+
+#: src/i18n/en/draw.ts:65
+msgctxt "draw.kind.section"
+msgid "Section"
+msgstr "Sección"
+
+#: src/i18n/en/draw.ts:66
+msgctxt "draw.kind.arrow"
+msgid "Arrow"
+msgstr "Flecha"
+
+#: src/i18n/en/draw.ts:67
+msgctxt "draw.kind.shape"
+msgid "Shape"
+msgstr "Forma"
+
+#: src/i18n/en/draw.ts:68
+msgctxt "draw.kind.stroke"
+msgid "Drawing"
+msgstr "Dibujo"
+
+#: src/i18n/en/draw.ts:69
+msgctxt "draw.kind.text"
+msgid "Text"
+msgstr "Texto"
+
 #. Preserve placeholders: {count}
 #: src/i18n/en/core.ts:6
 msgctxt "history.entry.hid"
@@ -4063,171 +4451,200 @@ msgctxt "history.entry.renamed"
 msgid "Renamed to “{group}”"
 msgstr "Se cambió el nombre a «{group}»"
 
-#. Preserve placeholders: {count}, {type}
+#. Preserve placeholders: {count}
+#: src/i18n/en/core.ts:21
+msgctxt "history.entry.drew"
+msgid "Drew a drawing"
+msgid_plural "Drew {count} drawings"
+msgstr[0] "Dibujó un dibujo"
+msgstr[1] "Dibujó {count} dibujos"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/core.ts:22
+msgctxt "history.entry.editedDrawing"
+msgid "Edited a drawing"
+msgid_plural "Edited {count} drawings"
+msgstr[0] "Editó un dibujo"
+msgstr[1] "Editó {count} dibujos"
+
 #: src/i18n/en/core.ts:23
+msgctxt "history.entry.reordered"
+msgid "Changed which drawing is in front"
+msgstr "Cambió qué dibujo está delante"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/core.ts:24
+msgctxt "history.entry.erased"
+msgid "Erased a drawing"
+msgid_plural "Erased {count} drawings"
+msgstr[0] "Borró un dibujo"
+msgstr[1] "Borró {count} dibujos"
+
+#. Preserve placeholders: {count}, {type}
+#: src/i18n/en/core.ts:27
 msgctxt "simplify.typeLabel"
 msgid "{count} × {type}"
 msgstr "{count} × {type}"
 
-#: src/i18n/en/core.ts:24
+#: src/i18n/en/core.ts:28
 msgctxt "simplify.untyped"
 msgid "node"
 msgstr "nodo"
 
-#: src/i18n/en/core.ts:27
+#: src/i18n/en/core.ts:31
 msgctxt "simplify.builtin.neighbours.label"
 msgid "Same neighbours"
 msgstr "Mismos vecinos"
 
-#: src/i18n/en/core.ts:28
+#: src/i18n/en/core.ts:32
 msgctxt "simplify.builtin.neighbours.description"
 msgid "Nodes of one type linked to exactly the same nodes."
 msgstr "Nodos del mismo tipo conectados exactamente a los mismos nodos."
 
-#: src/i18n/en/core.ts:29
+#: src/i18n/en/core.ts:33
 msgctxt "simplify.builtin.chains.label"
 msgid "Chains"
 msgstr "Cadenas"
 
-#: src/i18n/en/core.ts:30
+#: src/i18n/en/core.ts:34
 msgctxt "simplify.builtin.chains.description"
 msgid "Nodes leading chains of the same shape, folded level by level."
 msgstr "Nodos que encabezan cadenas de la misma forma, contraídos nivel a nivel."
 
-#: src/i18n/en/core.ts:31
+#: src/i18n/en/core.ts:35
 msgctxt "simplify.builtin.degree.label"
 msgid "Few links"
 msgstr "Pocos enlaces"
 
-#: src/i18n/en/core.ts:32
+#: src/i18n/en/core.ts:36
 msgctxt "simplify.builtin.degree.description"
 msgid "Nodes with fewer links than this fold into the nodes they hang from."
 msgstr "Los nodos con menos enlaces se contraen en los nodos de los que dependen."
 
-#: src/i18n/en/core.ts:33
+#: src/i18n/en/core.ts:37
 msgctxt "simplify.builtin.kcore.label"
 msgid "Outside the core"
 msgstr "Fuera del núcleo"
 
-#: src/i18n/en/core.ts:34
+#: src/i18n/en/core.ts:38
 msgctxt "simplify.builtin.kcore.description"
 msgid "Peels off nodes with fewer links than this, again and again, into the core."
 msgstr "Incorpora al núcleo, de forma repetida, los nodos con menos enlaces."
 
-#: src/i18n/en/core.ts:35
+#: src/i18n/en/core.ts:39
 msgctxt "simplify.builtin.communities.label"
 msgid "Communities"
 msgstr "Comunidades"
 
-#: src/i18n/en/core.ts:36
+#: src/i18n/en/core.ts:40
 msgctxt "simplify.builtin.communities.description"
 msgid "Whole neighbourhoods into a few super-nodes."
 msgstr "Vecindarios enteros agrupados en unos pocos supernodos."
 
-#: src/i18n/en/core.ts:37
+#: src/i18n/en/core.ts:41
 msgctxt "simplify.builtin.landings.label"
 msgid "Pivot landings"
 msgstr "Resultados de pivotes"
 
-#: src/i18n/en/core.ts:38
+#: src/i18n/en/core.ts:42
 msgctxt "simplify.builtin.landings.description"
 msgid "What a pivot brought in, one group per type."
 msgstr "Lo que aportó un pivote, un grupo por tipo."
 
-#: src/i18n/en/core.ts:39
+#: src/i18n/en/core.ts:43
 msgctxt "simplify.builtin.manual.label"
 msgid "By hand"
 msgstr "Manual"
 
-#: src/i18n/en/core.ts:40
+#: src/i18n/en/core.ts:44
 msgctxt "simplify.builtin.manual.description"
 msgid "Groups made from a selection."
 msgstr "Grupos creados a partir de una selección."
 
-#: src/i18n/en/core.ts:43
+#: src/i18n/en/core.ts:47
 msgctxt "simplify.setting.level"
 msgid "Level"
 msgstr "Nivel"
 
-#: src/i18n/en/core.ts:44
+#: src/i18n/en/core.ts:48
 msgctxt "simplify.setting.minSize"
 msgid "Smallest group"
 msgstr "Grupo mínimo"
 
-#: src/i18n/en/core.ts:45
+#: src/i18n/en/core.ts:49
 msgctxt "simplify.setting.fewestLinks"
 msgid "Fewest links"
 msgstr "Mínimo de enlaces"
 
-#: src/i18n/en/core.ts:46
+#: src/i18n/en/core.ts:50
 msgctxt "simplify.setting.coreStrength"
 msgid "Core strength"
 msgstr "Fuerza del núcleo"
 
-#: src/i18n/en/core.ts:49
+#: src/i18n/en/core.ts:53
 msgctxt "renderer.progress.simulating"
 msgid "Optimizing node positions..."
 msgstr "Optimizando posiciones de nodos…"
 
-#: src/i18n/en/core.ts:50
+#: src/i18n/en/core.ts:54
 msgctxt "renderer.progress.rendering"
 msgid "Rendering in progress"
 msgstr "Renderizando"
 
 #. Preserve placeholders: {seconds}
-#: src/i18n/en/core.ts:51
+#: src/i18n/en/core.ts:55
 msgctxt "renderer.progress.elapsed"
 msgid "Elapsed time: {seconds} sec"
 msgstr "Tiempo transcurrido: {seconds} s"
 
-#: src/i18n/en/core.ts:52
+#: src/i18n/en/core.ts:56
 msgctxt "renderer.progress.done"
 msgid "All done"
 msgstr "Todo listo"
 
-#: src/i18n/en/core.ts:55
+#: src/i18n/en/core.ts:59
 msgctxt "simulation.slow.title"
 msgid "Physics engine running slow"
 msgstr "El motor físico va lento"
 
-#: src/i18n/en/core.ts:56
+#: src/i18n/en/core.ts:60
 msgctxt "simulation.slow.message"
 msgid "The physic has been disabled."
 msgstr "Se ha desactivado la física."
 
-#: src/i18n/en/core.ts:59
+#: src/i18n/en/core.ts:63
 msgctxt "node.expand.title"
 msgid "Expand node"
 msgstr "Expandir nodo"
 
-#: src/i18n/en/core.ts:60
+#: src/i18n/en/core.ts:64
 msgctxt "node.collapse.title"
 msgid "Collapse nodes"
 msgstr "Contraer nodos"
 
-#: src/i18n/en/core.ts:61
+#: src/i18n/en/core.ts:65
 msgctxt "node.defaultLabel"
 msgid "New node"
 msgstr "Nuevo nodo"
 
-#: src/i18n/en/core.ts:64
+#: src/i18n/en/core.ts:68
 msgctxt "groupOutline.drag.title"
 msgid "drag to move the group"
 msgstr "arrastra para mover el grupo"
 
-#: src/i18n/en/core.ts:65
+#: src/i18n/en/core.ts:69
 msgctxt "groupOutline.close.title"
 msgid "Fold back into the group"
 msgstr "Contraer de nuevo en el grupo"
 
 #. Preserve placeholders: {count}, {pivot}
-#: src/i18n/en/core.ts:68
+#: src/i18n/en/core.ts:72
 msgctxt "pivotBadge.title"
 msgid "~{count} · {pivot}"
 msgstr "~{count} · {pivot}"
 
 #. Preserve placeholders: {count}, {total}
-#: src/i18n/en/core.ts:69
+#: src/i18n/en/core.ts:73
 msgctxt "pivotBadge.summary.declared"
 msgid "~{total} across {count} pivot"
 msgid_plural "~{total} across {count} pivots"
@@ -4235,65 +4652,65 @@ msgstr[0] "~{total} en {count} pivote"
 msgstr[1] "~{total} en {count} pivotes"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/core.ts:70
+#: src/i18n/en/core.ts:74
 msgctxt "pivotBadge.summary.applies"
 msgid "{count} pivot applies"
 msgid_plural "{count} pivots apply"
 msgstr[0] "{count} pivote aplicable"
 msgstr[1] "{count} pivotes aplicables"
 
-#: src/i18n/en/core.ts:73
+#: src/i18n/en/core.ts:77
 msgctxt "noteCard.surfaceToggle.title"
 msgid "Toggle terminal look"
 msgstr "Alternar aspecto de terminal"
 
-#: src/i18n/en/core.ts:74
+#: src/i18n/en/core.ts:78
 msgctxt "noteCard.edit.title"
 msgid "Edit the note"
 msgstr "Editar la nota"
 
-#: src/i18n/en/core.ts:75
+#: src/i18n/en/core.ts:79
 msgctxt "noteCard.save.title"
 msgid "Save changes"
 msgstr "Guardar cambios"
 
-#: src/i18n/en/core.ts:76
+#: src/i18n/en/core.ts:80
 msgctxt "noteCard.remove.title"
 msgid "Remove the note"
 msgstr "Eliminar la nota"
 
-#: src/i18n/en/core.ts:77
+#: src/i18n/en/core.ts:81
 msgctxt "noteCard.link.search.title"
 msgid "Search for a note"
 msgstr "Buscar una nota"
 
-#: src/i18n/en/core.ts:78
+#: src/i18n/en/core.ts:82
 msgctxt "noteCard.link.pickTitle"
 msgid "Select a node to link to this note"
 msgstr "Selecciona un nodo para vincular a esta nota"
 
-#: src/i18n/en/core.ts:79
+#: src/i18n/en/core.ts:83
 msgctxt "noteCard.link.empty"
 msgid "Link this note to a node"
 msgstr "Vincular esta nota a un nodo"
 
 #. Preserve placeholders: {id}
-#: src/i18n/en/core.ts:80
+#: src/i18n/en/core.ts:84
 msgctxt "noteCard.link.missing"
 msgid "Missing node: {id}"
 msgstr "Nodo ausente: {id}"
 
-#: src/i18n/en/core.ts:81
+#: src/i18n/en/core.ts:85
 msgctxt "noteCard.reference.unresolved.title"
 msgid "Could not resolve node"
 msgstr "No se pudo encontrar el nodo"
 
-#: src/i18n/en/core.ts:84
+#: src/i18n/en/core.ts:88
 msgctxt "minimap.expand.title"
 msgid "Show the minimap"
 msgstr "Mostrar minimapa"
 
-#: src/i18n/en/core.ts:85
+#: src/i18n/en/core.ts:89
 msgctxt "minimap.collapse.title"
 msgid "Collapse the minimap"
 msgstr "Contraer minimapa"

@@ -1,0 +1,378 @@
+// The Draw rail mode's panel (DrawPanel.ts): its tools as a grid of icons, then the
+// style as fixed rows — a label on the left, its choices on the right.
+
+// The six tools fit one glance as a 3 × 2 grid, the label under the icon.
+.pvt-toolpanel-panel[data-mode='draw'] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: start;
+    gap: 3px;
+
+    > .pvt-toolpanel-header,
+    > .pvt-draw-panel {
+        grid-column: 1 / -1;
+    }
+
+    > .pvt-toolpanel-tool {
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        height: 52px;
+        padding: 0;
+        font-size: 11.5px;
+        text-align: center;
+
+        .pvt-toolpanel-tool-label {
+            flex: none;
+        }
+    }
+}
+
+.pvt-draw-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 0 4px 6px;
+}
+
+.pvt-draw-hint {
+    margin: 4px 2px 8px;
+    font-size: 11.5px;
+    color: var(--pvt-text-color-4);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pvt-draw-style {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 8px;
+    border-top: 1px solid var(--pvt-chrome-border);
+}
+
+// What the rows apply to, with what can be done to it on the right.
+.pvt-draw-target {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 26px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pvt-text-color-6);
+
+    > span {
+        flex: 1;
+    }
+}
+
+.pvt-draw-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    align-items: center;
+    gap: 6px;
+}
+
+.pvt-draw-row-label {
+    font-size: 11px;
+    color: var(--pvt-text-color-4);
+}
+
+.pvt-draw-row .pvt-viewflyout-swatches {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 2px;
+    margin: 0;
+}
+
+.pvt-draw-row .pvt-viewflyout-swatch,
+.pvt-draw-row .pvt-viewflyout-color-picker {
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+
+.pvt-draw-choices {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 7px;
+    background: var(--pvt-bg-color-2);
+}
+
+.pvt-draw-choice {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    min-width: 24px;
+    padding: 0 4px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--pvt-text-color-5);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+
+    svg {
+        width: 20px;
+        height: 14px;
+    }
+
+    // The line icons; a filled icon (the bin) keeps its own fill.
+    path:not([fill]) {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+    }
+
+    &:hover {
+        background: var(--pvt-bg-color-4);
+    }
+
+    &[aria-pressed='true'] {
+        background: var(--pvt-chrome-bg);
+        color: var(--pvt-theme-primary);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--pvt-theme-primary) 40%, transparent);
+    }
+}
+
+// The header's actions are bare icons, not segments.
+.pvt-draw-target .pvt-draw-choice {
+    flex: none;
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.pvt-draw-delete:hover {
+    color: var(--pvt-theme-danger);
+}
+
+.pvt-draw-text {
+    min-height: 38px;
+    max-height: 160px;
+    padding: 8px 10px;
+    border: 1px solid var(--pvt-chrome-border);
+    border-radius: 8px;
+    background-color: var(--pvt-bg-color-0);
+    color: var(--pvt-text-color-6);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.45;
+    resize: none;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+
+    &::placeholder {
+        color: var(--pvt-text-color-3);
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--pvt-theme-primary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--pvt-theme-primary) 18%, transparent);
+    }
+}
+
+.pvt-draw-shapes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+}
+
+.pvt-draw-shape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--pvt-bg-color-2);
+    color: var(--pvt-text-color-5);
+    cursor: pointer;
+
+    svg {
+        width: 24px;
+        height: 18px;
+        overflow: visible;
+    }
+
+    path {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+    }
+
+    &:hover {
+        background: var(--pvt-bg-color-4);
+    }
+
+    &[aria-pressed='true'] {
+        border-color: var(--pvt-theme-primary);
+        color: var(--pvt-theme-primary);
+    }
+}
+
+// "No fill": a white disc struck through.
+.pvt-draw-swatch-none {
+    background: linear-gradient(135deg, transparent 46%, var(--pvt-text-color-4) 46%, var(--pvt-text-color-4) 54%, transparent 54%), var(--pvt-bg-color-0);
+    background-clip: padding-box;
+}
+
+// What the armed tool does to the pointer, over the whole canvas.
+.pvt-canvas[data-draw-tool] svg {
+    cursor: crosshair;
+}
+
+.pvt-canvas[data-draw-tool='text'] svg {
+    cursor: text;
+}
+
+// The pen's cursor is the Draw mode's own icon; the hotspot sits on the pen's nib.
+.pvt-canvas[data-draw-tool='pen'] svg {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='white' stroke-width='4.5'%3E%3Cpath d='M4 20c3-1 4-4 7-4s3 3 6 2'/%3E%3Cpath d='m14.5 4.5l5 5L11 18l-5 1l1-5z'/%3E%3C/g%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%231e293b' stroke-width='2'%3E%3Cpath d='M4 20c3-1 4-4 7-4s3 3 6 2'/%3E%3Cpath d='m14.5 4.5l5 5L11 18l-5 1l1-5z'/%3E%3C/g%3E%3C/svg%3E") 6 19, crosshair;
+}
+
+
+
+// The picture: a block of its own under the style, the picture large enough to read.
+.pvt-draw-image {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--pvt-chrome-border);
+}
+
+.pvt-draw-image-heading {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--pvt-text-color-5);
+}
+
+.pvt-draw-image-pick {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 110px;
+    padding: 6px;
+    border: 1px dashed var(--pvt-chrome-border);
+    border-radius: 8px;
+    background: var(--pvt-bg-color-2);
+    color: var(--pvt-text-color-4);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+
+    svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    &:hover {
+        border-color: var(--pvt-theme-primary);
+        color: var(--pvt-theme-primary);
+    }
+}
+
+.pvt-draw-image-thumb {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.pvt-draw-image-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .pvt-draw-choices {
+        flex: none;
+    }
+}
+
+.pvt-draw-image-remove {
+    flex: none;
+    margin-left: auto;
+}
+
+// A number with − and + either side, its unit inside: the text size, a picture's share.
+.pvt-draw-number {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    height: 26px;
+    padding: 2px;
+    border-radius: 7px;
+    background: var(--pvt-bg-color-2);
+}
+
+.pvt-draw-number-step {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--pvt-text-color-5);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--pvt-bg-color-4);
+        color: var(--pvt-text-color-6);
+    }
+}
+
+.pvt-draw-number-value {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+    min-width: 46px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: var(--pvt-chrome-bg);
+    box-shadow: 0 0 0 1px var(--pvt-chrome-border);
+    cursor: text;
+
+    &:focus-within {
+        box-shadow: 0 0 0 1.5px var(--pvt-theme-primary);
+    }
+
+    input {
+        width: 3ch;
+        padding: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--pvt-text-color-6);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        line-height: 22px;
+        text-align: right;
+    }
+}
+
+.pvt-draw-number-unit {
+    font-size: 11px;
+    color: var(--pvt-text-color-4);
+}

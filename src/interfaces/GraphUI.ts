@@ -155,6 +155,15 @@ export interface GraphUI {
      */
     notes?: FeatureToggle,
     /**
+     * Drawing on the canvas: sections, arrows, shapes, text and hand-drawn strokes, through
+     * the rail's **Draw** mode. See the Drawing guide.
+     *
+     * Off by default. Off, `graph.addDrawing` refuses and `data.drawings` is ignored, so
+     * nothing lands on a canvas that offers no way to edit or remove it.
+     * @default { enabled: false }
+     */
+    draw?: FeatureToggle,
+    /**
      * Node search: the header's **Search** button, its picker modal and `Shift+J`.
      * `graph.selectElement` and the pickers other features open are untouched.
      * @default { enabled: true }
@@ -513,6 +522,13 @@ export interface RailModeDefinition {
      * @default false
      */
     keepPanelOpen?: boolean
+    /**
+     * Keep the mode's own icon and label on its rail button whatever tool is armed.
+     * By default the button shows the armed tool, which suits a mode with one alternate
+     * tool; a mode with many reads better under its own name.
+     * @default false
+     */
+    fixedFace?: boolean
     /**
      * The mode's tools, as rows in its panel. Pass a function when the set depends on
      * the current selection or data; it is re-read on every render.

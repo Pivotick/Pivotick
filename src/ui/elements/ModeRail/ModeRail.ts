@@ -129,7 +129,7 @@ export class ModeRail extends UIComponent {
         if (modes.length) zone.appendChild(this.makeDivider())
 
         for (const mode of modes) {
-            const button = this.makeButton(mode.id, mode.label, mode.icon, mode.shortcut, resolveRailTools(mode).map(tool => tool.label))
+            const button = this.makeButton(mode.id, mode.label, mode.icon, mode.shortcut, mode.fixedFace ? [] : resolveRailTools(mode).map(tool => tool.label))
             this.pluginButtonIds.add(mode.id)
             zone.appendChild(button)
 
@@ -239,7 +239,7 @@ export class ModeRail extends UIComponent {
      * default tool would be permanently renamed by it.
      */
     private applyRegisteredFace(mode: RailModeDefinition, armed: string | null) {
-        const resting = armed === null || armed === (mode.defaultTool ?? null)
+        const resting = mode.fixedFace || armed === null || armed === (mode.defaultTool ?? null)
         const tool = resting ? undefined : resolveRailTools(mode).find(t => t.id === armed)
         this.paintFace(mode.id, tool?.icon ?? mode.icon, tool?.label ?? mode.label)
     }

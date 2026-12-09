@@ -11,8 +11,8 @@ const SVG_NS = 'http://www.w3.org/2000/svg'
 
 /**
  * What the canvas draws that is not the graph: interaction feedback and drawings on their
- * way out. The rest of the zoom layer — edges, nodes, labels, clusters, groups, notes — is
- * the picture.
+ * way out. The rest of the zoom layer — edges, nodes, labels, clusters, groups, notes, and
+ * the drawings with their labels — is the picture.
  */
 const NOT_THE_GRAPH = [
     '.shadow-edges',
@@ -20,6 +20,13 @@ const NOT_THE_GRAPH = [
     '.pvt-lasso-overlay',
     '.pvt-detail-ghosts',
     '.pvt-forecast',
+    // The drawing tools' feedback: a shape being drawn, what an end would attach to, the
+    // text being written, and a selected drawing's frame and handles.
+    '.pvt-drawings-preview',
+    '.pvt-drawings-targets',
+    '.pvt-drawings-editor',
+    '.pvt-drawing-selection',
+    '.pvt-drawing-handle',
     // Counter-scaled to the zoom so it holds its size on screen: framed in graph units it
     // would come out at whatever size the zoom happened to give it.
     '.pvt-node-focus',
@@ -111,6 +118,32 @@ export class GraphExport {
         return this.exclusive({ ...options, format }, snapshot => format === 'svg'
             ? new Blob([snapshot.markup], { type: `${MIME.svg};charset=utf-8` })
             : this.rasterise(snapshot, format, options))
+    }
+
+    /**
+     * The graph as data, as `new Pivotick(container, data)` or `graph.setData` take it
+     * back: every node (a cluster's contents under it, with where it stands), edge, note
+     * and drawing, filtered out or not. Styles keep only what JSON can hold.
+     */
+    public toData(): Record<'nodes' | 'edges' | 'notes' | 'drawings', unknown[]> {
+        const graph = this.graph
+        return {
+            nodes: graph.getMutableNodes().filter(node => !node.isChild).map(node => node.toDict()),
+            // A stand-in drawn for edges folded into a cluster is not data of its own.
+            edges: graph.getMutableEdges().filter(edge => !edge.representedEdges).map(edge => edge.toDict()),
+            notes: graph.noteManager.getNotes().map(note => note.toJSON()),
+            drawings: graph.drawingManager.getDrawings().map(drawing => drawing.toJSON()),
+        }
+    }
+
+    /** {@link toData} as JSON text. */
+    public toJson(): string {
+        return JSON.stringify(this.toData(), null, 2)
+    }
+
+    /** Save {@link toJson} through the browser's download; `false` when the page refused it. */
+    public downloadJson(filename: string = this.graph.getAppID()): boolean {
+        return downloadBlob(`${filename}.json`, new Blob([this.toJson()], { type: 'application/json;charset=utf-8' }))
     }
 
     /**

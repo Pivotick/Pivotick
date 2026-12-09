@@ -2,6 +2,7 @@ import type { Edge, EdgeData } from '../Edge'
 import type { Graph } from '../Graph'
 import type { Node, NodeData } from '../Node'
 import type { Note } from '../Note'
+import type { Drawing, DrawingOptions } from '../Drawing'
 import type { DeepPartial } from '../utils/utils'
 import type { GraphUI, LegendToggleState } from './GraphUI'
 import type { InterractionCallbacks } from './InterractionCallbacks'
@@ -174,6 +175,7 @@ export interface GraphData {
     nodes: Node[],
     edges: Edge[],
     notes: Note[],
+    drawings: Drawing[],
 }
 
 /**
@@ -187,6 +189,8 @@ export interface RelaxedGraphData {
     nodes: Array<Node | RawNode>
     edges: Array<Edge | RawEdge>
     notes?: Array<Note>
+    /** Sections, arrows, shapes and strokes. Drawn only while `UI.draw.enabled` is on. */
+    drawings?: Array<Drawing | DrawingOptions>
 }
 
 
@@ -206,6 +210,10 @@ export type GraphEvents = {
     noteRemove: (note: Note) => void
     /** A note changed: its content, colour, visibility — or, on drop / resize, its geometry. */
     noteChange: (note: Note) => void
+    drawingAdd: (drawing: Drawing) => void
+    drawingRemove: (drawing: Drawing) => void
+    /** A drawing changed: its geometry, its text, its look or its visibility. */
+    drawingChange: (drawing: Drawing) => void
     dataBatchChanged: (changes: GraphDataChange[]) => void // Batch of data changes(transactions, imports, undo / redo)
     /** A legend entry was toggled: which categories are now hidden / shown. */
     legendToggle: (state: LegendToggleState) => void
@@ -236,3 +244,6 @@ export type GraphDataChange =
         previousData: Note;
         nextData: Note;
     }
+    | { type: 'drawing:add'; drawing: Drawing }
+    | { type: 'drawing:remove'; drawing: Drawing }
+    | { type: 'drawing:change'; drawing: Drawing }

@@ -1,0 +1,232 @@
+// The drawings: sections, shapes, strokes and arrows (renderers/svg/DrawingDrawer.ts).
+// Colours, widths and dashes are the drawing's own data, set inline; this sheet holds
+// what every drawing shares.
+
+.pvt-drawing {
+    cursor: move;
+
+    &.is-selected {
+        .pvt-drawing-section-frame,
+        .pvt-drawing-outline,
+        .pvt-drawing-line {
+            filter: drop-shadow(0 0 3px var(--pvt-theme-primary));
+        }
+    }
+}
+
+.pvt-drawing-section-frame,
+.pvt-drawing-outline {
+    vector-effect: non-scaling-stroke;
+}
+
+.pvt-drawing-section-title {
+    font-weight: 600;
+    pointer-events: none;
+    user-select: none;
+}
+
+.pvt-drawing-section-underline {
+    stroke-width: 1.5px;
+    opacity: 0.6;
+}
+
+// The whole section takes the pointer, filled or not. Sections are drawn under the
+// nodes, so a node inside one still takes its own clicks first.
+.pvt-drawing-section .pvt-drawing-section-frame {
+    pointer-events: all;
+    stroke-linejoin: round;
+}
+
+.pvt-drawing-hit {
+    fill: transparent;
+}
+
+.pvt-drawing-text-box {
+    pointer-events: none;
+}
+
+.pvt-drawing-text {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    line-height: 1.25;
+    color: var(--pvt-text-color-6);
+    font-family: inherit;
+    user-select: none;
+
+    // A text reads from its top-left corner, as it was typed.
+    &.is-plain {
+        align-items: flex-start;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    &.is-caption {
+        align-items: flex-start;
+    }
+}
+
+.pvt-drawing-line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pvt-drawing-heads {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+// A wide, invisible twin of a thin line, so it can be clicked without aiming.
+.pvt-drawing-line-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 14px;
+    stroke-linecap: round;
+}
+
+.pvt-drawing-label {
+    cursor: move;
+
+    rect {
+        fill: var(--pvt-bg-color-1);
+        opacity: 0.92;
+    }
+
+    text {
+        font-weight: 500;
+        user-select: none;
+    }
+}
+
+.pvt-drawing-handle {
+    fill: #fff;
+    stroke: var(--pvt-theme-primary);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+}
+
+.pvt-drawing-resize {
+    cursor: nwse-resize;
+}
+
+.pvt-drawing-end {
+    cursor: grab;
+}
+
+.pvt-drawings-preview {
+    pointer-events: none;
+}
+
+.pvt-drawing-preview {
+    opacity: 0.75;
+}
+
+// What an arrow end would attach to, while one is drawn or dragged.
+.pvt-drawing-target {
+    fill: color-mix(in srgb, var(--pvt-theme-primary) 10%, transparent);
+    stroke: var(--pvt-theme-primary);
+    stroke-dasharray: 5 3;
+    pointer-events: none;
+    animation: pvt-drawing-target-in 0.12s ease-out;
+}
+
+@keyframes pvt-drawing-target-in {
+    from { opacity: 0; }
+}
+
+// A gesture under way sets the cursor for the whole graph: the pointer leaves the element
+// that started it.
+svg[data-draw-cursor='attach'],
+svg[data-draw-cursor='attach'] * {
+    cursor: cell !important;
+}
+
+svg[data-draw-cursor='grabbing'],
+svg[data-draw-cursor='grabbing'] * {
+    cursor: grabbing !important;
+}
+
+svg[data-draw-cursor='move'],
+svg[data-draw-cursor='move'] * {
+    cursor: move !important;
+}
+
+// The selected box's own outline, under its resize handle.
+.pvt-drawing-selection {
+    fill: none;
+    stroke: var(--pvt-theme-primary);
+    pointer-events: none;
+}
+
+// A node dropped into a section: the section lights up for a moment.
+.pvt-drawing-welcome-section {
+    fill: color-mix(in srgb, var(--pvt-theme-primary) 12%, transparent);
+    stroke: var(--pvt-theme-primary);
+    pointer-events: none;
+    animation: pvt-drawing-welcome-section 0.7s ease-out forwards;
+}
+
+@keyframes pvt-drawing-welcome-section {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pvt-drawing-welcome-section {
+        animation-duration: 0.01s;
+    }
+}
+
+// An arrow's bends, and the smaller dots between its points that put in a new one.
+.pvt-drawing-bend {
+    cursor: grab;
+}
+
+.pvt-drawing-bend-new {
+    cursor: copy;
+    opacity: 0.55;
+
+    &:hover {
+        opacity: 1;
+    }
+}
+
+// Text written on the canvas: a field laid over the drawing's text, in its size and colour.
+.pvt-drawing-editor {
+    overflow: visible;
+}
+
+.pvt-drawing-editor-field {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 2px 4px;
+    border: none;
+    border-radius: 4px;
+    outline: 1.5px dashed var(--pvt-theme-primary);
+    outline-offset: 2px;
+    background: color-mix(in srgb, var(--pvt-bg-color-0) 85%, transparent);
+    color: var(--pvt-text-color-6);
+    font-family: inherit;
+    font-weight: inherit;
+    line-height: 1.25;
+    white-space: pre;
+    overflow: hidden;
+    resize: none;
+    caret-color: var(--pvt-theme-primary);
+    cursor: text;
+
+    // A text's field lies exactly over the text it writes, so nothing jumps when it closes.
+    &.is-plain {
+        padding: 0;
+    }
+}
