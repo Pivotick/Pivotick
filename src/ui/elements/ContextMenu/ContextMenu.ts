@@ -3,7 +3,7 @@ import type { Node } from '../../../Node'
 import { knownTotal } from '../../../PivotManager'
 import type { PivotMenuChoice } from '../../../interfaces/Pivot'
 import { createActionList, createHtmlElement, createQuickActionList } from '../../../utils/ElementCreation'
-import { addCircle, dataTable, edit, expand, focusElement, fullscreen, graphEdgeIcon, groupNodes, hide, inspect, pin, selectNeighbor, sparkles, stickyNote, trash, ungroupNodes, unpin } from '../../icons'
+import { addCircle, dataTable, drawBack, drawBackward, drawForward, drawFront, edit, expand, focusElement, fullscreen, graphEdgeIcon, groupNodes, hide, inspect, pin, selectNeighbor, sparkles, stickyNote, trash, ungroupNodes, unpin } from '../../icons'
 import type { UIElement, UIManager } from '../../UIManager'
 import { UIComponent } from '../../UIComponent'
 import type { I18n } from '../../../i18n/I18n'
@@ -1082,8 +1082,16 @@ export class ContextMenu extends UIComponent {
                 visible: !!single && single.kind !== 'stroke',
                 onclick: () => { if (single) drawer?.edit(single) },
             },
+            // Which is drawn over which, among drawings of the same layer.
+            ...(['forward', 'backward', 'front', 'back'] as const).map((where, i): MenuActionItemOptions => ({
+                text: i18n.t(`draw.order.${where}`),
+                svgIcon: { forward: drawForward, backward: drawBackward, front: drawFront, back: drawBack }[where],
+                dividerBefore: i === 0,
+                onclick: () => graph.drawingManager.reorder(drawings, where),
+            })),
             {
                 text: i18n.t('contextMenu.drawing.duplicate', { count: drawings.length }),
+                dividerBefore: true,
                 svgIcon: addCircle,
                 onclick: () => {
                     // Beside the originals; an arrow's free ends move, its attached ones stay put.
