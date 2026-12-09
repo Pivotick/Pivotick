@@ -1,6 +1,6 @@
 /**
- * The file formats {@link GraphExport} writes. `svg` stays vector and editable; the other
- * three are the same drawing rasterised by the browser.
+ * The file formats {@link GraphExport} writes. `svg` stays vector and editable; `png` and
+ * `jpeg` are the same drawing rasterised by the browser.
  *
  * @category Main Options
  */

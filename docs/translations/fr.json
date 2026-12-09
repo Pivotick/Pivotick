@@ -3832,7 +3832,7 @@
   "4bac4a4463b7a22798cebdc8": "⟦0⟧ — tout ce qui est dessiné, quel que soit l’affichage, avec ⟦1⟧⟦2⟧.padding⟦3⟧ autour.",
   "c98f1eedf81cc1f395f68358": "⟦0⟧ — exactement ce que le canevas montre maintenant, à sa taille.",
   "ea2884068b8de0c37581ef12": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧Export⟦3⟧ / ⟦4⟧",
-  "e4a7b63e17b5b927a3bf95cc": "Les formats de fichier qu’écrit ⟦0⟧⟦1⟧⟦2⟧. ⟦3⟧ reste vectoriel et modifiable ; les trois autres sont le même dessin, matricialisé par le navigateur.",
+  "6da178d84c4ff2fa3839168f": "Les formats de fichier qu’écrit ⟦0⟧⟦1⟧⟦2⟧. ⟦3⟧ reste vectoriel et modifiable ; ⟦4⟧ et ⟦5⟧ sont le même dessin, matricialisé par le navigateur.",
   "9635c3df4f998bd6dd4a7022": "Le bouton ⟦0⟧Exporter⟦1⟧ de la barre du haut, à côté d’annuler et rétablir : un PNG du graphe entier et, derrière sa flèche, PNG, JPEG, ⟦2⟧ et une copie dans le presse-papiers, chacun du graphe entier ou de la zone visible, avec un interrupteur pour retirer le fond.",
   "3ea91d3fd1ce9b59635e9076": "Seulement le bouton : ⟦0⟧ fonctionne dans tous les cas, pour un hôte avec sa propre interface.",
   "ecab68985c1325a70c9920e8": "Lignes derrière une flèche : la pastille devient un bouton partagé, le libellé lançant ⟦0⟧ et la flèche ouvrant celles-ci. Le même type de ligne que les menus contextuels, avec un niveau de ⟦1⟧ (les lignes d’un sous-menu n’ouvrent rien de plus). La forme fonction reçoit le contexte, donc une ligne peut aussi poser une question ; elle est appelée à chaque rafraîchissement et à chaque ouverture, et aucune ligne signifie aucune flèche.",

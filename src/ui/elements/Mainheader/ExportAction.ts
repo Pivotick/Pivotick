@@ -5,7 +5,7 @@ import type { MessageKey } from '../../../interfaces/I18n'
 import { copy as copyIcon, download, expand, focusElement, image, imageOff, vector } from '../../icons'
 
 /** The built-in action's id: its pill's `data-action`. */
-export const EXPORT_ACTION_ID = 'pvt-export'
+const EXPORT_ACTION_ID = 'pvt-export'
 
 /** A row of the menu: its words, and the part of the options it decides. */
 interface Choice {
@@ -33,7 +33,7 @@ const canCopyImages = () => typeof ClipboardItem !== 'undefined' && Boolean(navi
 /**
  * The top bar's **Export** button, beside undo and redo: a click downloads a PNG of the
  * whole graph, and the arrow lists each format, and the clipboard, with the whole graph or
- * the visible area. A switch under them, no background, applies to every export, the
+ * the visible area. A switch under them, No background, applies to every export, the
  * button's included, and stays as set while the page lives.
  *
  * A {@link TopBarAction} like any host's, drawn by the same code: it goes through the
@@ -41,16 +41,17 @@ const canCopyImages = () => typeof ClipboardItem !== 'undefined' && Boolean(navi
  */
 export function exportTopBarAction(graph: Graph): TopBarAction {
     const t = (key: MessageKey) => graph.i18n.t(key)
-    const switches = { noBackground: false }
+    /** The No background switch, kept while the page lives. */
+    let noBackground = false
 
     /**
-     * `options` with what the switches add. Always twice the screen size: sharp enough to
+     * `options` with what the switch adds. Always twice the screen size: sharp enough to
      * print or zoom into, which a first export at screen size rarely is.
      */
     const withSwitches = (options: ExportOptions): ExportOptions => ({
         ...options,
         scale: 2,
-        ...(switches.noBackground && { background: 'transparent' }),
+        ...(noBackground && { background: 'transparent' }),
     })
 
     const notifyFailure = (error: unknown) => {
@@ -93,28 +94,28 @@ export function exportTopBarAction(graph: Graph): TopBarAction {
     })
 
     /**
-     * A switch row. Its click flips the switch and stops there, so the menu stays open
-     * to pick a format next.
+     * The No background row. Its click flips the switch and stops there, so the menu stays
+     * open to pick a format next.
      */
-    const switchRow = (name: keyof typeof switches, key: MessageKey, dividerBefore = false): MenuActionItemOptions => {
+    const noBackgroundRow = (): MenuActionItemOptions => {
         const knob = document.createElement('span')
         knob.className = 'pvt-topbar-switch'
         knob.setAttribute('role', 'switch')
-        knob.setAttribute('aria-checked', String(switches[name]))
+        knob.setAttribute('aria-checked', String(noBackground))
         // The row pads its suffix away from the label; a wrapper takes that padding, so
         // the switch keeps its own size.
         const suffix = document.createElement('span')
         suffix.appendChild(knob)
         return {
-            text: t(key),
-            title: t(`${key}.title` as MessageKey),
+            text: t('topBar.export.noBackground'),
+            title: t('topBar.export.noBackground.title'),
             svgIcon: imageOff,
             suffix,
-            dividerBefore,
+            dividerBefore: true,
             onclick: (event) => {
                 event.stopPropagation()
-                switches[name] = !switches[name]
-                knob.setAttribute('aria-checked', String(switches[name]))
+                noBackground = !noBackground
+                knob.setAttribute('aria-checked', String(noBackground))
             },
         }
     }
@@ -124,7 +125,7 @@ export function exportTopBarAction(graph: Graph): TopBarAction {
         if (canCopyImages()) {
             rows.push(formatRow({ key: 'topBar.export.copy', options: { format: 'png' }, icon: copyIcon }, copy))
         }
-        rows.push(switchRow('noBackground', 'topBar.export.noBackground', true))
+        rows.push(noBackgroundRow())
         return rows
     }
     return {

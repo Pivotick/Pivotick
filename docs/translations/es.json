@@ -3829,7 +3829,7 @@
   "4bac4a4463b7a22798cebdc8": "⟦0⟧: todo lo dibujado, esté o no en pantalla, con ⟦1⟧⟦2⟧.padding⟦3⟧ alrededor.",
   "c98f1eedf81cc1f395f68358": "⟦0⟧: exactamente lo que muestra ahora el lienzo, a su tamaño.",
   "ea2884068b8de0c37581ef12": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧Export⟦3⟧ / ⟦4⟧",
-  "e4a7b63e17b5b927a3bf95cc": "Los formatos de archivo que escribe ⟦0⟧⟦1⟧⟦2⟧. ⟦3⟧ sigue siendo vectorial y editable; los otros tres son el mismo dibujo rasterizado por el navegador.",
+  "6da178d84c4ff2fa3839168f": "Los formatos de archivo que escribe ⟦0⟧⟦1⟧⟦2⟧. ⟦3⟧ sigue siendo vectorial y editable; ⟦4⟧ y ⟦5⟧ son el mismo dibujo rasterizado por el navegador.",
   "9635c3df4f998bd6dd4a7022": "El botón ⟦0⟧Exportar⟦1⟧ de la barra superior, junto a deshacer y rehacer: un PNG del grafo completo y, tras su flecha, PNG, JPEG, ⟦2⟧ y una copia al portapapeles, cada uno del grafo completo o del área visible, con un interruptor para quitar el fondo.",
   "3ea91d3fd1ce9b59635e9076": "Solo el botón: ⟦0⟧ funciona en cualquier caso, para un anfitrión con su propia interfaz.",
   "ecab68985c1325a70c9920e8": "Filas tras una flecha: la píldora se convierte en un botón dividido; la etiqueta ejecuta ⟦0⟧ y la flecha abre estas filas. El mismo tipo de fila que los menús contextuales, con un nivel de ⟦1⟧ (las filas de un submenú no abren nada más). La forma de función recibe el contexto, así que una fila también puede preguntar; se llama en cada actualización y cada apertura, y sin filas no hay flecha.",

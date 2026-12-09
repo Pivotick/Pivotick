@@ -11885,8 +11885,8 @@
       "reference/pivotick/namespaces/Export/type-aliases/ExportFormat.md"
     ]
   },
-  "e4a7b63e17b5b927a3bf95cc": {
-    "source": "The file formats [GraphExport](../../../../interfaces/GraphExport.md) writes. `svg` stays vector and editable; the other\nthree are the same drawing rasterised by the browser.",
+  "6da178d84c4ff2fa3839168f": {
+    "source": "The file formats [GraphExport](../../../../interfaces/GraphExport.md) writes. `svg` stays vector and editable; `png` and\n`jpeg` are the same drawing rasterised by the browser.",
     "pages": [
       "reference/pivotick/namespaces/Export/type-aliases/ExportFormat.md"
     ]

@@ -3829,7 +3829,7 @@
   "4bac4a4463b7a22798cebdc8": "⟦0⟧ — alles wat getekend is, wat er ook op het scherm staat, met ⟦1⟧⟦2⟧.padding⟦3⟧ eromheen.",
   "c98f1eedf81cc1f395f68358": "⟦0⟧ — precies wat het canvas nu toont, op zijn grootte.",
   "ea2884068b8de0c37581ef12": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧Export⟦3⟧ / ⟦4⟧",
-  "e4a7b63e17b5b927a3bf95cc": "De bestandsformaten die ⟦0⟧⟦1⟧⟦2⟧ schrijft. ⟦3⟧ blijft vector en bewerkbaar; de andere drie zijn dezelfde tekening, door de browser gerasterd.",
+  "6da178d84c4ff2fa3839168f": "De bestandsformaten die ⟦0⟧⟦1⟧⟦2⟧ schrijft. ⟦3⟧ blijft vector en bewerkbaar; ⟦4⟧ en ⟦5⟧ zijn dezelfde tekening, door de browser gerasterd.",
   "9635c3df4f998bd6dd4a7022": "De knop ⟦0⟧Exporteren⟦1⟧ in de bovenbalk, naast ongedaan maken en opnieuw: een PNG van de hele graaf en achter zijn pijl PNG, JPEG, ⟦2⟧ en een kopie naar het klembord, elk van de hele graaf of van het zichtbare gebied, met een schakelaar om de achtergrond weg te laten.",
   "3ea91d3fd1ce9b59635e9076": "Alleen de knop: ⟦0⟧ werkt hoe dan ook, voor een host met zijn eigen interface.",
   "ecab68985c1325a70c9920e8": "Rijen achter een pijl: de pil wordt een gesplitste knop, het label voert ⟦0⟧ uit en de pijl opent deze rijen. Hetzelfde rijtype als de contextmenu's, met één niveau ⟦1⟧ (de rijen van een submenu openen niets verder). De functievorm krijgt de context, zodat een rij ook kan vragen; ze wordt bij elke verversing en elke opening aangeroepen, en geen rijen betekent geen pijl.",

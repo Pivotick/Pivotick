@@ -270,7 +270,7 @@
     }
 }
 
-// The Export menu's switches (high resolution, no background), drawn like the flyouts'.
+// The Export menu's No background switch, drawn like the flyouts' switches.
 // The menu is parented to the root, not the header, so this sits outside the strip's rules.
 .pvt-topbar-menu .pvt-topbar-switch {
     position: relative;

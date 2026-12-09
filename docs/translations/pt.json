@@ -3832,7 +3832,7 @@
   "4bac4a4463b7a22798cebdc8": "⟦0⟧ — tudo o que está desenhado, esteja ou não no ecrã, com ⟦1⟧⟦2⟧.padding⟦3⟧ à volta.",
   "c98f1eedf81cc1f395f68358": "⟦0⟧ — exatamente o que a tela mostra agora, no seu tamanho.",
   "ea2884068b8de0c37581ef12": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧Export⟦3⟧ / ⟦4⟧",
-  "e4a7b63e17b5b927a3bf95cc": "Os formatos de ficheiro que ⟦0⟧⟦1⟧⟦2⟧ escreve. ⟦3⟧ continua vetorial e editável; os outros três são o mesmo desenho rasterizado pelo navegador.",
+  "6da178d84c4ff2fa3839168f": "Os formatos de ficheiro que ⟦0⟧⟦1⟧⟦2⟧ escreve. ⟦3⟧ continua vetorial e editável; ⟦4⟧ e ⟦5⟧ são o mesmo desenho rasterizado pelo navegador.",
   "9635c3df4f998bd6dd4a7022": "O botão ⟦0⟧Exportar⟦1⟧ da barra superior, ao lado de anular e refazer: um PNG do grafo inteiro e, atrás da sua seta, PNG, JPEG, ⟦2⟧ e uma cópia para a área de transferência, cada um do grafo inteiro ou da área visível, com um interruptor para retirar o fundo.",
   "3ea91d3fd1ce9b59635e9076": "Apenas o botão: ⟦0⟧ funciona de qualquer forma, para um anfitrião com a sua própria interface.",
   "ecab68985c1325a70c9920e8": "Linhas atrás de uma seta: a pílula torna-se um botão dividido, a etiqueta executa ⟦0⟧ e a seta abre estas linhas. O mesmo tipo de linha dos menus de contexto, com um nível de ⟦1⟧ (as linhas de um submenu não abrem mais nada). A forma de função recebe o contexto, para que uma linha também possa perguntar; é chamada em cada atualização e cada abertura, e sem linhas não há seta.",

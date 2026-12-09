@@ -3832,7 +3832,7 @@
   "4bac4a4463b7a22798cebdc8": "⟦0⟧ — alles Gezeichnete, egal was auf dem Bildschirm ist, mit ⟦1⟧⟦2⟧.padding⟦3⟧ rundherum.",
   "c98f1eedf81cc1f395f68358": "⟦0⟧ — genau das, was die Zeichenfläche gerade zeigt, in ihrer Größe.",
   "ea2884068b8de0c37581ef12": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧Export⟦3⟧ / ⟦4⟧",
-  "e4a7b63e17b5b927a3bf95cc": "Die Dateiformate, die ⟦0⟧⟦1⟧⟦2⟧ schreibt. ⟦3⟧ bleibt vektoriell und bearbeitbar; die anderen drei sind dieselbe Zeichnung, vom Browser gerastert.",
+  "6da178d84c4ff2fa3839168f": "Die Dateiformate, die ⟦0⟧⟦1⟧⟦2⟧ schreibt. ⟦3⟧ bleibt vektoriell und bearbeitbar; ⟦4⟧ und ⟦5⟧ sind dieselbe Zeichnung, vom Browser gerastert.",
   "9635c3df4f998bd6dd4a7022": "Die Schaltfläche ⟦0⟧Exportieren⟦1⟧ der oberen Leiste, neben Rückgängig und Wiederholen: ein PNG des ganzen Graphen und hinter ihrem Pfeil PNG, JPEG, ⟦2⟧ und eine Kopie in die Zwischenablage, jeweils vom ganzen Graphen oder vom sichtbaren Bereich, mit einem Schalter, um den Hintergrund wegzulassen.",
   "3ea91d3fd1ce9b59635e9076": "Nur die Schaltfläche: ⟦0⟧ funktioniert in jedem Fall, für einen Host mit eigener Oberfläche.",
   "ecab68985c1325a70c9920e8": "Zeilen hinter einem Pfeil: die Pille wird zur geteilten Schaltfläche, das Label führt ⟦0⟧ aus und der Pfeil öffnet diese. Derselbe Zeilentyp wie in den Kontextmenüs, mit einer Ebene ⟦1⟧ (die Zeilen eines Untermenüs öffnen nichts weiter). Die Funktionsform erhält den Kontext, sodass eine Zeile auch nachfragen kann; sie wird bei jeder Aktualisierung und jedem Öffnen aufgerufen, und keine Zeilen bedeutet keinen Pfeil.",
