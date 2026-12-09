@@ -59,8 +59,13 @@ export class DrawingManager {
      */
     public removeDrawing(drawingOrId: Drawing | string): void {
         const drawing = typeof drawingOrId === 'string' ? this.drawings.get(drawingOrId) : drawingOrId
-        if (!drawing || !this.drawings.has(drawing.id)) return
-        const erased = [drawing, ...this.erase(drawing)]
+        if (drawing) this.removeDrawings([drawing])
+    }
+
+    /** Remove several drawings, and the arrows attached to them, as one act. */
+    public removeDrawings(drawings: Drawing[]): void {
+        const erased = drawings.filter(drawing => this.drawings.has(drawing.id)).flatMap(drawing => [drawing, ...this.erase(drawing)])
+        if (!erased.length) return
         this.graph.history.recordDrawing('erase', erased.map(d => ({ id: d.id, before: d.toJSON(), after: null })))
         this.graph.onChange()
     }
