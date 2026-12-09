@@ -146,12 +146,14 @@ export class DrawingDrawer {
      * Show what a gesture would draw — a path in graph units, styled like a drawing — or
      * nothing with `null`.
      */
-    public setPreview(d: string | null, style?: { color: string, lineWidth: number, dashed?: boolean }): void {
+    public setPreview(d: string | null, style?: { color: string, lineWidth: number, dashed?: boolean }, at?: Point): void {
         if (d === null) {
             this.preview.replaceChildren()
             return
         }
         const path = svg('path', { class: 'pvt-drawing-line pvt-drawing-preview', d })
+        // A path drawn at 0, 0 — a shape's outline — placed where it would land.
+        if (at) path.setAttribute('transform', `translate(${at.x},${at.y})`)
         if (style) {
             path.style.stroke = style.color
             path.style.strokeWidth = `${style.lineWidth}px`
