@@ -1730,6 +1730,17 @@ export interface HarnessApi {
      */
     pin(): void
     /**
+     * Run `graph.exporter.toBlob(options)` and hand the file back as a `data:` URL, so a
+     * test can decode it in the page or save it as a baseline.
+     */
+    exportImage(options?: PlainObject): Promise<string>
+    /** Run `graph.exporter.toSvg(options)`: the standalone SVG markup. */
+    exportSvg(options?: PlainObject): Promise<string>
+    /** Run `graph.exporter.download(options)`. */
+    exportDownload(options?: PlainObject): Promise<boolean>
+    /** Move the view: `renderer.setViewport(target)`. */
+    setViewport(target: PlainObject): void
+    /**
      * Re-apply the **exact** positions of the currently-loaded tree / egoTree
      * layout and pin them (no-op for `force`).
      *
@@ -3655,6 +3666,28 @@ class Harness implements HarnessApi {
         const instance = new Note(note, note.id)
         this.g.noteManager.addNote(instance)
         return instance.domID
+    }
+
+    async exportImage(options: PlainObject = {}): Promise<string> {
+        const blob = await this.g.exporter.toBlob(options)
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(reader.result as string)
+            reader.onerror = () => reject(reader.error)
+            reader.readAsDataURL(blob)
+        })
+    }
+
+    exportSvg(options: PlainObject = {}): Promise<string> {
+        return this.g.exporter.toSvg(options)
+    }
+
+    exportDownload(options: PlainObject = {}): Promise<boolean> {
+        return this.g.exporter.download(options)
+    }
+
+    setViewport(target: PlainObject): void {
+        this.g.renderer.setViewport(target)
     }
 
     pin(): void {

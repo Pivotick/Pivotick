@@ -21,6 +21,7 @@ import { PivotManager } from './PivotManager'
 import { minimap } from './plugins/minimap'
 import { ClusterProjection, type ClusterPull, type ProjectedLine, type TopVisible } from './ClusterProjection'
 import { Simplification } from './Simplification/Simplification'
+import { GraphExport } from './export/GraphExport'
 import { I18n } from './i18n/I18n'
 
 export class Graph {
@@ -60,6 +61,10 @@ export class Graph {
      * are view state: `getNodes()`, `getEdges()`, the table and the history see the members.
      */
     public readonly simplify: Simplification
+    /**
+     * Writes what the canvas draws to a file: a standalone SVG, or a PNG or JPEG of it.
+     */
+    public readonly exporter: GraphExport
     /**
      * The language this graph writes its own text in, from `GraphOptions.i18n`: message
      * lookup, plurals, and number, list and sort formats. A nested graph shares its
@@ -181,6 +186,7 @@ export class Graph {
         this.options.pivots?.forEach(pivot => this.pivots.register(pivot))
         // Before the UI too: the Simplify rail mode reads its rules.
         this.simplify = new Simplification(this, this.options.UI?.simplify, this.options.UI?.mode)
+        this.exporter = new GraphExport(this)
         this.simplify.manualHistory = (before, act, label, members) =>
             this.history.recordGroup(act, label, before, this.simplify.getManualGroups(), members)
         this.UIManager = new UIManager(this, appContainer, UIManagerOptions)

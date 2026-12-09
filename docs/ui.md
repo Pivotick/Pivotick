@@ -113,6 +113,7 @@ const options = {
 | `UI.filter.enabled` | The Filter Graph pill, its panel and `Shift+K`. `graph.queryEngine` still filters from code. |
 | `UI.notes.enabled` | The Notes pill and panel, `Shift+N`, the Add note tool, the canvas menu's Add Note, `N`, the note context menu, and `noteManager.addNote`, which refuses. |
 | `UI.history.enabled` | The undo / redo buttons, their history dropdown and `Mod+Z` / `Mod+Shift+Z`. `graph.history` goes on recording. |
+| `UI.export.enabled` | The Export button beside undo / redo and its menu. `graph.exporter` still exports from code. |
 | `UI.inspector.enabled` | The node menu's Inspect Properties entry and `I`. |
 | `UI.notifications.enabled` | Toasts. `graph.notifier.*` becomes a no-op returning `undefined`. |
 | `UI.sidebar.enabled` | The whole side column, and the width it took. |
@@ -198,6 +199,46 @@ const options = {
 A plugin adds a pill with `ctx.addTopBarAction(action)`, which returns a disposer
 (see [Plugins](./plugins)). The pills follow the strip: none in `viewer` or `static`
 mode, and none with `UI.topBar.enabled: false`.
+
+## Exporting an image {#export}
+
+The **Export** button, beside undo and redo, downloads a PNG of the whole graph. Its arrow
+lists PNG, JPEG, SVG and **Copy image**, which puts a PNG on the clipboard; each offers the
+whole graph or the visible area only. A **No background** switch under them applies to
+every export from the menu (a JPEG keeps a white one). The menu exports at twice the
+screen size, sharp enough to print or zoom into.
+
+The same export is open to code as `graph.exporter`, for a host with its own buttons or
+one that sends the file somewhere instead of downloading it:
+
+```ts
+// A PNG of the whole graph, saved through the browser's download.
+await graph.exporter.download({ format: 'png', scale: 2 })
+
+// The file itself, to upload or attach.
+const blob = await graph.exporter.toBlob({ format: 'jpeg', area: 'viewport' })
+
+// The SVG markup.
+const svg = await graph.exporter.toSvg({ background: 'transparent' })
+```
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `format` | `'png'` | `'png'`, `'jpeg'` or `'svg'`. |
+| `area` | `'graph'` | `'graph'` frames everything drawn; `'viewport'` is what the canvas shows. |
+| `scale` | `1` | Size relative to the screen. A raster is also multiplied by `devicePixelRatio`. |
+| `padding` | `24` | Room around the whole graph, in screen pixels. |
+| `background` | `'canvas'` | `'canvas'`, `'transparent'` or a CSS colour. A JPEG is never transparent. |
+| `quality` | `0.92` | JPEG encoder quality, from 0 to 1. |
+| `filename` | the app id | The downloaded file's name, without its extension. |
+
+The export is a picture of the graph as it is drawn: the theme, the styles your stylesheet
+gives the library's classes, labels, badges, clusters, notes and HTML cards. Styles are
+written into the file and pictures and fonts are embedded, so it looks the same opened
+anywhere. Chrome is left out: the grid, the toolbars, a link being drawn.
+
+A picture or a font the page may not read (another origin that sends no CORS header) cannot
+be embedded: the SVG keeps its link, and a raster leaves it out.
 
 ## An empty canvas {#empty-state}
 

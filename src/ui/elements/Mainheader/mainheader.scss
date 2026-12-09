@@ -269,3 +269,48 @@
         }
     }
 }
+
+// The Export menu's No background switch, drawn like the flyouts' switches.
+// The menu is parented to the root, not the header, so this sits outside the strip's rules.
+.pvt-topbar-menu .pvt-topbar-switch {
+    position: relative;
+    flex: none;
+    width: 28px;
+    height: 16px;
+    display: block;
+    border-radius: 8px;
+    background-color: var(--pvt-chrome-border);
+    transition: background-color 0.15s ease;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: var(--pvt-text-color-4);
+        transition: left 0.15s ease, background-color 0.15s ease;
+    }
+
+    &[aria-checked='true'] {
+        background-color: var(--pvt-theme-primary);
+
+        &::after {
+            left: 14px;
+            background-color: #fff;
+        }
+    }
+}
+
+// The top-bar menus hover in the chrome's grey, as the flyouts' rows do, rather than in
+// the context menu's primary colour: they are settings and choices, not actions on a node.
+.pvt-contextmenu.pvt-topbar-menu,
+.pvt-contextmenu.pvt-topbar-submenu {
+    .pvt-action-item:hover,
+    .pvt-action-item.pvt-submenu-open {
+        background-color: var(--pvt-chrome-border);
+        color: inherit;
+    }
+}

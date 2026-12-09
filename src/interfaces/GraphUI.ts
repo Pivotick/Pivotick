@@ -78,8 +78,8 @@ export interface TopBarAction {
     onclick?: (evt: MouseEvent | KeyboardEvent, ctx: TopBarActionContext) => void | Promise<void>
     /**
      * Rows behind a caret: the pill becomes a split button, the label running `onclick`
-     * and the caret opening these. The same row type as the context menus, without
-     * `submenu`. The function form gets the context, so a row can prompt too; it is called
+     * and the caret opening these. The same row type as the context menus, with one level
+     * of `submenu` (a submenu's own rows open nothing further). The function form gets the context, so a row can prompt too; it is called
      * on every refresh and every open, and no rows means no caret.
      */
     menu?: MenuActionItemOptions[] | ((ctx: TopBarActionContext) => MenuActionItemOptions[])
@@ -166,6 +166,15 @@ export interface GraphUI {
      * @default { enabled: true }
      */
     history?: FeatureToggle,
+    /**
+     * The top bar's **Export** button, beside undo and redo: a PNG of the whole graph, and
+     * behind its arrow PNG, JPEG, SVG and a copy to the clipboard, each of the whole graph
+     * or the visible area, with a switch to leave the background out.
+     *
+     * Only the button: `graph.exporter` works either way, for a host with its own chrome.
+     * @default { enabled: true }
+     */
+    export?: FeatureToggle,
     /**
      * The inspect-properties modal — the node menu's **Inspect Properties** entry and
      * the `I` shortcut.

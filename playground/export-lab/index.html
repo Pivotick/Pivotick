@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pivotick — export lab</title>
+    <link rel="stylesheet" href="./lab.css" />
+</head>
+
+<body>
+    <header class="lab-header">
+        <div>
+            <h1>Export lab</h1>
+            <p>
+                Graphs drawn in very different styles, each exported to SVG, PNG and JPEG with
+                <code>graph.exporter</code>. <em>Preview</em> puts the three files under the live
+                graph, so any difference shows. Served by <code>npm run dev</code> at
+                <code>/playground/export-lab/</code>; not part of the library.
+            </p>
+        </div>
+        <div class="lab-header-actions">
+            <label><input type="checkbox" id="lab-transparent"> Transparent background</label>
+            <label>Area
+                <select id="lab-area">
+                    <option value="graph">Whole graph</option>
+                    <option value="viewport">Visible area</option>
+                </select>
+            </label>
+            <button type="button" id="lab-preview-all">Preview all</button>
+        </div>
+    </header>
+    <main id="lab-scenes" class="lab-scenes"></main>
+    <script type="module" src="./lab.ts"></script>
+</body>
+</html>
