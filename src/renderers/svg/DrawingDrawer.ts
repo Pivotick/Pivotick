@@ -582,7 +582,12 @@ export class DrawingDrawer {
                         drawing.textSize = Math.round(Math.min(120, Math.max(8, from.textSize * drawing.height / from.height)))
                         this.render()
                     },
-                    end: () => this.graph.drawingManager.editDrawing(drawing),
+                    end: () => {
+                        // Made bigger, it takes in what it now covers.
+                        const manager = this.graph.drawingManager
+                        manager.capture(drawing)
+                        manager.editDrawings([...new Set([drawing, ...manager.place({ drawing })])])
+                    },
                 }
             })
             return [frame, handle]
@@ -605,7 +610,8 @@ export class DrawingDrawer {
                 end: event => {
                     drawing[key] = this.endAt(this.toGraph(event), drawing.id)
                     this.showTargets([])
-                    this.graph.drawingManager.editDrawing(drawing)
+                    const manager = this.graph.drawingManager
+                    manager.editDrawings([...new Set([drawing, ...manager.place({ drawing })])])
                 },
             }))
             return handle
@@ -707,16 +713,18 @@ export class DrawingDrawer {
                     }
                     moved = step
                     this.render()
-                    // The section a drawing is dropped into. What a section carries just moves
-                    // with it: outlining it all would read as a selection.
-                    const section = drawing.kind === 'section' ? undefined : manager.sectionOf(drawing)
+                    // The section a drawing would drop into. What a section carries just moves
+                    // with it, and passing over things does not take them in: outlining it
+                    // all would read as a selection.
+                    const section = drawing.kind === 'section' ? undefined : manager.landingSection(drawing)
                     this.showTargets(section ? [{ drawing: section.id }] : [])
                     this.setCursor('move')
                 },
                 end: () => {
                     this.showTargets([])
                     this.setCursor(null)
-                    manager.editDrawings(carried)
+                    // Dropped, it goes in the section it lands in; what it carries stays its own.
+                    manager.editDrawings([...new Set([...carried, ...manager.place({ drawing })])])
                 },
             }
         })

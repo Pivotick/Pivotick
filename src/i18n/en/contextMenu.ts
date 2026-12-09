@@ -67,6 +67,7 @@ export const contextMenuMessages = {
     'contextMenu.drawing.detach': 'Detach from “{name}”',
     'contextMenu.drawing.aNote': 'the note',
     'contextMenu.drawing.aDrawing': 'the drawing',
+    'contextMenu.drawing.takeIn': 'Take in everything inside',
     'contextMenu.drawing.duplicate': { one: 'Duplicate', other: 'Duplicate {count} drawings' },
     'contextMenu.drawing.delete': { one: 'Delete', other: 'Delete {count} drawings' },
 

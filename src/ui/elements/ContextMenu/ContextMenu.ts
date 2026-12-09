@@ -3,7 +3,7 @@ import type { Node } from '../../../Node'
 import { knownTotal } from '../../../PivotManager'
 import type { PivotMenuChoice } from '../../../interfaces/Pivot'
 import { createActionList, createHtmlElement, createQuickActionList } from '../../../utils/ElementCreation'
-import { addCircle, dataTable, drawBack, drawBackward, drawForward, drawFront, edit, expand, focusElement, fullscreen, graphEdgeIcon, groupNodes, hide, inspect, pin, selectNeighbor, sparkles, stickyNote, trash, ungroupNodes, unpin } from '../../icons'
+import { addCircle, dataTable, drawBack, drawSection, drawBackward, drawForward, drawFront, edit, expand, focusElement, fullscreen, graphEdgeIcon, groupNodes, hide, inspect, pin, selectNeighbor, sparkles, stickyNote, trash, ungroupNodes, unpin } from '../../icons'
 import type { UIElement, UIManager } from '../../UIManager'
 import { UIComponent } from '../../UIComponent'
 import type { I18n } from '../../../i18n/I18n'
@@ -1082,6 +1082,18 @@ export class ContextMenu extends UIComponent {
                 visible: !!single && single.kind !== 'stroke',
                 onclick: () => { if (single) drawer?.edit(single) },
             },
+            {
+                // Moving a section over things does not take them in: this does.
+                text: i18n.t('contextMenu.drawing.takeIn'),
+                svgIcon: drawSection,
+                visible: single?.kind === 'section',
+                onclick: () => {
+                    if (!single) return
+                    graph.drawingManager.capture(single)
+                    graph.drawingManager.editDrawing(single)
+                    drawer?.welcome(single)
+                },
+            },
             // Which is drawn over which, among drawings of the same layer.
             ...(['forward', 'backward', 'front', 'back'] as const).map((where, i): MenuActionItemOptions => ({
                 text: i18n.t(`draw.order.${where}`),
@@ -1096,7 +1108,8 @@ export class ContextMenu extends UIComponent {
                 onclick: () => {
                     // Beside the originals; an arrow's free ends move, its attached ones stay put.
                     const copies = drawings.map(drawing => {
-                        const copy = new Drawing({ ...drawing.toJSON(), id: undefined })
+                        // A copied section takes in what lies under it where it lands, not what the original holds.
+                        const copy = new Drawing({ ...drawing.toJSON(), id: undefined, holds: undefined })
                         copy.translate(24, 24)
                         return graph.addDrawing(copy)
                     }).filter((copy): copy is Drawing => !!copy)

@@ -89,6 +89,9 @@ export class DrawMode extends UIComponent {
         })
         this.trackInteraction('dragended', (_event, node) => {
             drawer.showTargets([])
+            const manager = this.uiManager.graph.drawingManager
+            const changed = manager.place({ node })
+            if (changed.length) manager.editDrawings(changed)
             const section = sectionUnder(node)
             if (!section) return
             node.freeze()
@@ -107,6 +110,9 @@ export class DrawMode extends UIComponent {
             if (!noteDragged) return
             noteDragged = false
             drawer.showTargets([])
+            const manager = this.uiManager.graph.drawingManager
+            const changed = manager.place({ note })
+            if (changed.length) manager.editDrawings(changed)
             const section = sectionHolding(note)
             if (section) drawer.welcome(section)
         })
