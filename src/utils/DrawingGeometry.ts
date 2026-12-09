@@ -129,6 +129,14 @@ export function center(box: Box): Point {
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
 }
 
+/** The text sizes a drawing can take, in graph units. */
+export const TEXT_SIZE = { min: 8, max: 120 }
+
+/** A text size grown or shrunk with its box's height, from the size it has at height `from`. */
+export function scaledText(size: number, from: number, to: number): number {
+    return Math.round(Math.min(TEXT_SIZE.max, Math.max(TEXT_SIZE.min, size * to / (from || 1))))
+}
+
 export function contains(box: Box, p: Point, margin = 0): boolean {
     return p.x >= box.x - margin && p.x <= box.x + box.width + margin && p.y >= box.y - margin && p.y <= box.y + box.height + margin
 }

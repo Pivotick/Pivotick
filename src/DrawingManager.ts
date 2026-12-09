@@ -2,10 +2,11 @@ import type { Graph } from './Graph'
 import type { Node } from './Node'
 import type { Note } from './Note'
 import { Drawing, arrowEndTarget, type DrawingOptions } from './Drawing'
+import { contains } from './utils/DrawingGeometry'
 
 /**
- * The graph's drawings: sections, arrows, shapes and strokes; the filter hides them by
- * kind. Every change made after loading is in `graph.history`, so it can be undone.
+ * The graph's drawings: sections, arrows, shapes and strokes. Every change made after
+ * loading is in `graph.history`, so it can be undone.
  *
  * Reached as `graph.drawingManager`; `graph.addDrawing` and its siblings are the doors.
  */
@@ -69,7 +70,7 @@ export class DrawingManager {
 
     /** Remove several drawings, and the arrows attached to them, as one act. */
     public removeDrawings(drawings: Drawing[]): void {
-        const erased = drawings.filter(drawing => this.drawings.has(drawing.id)).flatMap(drawing => [drawing, ...this.erase(drawing)])
+        const erased = drawings.flatMap(drawing => this.drawings.has(drawing.id) ? [drawing, ...this.erase(drawing)] : [])
         if (!erased.length) return
         this.graph.history.recordDrawing('erase', erased.map(d => ({ id: d.id, before: d.toJSON(), after: null })))
         this.graph.onChange()
@@ -77,10 +78,7 @@ export class DrawingManager {
 
     /** Remove the arrows with an end on this node, note or drawing, as one act. */
     public removeArrowsTo(type: 'node' | 'note' | 'drawing', id: string): void {
-        const erased = this.attachedArrows(type, id).flatMap(arrow => [arrow, ...this.erase(arrow)])
-        if (!erased.length) return
-        this.graph.history.recordDrawing('erase', erased.map(d => ({ id: d.id, before: d.toJSON(), after: null })))
-        this.graph.onChange()
+        this.removeDrawings(this.attachedArrows(type, id))
     }
 
     private attachedArrows(type: 'node' | 'note' | 'drawing', id: string): Drawing[] {
@@ -118,6 +116,20 @@ export class DrawingManager {
     }
 
     /**
+     * Record a drawing the user just moved or reshaped, with what it carried: it goes in
+     * the section it now lies in, all as one act.
+     */
+    public settle(drawing: Drawing, carried: Drawing[] = [drawing]): void {
+        this.editDrawings([...new Set([...carried, ...this.place({ drawing })])])
+    }
+
+    /** Record a node or a note just dropped: it goes in the section it now stands in. */
+    public drop(item: { node: Node } | { note: Note }): void {
+        const changed = this.place(item)
+        if (changed.length) this.editDrawings(changed)
+    }
+
+    /**
      * What a section holds and carries when moved: the drawings in its {@link Drawing.holds},
      * and all that the sections among them hold.
      */
@@ -142,9 +154,8 @@ export class DrawingManager {
      * no node.
      */
     public capture(section: Drawing): void {
-        const box = section.getBox()
-        if (section.kind !== 'section' || !box) return
-        const inside = (x: number, y: number) => x >= box.x && y >= box.y && x <= box.x + box.width && y <= box.y + box.height
+        if (section.kind !== 'section') return
+        const inside = (x: number, y: number) => contains(section, { x, y })
         section.holds = {
             drawings: this.getDrawings().filter(drawing => drawing !== section && this.liesIn(drawing, section)).map(d => d.id),
             nodes: this.graph.getCanvasNodes().filter(node => inside(node.x ?? 0, node.y ?? 0)).map(node => node.id),
@@ -181,19 +192,12 @@ export class DrawingManager {
 
     /** The smallest section holding this point, if any. */
     public sectionAt(x: number, y: number): Drawing | undefined {
-        return this.getVisibleDrawings()
-            .filter(d => d.kind === 'section' && x >= d.x && y >= d.y && x <= d.x + d.width && y <= d.y + d.height)
-            .sort((a, b) => a.width * a.height - b.width * b.height)[0]
+        return this.smallest(section => contains(section, { x, y }))
     }
 
     /** The smallest section `drawing` lies in where it stands now, if any: where it would be put on a drop. */
     public landingSection(drawing: Drawing): Drawing | undefined {
         return this.smallest(section => section !== drawing && !this.contentsOf(drawing).includes(section) && this.liesIn(drawing, section))
-    }
-
-    /** The smallest section holding `drawing`, if any: the one it moves with. */
-    public sectionOf(drawing: Drawing): Drawing | undefined {
-        return this.smallest(section => !!section.holds?.drawings.includes(drawing.id))
     }
 
     /** What a section holds, gathered down through the sections it holds. */
@@ -218,9 +222,9 @@ export class DrawingManager {
 
     /** Whether `drawing` lies in `section` by where it stands, as {@link capture} reads it. */
     private liesIn(drawing: Drawing, section: Drawing): boolean {
-        const box = section.getBox()
-        if (section.kind !== 'section' || !box) return false
-        const inside = (x: number, y: number) => x >= box.x && y >= box.y && x <= box.x + box.width && y <= box.y + box.height
+        if (section.kind !== 'section') return false
+        const box = section
+        const inside = (x: number, y: number) => contains(box, { x, y })
         if (drawing.kind === 'arrow') {
             const free = [drawing.from, drawing.to].filter((end): end is { x: number, y: number } => !!end && 'x' in end)
             return free.length > 0 && free.every(end => inside(end.x, end.y))
@@ -270,11 +274,6 @@ export class DrawingManager {
         return [...this.drawings.keys()]
     }
 
-    /** The ids of the drawings drawn over the graph. */
-    public getOver(): string[] {
-        return this.getDrawings().filter(drawing => drawing.overGraph).map(drawing => drawing.id)
-    }
-
     /**
      * Put the drawings in this order, any not named after those named; with `over`, draw
      * those it names over the graph and the rest behind it.
@@ -297,7 +296,7 @@ export class DrawingManager {
      */
     public reorder(drawings: Drawing[], where: 'forward' | 'backward' | 'front' | 'back'): void {
         const before = this.getOrder()
-        const overBefore = this.getOver()
+        const overBefore = this.getDrawings().filter(drawing => drawing.overGraph).map(drawing => drawing.id)
         const order = [...before]
         const layer = (id: string) => layerOf(this.drawings.get(id)!)
         // A section takes what it holds along, each among its own layer.
@@ -339,10 +338,6 @@ export class DrawingManager {
         return this.drawings.has(id)
     }
 
-    public count(): number {
-        return this.drawings.size
-    }
-
     public clear(): void {
         this.drawings.clear()
         this.committed.clear()
@@ -367,6 +362,6 @@ export class DrawingManager {
 }
 
 /** The layer a drawing is drawn in: sections at the back, arrows at the front. */
-function layerOf(drawing: Drawing): number {
+export function layerOf(drawing: Drawing): number {
     return drawing.kind === 'section' ? 0 : drawing.kind === 'arrow' ? 2 : 1
 }
