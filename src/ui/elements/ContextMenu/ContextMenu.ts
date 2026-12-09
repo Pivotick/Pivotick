@@ -1083,11 +1083,6 @@ export class ContextMenu extends UIComponent {
                 onclick: () => { if (single) drawer?.edit(single) },
             },
             {
-                text: i18n.t('contextMenu.drawing.toFront'),
-                svgIcon: expand,
-                onclick: () => drawings.forEach(drawing => graph.drawingManager.bringToFront(drawing)),
-            },
-            {
                 text: i18n.t('contextMenu.drawing.duplicate', { count: drawings.length }),
                 svgIcon: addCircle,
                 onclick: () => {

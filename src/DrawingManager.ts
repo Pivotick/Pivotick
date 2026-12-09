@@ -183,13 +183,6 @@ export class DrawingManager {
         }
     }
 
-    /** Draw it over the others of its layer. */
-    public bringToFront(drawing: Drawing): void {
-        if (!this.drawings.delete(drawing.id)) return
-        this.drawings.set(drawing.id, drawing)
-        this.editDrawing(drawing)
-    }
-
     public getDrawing(id: string): Drawing | undefined {
         return this.drawings.get(id)
     }
