@@ -72,12 +72,6 @@
     grid-template-columns: 44px 1fr;
     align-items: center;
     gap: 6px;
-    transition: opacity 0.12s ease;
-}
-
-// Not for this drawing: kept in place so nothing moves, but out of the way.
-.pvt-draw-row-off {
-    opacity: 0.3;
 }
 
 .pvt-draw-row-label {
@@ -173,11 +167,6 @@
     font-family: inherit;
     font-size: 13px;
     resize: vertical;
-
-    &:disabled {
-        resize: none;
-        background-color: transparent;
-    }
 
     &:focus {
         outline: 2px solid var(--pvt-theme-primary);
