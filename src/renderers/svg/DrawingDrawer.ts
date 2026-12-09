@@ -293,8 +293,9 @@ export class DrawingDrawer {
         this.editLayer.replaceChildren(fo)
         this.render()
         fit()
-        field.focus()
-        field.select()
+        // The caret at the end of the text, ready to go on writing.
+        field.focus({ preventScroll: true })
+        field.setSelectionRange(field.value.length, field.value.length)
         this.listeners.forEach(l => l.edit?.(drawing))
     }
 
@@ -565,13 +566,16 @@ export class DrawingDrawer {
                 x: drawing.x + drawing.width - size / 2, y: drawing.y + drawing.height - size / 2, width: size, height: size, rx: size / 4,
             })
             this.drag(handle, () => {
-                const from = { width: drawing.width, height: drawing.height }
+                const from = { width: drawing.width, height: drawing.height, textSize: drawing.textSize }
                 // A section cannot shrink past what it holds: read once, as the drag starts.
                 const least = this.contentsExtent(drawing)
+                // A text is its letters: resizing it resizes them, with its height.
+                const lettering = drawing.kind === 'shape' && drawing.shape === 'text'
                 return {
                     move: (dx, dy) => {
                         drawing.width = Math.round(Math.max(MIN_SIZE, least.width, from.width + dx))
                         drawing.height = Math.round(Math.max(MIN_SIZE, least.height, from.height + dy))
+                        if (lettering) drawing.textSize = Math.round(Math.min(120, Math.max(8, from.textSize * drawing.height / from.height)))
                         this.render()
                     },
                     end: () => this.graph.drawingManager.editDrawing(drawing),
