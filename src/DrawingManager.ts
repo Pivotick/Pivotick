@@ -270,8 +270,17 @@ export class DrawingManager {
         return [...this.drawings.keys()]
     }
 
-    /** Put the drawings in this order; any not named keep their place after those named. */
-    public setOrder(ids: string[]): void {
+    /** The ids of the drawings drawn over the graph. */
+    public getOver(): string[] {
+        return this.getDrawings().filter(drawing => drawing.overGraph).map(drawing => drawing.id)
+    }
+
+    /**
+     * Put the drawings in this order, any not named after those named; with `over`, draw
+     * those it names over the graph and the rest behind it.
+     */
+    public setOrder(ids: string[], over?: string[]): void {
+        if (over) this.drawings.forEach(drawing => drawing.overGraph = over.includes(drawing.id))
         const named = ids.flatMap(id => this.drawings.get(id) ?? [])
         const rest = this.getDrawings().filter(drawing => !named.includes(drawing))
         this.drawings = new Map([...named, ...rest].map(drawing => [drawing.id, drawing]))
@@ -283,10 +292,12 @@ export class DrawingManager {
     /**
      * Bring drawings forward or send them back, one step or all the way. Only among
      * their own layer — sections, arrows, the rest — since the layers keep their order.
-     * A section takes what it holds along.
+     * A section takes what it holds along. All the way to the front, they go over the
+     * graph's nodes and edges; all the way back, behind them again.
      */
     public reorder(drawings: Drawing[], where: 'forward' | 'backward' | 'front' | 'back'): void {
         const before = this.getOrder()
+        const overBefore = this.getOver()
         const order = [...before]
         const layer = (id: string) => layerOf(this.drawings.get(id)!)
         // A section takes what it holds along, each among its own layer.
@@ -305,8 +316,10 @@ export class DrawingManager {
             else to = [...peers].reverse().find(([, i]) => i < at)?.[1] ?? at
             order.splice(to, 0, id)
         }
-        this.setOrder(order)
-        this.graph.history.recordDrawingOrder(before, order)
+        const over = where === 'front' ? [...new Set([...overBefore, ...moving])]
+            : where === 'back' ? overBefore.filter(id => !moving.has(id)) : overBefore
+        this.setOrder(order, over)
+        this.graph.history.recordDrawingOrder(before, order, overBefore, over)
     }
 
     public getDrawing(id: string): Drawing | undefined {
