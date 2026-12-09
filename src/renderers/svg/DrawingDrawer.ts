@@ -279,7 +279,7 @@ export class DrawingDrawer {
         // The whole box takes the pointer, even where the outline is thin or absent.
         g.append(svg('rect', { class: 'pvt-drawing-hit', width: w, height: h }))
         if (drawing.shape === 'image') {
-            if (drawing.image) g.append(svg('image', { href: drawing.image, width: w, height: h, preserveAspectRatio: 'xMidYMid meet' }))
+            if (drawing.image) g.append(this.picture(drawing, { x: 0, y: 0, width: w, height: h }))
             else g.append(svg('rect', { class: 'pvt-drawing-placeholder', width: w, height: h, rx: 6 }))
         } else if (drawing.shape !== 'text') {
             const outline = svg('path', { class: 'pvt-drawing-outline', d: outlinePath(drawing.shape, w, h) })
@@ -287,10 +287,7 @@ export class DrawingDrawer {
             this.lineStyle(outline, drawing)
             g.append(outline)
             // A picture inside the shape, in the room its text would have had.
-            if (drawing.image) {
-                const room = textBox(drawing.shape, w, h)
-                g.append(svg('image', { href: drawing.image, x: room.x, y: room.y, width: room.width, height: room.height, preserveAspectRatio: 'xMidYMid meet' }))
-            }
+            if (drawing.image) g.append(this.picture(drawing, textBox(drawing.shape, w, h)))
         }
         if (!drawing.text) return
         // Under a picture as a caption; inside any other shape, wrapped to its room.
@@ -306,6 +303,18 @@ export class DrawingDrawer {
         div.textContent = drawing.text
         fo.append(div)
         g.append(fo)
+    }
+
+    /** The shape's picture, scaled by `imageScale` about the middle of its room. */
+    private picture(drawing: Drawing, room: Box): SVGImageElement {
+        const s = drawing.imageScale
+        const width = room.width * s
+        const height = room.height * s
+        return svg('image', {
+            href: drawing.image ?? '',
+            x: room.x + (room.width - width) / 2, y: room.y + (room.height - height) / 2, width, height,
+            preserveAspectRatio: 'xMidYMid meet',
+        })
     }
 
     private paintStroke(g: SVGGElement, drawing: Drawing): void {
