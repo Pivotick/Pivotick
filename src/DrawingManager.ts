@@ -1,4 +1,5 @@
 import type { Graph } from './Graph'
+import type { Node } from './Node'
 import { Drawing, arrowEndTarget, type DrawingOptions } from './Drawing'
 
 /**
@@ -131,6 +132,24 @@ export class DrawingManager {
             return !!box && inside(box.x, box.y) && inside(box.x + box.width, box.y + box.height)
                 && !(drawing.kind === 'section' && box.width * box.height >= outer.width * outer.height)
         })
+    }
+
+    /** The nodes standing in a section, by their centre: moved with it, and pinned there. */
+    public nodesIn(section: Drawing): Node[] {
+        const box = section.getBox()
+        if (section.kind !== 'section' || !box) return []
+        return this.graph.getCanvasNodes().filter(node => {
+            const x = node.x ?? 0
+            const y = node.y ?? 0
+            return x >= box.x && y >= box.y && x <= box.x + box.width && y <= box.y + box.height
+        })
+    }
+
+    /** The smallest section holding this point, if any. */
+    public sectionAt(x: number, y: number): Drawing | undefined {
+        return this.getVisibleDrawings()
+            .filter(d => d.kind === 'section' && x >= d.x && y >= d.y && x <= d.x + d.width && y <= d.y + d.height)
+            .sort((a, b) => a.width * a.height - b.width * b.height)[0]
     }
 
     /** The smallest section `drawing` lies wholly inside, if any: where it would be carried. */

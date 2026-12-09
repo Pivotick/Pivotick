@@ -173,6 +173,18 @@ export class DrawingDrawer {
         this.setCursor(ends.length ? (last && arrowEndTarget(last) ? 'attach' : null) : null)
     }
 
+    /** A ring that spreads from a node, and the section lighting up: the node went in. */
+    public welcome(node: Node, section: Drawing): void {
+        const scale = this.zoomScale()
+        const ring = svg('circle', { class: 'pvt-drawing-welcome', cx: node.x ?? 0, cy: node.y ?? 0, r: 30 / scale })
+        ring.style.strokeWidth = `${3 / scale}px`
+        const flash = svg('rect', { class: 'pvt-drawing-welcome-section', x: section.x, y: section.y, width: section.width, height: section.height, rx: 16 })
+        flash.style.strokeWidth = `${3 / scale}px`
+        this.targets.append(flash, ring)
+        // Gone with its animation, whatever the target layer does in between.
+        for (const el of [ring, flash]) el.addEventListener('animationend', () => el.remove(), { once: true })
+    }
+
     /**
      * Override the cursor over the whole graph while a gesture runs, since the pointer
      * leaves the element that started it: `attach` over a target, `grabbing` while an
@@ -460,17 +472,26 @@ export class DrawingDrawer {
             const manager = this.graph.drawingManager
             // A section carries what lies inside it, read once as the drag starts.
             const carried = [drawing, ...manager.contentsOf(drawing)]
+            // And the nodes standing in it, pinned so the layout leaves them there.
+            const nodes = manager.nodesIn(drawing)
+            nodes.forEach(node => node.freeze())
             let moved: [number, number] = [0, 0]
             return {
                 move: (dx, dy) => {
                     // In whole graph units, so the drawing's data stays readable.
                     const step: [number, number] = [Math.round(dx), Math.round(dy)]
                     carried.forEach(d => d.translate(step[0] - moved[0], step[1] - moved[1]))
+                    for (const node of nodes) {
+                        node.x = node.fx = (node.x ?? 0) + step[0] - moved[0]
+                        node.y = node.fy = (node.y ?? 0) + step[1] - moved[1]
+                    }
+                    if (nodes.length) this.graph.nextTickFor(nodes)
                     moved = step
                     this.render()
-                    // What goes along with a section, or the section a drawing is dropped into.
+                    // The section a drawing is dropped into. What a section carries just moves
+                    // with it: outlining it all would read as a selection.
                     const section = drawing.kind === 'section' ? undefined : manager.sectionOf(drawing)
-                    this.showTargets((section ? [section] : carried.slice(1)).map(d => ({ drawing: d.id })))
+                    this.showTargets(section ? [{ drawing: section.id }] : [])
                     this.setCursor('move')
                 },
                 end: () => {
