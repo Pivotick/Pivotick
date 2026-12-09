@@ -249,6 +249,7 @@ export class ToolPanel extends UIComponent {
     private render(mode: RailMode) {
         if (!this.panel) return
         this.renderedMode = mode
+        this.panel.dataset.mode = mode
         const specs = this.specsFor(mode)
         const registered = this.registered(mode)
         const title = registered?.label ?? this.i18n.t(mode === 'select' ? 'toolPanel.select' : 'toolPanel.create')

@@ -1,35 +1,170 @@
-// The Draw rail mode's panel (DrawPanel.ts). The rows reuse the flyouts' controls:
-// section labels, segmented groups, switches and colour swatches.
+// The Draw rail mode's panel (DrawPanel.ts): its tools as a grid of icons, then the
+// style as fixed rows — a label on the left, its choices on the right.
+
+// The six tools fit one glance as a 3 × 2 grid, the label under the icon.
+.pvt-toolpanel-panel[data-mode='draw'] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: start;
+    gap: 3px;
+
+    > .pvt-toolpanel-header,
+    > .pvt-draw-panel {
+        grid-column: 1 / -1;
+    }
+
+    > .pvt-toolpanel-tool {
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        height: 52px;
+        padding: 0;
+        font-size: 11.5px;
+        text-align: center;
+
+        .pvt-toolpanel-tool-label {
+            flex: none;
+        }
+    }
+}
 
 .pvt-draw-panel {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 4px 4px 8px;
+    padding: 0 4px 6px;
 }
 
 .pvt-draw-hint {
-    margin: 2px 5px 8px;
+    margin: 4px 2px 8px;
+    font-size: 11.5px;
+    color: var(--pvt-text-color-4);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pvt-draw-style {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 8px;
+    border-top: 1px solid var(--pvt-chrome-border);
+}
+
+// What the rows apply to, with what can be done to it on the right.
+.pvt-draw-target {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 26px;
     font-size: 12px;
-    line-height: 1.4;
+    font-weight: 600;
+    color: var(--pvt-text-color-6);
+
+    > span {
+        flex: 1;
+    }
+}
+
+.pvt-draw-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.12s ease;
+}
+
+// Not for this drawing: kept in place so nothing moves, but out of the way.
+.pvt-draw-row-off {
+    opacity: 0.3;
+}
+
+.pvt-draw-row-label {
+    font-size: 11px;
     color: var(--pvt-text-color-4);
 }
 
-.pvt-draw-heading {
-    padding: 4px 5px 6px;
+.pvt-draw-row .pvt-viewflyout-swatches {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 2px;
+    margin: 0;
 }
 
-.pvt-draw-panel .pvt-viewflyout-swatch-label {
-    margin: 6px 5px 4px;
+.pvt-draw-row .pvt-viewflyout-swatch,
+.pvt-draw-row .pvt-viewflyout-color-picker {
+    flex: none;
+    width: 16px;
+    height: 16px;
 }
 
-.pvt-draw-panel .pvt-flyout-btn-group {
-    margin: 0 2px 4px;
+.pvt-draw-choices {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 7px;
+    background: var(--pvt-bg-color-2);
+}
+
+.pvt-draw-choice {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    min-width: 24px;
+    padding: 0 4px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--pvt-text-color-5);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+
+    svg {
+        width: 20px;
+        height: 14px;
+    }
+
+    // The line icons; a filled icon (the bin) keeps its own fill.
+    path:not([fill]) {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+    }
+
+    &:hover {
+        background: var(--pvt-bg-color-4);
+    }
+
+    &[aria-pressed='true'] {
+        background: var(--pvt-chrome-bg);
+        color: var(--pvt-theme-primary);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--pvt-theme-primary) 40%, transparent);
+    }
+}
+
+// The header's actions are bare icons, not segments.
+.pvt-draw-target .pvt-draw-choice {
+    flex: none;
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.pvt-draw-delete:hover {
+    color: var(--pvt-theme-danger);
 }
 
 .pvt-draw-text,
 .pvt-draw-image {
-    margin: 0 2px 6px;
     padding: 6px 8px;
     border: 1px solid var(--pvt-chrome-border);
     border-radius: 7px;
@@ -38,6 +173,11 @@
     font-family: inherit;
     font-size: 13px;
     resize: vertical;
+
+    &:disabled {
+        resize: none;
+        background-color: transparent;
+    }
 
     &:focus {
         outline: 2px solid var(--pvt-theme-primary);
@@ -49,14 +189,13 @@
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: 3px;
-    margin: 0 2px 4px;
 }
 
 .pvt-draw-shape {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 30px;
+    height: 24px;
     padding: 0;
     border: 1px solid transparent;
     border-radius: 6px;
@@ -91,42 +230,6 @@
 .pvt-draw-swatch-none {
     background: linear-gradient(135deg, transparent 46%, var(--pvt-text-color-4) 46%, var(--pvt-text-color-4) 54%, transparent 54%), var(--pvt-bg-color-0);
     background-clip: padding-box;
-}
-
-.pvt-draw-actions {
-    display: flex;
-    gap: 6px;
-    margin: 8px 2px 0;
-}
-
-.pvt-draw-action {
-    display: inline-flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 6px 8px;
-    border: 1px solid var(--pvt-chrome-border);
-    border-radius: 7px;
-    background: transparent;
-    color: var(--pvt-text-color-5);
-    font-family: inherit;
-    font-size: 12px;
-    cursor: pointer;
-
-    svg {
-        width: 14px;
-        height: 14px;
-    }
-
-    &:hover {
-        background: var(--pvt-bg-color-4);
-    }
-}
-
-.pvt-draw-delete:hover {
-    border-color: var(--pvt-theme-danger);
-    color: var(--pvt-theme-danger);
 }
 
 // What the armed tool does to the pointer, over the whole canvas.
