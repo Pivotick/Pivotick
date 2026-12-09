@@ -116,16 +116,11 @@ export class DrawMode extends UIComponent {
         // With the Arrow tool, what a press would start from is outlined before the press.
         this.listen(surface, 'pointermove', event => {
             const pointer = event as PointerEvent
-            if (this.store.getMode() !== DRAW_MODE || pointer.buttons) return
-            const tool = this.tool()
-            const p = drawer.toGraph(pointer)
-            if (tool === 'arrow' && !this.pendingArrow) drawer.showTargets([drawer.endAt(p)])
-            // With a box tool, what a click would place follows the pointer, ghosted.
-            if (tool === 'section' || tool === 'shape' || tool === 'text') this.ghost(tool, p)
+            if (this.store.getMode() !== DRAW_MODE || this.tool() !== 'arrow' || this.pendingArrow || pointer.buttons) return
+            drawer.showTargets([drawer.endAt(drawer.toGraph(pointer))])
         })
         this.listen(surface, 'pointerleave', () => {
             if (!this.pendingArrow) drawer.showTargets([])
-            if (this.isBoxTool()) drawer.setPreview(null)
         })
         // A drawing changed elsewhere — moved, deleted, filtered: the panel shows it as it is.
         const refresh = () => this.panel?.refresh()
@@ -177,9 +172,8 @@ export class DrawMode extends UIComponent {
         const canvas = this.uiManager.layout?.canvas
         if (tool === 'pointer') canvas?.removeAttribute('data-draw-tool')
         else canvas?.setAttribute('data-draw-tool', tool)
-        // A target outlined for the Arrow tool means nothing to another, nor a ghost to the rest.
+        // A target outlined for the Arrow tool means nothing to another.
         if (tool !== 'arrow') this.drawer?.showTargets([])
-        if (!this.pendingArrow) this.drawer?.setPreview(null)
         this.panel?.setHint(this.hint())
     }
 
@@ -279,25 +273,6 @@ export class DrawMode extends UIComponent {
             const simple = simplify(points, scale / 80)
             if (simple.length >= 2) this.create({ kind: 'stroke', points: simple })
         })
-    }
-
-    private isBoxTool(): boolean {
-        const tool = this.tool()
-        return tool === 'section' || tool === 'shape' || tool === 'text'
-    }
-
-    /** The box a click at `p` would place, outlined and centred on the pointer. */
-    private ghost(tool: 'section' | 'shape' | 'text', p: Point): void {
-        const drawer = this.drawer
-        if (!drawer) return
-        const kind: DrawingKind = tool === 'section' ? 'section' : 'shape'
-        const shape = tool === 'text' ? 'text' : this.style().shape ?? 'rounded'
-        const defaults = new Drawing({ kind, shape, ...this.style() })
-        const b = tool === 'text'
-            ? textBox(p, null, defaults.textSize)
-            : { x: p.x - defaults.width / 2, y: p.y - defaults.height / 2, width: defaults.width, height: defaults.height }
-        const outline = tool === 'shape' ? outlinePath(shape, b.width, b.height) : `M0,0h${b.width}v${b.height}h${-b.width}Z`
-        drawer.setPreview(outline, defaults, { x: b.x, y: b.y })
     }
 
     private drawBox(tool: 'section' | 'shape' | 'text', event: PointerEvent): void {
