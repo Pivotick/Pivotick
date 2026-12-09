@@ -115,24 +115,37 @@ export class DrawingManager {
     }
 
     /**
-     * What a section holds: the drawings lying wholly inside it, smaller sections and
-     * what they hold included, and the arrows whose free ends all lie inside it. Moving
-     * the section moves them with it.
+     * What a section holds: the drawings lying wholly inside it, the arrows whose free
+     * ends all lie inside it, and the smaller sections overlapping it, even partly, with
+     * all they hold. Moving the section moves them with it.
      */
     public contentsOf(section: Drawing): Drawing[] {
-        const outer = section.getBox()
-        if (section.kind !== 'section' || !outer) return []
-        const inside = (x: number, y: number) => x >= outer.x && y >= outer.y && x <= outer.x + outer.width && y <= outer.y + outer.height
-        return this.getVisibleDrawings().filter(drawing => {
-            if (drawing === section) return false
-            if (drawing.kind === 'arrow') {
-                const free = [drawing.from, drawing.to].filter((end): end is { x: number, y: number } => !!end && 'x' in end)
-                return free.length > 0 && free.every(end => inside(end.x, end.y))
+        const held = new Set<Drawing>()
+        const gather = (outer: Drawing) => {
+            const box = outer.getBox()
+            if (outer.kind !== 'section' || !box) return
+            const inside = (x: number, y: number) => x >= box.x && y >= box.y && x <= box.x + box.width && y <= box.y + box.height
+            for (const drawing of this.getVisibleDrawings()) {
+                if (drawing === section || held.has(drawing)) continue
+                let holds: boolean
+                if (drawing.kind === 'arrow') {
+                    const free = [drawing.from, drawing.to].filter((end): end is { x: number, y: number } => !!end && 'x' in end)
+                    holds = free.length > 0 && free.every(end => inside(end.x, end.y))
+                } else {
+                    const other = drawing.getBox()
+                    holds = !!other && (drawing.kind === 'section'
+                        ? other.width * other.height < box.width * box.height
+                            && other.x < box.x + box.width && other.y < box.y + box.height
+                            && other.x + other.width > box.x && other.y + other.height > box.y
+                        : inside(other.x, other.y) && inside(other.x + other.width, other.y + other.height))
+                }
+                if (!holds) continue
+                held.add(drawing)
+                if (drawing.kind === 'section') gather(drawing)
             }
-            const box = drawing.getBox()
-            return !!box && inside(box.x, box.y) && inside(box.x + box.width, box.y + box.height)
-                && !(drawing.kind === 'section' && box.width * box.height >= outer.width * outer.height)
-        })
+        }
+        gather(section)
+        return [...held]
     }
 
     /** The nodes standing in a section, by their centre: moved with it, and pinned there. */
