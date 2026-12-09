@@ -99,6 +99,14 @@ export class DrawMode extends UIComponent {
         this.listen(surface, 'pointerdown', event => {
             if ((event as PointerEvent).button === 0) drawer.select(null)
         })
+        // With the Arrow tool, what a press would start from is outlined before the press.
+        this.listen(surface, 'pointermove', event => {
+            if (this.store.getMode() !== DRAW_MODE || this.tool() !== 'arrow' || this.pendingArrow || (event as PointerEvent).buttons) return
+            drawer.showTargets([drawer.endAt(drawer.toGraph(event as PointerEvent))])
+        })
+        this.listen(surface, 'pointerleave', () => {
+            if (!this.pendingArrow) drawer.showTargets([])
+        })
         // A drawing changed elsewhere — moved, deleted, filtered: the panel shows it as it is.
         const refresh = () => this.panel?.refresh()
         for (const event of ['drawingChange', 'drawingRemove'] as const) {
@@ -136,6 +144,7 @@ export class DrawMode extends UIComponent {
         this.modeKeys.forEach(dispose => dispose())
         this.modeKeys = []
         this.uiManager.layout?.canvas?.removeAttribute('data-draw-tool')
+        this.drawer?.showTargets([])
     }
 
     private tool(): DrawTool {
@@ -148,6 +157,8 @@ export class DrawMode extends UIComponent {
         const canvas = this.uiManager.layout?.canvas
         if (tool === 'pointer') canvas?.removeAttribute('data-draw-tool')
         else canvas?.setAttribute('data-draw-tool', tool)
+        // A target outlined for the Arrow tool means nothing to another.
+        if (tool !== 'arrow') this.drawer?.showTargets([])
         this.panel?.setHint(this.hint())
     }
 
@@ -277,9 +288,11 @@ export class DrawMode extends UIComponent {
         this.pendingArrow = { from, start: p }
         this.reflectTool()
         const style = { ...new Drawing({ kind: 'arrow', ...this.style() }) }
+        drawer.showTargets([from, from])
         const move = (e: PointerEvent) => {
             const q = drawer.toGraph(e)
             drawer.setPreview(`M${p.x},${p.y}L${q.x},${q.y}`, style)
+            drawer.showTargets([from, drawer.endAt(q)])
         }
         window.addEventListener('pointermove', move)
         const up = (e: PointerEvent) => {
@@ -312,6 +325,7 @@ export class DrawMode extends UIComponent {
         this.pendingArrow = null
         this.stopArrowPreview()
         this.drawer?.setPreview(null)
+        this.drawer?.showTargets([])
         this.reflectTool()
     }
 }
