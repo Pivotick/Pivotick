@@ -29,10 +29,28 @@ const HEADS: ArrowHeads[] = ['end', 'start', 'both', 'none']
 /** The kind of drawing each tool makes. */
 const TOOL_KIND: Record<string, DrawingKind | undefined> = { arrow: 'arrow', pen: 'stroke', section: 'section', shape: 'shape', text: 'shape' }
 
+/** A 24×16 line icon: the choices read as what they draw, not as words. */
+const lineIcon = (d: string, extra = '') => `<svg viewBox="0 0 24 16" aria-hidden="true"><path d="${d}" ${extra}/></svg>`
+const ROUTE_ICONS: Record<ArrowRoute, string> = {
+    straight: lineIcon('M3 13 21 3'),
+    curved: lineIcon('M3 13C6 2 16 14 21 3'),
+    elbow: lineIcon('M3 13H12V3H21'),
+}
+const HEAD_ICONS: Record<ArrowHeads, string> = {
+    end: lineIcon('M3 8H21M16 4 21 8 16 12'),
+    start: lineIcon('M3 8H21M8 4 3 8 8 12'),
+    both: lineIcon('M3 8H21M16 4 21 8 16 12M8 4 3 8 8 12'),
+    none: lineIcon('M3 8H21'),
+}
+const DASHED_ICON = lineIcon('M3 8H21', 'stroke-dasharray="4 3"')
+const SKETCHY_ICON = lineIcon('M3 10C7 5 9 12 13 7S19 5 21 8')
+
 /**
  * The Draw mode's panel, under its tools: the style of the selected drawing, or of the
- * next one when nothing is selected. Grouped by what a choice is about — what it says,
- * how it looks, how an arrow goes — and showing only what the drawing has.
+ * next one when nothing is selected.
+ *
+ * Every row is always there, in the same place: a row the drawing has no use for is
+ * dimmed rather than removed, so switching tool never moves the rest of the panel.
  */
 export class DrawPanel {
     private readonly uiManager: UIManager
@@ -52,11 +70,12 @@ export class DrawPanel {
         this.hint = document.createElement('div')
         this.hint.className = 'pvt-draw-hint'
         this.body = document.createElement('div')
+        this.body.className = 'pvt-draw-style'
         this.root.append(this.hint, this.body)
     }
 
-    private t(key: MessageKey): string {
-        return this.uiManager.graph.i18n.t(key)
+    private t(key: MessageKey, values?: Record<string, string | number>): string {
+        return this.uiManager.graph.i18n.t(key, values)
     }
 
     public element(): HTMLElement {
@@ -88,8 +107,10 @@ export class DrawPanel {
         const typing = document.activeElement
         if (drawing && (typing instanceof HTMLTextAreaElement || typing instanceof HTMLInputElement) && this.root.contains(typing) && this.shown === drawing) return
         this.shown = drawing
-        const kind = drawing?.kind ?? TOOL_KIND[this.uiManager.modeStore.getArmedTool(DRAW_MODE) ?? ''] ?? null
-        const shape = drawing?.shape ?? (this.uiManager.modeStore.getArmedTool(DRAW_MODE) === 'text' ? 'text' : this.next.shape ?? 'rounded')
+        const armed = this.uiManager.modeStore.getArmedTool(DRAW_MODE) ?? ''
+        const kind = drawing?.kind ?? TOOL_KIND[armed] ?? null
+        const shape = drawing?.shape ?? (armed === 'text' ? 'text' : this.next.shape ?? 'rounded')
+        const isText = kind === 'shape' && shape === 'text'
         const value = <K extends keyof DrawStyle>(key: K): DrawStyle[K] => (drawing ? drawing[key] : this.next[key]) as DrawStyle[K]
         const set = <K extends keyof DrawStyle>(key: K, v: DrawStyle[K]) => {
             if (drawing) {
@@ -101,40 +122,57 @@ export class DrawPanel {
             this.refresh()
         }
 
-        const parts: HTMLElement[] = []
-        parts.push(this.label(drawing ? `${this.t('draw.panel.selected')} · ${this.kindName(drawing)}` : this.t('draw.panel.next')))
-        if (drawing && drawing.kind !== 'stroke') parts.push(this.textField(drawing))
-        if (kind === 'shape' && shape !== 'text') {
-            parts.push(this.label(this.t('draw.panel.shape'), true))
-            parts.push(this.shapePicker(shape, s => set('shape', s)))
-            if (drawing?.shape === 'image') parts.push(this.imageField(drawing))
+        const lined = !isText
+        const filled = kind === 'section' || (kind === 'shape' && !isText && shape !== 'image')
+        const shapes = kind === 'shape' && !isText
+
+        this.body.replaceChildren(
+            this.header(drawing),
+            this.textField(drawing),
+            this.row(this.t('draw.panel.colour'), true, this.swatches(COLOURS, value('color'), c => set('color', c))),
+            this.row(this.t('draw.panel.fill'), filled, this.swatches(FILLS, value('fill'), c => set('fill', c), true)),
+            this.row(this.t('draw.panel.width'), lined, this.group([
+                ...WIDTHS.map(w => ({ id: String(w), title: this.t('draw.panel.width.title', { width: w }), icon: lineIcon('M3 8H21', `style="stroke-width: ${Math.min(w, 4)}"`), pressed: value('lineWidth') === w })),
+                { id: 'dashed', title: this.t('draw.panel.dashed'), icon: DASHED_ICON, pressed: value('dashed') ?? false },
+            ], id => id === 'dashed' ? set('dashed', !(value('dashed') ?? false)) : set('lineWidth', Number(id)))),
+            this.row(this.t('draw.panel.textSize'), kind !== 'stroke', this.group(TEXT_SIZES.map(([label, size]) => ({ id: String(size), title: label, text: label, pressed: value('textSize') === size })), id => set('textSize', Number(id)))),
+            this.row(this.t('draw.panel.arrow'), kind === 'arrow', this.group([
+                ...ROUTES.map(r => ({ id: r, title: this.t(`draw.panel.route.${r}`), icon: ROUTE_ICONS[r], pressed: (value('route') ?? 'straight') === r })),
+                { id: 'sketchy', title: this.t('draw.panel.sketchy.title'), icon: SKETCHY_ICON, pressed: value('sketchy') ?? true },
+            ], id => id === 'sketchy' ? set('sketchy', !(value('sketchy') ?? true)) : set('route', id as ArrowRoute))),
+            this.row('', kind === 'arrow', this.group(HEADS.map(h => ({ id: h, title: this.t(`draw.panel.heads.${h}`), icon: HEAD_ICONS[h], pressed: (value('heads') ?? 'end') === h })), id => set('heads', id as ArrowHeads))),
+            this.row(this.t('draw.panel.shape'), shapes, this.shapePicker(shape, s => set('shape', s))),
+            ...(drawing?.shape === 'image' ? [this.imageField(drawing)] : []),
+        )
+    }
+
+    /** What the rows apply to, and what can be done to it: always one line, so nothing moves. */
+    private header(drawing: Drawing | null): HTMLDivElement {
+        const header = document.createElement('div')
+        header.className = 'pvt-draw-target'
+        const title = document.createElement('span')
+        title.textContent = drawing ? `${this.t('draw.panel.selected')} · ${this.kindName(drawing)}` : this.t('draw.panel.next')
+        header.append(title)
+        if (drawing) {
+            const front = this.iconButton(this.t('draw.panel.toFront'), lineIcon('M5 11h9v-7M9 4h10v8h-5', 'stroke-linejoin="round"'), () => this.uiManager.graph.drawingManager.bringToFront(drawing))
+            const remove = this.iconButton(this.t('draw.panel.delete'), trash, () => this.uiManager.graph.removeDrawing(drawing))
+            remove.classList.add('pvt-draw-delete')
+            header.append(front, remove)
         }
-        parts.push(this.label(this.t('draw.panel.colour'), true))
-        parts.push(this.swatches(COLOURS, value('color'), c => set('color', c)))
-        if (kind === 'section' || (kind === 'shape' && shape !== 'text' && shape !== 'image')) {
-            parts.push(this.label(this.t('draw.panel.fill'), true))
-            parts.push(this.swatches(FILLS, value('fill'), c => set('fill', c), true))
-        }
-        if (shape !== 'text' || kind !== 'shape') {
-            parts.push(this.label(this.t('draw.panel.width'), true))
-            parts.push(this.group(WIDTHS.map(w => ({ id: String(w), label: `${w}`, pressed: value('lineWidth') === w })), id => set('lineWidth', Number(id))))
-        }
-        if (kind && kind !== 'stroke') {
-            parts.push(this.label(this.t('draw.panel.textSize'), true))
-            parts.push(this.group(TEXT_SIZES.map(([label, size]) => ({ id: String(size), label, pressed: value('textSize') === size })), id => set('textSize', Number(id))))
-        }
-        if (kind === 'arrow') {
-            parts.push(this.label(this.t('draw.panel.route'), true))
-            parts.push(this.group(ROUTES.map(r => ({ id: r, label: this.t(`draw.panel.route.${r}`), pressed: (value('route') ?? 'straight') === r })), id => set('route', id as ArrowRoute)))
-            parts.push(this.label(this.t('draw.panel.heads'), true))
-            parts.push(this.group(HEADS.map(h => ({ id: h, label: this.t(`draw.panel.heads.${h}`), pressed: (value('heads') ?? 'end') === h })), id => set('heads', id as ArrowHeads)))
-            parts.push(this.toggle(this.t('draw.panel.sketchy'), this.t('draw.panel.sketchy.title'), value('sketchy') ?? true, on => set('sketchy', on)))
-        }
-        if (shape !== 'text' || kind !== 'shape') {
-            parts.push(this.toggle(this.t('draw.panel.dashed'), this.t('draw.panel.dashed.title'), value('dashed') ?? false, on => set('dashed', on)))
-        }
-        if (drawing) parts.push(this.actions(drawing))
-        this.body.replaceChildren(...parts)
+        return header
+    }
+
+    /** One labelled row; a row the drawing has no use for stays, dimmed. */
+    private row(label: string, applies: boolean, control: HTMLElement): HTMLDivElement {
+        const row = document.createElement('div')
+        row.className = 'pvt-draw-row'
+        row.classList.toggle('pvt-draw-row-off', !applies)
+        if (!applies) row.inert = true
+        const name = document.createElement('span')
+        name.className = 'pvt-draw-row-label'
+        name.textContent = label
+        row.append(name, control)
+        return row
     }
 
     private kindName(drawing: Drawing): string {
@@ -144,20 +182,19 @@ export class DrawPanel {
 
     /* ---------- controls ---------- */
 
-    private label(text: string, small = false): HTMLDivElement {
-        const label = document.createElement('div')
-        label.className = small ? 'pvt-viewflyout-swatch-label' : 'pvt-flyout-section-label pvt-draw-heading'
-        label.textContent = text
-        return label
-    }
-
-    private textField(drawing: Drawing): HTMLTextAreaElement {
+    private textField(drawing: Drawing | null): HTMLTextAreaElement {
         const field = document.createElement('textarea')
         field.className = 'pvt-draw-text'
         field.rows = 2
+        field.setAttribute('aria-label', this.t('draw.panel.text'))
+        // A stroke has no text, and the next drawing's is written once it exists.
+        if (!drawing || drawing.kind === 'stroke') {
+            field.disabled = true
+            field.placeholder = drawing ? '' : this.t('draw.panel.text.none')
+            return field
+        }
         field.value = drawing.text
         field.placeholder = this.t('draw.panel.text.placeholder')
-        field.setAttribute('aria-label', this.t('draw.panel.text'))
         field.addEventListener('input', () => {
             drawing.text = field.value
             this.uiManager.graph.drawingManager.editDrawing(drawing)
@@ -207,19 +244,27 @@ export class DrawPanel {
         return row
     }
 
-    private group(buttons: Array<{ id: string, label: string, pressed: boolean }>, pick: (id: string) => void): HTMLDivElement {
+    private group(buttons: Array<{ id: string, title: string, icon?: string, text?: string, pressed: boolean }>, pick: (id: string) => void): HTMLDivElement {
         const group = document.createElement('div')
-        group.className = 'pvt-flyout-btn-group'
-        for (const { id, label, pressed } of buttons) {
-            const button = document.createElement('button')
-            button.type = 'button'
-            button.className = 'pvt-flyout-btn-group-btn'
-            button.textContent = label
+        group.className = 'pvt-draw-choices'
+        for (const { id, title, icon, text, pressed } of buttons) {
+            const button = this.iconButton(title, icon ?? '', () => pick(id))
+            if (text) button.textContent = text
             button.setAttribute('aria-pressed', String(pressed))
-            button.addEventListener('click', () => pick(id))
             group.append(button)
         }
         return group
+    }
+
+    private iconButton(title: string, icon: string, click: () => void): HTMLButtonElement {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.className = 'pvt-draw-choice'
+        button.title = title
+        button.setAttribute('aria-label', title)
+        button.innerHTML = icon
+        button.addEventListener('click', click)
+        return button
     }
 
     private shapePicker(current: DrawingShape, pick: (shape: DrawingShape) => void): HTMLDivElement {
@@ -242,35 +287,5 @@ export class DrawPanel {
             grid.append(button)
         }
         return grid
-    }
-
-    private toggle(label: string, title: string, on: boolean, change: (on: boolean) => void): HTMLButtonElement {
-        const row = document.createElement('button')
-        row.type = 'button'
-        row.className = 'pvt-flyout-toggle'
-        row.setAttribute('role', 'switch')
-        row.setAttribute('aria-pressed', String(on))
-        row.title = title
-        row.append(label, Object.assign(document.createElement('span'), { className: 'pvt-flyout-switch' }))
-        row.addEventListener('click', () => change(!on))
-        return row
-    }
-
-    private actions(drawing: Drawing): HTMLDivElement {
-        const row = document.createElement('div')
-        row.className = 'pvt-draw-actions'
-        const front = document.createElement('button')
-        front.type = 'button'
-        front.className = 'pvt-draw-action'
-        front.textContent = this.t('draw.panel.toFront')
-        front.addEventListener('click', () => this.uiManager.graph.drawingManager.bringToFront(drawing))
-        const remove = document.createElement('button')
-        remove.type = 'button'
-        remove.className = 'pvt-draw-action pvt-draw-delete'
-        remove.innerHTML = trash
-        remove.append(this.t('draw.panel.delete'))
-        remove.addEventListener('click', () => this.uiManager.graph.removeDrawing(drawing))
-        row.append(front, remove)
-        return row
     }
 }
