@@ -157,8 +157,7 @@
     color: var(--pvt-theme-danger);
 }
 
-.pvt-draw-text,
-.pvt-draw-image {
+.pvt-draw-text {
     padding: 6px 8px;
     border: 1px solid var(--pvt-chrome-border);
     border-radius: 7px;
@@ -247,4 +246,28 @@
         font-family: inherit;
         font-size: 12px;
     }
+}
+
+.pvt-draw-image {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pvt-draw-image-pick {
+    flex: none;
+    width: 44px;
+    height: 32px;
+    border: 1px dashed var(--pvt-chrome-border);
+
+    svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.pvt-draw-image-thumb {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
 }

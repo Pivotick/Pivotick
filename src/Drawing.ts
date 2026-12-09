@@ -12,7 +12,7 @@ export type DrawingKind = 'section' | 'arrow' | 'shape' | 'stroke'
 
 /**
  * The outline of a `shape` drawing. `text` draws no outline, only the text; `image`
- * shows {@link DrawingOptions.image}.
+ * draws none either, only {@link DrawingOptions.image}.
  *
  * @category Drawings
  */
@@ -70,7 +70,10 @@ export interface DrawingOptions {
     height?: number
     /** `shape`: its outline. @default 'rounded' */
     shape?: DrawingShape
-    /** `shape` with `shape: 'image'`: the picture's URL. */
+    /**
+     * `shape`: a picture shown inside the shape, its text then a caption under it; the
+     * whole box for `shape: 'image'`. A URL, or a `data:` image picked from a file.
+     */
     image?: string
     /** `stroke`: the points the hand went through, in graph units. */
     points?: Array<[number, number]>

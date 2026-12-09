@@ -3,7 +3,7 @@ import { DRAW_MODE } from '../../../renderers/svg/DrawingDrawer'
 import type { MessageKey } from '../../../interfaces/I18n'
 import { outlinePath } from '../../../utils/DrawingGeometry'
 import type { UIManager } from '../../UIManager'
-import { trash } from '../../icons'
+import { image, trash } from '../../icons'
 
 /** What the panel sets on the next drawing; what is left out takes the kind's default. */
 export interface DrawStyle {
@@ -141,7 +141,7 @@ export class DrawPanel {
             ], id => id === 'sketchy' ? set('sketchy', !(value('sketchy') ?? true)) : set('route', id as ArrowRoute))),
             this.row('', kind === 'arrow', this.group(HEADS.map(h => ({ id: h, title: this.t(`draw.panel.heads.${h}`), icon: HEAD_ICONS[h], pressed: (value('heads') ?? 'end') === h })), id => set('heads', id as ArrowHeads))),
             this.row(this.t('draw.panel.shape'), shapes, this.shapePicker(shape, s => set('shape', s))),
-            drawing?.shape === 'image' ? this.imageField(drawing) : null,
+            this.row(this.t('draw.panel.image'), drawing?.kind === 'shape' && drawing.shape !== 'text', drawing ? this.imageField(drawing) : document.createElement('div')),
         ].filter(part => part !== null))
     }
 
@@ -194,18 +194,41 @@ export class DrawPanel {
         return field
     }
 
-    private imageField(drawing: Drawing): HTMLInputElement {
-        const field = document.createElement('input')
-        field.type = 'url'
-        field.className = 'pvt-draw-image'
-        field.value = drawing.image ?? ''
-        field.placeholder = this.t('draw.panel.image')
-        field.setAttribute('aria-label', this.t('draw.panel.image'))
-        field.addEventListener('change', () => {
-            drawing.image = field.value.trim() || undefined
+    /** Pick a picture from a file for the shape: a button, and the picture once chosen. */
+    private imageField(drawing: Drawing): HTMLDivElement {
+        const row = document.createElement('div')
+        row.className = 'pvt-draw-image'
+        const file = document.createElement('input')
+        file.type = 'file'
+        file.accept = 'image/*'
+        file.hidden = true
+        file.addEventListener('change', async () => {
+            const picked = file.files?.[0]
+            if (!picked) return
+            drawing.image = await pictureData(picked)
             this.uiManager.graph.drawingManager.editDrawing(drawing)
+            this.refresh()
         })
-        return field
+        const pick = this.iconButton(this.t(drawing.image ? 'draw.panel.image.change' : 'draw.panel.image.pick'), image, () => file.click())
+        pick.classList.add('pvt-draw-image-pick')
+        if (drawing.image) {
+            const thumb = document.createElement('img')
+            thumb.className = 'pvt-draw-image-thumb'
+            thumb.src = drawing.image
+            thumb.alt = ''
+            pick.replaceChildren(thumb)
+        }
+        row.append(pick, file)
+        if (drawing.image) {
+            const remove = this.iconButton(this.t('draw.panel.image.remove'), trash, () => {
+                drawing.image = undefined
+                this.uiManager.graph.drawingManager.editDrawing(drawing)
+                this.refresh()
+            })
+            remove.classList.add('pvt-draw-delete')
+            row.append(remove)
+        }
+        return row
     }
 
     private swatches(colours: string[], current: string | undefined, pick: (colour: string) => void, withNone = false): HTMLDivElement {
@@ -297,4 +320,32 @@ export class DrawPanel {
         }
         return grid
     }
+}
+
+/** The longest side a picked picture keeps: enough for a shape, small enough for the history. */
+const PICTURE_SIZE = 480
+
+/** A picked image file as a `data:` URL, scaled down to {@link PICTURE_SIZE}. */
+function pictureData(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onerror = () => reject(reader.error)
+        reader.onload = () => {
+            const source = String(reader.result)
+            const img = new Image()
+            img.onerror = () => resolve(source)
+            img.onload = () => {
+                const scale = Math.min(1, PICTURE_SIZE / Math.max(img.width, img.height))
+                // An SVG, or one already small enough, is kept as it came.
+                if (scale === 1 || file.type === 'image/svg+xml') return resolve(source)
+                const canvas = document.createElement('canvas')
+                canvas.width = Math.round(img.width * scale)
+                canvas.height = Math.round(img.height * scale)
+                canvas.getContext('2d')?.drawImage(img, 0, 0, canvas.width, canvas.height)
+                resolve(canvas.toDataURL('image/png'))
+            }
+            img.src = source
+        }
+        reader.readAsDataURL(file)
+    })
 }
