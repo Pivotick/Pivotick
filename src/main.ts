@@ -14,9 +14,6 @@ import type { SimulationOptions } from './interfaces/SimulationOptions'
  * Example of creating a graph instance and adding nodes/edges.
  * This is just a simple demo usage; your users will build on this.
  */
-/** A smiling face, inline so the demo needs no image file. */
-const RIDER_FACE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fcd34d"/><circle cx="35" cy="42" r="6" fill="#1e293b"/><circle cx="65" cy="42" r="6" fill="#1e293b"/><path d="M30 62q20 18 40 0" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/></svg>')
-
 export function createSampleGraph(): Pivotick {
     const container = document.getElementById('app')!
 
@@ -419,27 +416,10 @@ const data = {
         { 'id': 'note-x', content: '[[Victor]] [[A1]] and [[Jane]]', color: '#FDE68A', x: 245, y: 1230},
   ],
   drawings: [
-        // Draw mode test scene: a rider on a bike, saying hello, with a note pointing at it.
-        { id: 'scene', kind: 'section', text: 'Example\nsunday ride', x: 2100, y: 260, width: 760, height: 620, color: '#2563eb', fill: 'rgba(37, 99, 235, 0.04)' },
-        // The bike: two wheels, the frame, the seat and the handlebar.
-        { id: 'wheel-back', kind: 'shape', shape: 'ellipse', x: 2180, y: 640, width: 160, height: 160, color: '#1e293b', fill: 'rgba(0, 0, 0, 0)', lineWidth: 5 },
-        { id: 'wheel-front', kind: 'shape', shape: 'ellipse', x: 2540, y: 640, width: 160, height: 160, color: '#1e293b', fill: 'rgba(0, 0, 0, 0)', lineWidth: 5 },
-        { id: 'frame-back', kind: 'stroke', points: [[2260, 720], [2420, 720], [2360, 560], [2260, 720]], color: '#e11d74', lineWidth: 5 },
-        { id: 'frame-top', kind: 'stroke', points: [[2360, 560], [2560, 560], [2620, 720]], color: '#e11d74', lineWidth: 5 },
-        { id: 'frame-down', kind: 'stroke', points: [[2420, 720], [2560, 560]], color: '#e11d74', lineWidth: 5 },
-        { id: 'seat', kind: 'stroke', points: [[2325, 548], [2395, 548]], color: '#1e293b', lineWidth: 7 },
-        { id: 'handlebar', kind: 'stroke', points: [[2560, 560], [2575, 515], [2615, 510]], color: '#1e293b', lineWidth: 5 },
-        // The rider: a picture for a head, then the body, the arms and the legs.
-        { id: 'rider-head', kind: 'shape', shape: 'ellipse', image: RIDER_FACE, imageFit: 'fill', x: 2300, y: 330, width: 120, height: 120, color: '#1e293b', fill: '#ffffff', lineWidth: 3 },
-        { id: 'rider-body', kind: 'stroke', points: [[2360, 450], [2365, 545]], color: '#1e293b', lineWidth: 5 },
-        { id: 'rider-arms', kind: 'stroke', points: [[2362, 480], [2480, 505], [2612, 512]], color: '#1e293b', lineWidth: 4 },
-        { id: 'rider-leg-front', kind: 'stroke', points: [[2365, 545], [2460, 610], [2422, 718]], color: '#1e293b', lineWidth: 4 },
-        { id: 'rider-leg-back', kind: 'stroke', points: [[2365, 545], [2390, 640], [2400, 730]], color: '#475569', lineWidth: 4 },
-        // What the rider says, and the arrow joining the bubble to the head.
-        { id: 'bubble', kind: 'shape', shape: 'callout', text: 'I love Pivotick!', x: 2460, y: 300, width: 260, height: 110, color: '#e11d74', fill: '#fff1f7', textSize: 24 },
-        { id: 'says', kind: 'arrow', from: { drawing: 'bubble' }, to: { drawing: 'rider-head' }, route: 'curved', heads: 'end', color: '#e11d74', lineWidth: 2 },
-        // The note, related to the scene.
-        { id: 'note-link', kind: 'arrow', from: { note: 'note-2' }, to: { drawing: 'scene' }, text: 'about this ride', route: 'elbow', color: '#0f766e', bends: [] },
+        // A section holding a note to self, and an arrow from a note to it.
+        { id: 'scene', kind: 'section', text: 'Example', x: 2100, y: 260, width: 420, height: 260, color: '#2563eb', fill: 'rgba(37, 99, 235, 0.04)' },
+        { id: 'bubble', kind: 'shape', shape: 'callout', text: 'I love Pivotick!', x: 2180, y: 340, width: 260, height: 110, color: '#e11d74', fill: '#fff1f7', textSize: 24 },
+        { id: 'note-link', kind: 'arrow', from: { note: 'note-2' }, to: { drawing: 'scene' }, text: 'see here', route: 'elbow', color: '#0f766e' },
   ],
   'nodes': [
     { 'id': 'A1', 'data': {'label': 'Alice', 'group': 'A', 'gender': 'female', 'is_active': true, 'nested1': {'nested2': [1,2,3]}}},
