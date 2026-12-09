@@ -238,9 +238,9 @@
     cursor: text;
 }
 
-// The pen's cursor is its own tool icon, the wave it draws; the hotspot is where the wave begins.
+// The pen's cursor is the Draw mode's own icon; the hotspot sits on the pen's nib.
 .pvt-canvas[data-draw-tool='pen'] svg {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17c2-4 4-6 6-4s1 5 3 5s3-7 5-9s3 0 4 1' stroke='white' stroke-width='4.5'/%3E%3Cpath d='M3 17c2-4 4-6 6-4s1 5 3 5s3-7 5-9s3 0 4 1' stroke='%231e293b' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") 3 17, crosshair;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='white' stroke-width='4.5'%3E%3Cpath d='M4 20c3-1 4-4 7-4s3 3 6 2'/%3E%3Cpath d='m14.5 4.5l5 5L11 18l-5 1l1-5z'/%3E%3C/g%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%231e293b' stroke-width='2'%3E%3Cpath d='M4 20c3-1 4-4 7-4s3 3 6 2'/%3E%3Cpath d='m14.5 4.5l5 5L11 18l-5 1l1-5z'/%3E%3C/g%3E%3C/svg%3E") 6 19, crosshair;
 }
 
 
