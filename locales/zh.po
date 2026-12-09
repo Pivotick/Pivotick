@@ -758,66 +758,76 @@ msgid "Put a PNG on the clipboard, to paste into a document or a chat."
 msgstr "将 PNG 放入剪贴板，以便粘贴到文档或聊天中。"
 
 #: src/i18n/en/shell.ts:171
+msgctxt "topBar.export.json"
+msgid "JSON data"
+msgstr "JSON 数据"
+
+#: src/i18n/en/shell.ts:172
+msgctxt "topBar.export.json.title"
+msgid "Every node, edge, note and drawing, to load back into a graph."
+msgstr "所有节点、边、注释和绘图，可重新载入图中。"
+
+#: src/i18n/en/shell.ts:173
 msgctxt "topBar.export.graph"
 msgid "Whole graph"
 msgstr "整个图"
 
-#: src/i18n/en/shell.ts:172
+#: src/i18n/en/shell.ts:174
 msgctxt "topBar.export.viewport"
 msgid "Visible area only"
 msgstr "仅可见区域"
 
-#: src/i18n/en/shell.ts:173
+#: src/i18n/en/shell.ts:175
 msgctxt "topBar.export.title"
 msgid "Download a PNG of the whole graph. The arrow offers the other formats."
 msgstr "下载整个图的 PNG。箭头提供其他格式。"
 
-#: src/i18n/en/shell.ts:174
+#: src/i18n/en/shell.ts:176
 msgctxt "topBar.export.jpeg.title"
 msgid "A smaller file, always on a background."
 msgstr "更小的文件，始终带背景。"
 
-#: src/i18n/en/shell.ts:175
+#: src/i18n/en/shell.ts:177
 msgctxt "topBar.export.graph.title"
 msgid "Everything drawn."
 msgstr "绘制的全部内容。"
 
-#: src/i18n/en/shell.ts:176
+#: src/i18n/en/shell.ts:178
 msgctxt "topBar.export.viewport.title"
 msgid "Exactly what the canvas shows now."
 msgstr "画布当前显示的内容。"
 
-#: src/i18n/en/shell.ts:177
+#: src/i18n/en/shell.ts:179
 msgctxt "topBar.export.noBackground"
 msgid "No background"
 msgstr "无背景"
 
-#: src/i18n/en/shell.ts:178
+#: src/i18n/en/shell.ts:180
 msgctxt "topBar.export.noBackground.title"
 msgid "Nothing behind the graph; a JPEG keeps a white one. Applies to every export from this menu."
 msgstr "图后面不放任何东西；JPEG 保留白色背景。适用于此菜单中的所有导出。"
 
-#: src/i18n/en/shell.ts:179
+#: src/i18n/en/shell.ts:181
 msgctxt "topBar.export.copied"
 msgid "Image copied to the clipboard"
 msgstr "图片已复制到剪贴板"
 
-#: src/i18n/en/shell.ts:180
+#: src/i18n/en/shell.ts:182
 msgctxt "topBar.export.copyFailed"
 msgid "This browser did not allow copying the image."
 msgstr "此浏览器不允许复制图片。"
 
-#: src/i18n/en/shell.ts:181
+#: src/i18n/en/shell.ts:183
 msgctxt "topBar.export.failed"
 msgid "The export failed"
 msgstr "导出失败"
 
-#: src/i18n/en/shell.ts:182
+#: src/i18n/en/shell.ts:184
 msgctxt "topBar.export.blocked"
 msgid "Download blocked"
 msgstr "下载被阻止"
 
-#: src/i18n/en/shell.ts:183
+#: src/i18n/en/shell.ts:185
 msgctxt "topBar.export.blocked.message"
 msgid "This page does not allow downloads."
 msgstr "此页面不允许下载。"
@@ -1064,70 +1074,110 @@ msgctxt "contextMenu.note.remove"
 msgid "Remove Note"
 msgstr "移除备注"
 
+#: src/i18n/en/contextMenu.ts:66
+msgctxt "contextMenu.drawing.edit"
+msgid "Edit the text"
+msgstr "编辑文本"
+
+#. Preserve placeholders: {name}
+#: src/i18n/en/contextMenu.ts:67
+msgctxt "contextMenu.drawing.detach"
+msgid "Detach from “{name}”"
+msgstr "从“{name}”分离"
+
 #: src/i18n/en/contextMenu.ts:68
+msgctxt "contextMenu.drawing.aNote"
+msgid "the note"
+msgstr "注释"
+
+#: src/i18n/en/contextMenu.ts:69
+msgctxt "contextMenu.drawing.aDrawing"
+msgid "the drawing"
+msgstr "绘图"
+
+#: src/i18n/en/contextMenu.ts:70
+msgctxt "contextMenu.drawing.takeIn"
+msgid "Take in everything inside"
+msgstr "纳入其中的所有内容"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/contextMenu.ts:71
+msgctxt "contextMenu.drawing.duplicate"
+msgid "Duplicate"
+msgid_plural "Duplicate {count} drawings"
+msgstr[0] "复制 {count} 个绘图"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/contextMenu.ts:72
+msgctxt "contextMenu.drawing.delete"
+msgid "Delete"
+msgid_plural "Delete {count} drawings"
+msgstr[0] "删除 {count} 个绘图"
+
+#: src/i18n/en/contextMenu.ts:75
 msgctxt "contextMenu.canvas.pinAll"
 msgid "Pin All"
 msgstr "全部固定"
 
-#: src/i18n/en/contextMenu.ts:69
+#: src/i18n/en/contextMenu.ts:76
 msgctxt "contextMenu.canvas.unpinAll"
 msgid "Unpin All"
 msgstr "全部取消固定"
 
-#: src/i18n/en/contextMenu.ts:70
+#: src/i18n/en/contextMenu.ts:77
 msgctxt "contextMenu.canvas.addNode"
 msgid "Add Node Here"
 msgstr "在此添加节点"
 
-#: src/i18n/en/contextMenu.ts:71
+#: src/i18n/en/contextMenu.ts:78
 msgctxt "contextMenu.canvas.addNote"
 msgid "Add Note"
 msgstr "添加备注"
 
-#: src/i18n/en/contextMenu.ts:72
+#: src/i18n/en/contextMenu.ts:79
 msgctxt "contextMenu.canvas.releasePinned"
 msgid "Release pinned nodes"
 msgstr "释放已固定的节点"
 
-#: src/i18n/en/contextMenu.ts:73
+#: src/i18n/en/contextMenu.ts:80
 msgctxt "contextMenu.canvas.releasePinned.title"
 msgid "Unpin every pinned node so the layout can move them again"
 msgstr "取消固定所有节点，使布局能够再次移动它们"
 
-#: src/i18n/en/contextMenu.ts:76
+#: src/i18n/en/contextMenu.ts:83
 msgctxt "contextMenu.pivot"
 msgid "Pivot"
 msgstr "拓展"
 
-#: src/i18n/en/contextMenu.ts:77
+#: src/i18n/en/contextMenu.ts:84
 msgctxt "contextMenu.pivot.openPanel"
 msgid "Open pivot panel…"
 msgstr "打开拓展面板…"
 
-#: src/i18n/en/contextMenu.ts:78
+#: src/i18n/en/contextMenu.ts:85
 msgctxt "contextMenu.pivot.openPanel.title"
 msgid "Read the counts, narrow, then run"
 msgstr "查看数量，缩小范围，然后运行"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:79
+#: src/i18n/en/contextMenu.ts:86
 msgctxt "contextMenu.pivot.peek"
 msgid "~{count}"
 msgstr "~{count}"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/contextMenu.ts:80
+#: src/i18n/en/contextMenu.ts:87
 msgctxt "contextMenu.pivot.peek.title"
 msgid "About {count} out there"
 msgstr "约有 {count} 项可用"
 
 #. Preserve placeholders: {count}, {nodes}
-#: src/i18n/en/contextMenu.ts:81
+#: src/i18n/en/contextMenu.ts:88
 msgctxt "contextMenu.pivot.peek.titleAcross"
 msgid "About {count} across {nodes}"
 msgstr "{nodes} 中约有 {count} 项"
 
-#: src/i18n/en/contextMenu.ts:82
+#: src/i18n/en/contextMenu.ts:89
 msgctxt "contextMenu.pivot.peek.failed.title"
 msgid "This pivot could not say what is out there"
 msgstr "此拓展无法估计可用结果的数量"
@@ -2818,102 +2868,112 @@ msgid "Hide unconnected"
 msgstr "隐藏未连接的节点"
 
 #: src/i18n/en/panels.ts:158
+msgctxt "viewFlyout.drawings"
+msgid "Show drawings"
+msgstr "显示绘图"
+
+#: src/i18n/en/panels.ts:159
+msgctxt "viewFlyout.drawings.title"
+msgid "Show the sections, arrows, shapes and strokes drawn on the graph."
+msgstr "显示图上绘制的分区、箭头、形状和笔画。"
+
+#: src/i18n/en/panels.ts:160
 msgctxt "viewFlyout.orphans.title"
 msgid "Hide nodes that have no visible relation left. Unlike hiding a relationship layer, this moves the graph."
 msgstr "隐藏没有可见关系的节点。与隐藏关系图层不同，此操作会移动图。"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:159
+#: src/i18n/en/panels.ts:161
 msgctxt "viewFlyout.orphans.note.title"
 msgid "{count} unconnected node hidden"
 msgid_plural "{count} unconnected nodes hidden"
 msgstr[0] "已隐藏 {count} 个未连接的节点"
 
-#: src/i18n/en/panels.ts:162
+#: src/i18n/en/panels.ts:164
 msgctxt "simplifyFlyout.title"
 msgid "Simplify"
 msgstr "简化"
 
-#: src/i18n/en/panels.ts:163
+#: src/i18n/en/panels.ts:165
 msgctxt "simplifyFlyout.onCanvas"
 msgid "On the canvas"
 msgstr "画布上"
 
 #. Preserve placeholders: {count}, {shown}
-#: src/i18n/en/panels.ts:164
+#: src/i18n/en/panels.ts:166
 msgctxt "simplifyFlyout.shown"
 msgid "{shown} of {count} node"
 msgid_plural "{shown} of {count} nodes"
 msgstr[0] "{shown} / {count} 个节点"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:165
+#: src/i18n/en/panels.ts:167
 msgctxt "simplifyFlyout.groups"
 msgid "{count} group"
 msgid_plural "{count} groups"
 msgstr[0] "{count} 个组"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:166
+#: src/i18n/en/panels.ts:168
 msgctxt "simplifyFlyout.folded"
 msgid "{count} folded"
 msgstr "已折叠 {count} 项"
 
-#: src/i18n/en/panels.ts:167
+#: src/i18n/en/panels.ts:169
 msgctxt "simplifyFlyout.rule.app"
 msgid "app"
 msgstr "应用"
 
-#: src/i18n/en/panels.ts:168
+#: src/i18n/en/panels.ts:170
 msgctxt "simplifyFlyout.smaller.aria"
 msgid "Smaller"
 msgstr "更小"
 
-#: src/i18n/en/panels.ts:169
+#: src/i18n/en/panels.ts:171
 msgctxt "simplifyFlyout.larger.aria"
 msgid "Larger"
 msgstr "更大"
 
-#: src/i18n/en/panels.ts:170
+#: src/i18n/en/panels.ts:172
 msgctxt "simplifyFlyout.slider.fine"
 msgid "Fine"
 msgstr "精细"
 
-#: src/i18n/en/panels.ts:171
+#: src/i18n/en/panels.ts:173
 msgctxt "simplifyFlyout.slider.coarse"
 msgid "Coarse"
 msgstr "粗略"
 
-#: src/i18n/en/panels.ts:172
+#: src/i18n/en/panels.ts:174
 msgctxt "simplifyFlyout.result.failed"
 msgid "This rule failed"
 msgstr "此规则执行失败"
 
-#: src/i18n/en/panels.ts:173
+#: src/i18n/en/panels.ts:175
 msgctxt "simplifyFlyout.result.grouping"
 msgid "Grouping…"
 msgstr "正在分组…"
 
-#: src/i18n/en/panels.ts:174
+#: src/i18n/en/panels.ts:176
 msgctxt "simplifyFlyout.result.nothing"
 msgid "Nothing to fold"
 msgstr "没有可折叠的内容"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:175
+#: src/i18n/en/panels.ts:177
 msgctxt "simplifyFlyout.result.nothingAt"
 msgid "Nothing to fold at {count} or more"
 msgstr "阈值为 {count} 或以上时，没有可折叠的内容"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:176
+#: src/i18n/en/panels.ts:178
 msgctxt "simplifyFlyout.result.nothingByDegree"
 msgid "Every node has {count} link or more"
 msgid_plural "Every node has {count} links or more"
 msgstr[0] "每个节点至少有 {count} 个连接"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:177
+#: src/i18n/en/panels.ts:179
 msgctxt "simplifyFlyout.result.nothingByCore"
 msgid "Every node is in the {count}-core"
 msgstr "每个节点都位于 {count}-核中"
@@ -3905,6 +3965,332 @@ msgctxt "pivot.triage.foot.note"
 msgid "closing this pane rejects nothing — leftovers are re-offered next run"
 msgstr "关闭此面板不会拒绝任何项 — 剩余项将在下次运行时重新提供"
 
+#: src/i18n/en/draw.ts:5
+msgctxt "draw.mode.label"
+msgid "Draw"
+msgstr "绘图"
+
+#: src/i18n/en/draw.ts:6
+msgctxt "draw.tool.pointer"
+msgid "Select"
+msgstr "选择"
+
+#: src/i18n/en/draw.ts:7
+msgctxt "draw.tool.arrow"
+msgid "Arrow"
+msgstr "箭头"
+
+#: src/i18n/en/draw.ts:8
+msgctxt "draw.tool.pen"
+msgid "Pen"
+msgstr "画笔"
+
+#: src/i18n/en/draw.ts:9
+msgctxt "draw.tool.section"
+msgid "Section"
+msgstr "分区"
+
+#: src/i18n/en/draw.ts:10
+msgctxt "draw.tool.shape"
+msgid "Shape"
+msgstr "形状"
+
+#: src/i18n/en/draw.ts:11
+msgctxt "draw.tool.text"
+msgid "Text"
+msgstr "文本"
+
+#: src/i18n/en/draw.ts:12
+msgctxt "draw.hint.pointer"
+msgid "Click to select · double-click to write"
+msgstr "单击选择 · 双击输入文字"
+
+#: src/i18n/en/draw.ts:13
+msgctxt "draw.hint.arrow"
+msgid "Drag from one thing to another"
+msgstr "从一个元素拖到另一个元素"
+
+#: src/i18n/en/draw.ts:14
+msgctxt "draw.hint.arrow.pending"
+msgid "Click where it ends · Esc cancels"
+msgstr "单击终点 · Esc 取消"
+
+#: src/i18n/en/draw.ts:15
+msgctxt "draw.hint.pen"
+msgid "Drag to draw by hand"
+msgstr "拖动以手绘"
+
+#: src/i18n/en/draw.ts:16
+msgctxt "draw.hint.box"
+msgid "Drag to draw, or click to place"
+msgstr "拖动绘制，或单击放置"
+
+#: src/i18n/en/draw.ts:17
+msgctxt "draw.panel.selected"
+msgid "Selected"
+msgstr "已选中"
+
+#: src/i18n/en/draw.ts:18
+msgctxt "draw.panel.next"
+msgid "Next drawing"
+msgstr "下一个绘图"
+
+#: src/i18n/en/draw.ts:19
+msgctxt "draw.panel.text"
+msgid "Text"
+msgstr "文本"
+
+#: src/i18n/en/draw.ts:20
+msgctxt "draw.panel.title"
+msgid "Title"
+msgstr "标题"
+
+#: src/i18n/en/draw.ts:21
+msgctxt "draw.panel.title.on"
+msgid "Show the section’s title"
+msgstr "显示分区标题"
+
+#: src/i18n/en/draw.ts:22
+msgctxt "draw.panel.title.off"
+msgid "A bare frame, without a title"
+msgstr "无标题的空框"
+
+#: src/i18n/en/draw.ts:23
+msgctxt "draw.panel.text.placeholder"
+msgid "Write here…"
+msgstr "在此输入…"
+
+#: src/i18n/en/draw.ts:24
+msgctxt "draw.panel.arrow"
+msgid "Arrow"
+msgstr "箭头"
+
+#. Preserve placeholders: {width}
+#: src/i18n/en/draw.ts:25
+msgctxt "draw.panel.width.title"
+msgid "{width} px line"
+msgstr "{width} px 线条"
+
+#: src/i18n/en/draw.ts:26
+msgctxt "draw.panel.colour"
+msgid "Colour"
+msgstr "颜色"
+
+#: src/i18n/en/draw.ts:27
+msgctxt "draw.panel.fill"
+msgid "Fill"
+msgstr "填充"
+
+#: src/i18n/en/draw.ts:28
+msgctxt "draw.panel.fill.none"
+msgid "No fill"
+msgstr "无填充"
+
+#: src/i18n/en/draw.ts:29
+msgctxt "draw.panel.opacity"
+msgid "Opacity"
+msgstr "不透明度"
+
+#: src/i18n/en/draw.ts:30
+msgctxt "draw.panel.opacity.title"
+msgid "How opaque the drawing is: 100 % hides what is under it"
+msgstr "绘图的不透明度：100 % 会遮住下方内容"
+
+#: src/i18n/en/draw.ts:31
+msgctxt "draw.panel.width"
+msgid "Line"
+msgstr "线条"
+
+#: src/i18n/en/draw.ts:32
+msgctxt "draw.panel.textSize"
+msgid "Text"
+msgstr "文字"
+
+#: src/i18n/en/draw.ts:33
+msgctxt "draw.panel.dashed"
+msgid "Dashed"
+msgstr "虚线"
+
+#: src/i18n/en/draw.ts:34
+msgctxt "draw.panel.sketchy.title"
+msgid "A slightly irregular line with an open head, never mistaken for an edge."
+msgstr "略不规则的线条与开口箭头，绝不会与边混淆。"
+
+#: src/i18n/en/draw.ts:35
+msgctxt "draw.panel.route.straight"
+msgid "Straight"
+msgstr "直线"
+
+#: src/i18n/en/draw.ts:36
+msgctxt "draw.panel.route.curved"
+msgid "Curved"
+msgstr "曲线"
+
+#: src/i18n/en/draw.ts:37
+msgctxt "draw.panel.route.elbow"
+msgid "Elbow"
+msgstr "折线"
+
+#: src/i18n/en/draw.ts:38
+msgctxt "draw.panel.heads.end"
+msgid "End"
+msgstr "终点"
+
+#: src/i18n/en/draw.ts:39
+msgctxt "draw.panel.heads.start"
+msgid "Start"
+msgstr "起点"
+
+#: src/i18n/en/draw.ts:40
+msgctxt "draw.panel.heads.both"
+msgid "Both"
+msgstr "两端"
+
+#: src/i18n/en/draw.ts:41
+msgctxt "draw.panel.heads.none"
+msgid "None"
+msgstr "无"
+
+#: src/i18n/en/draw.ts:42
+msgctxt "draw.panel.shape"
+msgid "Shape"
+msgstr "形状"
+
+#: src/i18n/en/draw.ts:43
+msgctxt "draw.panel.image"
+msgid "Picture"
+msgstr "图片"
+
+#: src/i18n/en/draw.ts:44
+msgctxt "draw.panel.image.pick"
+msgid "Choose a picture…"
+msgstr "选择图片…"
+
+#: src/i18n/en/draw.ts:45
+msgctxt "draw.panel.image.change"
+msgid "Change the picture"
+msgstr "更换图片"
+
+#: src/i18n/en/draw.ts:46
+msgctxt "draw.panel.image.remove"
+msgid "Remove the picture"
+msgstr "移除图片"
+
+#: src/i18n/en/draw.ts:47
+msgctxt "draw.panel.image.size"
+msgid "How much of the shape the picture fills"
+msgstr "图片占形状的比例"
+
+#: src/i18n/en/draw.ts:48
+msgctxt "draw.panel.image.fit"
+msgid "Show the whole picture inside the shape"
+msgstr "在形状内显示整张图片"
+
+#: src/i18n/en/draw.ts:49
+msgctxt "draw.panel.image.fill"
+msgid "Fill the whole shape with the picture"
+msgstr "用图片填满整个形状"
+
+#: src/i18n/en/draw.ts:50
+msgctxt "draw.panel.delete"
+msgid "Delete"
+msgstr "删除"
+
+#: src/i18n/en/draw.ts:51
+msgctxt "draw.order.forward"
+msgid "Bring forward"
+msgstr "上移一层"
+
+#: src/i18n/en/draw.ts:52
+msgctxt "draw.order.backward"
+msgid "Send backward"
+msgstr "下移一层"
+
+#: src/i18n/en/draw.ts:53
+msgctxt "draw.order.front"
+msgid "Bring to front"
+msgstr "置于顶层"
+
+#: src/i18n/en/draw.ts:54
+msgctxt "draw.order.back"
+msgid "Send to back"
+msgstr "置于底层"
+
+#: src/i18n/en/draw.ts:55
+msgctxt "draw.shape.rect"
+msgid "Rectangle"
+msgstr "矩形"
+
+#: src/i18n/en/draw.ts:56
+msgctxt "draw.shape.rounded"
+msgid "Rounded"
+msgstr "圆角"
+
+#: src/i18n/en/draw.ts:57
+msgctxt "draw.shape.ellipse"
+msgid "Ellipse"
+msgstr "椭圆"
+
+#: src/i18n/en/draw.ts:58
+msgctxt "draw.shape.diamond"
+msgid "Diamond"
+msgstr "菱形"
+
+#: src/i18n/en/draw.ts:59
+msgctxt "draw.shape.triangle"
+msgid "Triangle"
+msgstr "三角形"
+
+#: src/i18n/en/draw.ts:60
+msgctxt "draw.shape.hexagon"
+msgid "Hexagon"
+msgstr "六边形"
+
+#: src/i18n/en/draw.ts:61
+msgctxt "draw.shape.star"
+msgid "Star"
+msgstr "星形"
+
+#: src/i18n/en/draw.ts:62
+msgctxt "draw.shape.cloud"
+msgid "Cloud"
+msgstr "云朵"
+
+#: src/i18n/en/draw.ts:63
+msgctxt "draw.shape.cylinder"
+msgid "Cylinder"
+msgstr "圆柱"
+
+#: src/i18n/en/draw.ts:64
+msgctxt "draw.shape.callout"
+msgid "Callout"
+msgstr "标注框"
+
+#: src/i18n/en/draw.ts:65
+msgctxt "draw.kind.section"
+msgid "Section"
+msgstr "分区"
+
+#: src/i18n/en/draw.ts:66
+msgctxt "draw.kind.arrow"
+msgid "Arrow"
+msgstr "箭头"
+
+#: src/i18n/en/draw.ts:67
+msgctxt "draw.kind.shape"
+msgid "Shape"
+msgstr "形状"
+
+#: src/i18n/en/draw.ts:68
+msgctxt "draw.kind.stroke"
+msgid "Drawing"
+msgstr "手绘"
+
+#: src/i18n/en/draw.ts:69
+msgctxt "draw.kind.text"
+msgid "Text"
+msgstr "文本"
+
 #. Preserve placeholders: {count}
 #: src/i18n/en/core.ts:6
 msgctxt "history.entry.hid"
@@ -3996,235 +4382,261 @@ msgctxt "history.entry.renamed"
 msgid "Renamed to “{group}”"
 msgstr "已重命名为“{group}”"
 
-#. Preserve placeholders: {count}, {type}
+#. Preserve placeholders: {count}
+#: src/i18n/en/core.ts:21
+msgctxt "history.entry.drew"
+msgid "Drew a drawing"
+msgid_plural "Drew {count} drawings"
+msgstr[0] "绘制了 {count} 个绘图"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/core.ts:22
+msgctxt "history.entry.editedDrawing"
+msgid "Edited a drawing"
+msgid_plural "Edited {count} drawings"
+msgstr[0] "编辑了 {count} 个绘图"
+
 #: src/i18n/en/core.ts:23
+msgctxt "history.entry.reordered"
+msgid "Changed which drawing is in front"
+msgstr "更改了绘图的前后顺序"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/core.ts:24
+msgctxt "history.entry.erased"
+msgid "Erased a drawing"
+msgid_plural "Erased {count} drawings"
+msgstr[0] "擦除了 {count} 个绘图"
+
+#. Preserve placeholders: {count}, {type}
+#: src/i18n/en/core.ts:27
 msgctxt "simplify.typeLabel"
 msgid "{count} × {type}"
 msgstr "{count} × {type}"
 
-#: src/i18n/en/core.ts:24
+#: src/i18n/en/core.ts:28
 msgctxt "simplify.untyped"
 msgid "node"
 msgstr "节点"
 
-#: src/i18n/en/core.ts:27
+#: src/i18n/en/core.ts:31
 msgctxt "simplify.builtin.neighbours.label"
 msgid "Same neighbours"
 msgstr "相同邻居"
 
-#: src/i18n/en/core.ts:28
+#: src/i18n/en/core.ts:32
 msgctxt "simplify.builtin.neighbours.description"
 msgid "Nodes of one type linked to exactly the same nodes."
 msgstr "同一类型且连接到完全相同节点的节点。"
 
-#: src/i18n/en/core.ts:29
+#: src/i18n/en/core.ts:33
 msgctxt "simplify.builtin.chains.label"
 msgid "Chains"
 msgstr "链"
 
-#: src/i18n/en/core.ts:30
+#: src/i18n/en/core.ts:34
 msgctxt "simplify.builtin.chains.description"
 msgid "Nodes leading chains of the same shape, folded level by level."
 msgstr "将引出相同形状链的节点逐层折叠。"
 
-#: src/i18n/en/core.ts:31
+#: src/i18n/en/core.ts:35
 msgctxt "simplify.builtin.degree.label"
 msgid "Few links"
 msgstr "少量连接"
 
-#: src/i18n/en/core.ts:32
+#: src/i18n/en/core.ts:36
 msgctxt "simplify.builtin.degree.description"
 msgid "Nodes with fewer links than this fold into the nodes they hang from."
 msgstr "将连接数低于此阈值的节点折叠到其相连的节点中。"
 
-#: src/i18n/en/core.ts:33
+#: src/i18n/en/core.ts:37
 msgctxt "simplify.builtin.kcore.label"
 msgid "Outside the core"
 msgstr "核心之外"
 
-#: src/i18n/en/core.ts:34
+#: src/i18n/en/core.ts:38
 msgctxt "simplify.builtin.kcore.description"
 msgid "Peels off nodes with fewer links than this, again and again, into the core."
 msgstr "反复将连接数低于此阈值的外围节点折叠到核心中。"
 
-#: src/i18n/en/core.ts:35
+#: src/i18n/en/core.ts:39
 msgctxt "simplify.builtin.communities.label"
 msgid "Communities"
 msgstr "社区"
 
-#: src/i18n/en/core.ts:36
+#: src/i18n/en/core.ts:40
 msgctxt "simplify.builtin.communities.description"
 msgid "Whole neighbourhoods into a few super-nodes."
 msgstr "将整个邻域归并为少量超级节点。"
 
-#: src/i18n/en/core.ts:37
+#: src/i18n/en/core.ts:41
 msgctxt "simplify.builtin.landings.label"
 msgid "Pivot landings"
 msgstr "拓展导入结果"
 
-#: src/i18n/en/core.ts:38
+#: src/i18n/en/core.ts:42
 msgctxt "simplify.builtin.landings.description"
 msgid "What a pivot brought in, one group per type."
 msgstr "拓展导入的内容，每种类型一个组。"
 
-#: src/i18n/en/core.ts:39
+#: src/i18n/en/core.ts:43
 msgctxt "simplify.builtin.manual.label"
 msgid "By hand"
 msgstr "手动"
 
-#: src/i18n/en/core.ts:40
+#: src/i18n/en/core.ts:44
 msgctxt "simplify.builtin.manual.description"
 msgid "Groups made from a selection."
 msgstr "通过所选项创建的组。"
 
-#: src/i18n/en/core.ts:43
+#: src/i18n/en/core.ts:47
 msgctxt "simplify.setting.level"
 msgid "Level"
 msgstr "层级"
 
-#: src/i18n/en/core.ts:44
+#: src/i18n/en/core.ts:48
 msgctxt "simplify.setting.minSize"
 msgid "Smallest group"
 msgstr "最小组大小"
 
-#: src/i18n/en/core.ts:45
+#: src/i18n/en/core.ts:49
 msgctxt "simplify.setting.fewestLinks"
 msgid "Fewest links"
 msgstr "最少连接数"
 
-#: src/i18n/en/core.ts:46
+#: src/i18n/en/core.ts:50
 msgctxt "simplify.setting.coreStrength"
 msgid "Core strength"
 msgstr "核心强度"
 
-#: src/i18n/en/core.ts:49
+#: src/i18n/en/core.ts:53
 msgctxt "renderer.progress.simulating"
 msgid "Optimizing node positions..."
 msgstr "正在优化节点位置…"
 
-#: src/i18n/en/core.ts:50
+#: src/i18n/en/core.ts:54
 msgctxt "renderer.progress.rendering"
 msgid "Rendering in progress"
 msgstr "正在渲染"
 
 #. Preserve placeholders: {seconds}
-#: src/i18n/en/core.ts:51
+#: src/i18n/en/core.ts:55
 msgctxt "renderer.progress.elapsed"
 msgid "Elapsed time: {seconds} sec"
 msgstr "已用时间：{seconds} 秒"
 
-#: src/i18n/en/core.ts:52
+#: src/i18n/en/core.ts:56
 msgctxt "renderer.progress.done"
 msgid "All done"
 msgstr "已完成"
 
-#: src/i18n/en/core.ts:55
+#: src/i18n/en/core.ts:59
 msgctxt "simulation.slow.title"
 msgid "Physics engine running slow"
 msgstr "物理引擎运行缓慢"
 
-#: src/i18n/en/core.ts:56
+#: src/i18n/en/core.ts:60
 msgctxt "simulation.slow.message"
 msgid "The physic has been disabled."
 msgstr "物理模拟已禁用。"
 
-#: src/i18n/en/core.ts:59
+#: src/i18n/en/core.ts:63
 msgctxt "node.expand.title"
 msgid "Expand node"
 msgstr "展开节点"
 
-#: src/i18n/en/core.ts:60
+#: src/i18n/en/core.ts:64
 msgctxt "node.collapse.title"
 msgid "Collapse nodes"
 msgstr "折叠节点"
 
-#: src/i18n/en/core.ts:61
+#: src/i18n/en/core.ts:65
 msgctxt "node.defaultLabel"
 msgid "New node"
 msgstr "新节点"
 
-#: src/i18n/en/core.ts:64
+#: src/i18n/en/core.ts:68
 msgctxt "groupOutline.drag.title"
 msgid "drag to move the group"
 msgstr "拖动以移动组"
 
-#: src/i18n/en/core.ts:65
+#: src/i18n/en/core.ts:69
 msgctxt "groupOutline.close.title"
 msgid "Fold back into the group"
 msgstr "折叠回组中"
 
 #. Preserve placeholders: {count}, {pivot}
-#: src/i18n/en/core.ts:68
+#: src/i18n/en/core.ts:72
 msgctxt "pivotBadge.title"
 msgid "~{count} · {pivot}"
 msgstr "~{count} · {pivot}"
 
 #. Preserve placeholders: {count}, {total}
-#: src/i18n/en/core.ts:69
+#: src/i18n/en/core.ts:73
 msgctxt "pivotBadge.summary.declared"
 msgid "~{total} across {count} pivot"
 msgid_plural "~{total} across {count} pivots"
 msgstr[0] "{count} 个拓展中约有 {total} 项"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/core.ts:70
+#: src/i18n/en/core.ts:74
 msgctxt "pivotBadge.summary.applies"
 msgid "{count} pivot applies"
 msgid_plural "{count} pivots apply"
 msgstr[0] "{count} 个可用拓展"
 
-#: src/i18n/en/core.ts:73
+#: src/i18n/en/core.ts:77
 msgctxt "noteCard.surfaceToggle.title"
 msgid "Toggle terminal look"
 msgstr "切换终端外观"
 
-#: src/i18n/en/core.ts:74
+#: src/i18n/en/core.ts:78
 msgctxt "noteCard.edit.title"
 msgid "Edit the note"
 msgstr "编辑备注"
 
-#: src/i18n/en/core.ts:75
+#: src/i18n/en/core.ts:79
 msgctxt "noteCard.save.title"
 msgid "Save changes"
 msgstr "保存更改"
 
-#: src/i18n/en/core.ts:76
+#: src/i18n/en/core.ts:80
 msgctxt "noteCard.remove.title"
 msgid "Remove the note"
 msgstr "移除备注"
 
-#: src/i18n/en/core.ts:77
+#: src/i18n/en/core.ts:81
 msgctxt "noteCard.link.search.title"
 msgid "Search for a note"
 msgstr "搜索备注"
 
-#: src/i18n/en/core.ts:78
+#: src/i18n/en/core.ts:82
 msgctxt "noteCard.link.pickTitle"
 msgid "Select a node to link to this note"
 msgstr "选择要与此备注关联的节点"
 
-#: src/i18n/en/core.ts:79
+#: src/i18n/en/core.ts:83
 msgctxt "noteCard.link.empty"
 msgid "Link this note to a node"
 msgstr "将此备注关联到节点"
 
 #. Preserve placeholders: {id}
-#: src/i18n/en/core.ts:80
+#: src/i18n/en/core.ts:84
 msgctxt "noteCard.link.missing"
 msgid "Missing node: {id}"
 msgstr "节点缺失：{id}"
 
-#: src/i18n/en/core.ts:81
+#: src/i18n/en/core.ts:85
 msgctxt "noteCard.reference.unresolved.title"
 msgid "Could not resolve node"
 msgstr "无法找到节点"
 
-#: src/i18n/en/core.ts:84
+#: src/i18n/en/core.ts:88
 msgctxt "minimap.expand.title"
 msgid "Show the minimap"
 msgstr "显示缩略图"
 
-#: src/i18n/en/core.ts:85
+#: src/i18n/en/core.ts:89
 msgctxt "minimap.collapse.title"
 msgid "Collapse the minimap"
 msgstr "收起缩略图"
