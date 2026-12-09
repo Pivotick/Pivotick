@@ -63,6 +63,10 @@ export const contextMenuMessages = {
     // Note menu
     'contextMenu.note.hide': 'Hide Note',
     'contextMenu.note.remove': 'Remove Note',
+    'contextMenu.drawing.edit': 'Edit the text',
+    'contextMenu.drawing.toFront': 'Bring to front',
+    'contextMenu.drawing.duplicate': { one: 'Duplicate', other: 'Duplicate {count} drawings' },
+    'contextMenu.drawing.delete': { one: 'Delete', other: 'Delete {count} drawings' },
 
     // Canvas menu
     'contextMenu.canvas.pinAll': 'Pin All',

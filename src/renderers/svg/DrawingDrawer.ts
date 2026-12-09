@@ -502,6 +502,15 @@ export class DrawingDrawer {
             }
         })
         g.addEventListener('dblclick', event => this.requestEdit(event, drawing))
+        // A right-click opens the drawings' menu: for the selection if it holds this one.
+        g.addEventListener('contextmenu', event => {
+            const menu = this.graph.UIManager?.contextMenu
+            if (!menu) return
+            event.preventDefault()
+            event.stopPropagation()
+            if (!this.selectedIds.includes(drawing.id)) this.select(drawing)
+            menu.openForDrawings(event, this.getSelection())
+        })
     }
 
     private requestEdit(event: MouseEvent, drawing: Drawing): void {
