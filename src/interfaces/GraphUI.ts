@@ -155,8 +155,8 @@ export interface GraphUI {
      */
     notes?: FeatureToggle,
     /**
-     * Drawing on the canvas: sections, arrows, shapes and hand-drawn strokes, through the
-     * rail's **Draw** mode, the table's **Drawings** tab, the search and the filter.
+     * Drawing on the canvas: sections, arrows, shapes, text and hand-drawn strokes, through
+     * the rail's **Draw** mode. See the Drawing guide.
      *
      * Off by default. Off, `graph.addDrawing` refuses and `data.drawings` is ignored, so
      * nothing lands on a canvas that offers no way to edit or remove it.

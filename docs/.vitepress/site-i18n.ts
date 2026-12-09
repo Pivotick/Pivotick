@@ -28,6 +28,7 @@ const words: Record<string, [string, string, string, string, string, string, str
     'Filters': ['筛选', 'Filtres', 'Filter', 'Filtros', 'Filters', 'フィルター', 'المرشحات', 'Filtros'],
     'Legend': ['图例', 'Légende', 'Legende', 'Legenda', 'Legenda', '凡例', 'وسيلة الإيضاح', 'Leyenda'],
     'Data table': ['数据表格', 'Tableau de données', 'Datentabelle', 'Tabela de dados', 'Gegevenstabel', 'データ表', 'جدول البيانات', 'Tabla de datos'],
+    'Drawing': ['绘图', 'Dessin', 'Zeichnen', 'Desenho', 'Tekenen', '描画', 'الرسم', 'Dibujo'],
     'Styling UI': ['界面样式', 'Style de l’interface', 'Oberflächengestaltung', 'Estilo da interface', 'Interface vormgeven', 'UI のスタイル', 'تنسيق الواجهة', 'Estilos de la interfaz'],
     'Translating the UI': ['翻译界面', 'Traduire l’interface', 'Oberfläche übersetzen', 'Traduzir a interface', 'Interface vertalen', 'UI の翻訳', 'ترجمة الواجهة', 'Traducir la interfaz'],
     'Plugins': ['插件', 'Extensions', 'Plugins', 'Plugins', 'Plug-ins', 'プラグイン', 'الإضافات', 'Complementos'],
