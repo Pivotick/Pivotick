@@ -226,7 +226,12 @@ export class DrawPanel {
                 this.refresh()
             })
             remove.classList.add('pvt-draw-delete')
-            row.append(remove)
+            // 100 % fills the room; less leaves a margin round the picture.
+            const size = this.numberField(Math.round(drawing.imageScale * 100), { min: 10, max: 100, step: 10 }, '%', this.t('draw.panel.image.size'), value => {
+                drawing.imageScale = value / 100
+                this.uiManager.graph.drawingManager.editDrawing(drawing)
+            })
+            row.append(size, remove)
         }
         return row
     }
@@ -272,19 +277,25 @@ export class DrawPanel {
 
     /** The text size in px, typed or stepped with the arrows. */
     private sizeField(current: number, change: (size: number) => void): HTMLLabelElement {
+        return this.numberField(current, { ...TEXT_SIZE, step: 1 }, 'px', this.t('draw.panel.textSize'), change)
+    }
+
+    /** A number typed or stepped, kept within its bounds, with its unit after it. */
+    private numberField(current: number, bounds: { min: number, max: number, step: number }, unit: string, label: string, change: (value: number) => void): HTMLLabelElement {
         const wrap = document.createElement('label')
         wrap.className = 'pvt-draw-size'
         const field = document.createElement('input')
         field.type = 'number'
-        field.min = String(TEXT_SIZE.min)
-        field.max = String(TEXT_SIZE.max)
+        field.min = String(bounds.min)
+        field.max = String(bounds.max)
+        field.step = String(bounds.step)
         field.value = String(current)
-        field.setAttribute('aria-label', this.t('draw.panel.textSize'))
+        field.setAttribute('aria-label', label)
         field.addEventListener('change', () => {
-            const size = Math.round(Number(field.value))
-            if (Number.isFinite(size)) change(Math.min(TEXT_SIZE.max, Math.max(TEXT_SIZE.min, size)))
+            const value = Math.round(Number(field.value))
+            if (Number.isFinite(value)) change(Math.min(bounds.max, Math.max(bounds.min, value)))
         })
-        wrap.append(field, 'px')
+        wrap.append(field, unit)
         return wrap
     }
 

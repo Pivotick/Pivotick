@@ -39,6 +39,7 @@ export const drawMessages = {
     'draw.panel.image.pick': 'Choose a picture…',
     'draw.panel.image.change': 'Change the picture',
     'draw.panel.image.remove': 'Remove the picture',
+    'draw.panel.image.size': 'How much of the shape the picture fills',
     'draw.panel.delete': 'Delete',
     'draw.panel.toFront': 'Bring to front',
     'draw.shape.rect': 'Rectangle',
