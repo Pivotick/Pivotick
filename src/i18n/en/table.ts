@@ -6,7 +6,6 @@ export const tableMessages = {
     'table.tab': 'Table',
     'table.view.nodes': 'Nodes',
     'table.view.edges': 'Edges',
-    'table.view.drawings': 'Drawings',
 
     // Built-in column headings
     'table.column.label': 'Label',
@@ -20,12 +19,6 @@ export const tableMessages = {
     'table.column.group': 'Group',
     'table.column.source': 'Source',
     'table.column.target': 'Target',
-    // The Drawings tab's own columns
-    'table.column.kind': 'Kind',
-    'table.column.text': 'Text',
-    'table.column.colour': 'Colour',
-    'table.column.from': 'From',
-    'table.column.to': 'To',
     'table.column.sort.title': 'Sort by {column}',
 
     // What the Visibility column shows for each state
@@ -52,12 +45,10 @@ export const tableMessages = {
     'table.empty.scope': '{scope}: none left.',
     'table.empty.nodes': 'This graph has no nodes.',
     'table.empty.edges': 'This graph has no edges.',
-    'table.empty.drawings': 'Nothing is drawn on this graph yet: the Draw mode makes sections, arrows, shapes and text.',
 
     // Row count in the toolbar
     'table.summary.someNodes': { one: '{shown} of {count} node', other: '{shown} of {count} nodes' },
     'table.summary.someEdges': { one: '{shown} of {count} edge', other: '{shown} of {count} edges' },
-    'table.summary.someDrawings': { one: '{shown} of {count} drawing', other: '{shown} of {count} drawings' },
     'table.summary.hidden': '{count} hidden',
     'table.summary.hiddenNodes.title': {
         one: '{count} node hidden on the canvas by this table\'s column filters',

@@ -1,5 +1,5 @@
 import type { Graph } from './Graph'
-import { Drawing, arrowEndTarget, type DrawingKind, type DrawingOptions } from './Drawing'
+import { Drawing, arrowEndTarget, type DrawingOptions } from './Drawing'
 
 /**
  * The graph's drawings: sections, arrows, shapes and strokes; the filter hides them by
@@ -10,7 +10,8 @@ import { Drawing, arrowEndTarget, type DrawingKind, type DrawingOptions } from '
 export class DrawingManager {
 
     private drawings = new Map<string, Drawing>()
-    private hiddenKinds = new Set<DrawingKind>()
+    /** Whether drawings are on show at all: the View menu's switch. */
+    private shown = true
     /**
      * Each drawing as it last stood: the panel and the drags change a drawing in place
      * and then say so, so the before of an edit has to be kept here.
@@ -40,7 +41,7 @@ export class DrawingManager {
             }
             return false
         }
-        drawing.visible = !this.hiddenKinds.has(drawing.kind)
+        drawing.visible = this.shown
         this.drawings.set(drawing.id, drawing)
         this.committed.set(drawing.id, drawing.toJSON())
         // Loading data is not an act to undo; everything else is.
@@ -115,7 +116,7 @@ export class DrawingManager {
                 continue
             }
             if (current) {
-                Object.assign(current, new Drawing(options, current.domID), { visible: this.isKindVisible(current.kind) })
+                Object.assign(current, new Drawing(options, current.domID), { visible: this.shown })
                 this.editDrawing(current)
             } else {
                 this.addDrawing(new Drawing(options))
@@ -157,19 +158,17 @@ export class DrawingManager {
         this.graph.onChange()
     }
 
-    /** Whether the filter shows this kind of drawing. */
-    public isKindVisible(kind: DrawingKind): boolean {
-        return !this.hiddenKinds.has(kind)
+    /** Whether drawings are on show. */
+    public isShown(): boolean {
+        return this.shown
     }
 
-    /** Show or hide every drawing of a kind, the ones drawn later included. */
-    public setKindVisible(kind: DrawingKind, visible: boolean): void {
-        if (visible === this.isKindVisible(kind)) return
-        if (visible) this.hiddenKinds.delete(kind)
-        else this.hiddenKinds.add(kind)
+    /** Show or hide every drawing, the ones drawn later included. Not an act to undo. */
+    public setShown(shown: boolean): void {
+        if (shown === this.shown) return
+        this.shown = shown
         for (const drawing of this.getDrawings()) {
-            if (drawing.kind !== kind) continue
-            drawing.visible = visible
+            drawing.visible = shown
             this.graph.drawingChange(drawing)
         }
         this.graph.onChange()

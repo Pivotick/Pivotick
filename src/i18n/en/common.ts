@@ -4,7 +4,6 @@ import type { MessageValue } from '../../interfaces/I18n'
 export const commonMessages = {
     'count.nodes': { one: '{count} node', other: '{count} nodes' },
     'count.edges': { one: '{count} edge', other: '{count} edges' },
-    'count.drawings': { one: '{count} drawing', other: '{count} drawings' },
 
     // The body a new note starts with; it is saved into the note.
     'note.defaultContent': 'This is not a note.',

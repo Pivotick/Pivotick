@@ -58,6 +58,7 @@ export class DrawMode extends UIComponent {
             panelWidth: 260,
             // The panel is where a drawing is styled: arming a tool must not hide it.
             keepPanelOpen: true,
+            fixedFace: true,
             defaultTool: 'pointer',
             tools: [
                 tool('pointer', cursor),

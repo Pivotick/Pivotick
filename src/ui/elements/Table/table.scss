@@ -531,18 +531,3 @@
         height: 18px;
     }
 }
-
-// The Drawings tab's Colour cell: the colour as a dot, then its value.
-.pvt-table-colour {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.pvt-table-colour-dot {
-    width: 10px;
-    height: 10px;
-    flex: none;
-    border-radius: 50%;
-    border: 1px solid var(--pvt-chrome-border);
-}
