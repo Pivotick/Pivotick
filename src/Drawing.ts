@@ -125,6 +125,20 @@ export interface DrawingOptions {
     titled?: boolean
     /** From 0 to 1. @default 1 */
     opacity?: number
+    /**
+     * `section`: what it holds, and carries when moved. Taken from what lies inside it
+     * when it is drawn or resized, and kept up as things are dropped in or taken out:
+     * moving the section over something does not take it in. Left out, it is read from
+     * what lies inside it as it is added.
+     */
+    holds?: DrawingHolds
+}
+
+/** The drawings, nodes and notes a section holds, by id. */
+export interface DrawingHolds {
+    drawings: string[]
+    nodes: string[]
+    notes: string[]
 }
 
 /** The look a drawing takes for what it was not given, per kind. */
@@ -179,6 +193,8 @@ export class Drawing {
     public dashed: boolean
     public titled: boolean
     public opacity: number
+    /** `section`: what it holds. Unset until the section is added. */
+    public holds?: DrawingHolds
     /** Hidden by the filter: a view state, not part of the drawing. */
     public visible = true
 
@@ -215,6 +231,7 @@ export class Drawing {
         this.dashed = options.dashed ?? false
         this.titled = options.titled ?? true
         this.opacity = options.opacity ?? 1
+        this.holds = options.holds && copyHolds(options.holds)
     }
 
     /** Whether the drawing is a box (a section or a shape) that has a position and a size. */
@@ -287,6 +304,7 @@ export class Drawing {
         if (this.dashed) json.dashed = true
         if (this.kind === 'section' && !this.titled) json.titled = false
         if (this.opacity !== 1) json.opacity = this.opacity
+        if (this.kind === 'section' && this.holds) json.holds = copyHolds(this.holds)
         return json
     }
 
@@ -310,4 +328,8 @@ export function arrowEndTarget(end: ArrowEnd | undefined): { type: 'node' | 'not
     if ('note' in end) return { type: 'note', id: end.note }
     if ('drawing' in end) return { type: 'drawing', id: end.drawing }
     return null
+}
+
+function copyHolds(holds: DrawingHolds): DrawingHolds {
+    return { drawings: [...holds.drawings ?? []], nodes: [...holds.nodes ?? []], notes: [...holds.notes ?? []] }
 }

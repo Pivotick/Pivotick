@@ -45,6 +45,9 @@ export class DrawingManager {
         }
         drawing.visible = this.shown
         this.drawings.set(drawing.id, drawing)
+        // A new section takes in what lies inside it; anything else goes in the section it lands in.
+        if (drawing.kind === 'section' && !drawing.holds) this.capture(drawing)
+        else if (drawing.kind !== 'section') this.place({ drawing }).forEach(section => this.committed.set(section.id, section.toJSON()))
         this.committed.set(drawing.id, drawing.toJSON())
         // Loading data is not an act to undo; everything else is.
         if (!noEmit) {
@@ -115,59 +118,65 @@ export class DrawingManager {
     }
 
     /**
-     * What a section holds: the drawings lying wholly inside it, the arrows whose free
-     * ends all lie inside it, and the smaller sections overlapping it, even partly, with
-     * all they hold. Moving the section moves them with it.
+     * What a section holds and carries when moved: the drawings in its {@link Drawing.holds},
+     * and all that the sections among them hold.
      */
     public contentsOf(section: Drawing): Drawing[] {
-        const held = new Set<Drawing>()
-        const gather = (outer: Drawing) => {
-            const box = outer.getBox()
-            if (outer.kind !== 'section' || !box) return
-            const inside = (x: number, y: number) => x >= box.x && y >= box.y && x <= box.x + box.width && y <= box.y + box.height
-            for (const drawing of this.getVisibleDrawings()) {
-                if (drawing === section || held.has(drawing)) continue
-                let holds: boolean
-                if (drawing.kind === 'arrow') {
-                    const free = [drawing.from, drawing.to].filter((end): end is { x: number, y: number } => !!end && 'x' in end)
-                    holds = free.length > 0 && free.every(end => inside(end.x, end.y))
-                } else {
-                    const other = drawing.getBox()
-                    holds = !!other && (drawing.kind === 'section'
-                        ? other.width * other.height < box.width * box.height
-                            && other.x < box.x + box.width && other.y < box.y + box.height
-                            && other.x + other.width > box.x && other.y + other.height > box.y
-                        : inside(other.x, other.y) && inside(other.x + other.width, other.y + other.height))
-                }
-                if (!holds) continue
-                held.add(drawing)
-                if (drawing.kind === 'section') gather(drawing)
-            }
-        }
-        gather(section)
-        return [...held]
+        return this.holdings(section).drawings
     }
 
-    /** The nodes standing in a section, by their centre: moved with it, and pinned there. */
+    /** The nodes a section holds, its smaller sections' included: moved with it, and pinned there. */
     public nodesIn(section: Drawing): Node[] {
-        const box = section.getBox()
-        if (section.kind !== 'section' || !box) return []
-        return this.graph.getCanvasNodes().filter(node => {
-            const x = node.x ?? 0
-            const y = node.y ?? 0
-            return x >= box.x && y >= box.y && x <= box.x + box.width && y <= box.y + box.height
-        })
+        return this.holdings(section).nodes
+    }
+
+    /** The notes a section holds, its smaller sections' included: moved with it. */
+    public notesIn(section: Drawing): Note[] {
+        return this.holdings(section).notes
     }
 
     /**
-     * The notes lying wholly inside a section: moved with it. A note pinned to a node
-     * follows its node instead.
+     * Take in what lies inside a section now, as it is drawn or resized: the drawings
+     * wholly inside, the arrows whose free ends all are, the smaller sections overlapping
+     * it even partly; the nodes by their centre; the notes wholly inside and pinned to
+     * no node.
      */
-    public notesIn(section: Drawing): Note[] {
+    public capture(section: Drawing): void {
         const box = section.getBox()
-        if (section.kind !== 'section' || !box) return []
-        return this.graph.noteManager.getVisibleNotes().filter(note => !note.getAttachedElement()
-            && note.x >= box.x && note.y >= box.y && note.x + note.width <= box.x + box.width && note.y + note.height <= box.y + box.height)
+        if (section.kind !== 'section' || !box) return
+        const inside = (x: number, y: number) => x >= box.x && y >= box.y && x <= box.x + box.width && y <= box.y + box.height
+        section.holds = {
+            drawings: this.getDrawings().filter(drawing => drawing !== section && this.liesIn(drawing, section)).map(d => d.id),
+            nodes: this.graph.getCanvasNodes().filter(node => inside(node.x ?? 0, node.y ?? 0)).map(node => node.id),
+            notes: this.graph.noteManager.getVisibleNotes().filter(note => !note.getAttachedElement()
+                && inside(note.x, note.y) && inside(note.x + note.width, note.y + note.height)).map(note => note.id),
+        }
+    }
+
+    /**
+     * Put something the user just moved or made in the smallest section it lies in, and
+     * out of any other.
+     *
+     * @returns the sections whose holds changed.
+     */
+    public place(item: { drawing: Drawing } | { node: Node } | { note: Note }): Drawing[] {
+        const [key, id, holder] = 'drawing' in item
+            ? ['drawings', item.drawing.id, this.landingSection(item.drawing)] as const
+            : 'node' in item
+                ? ['nodes', item.node.id, this.sectionAt(item.node.x ?? 0, item.node.y ?? 0)] as const
+                : ['notes', item.note.id, item.note.getAttachedElement()
+                    ? undefined
+                    : this.sectionAt(item.note.x + item.note.width / 2, item.note.y + item.note.height / 2)] as const
+        const changed: Drawing[] = []
+        for (const section of this.getDrawings()) {
+            if (section.kind !== 'section' || !section.holds) continue
+            const has = section.holds[key].includes(id)
+            if (section === holder && !has) section.holds[key].push(id)
+            else if (section !== holder && has) section.holds[key] = section.holds[key].filter(other => other !== id)
+            else continue
+            changed.push(section)
+        }
+        return changed
     }
 
     /** The smallest section holding this point, if any. */
@@ -177,10 +186,58 @@ export class DrawingManager {
             .sort((a, b) => a.width * a.height - b.width * b.height)[0]
     }
 
-    /** The smallest section `drawing` lies wholly inside, if any: where it would be carried. */
+    /** The smallest section `drawing` lies in where it stands now, if any: where it would be put on a drop. */
+    public landingSection(drawing: Drawing): Drawing | undefined {
+        return this.smallest(section => section !== drawing && !this.contentsOf(drawing).includes(section) && this.liesIn(drawing, section))
+    }
+
+    /** The smallest section holding `drawing`, if any: the one it moves with. */
     public sectionOf(drawing: Drawing): Drawing | undefined {
+        return this.smallest(section => !!section.holds?.drawings.includes(drawing.id))
+    }
+
+    /** What a section holds, gathered down through the sections it holds. */
+    private holdings(section: Drawing): { drawings: Drawing[], nodes: Node[], notes: Note[] } {
+        const drawings = new Set<Drawing>()
+        const nodes = new Set<Node>()
+        const notes = new Set<Note>()
+        const gather = (holder: Drawing) => {
+            if (holder.kind !== 'section' || !holder.holds) return
+            holder.holds.nodes.forEach(id => { const node = this.graph.getCanvasNode(id); if (node) nodes.add(node) })
+            holder.holds.notes.forEach(id => { const note = this.graph.noteManager.getNote(id); if (note?.visible) notes.add(note) })
+            for (const id of holder.holds.drawings) {
+                const drawing = this.drawings.get(id)
+                if (!drawing || drawing === section || drawings.has(drawing) || !drawing.visible) continue
+                drawings.add(drawing)
+                gather(drawing)
+            }
+        }
+        gather(section)
+        return { drawings: [...drawings], nodes: [...nodes], notes: [...notes] }
+    }
+
+    /** Whether `drawing` lies in `section` by where it stands, as {@link capture} reads it. */
+    private liesIn(drawing: Drawing, section: Drawing): boolean {
+        const box = section.getBox()
+        if (section.kind !== 'section' || !box) return false
+        const inside = (x: number, y: number) => x >= box.x && y >= box.y && x <= box.x + box.width && y <= box.y + box.height
+        if (drawing.kind === 'arrow') {
+            const free = [drawing.from, drawing.to].filter((end): end is { x: number, y: number } => !!end && 'x' in end)
+            return free.length > 0 && free.every(end => inside(end.x, end.y))
+        }
+        const other = drawing.getBox()
+        if (!other) return false
+        if (drawing.kind === 'section') {
+            return other.width * other.height < box.width * box.height
+                && other.x < box.x + box.width && other.y < box.y + box.height
+                && other.x + other.width > box.x && other.y + other.height > box.y
+        }
+        return inside(other.x, other.y) && inside(other.x + other.width, other.y + other.height)
+    }
+
+    private smallest(test: (section: Drawing) => boolean): Drawing | undefined {
         return this.getVisibleDrawings()
-            .filter(section => section.kind === 'section' && section !== drawing && this.contentsOf(section).includes(drawing))
+            .filter(section => section.kind === 'section' && test(section))
             .sort((a, b) => a.width * a.height - b.width * b.height)[0]
     }
 
@@ -226,12 +283,14 @@ export class DrawingManager {
     /**
      * Bring drawings forward or send them back, one step or all the way. Only among
      * their own layer — sections, arrows, the rest — since the layers keep their order.
+     * A section takes what it holds along.
      */
     public reorder(drawings: Drawing[], where: 'forward' | 'backward' | 'front' | 'back'): void {
         const before = this.getOrder()
         const order = [...before]
         const layer = (id: string) => layerOf(this.drawings.get(id)!)
-        const moving = new Set(drawings.map(drawing => drawing.id))
+        // A section takes what it holds along, each among its own layer.
+        const moving = new Set(drawings.flatMap(drawing => [drawing, ...this.contentsOf(drawing)]).map(drawing => drawing.id))
         // Stepping, the one nearest its goal goes first, so two neighbours do not swap back.
         const ids = order.filter(id => moving.has(id))
         if (where === 'forward' || where === 'back') ids.reverse()
