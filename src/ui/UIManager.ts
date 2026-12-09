@@ -133,6 +133,7 @@ export const DEFAULT_UI_OPTIONS: GraphUI = {
     },
     topBar: { enabled: true },
     notes: { enabled: true },
+    draw: { enabled: false },
     search: { enabled: true },
     history: { enabled: true },
     export: { enabled: false },
@@ -148,7 +149,7 @@ export const DEFAULT_UI_OPTIONS: GraphUI = {
  * `enabled` is read; `filter` reaches `UI.filter.enabled`, the rest their own block.
  */
 export type UIFeature =
-    | 'notes' | 'search' | 'filter' | 'history' | 'export' | 'inspector' | 'notifications'
+    | 'notes' | 'draw' | 'search' | 'filter' | 'history' | 'export' | 'inspector' | 'notifications'
     | 'sidebar' | 'topBar' | 'propertiesPanel' | 'neighborsPanel'
     | 'viewFlyout' | 'physicsFlyout'
 
