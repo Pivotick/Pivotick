@@ -44,7 +44,7 @@ export class DrawMode extends UIComponent {
     }
 
     protected onAfterMount(): void {
-        this.panel = new DrawPanel(this.uiManager, () => this.drawer?.getSelected() ?? null)
+        this.panel = new DrawPanel(this.uiManager, () => this.drawer?.getSelected() ?? null, drawing => this.drawer?.edit(drawing))
         const panel = this.panel
         const tool = (id: DrawTool, icon: string): { id: string, label: string, icon: string, kind: 'default', run: () => void } => ({
             id, icon, kind: 'default', label: this.i18n.t(`draw.tool.${id}`), run: () => this.cancelArrow(),
@@ -252,15 +252,14 @@ export class DrawMode extends UIComponent {
         return this.panel?.getStyle() ?? {}
     }
 
-    /** Add a drawing with the panel's style, select it, and hand the pointer back. */
-    private create(options: DrawingOptions, keepTool = false): void {
+    /** Add a drawing with the panel's style and select it. The tool stays armed for the next one; Escape puts it down. */
+    private create(options: DrawingOptions): void {
         const drawing = this.uiManager.graph.addDrawing(new Drawing({ ...this.style(), ...options }))
         if (!drawing) return
-        if (!keepTool) this.store.armTool(DRAW_MODE, 'pointer')
         this.drawer?.select(drawing)
-        // A text, or a section's title, is written straight away; a shape's text waits for a double-click.
-        const writes = drawing.kind === 'section' || (drawing.kind === 'shape' && drawing.shape === 'text')
-        if (writes) this.drawer?.edit(drawing)
+        // A text is written straight away; a shape's text and a section's title wait for a
+        // double-click, or for the title to be asked for in the panel.
+        if (drawing.kind === 'shape' && drawing.shape === 'text') this.drawer?.edit(drawing)
     }
 
     private drawStroke(event: PointerEvent): void {
@@ -278,7 +277,7 @@ export class DrawMode extends UIComponent {
         }, () => {
             // Simplified to the pixel, at the zoom it was drawn at.
             const simple = simplify(points, scale / 80)
-            if (simple.length >= 2) this.create({ kind: 'stroke', points: simple }, true)
+            if (simple.length >= 2) this.create({ kind: 'stroke', points: simple })
         })
     }
 
@@ -310,8 +309,10 @@ export class DrawMode extends UIComponent {
         const start = drawer.toGraph(event)
         const box = (p: Point) => ({ x: Math.min(start.x, p.x), y: Math.min(start.y, p.y), width: Math.abs(p.x - start.x), height: Math.abs(p.y - start.y) })
         this.follow(p => {
+            // The shape itself, at the size being drawn: not a zone to be filled later.
             const b = box(p)
-            drawer.setPreview(`M${b.x},${b.y}h${b.width}v${b.height}h${-b.width}Z`, defaults)
+            const outline = tool === 'shape' ? outlinePath(shape, b.width, b.height) : `M0,0h${b.width}v${b.height}h${-b.width}Z`
+            drawer.setPreview(outline, defaults, { x: b.x, y: b.y })
         }, (p, e) => {
             const dragged = Math.hypot(e.clientX - event.clientX, e.clientY - event.clientY) > CLICK
             if (tool === 'text') return this.create({ kind, shape, fill: 'none', ...textBox(start, dragged ? box(p) : null, defaults.textSize) })
@@ -364,7 +365,7 @@ export class DrawMode extends UIComponent {
         // The same thing twice, or a click in place on empty space: no arrow.
         if (a && b && a.type === b.type && a.id === b.id) return
         if (!a && !b && 'x' in to && Math.hypot(to.x - pending.start.x, to.y - pending.start.y) < 4) return
-        this.create({ kind: 'arrow', from: pending.from, to }, true)
+        this.create({ kind: 'arrow', from: pending.from, to })
     }
 
     private cancelArrow(): void {
