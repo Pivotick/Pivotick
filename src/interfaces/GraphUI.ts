@@ -927,6 +927,15 @@ export interface NeighborsGraphOptions {
      * selected node.
      */
     layout?: Partial<Omit<EgoTreeLayoutOptions, 'type' | 'rootId'>>
+    /**
+     * Above 12 neighbours, fold the neighbours of one type joined to the selected node by
+     * the same edges (direction and label) into one group, named after the connection.
+     * Neighbours linked to each other stay dots, at most 50 of them; the rest fold by type.
+     * Clicking a group selects its members on the main graph. `false` draws the first 50
+     * neighbours and one "N more" node instead.
+     * @default true
+     */
+    simplify?: boolean
 }
 
 /**

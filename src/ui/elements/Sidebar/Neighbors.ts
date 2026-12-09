@@ -13,9 +13,12 @@ import { Graph } from '../../../Graph'
 import { edgeNameGetter, nodeNameGetter } from '../../../utils/GraphGetters'
 import { arrowLeft, arrowRight, dash, edgeIncoming, edgeOutgoing, filterAdd, filterRemove, graphMultiSelectNode } from '../../icons'
 import { createTableForAggregatedProperties } from '../../../utils/ElementCreationAggregatedProperties'
-import type { NodeStyle } from '../../../interfaces/RendererOptions'
+import type { GraphRendererOptions, NodeStyle } from '../../../interfaces/RendererOptions'
 import { createNodePreview } from '../../../utils/NodePreview'
 import { applyMessages, i18nText } from '../../../i18n/dom'
+import type { GroupInfo, SimplifyOptions } from '../../../interfaces/Simplify'
+import type { GroupNode } from '../../../Simplification/GroupNode'
+import { foldNeighbors, ringOrder, OVERFLOW_REST_KEY, type NeighborConnection, type NeighborFold } from './neighborFold'
 
 
 export class SidebarNeighbors extends UIComponent {
@@ -24,6 +27,12 @@ export class SidebarNeighbors extends UIComponent {
     // graph of thousands of SVG elements that re-lays-out on every main-graph
     // frame (drag/zoom), dominating frame time. Stats/List tabs still show all.
     private static readonly MAX_EGO_NEIGHBORS = 50
+    // Past this many neighbours, those joined to the centre the same way fold into groups.
+    private static readonly FOLD_ABOVE = 12
+    private static readonly FOLD_MIN_SIZE = 3
+    private static readonly RADIAL_GAP = 120
+    // A group's label size in graph units, as the default group style draws it.
+    private static readonly GROUP_LABEL_PX = 12
 
     private panel?: HTMLDivElement
     private header?: HTMLDivElement
@@ -79,6 +88,7 @@ export class SidebarNeighbors extends UIComponent {
                                 await this.egoGraph.simulation.start()
                                 await this.egoGraph.simulation.waitForSimulationStop()
                                 this.egoGraph.renderer.fitAndCenter()
+                                this.fitLabelsIn()
                             }
                         })
                     }
@@ -271,21 +281,28 @@ export class SidebarNeighbors extends UIComponent {
             return n.getDeepestNodeClone()?.visible ?? false
         })
 
-        // Cap the neighbourhood: keep the ego node plus up to MAX_EGO_NEIGHBORS
-        // neighbours (in natural order, so a smaller neighbourhood is unchanged)
-        // and fold the remainder into a single "+N more" summary node, so a hub
-        // node doesn't produce a huge, reflow-heavy ego graph. The Stats and List
-        // tabs still report every connection.
         const egoIdStr = egoNode.id.toString()
         const visibleNeighbors = test.filter((n) => n.id.toString() !== egoIdStr)
-        const keptNeighbors = visibleNeighbors.slice(0, SidebarNeighbors.MAX_EGO_NEIGHBORS)
+        const hostOverrides = this.uiManager.getOptions().neighborsPanel.graph
+        // Folding draws every neighbour: groups take the place of most, and the panel's own
+        // rules cap the dots. Unfolded, the first MAX_EGO_NEIGHBORS are kept and the rest go
+        // into one "+N more" node, so a hub doesn't build a huge, reflow-heavy graph. The
+        // Stats and List tabs still report every connection.
+        const fold = hostOverrides?.simplify !== false && visibleNeighbors.length > SidebarNeighbors.FOLD_ABOVE
+            ? this.foldFor(egoNode, visibleNeighbors, [...egoEdges.values()])
+            : undefined
+        const simplify = fold ? this.neighborSimplify(fold) : undefined
+        const keptNeighbors = fold ? visibleNeighbors : visibleNeighbors.slice(0, SidebarNeighbors.MAX_EGO_NEIGHBORS)
         const hiddenCount = visibleNeighbors.length - keptNeighbors.length
         const keptIds = new Set<string>([egoIdStr, ...keptNeighbors.map((n) => n.id.toString())])
 
         const egoNodes: RawNode[] = [egoNode, ...keptNeighbors].map((n) => n.toDict(true) as RawNode)
-        const egoEdgeList: RawEdge[] = [...egoEdges.values()]
+        const keptEdges = [...egoEdges.values()]
             .filter((e) => keptIds.has(e.from.id.toString()) && keptIds.has(e.to.id.toString()))
-            .map((e) => e.toDict() as RawEdge)
+        const ring = fold ? ringOrder(visibleNeighbors, fold) : undefined
+        const egoEdgeList: RawEdge[] = fold && ring
+            ? this.foldedEdges(egoIdStr, keptEdges, ring.order, fold)
+            : keptEdges.map((e) => e.toDict() as RawEdge)
 
         if (hiddenCount > 0) {
             // Reuse the multi-selection aggregate look ("+N Group") for the overflow node.
@@ -301,13 +318,15 @@ export class SidebarNeighbors extends UIComponent {
             nodes: egoNodes,
             edges: egoEdgeList,
         }
-        
-        const hostOverrides = this.uiManager.getOptions().neighborsPanel.graph
+
+        const hostI18n = this.uiManager.graph.getOptions().i18n
         const egoGraphOptions: GraphOptions = {
             isDirected: this.uiManager.graph.getOptions().isDirected,
-            i18n: this.uiManager.graph.getOptions().i18n,
+            // A group here is selected on the main graph, never opened in the panel.
+            i18n: { ...hostI18n, messages: { ...hostI18n?.messages, 'tooltip.groupHint': this.i18n.t('sidebar.neighbors.group.hint') } },
             UI: {
                 mode: 'viewer',
+                simplify,
                 tooltip: {
                     enabled: this.egoTooltipEnabled(),
                     allowPinning: false,
@@ -325,7 +344,7 @@ export class SidebarNeighbors extends UIComponent {
             },
             layout: {
                 radial: true,
-                radialGap: 120,
+                radialGap: SidebarNeighbors.RADIAL_GAP,
                 ...hostOverrides?.layout,
                 type: 'egoTree',
                 rootId: egoNode.id,
@@ -333,6 +352,7 @@ export class SidebarNeighbors extends UIComponent {
             render: {
                 ...this.uiManager.graph.getOptions().render,
                 ...hostOverrides?.render,
+                ...(ring ? { groupStyle: this.panelGroupStyle(ring.upper) } : {}),
                 dragEnabled: false,
                 enableFocusMode: false,
                 enableNodeExpansion: false,
@@ -347,6 +367,7 @@ export class SidebarNeighbors extends UIComponent {
             },
             callbacks: {
                 onNodeClick: (_evt, node) => {
+                    if (node.isGroup) return this.selectGroupMembers(node as GroupNode)
                     const mainGraphNode = this.uiManager.graph.getMutableNode(node.id)
                     if (mainGraphNode){
                         if (this.uiManager.graph.renderer.getGraphInteraction().getSelectedNode()?.node != mainGraphNode) {
@@ -357,6 +378,12 @@ export class SidebarNeighbors extends UIComponent {
                     }
                 },
                 onNodeHoverIn: (_evt, node) => {
+                    if (node.isGroup) {
+                        this.uiManager.graph.emphasiseElements(this.drawnMembers(node as GroupNode))
+                        this.egoGraph?.highlightElement(node)
+                        this.egoGraph?.UIManager.tooltip?.nodeHovered(_evt, node)
+                        return
+                    }
                     const mainGraphNode = this.uiManager.graph.getMutableNode(node.id)
                     if (mainGraphNode) {
                         this.uiManager.graph.highlightElement(mainGraphNode)
@@ -366,6 +393,11 @@ export class SidebarNeighbors extends UIComponent {
                     }
                 },
                 onNodeHoverOut: (_evt, node) => {
+                    if (node.isGroup) {
+                        this.uiManager.graph.clearEmphasis()
+                        this.egoGraph?.unHighlightElement(node)
+                        return
+                    }
                     const mainGraphNode = this.uiManager.graph.getMutableNode(node.id)
                     if (mainGraphNode) {
                         this.uiManager.graph.unHighlightElement(mainGraphNode)
@@ -377,6 +409,7 @@ export class SidebarNeighbors extends UIComponent {
 
         this.egoGraph = new Graph(this.egographContainer, egoGraphData, egoGraphOptions)
         this.egoGraph.on('ready', () => {
+            if (fold) this.fitLabelsIn()
             setTimeout(() => {
                 this.egographContainer!.style.visibility = 'visible'
             }, 20)
@@ -385,8 +418,170 @@ export class SidebarNeighbors extends UIComponent {
             }
         })
 
-        // Overwrite the canvasclick so that clicking on the small canvas doesn't deselect the node 
+        // Overwrite the canvasclick so that clicking on the small canvas doesn't deselect the node
         this.egoGraph.renderer.getGraphInteraction().canvasClick = () => {}
+        // A double-click on a group is two clicks that select its members, not an open.
+        this.egoGraph.renderer.getGraphInteraction().on('nodeDbclick', (_evt, node, _element, context) => {
+            if (node.isGroup) context.cancel()
+        })
+    }
+
+    /** Which neighbours fold into which group, keyed as the panel's rules need them. */
+    private foldFor(egoNode: Node, neighbours: Node[], edges: Edge[]): NeighborFold {
+        const graph = this.uiManager.graph
+        const mainHeader = this.uiManager.getOptions().mainHeader
+        return foldNeighbors({
+            centre: egoNode,
+            neighbours,
+            edges,
+            isDirected: (edge) => Boolean(graph.getOptions().isDirected || edge.directed),
+            typeOf: (node) => graph.simplify.typeOf(node),
+            labelOf: (edge) => edgeNameGetter(edge, mainHeader, this.i18n) || '',
+            degreeOf: (node) => (graph.getMutableNode(node.id) ?? node).degree(),
+            nameOf: (node) => nodeNameGetter(node, mainHeader, this.i18n),
+            compare: (a, b) => this.i18n.compare(a, b),
+            minSize: SidebarNeighbors.FOLD_MIN_SIZE,
+            maxDots: SidebarNeighbors.MAX_EGO_NEIGHBORS,
+        })
+    }
+
+    /**
+     * The panel's edges, in ring order: an edge to the centre goes where its neighbour's slot
+     * is. A folding neighbour's edge to the centre drops its label: the group's name says it.
+     */
+    private foldedEdges(centreId: string, edges: Edge[], order: string[], fold: NeighborFold): RawEdge[] {
+        const rank = new Map(order.map((id, index) => [id, index]))
+        const slotOf = (edge: Edge) => {
+            if (edge.from.id === centreId) return rank.get(edge.to.id) ?? Infinity
+            if (edge.to.id === centreId) return rank.get(edge.from.id) ?? Infinity
+            return Infinity
+        }
+        return edges
+            .map((edge, index) => ({ edge, index, slot: slotOf(edge) }))
+            .sort((a, b) => a.slot - b.slot || a.index - b.index)
+            .map(({ edge }) => {
+                const dict = edge.toDict() as RawEdge
+                const other = edge.from.id === centreId ? edge.to.id : edge.to.id === centreId ? edge.from.id : undefined
+                if (other !== undefined && fold.connection.has(other) && dict.data && 'label' in dict.data) {
+                    const data = { ...dict.data }
+                    delete data.label
+                    dict.data = data
+                }
+                return dict
+            })
+    }
+
+    /**
+     * The panel's own folding: one rule for the neighbours joined to the centre the same way,
+     * then one for the dots past the cap. Groups count and colour as on the main canvas.
+     */
+    private neighborSimplify(fold: NeighborFold): SimplifyOptions {
+        const host = this.uiManager.getOptions().simplify
+        return {
+            typeOf: host?.typeOf,
+            typeLabel: host?.typeLabel,
+            colorOf: host?.colorOf,
+            rules: [
+                {
+                    kind: 'custom',
+                    id: 'neighbors-connection',
+                    label: this.i18n.t('sidebar.neighbors.rule.connection'),
+                    minSize: SidebarNeighbors.FOLD_MIN_SIZE,
+                    partition: () => fold.connection,
+                    title: (key, group) => this.connectionTitle(fold.relations.get(key), group),
+                },
+                {
+                    kind: 'custom',
+                    id: 'neighbors-overflow',
+                    label: this.i18n.t('sidebar.neighbors.rule.overflow'),
+                    minSize: 2,
+                    partition: () => fold.overflow,
+                    title: (key, group) => key === OVERFLOW_REST_KEY
+                        ? this.i18n.t('sidebar.neighbors.moreNode', { count: group.members.length })
+                        : undefined,
+                },
+            ],
+        }
+    }
+
+    /**
+     * A group's label goes on the side away from the centre, clear of the centre's edges.
+     * It runs sideways and the panel is narrow, so past the ring's width it is cut in the
+     * middle; the tooltip has it whole. The host's group style still wins.
+     */
+    private panelGroupStyle(upper: Set<string>): NonNullable<GraphRendererOptions['groupStyle']> {
+        const host = this.uiManager.getOptions().neighborsPanel.graph?.render?.groupStyle as GraphRendererOptions['groupStyle']
+            ?? this.uiManager.graph.getOptions().render?.groupStyle
+        const width = this.uiManager.getOptions().neighborsPanel.graph?.layout?.radialGap ?? SidebarNeighbors.RADIAL_GAP
+        return (group, base) => {
+            const above = upper.has(group.members[0]?.id)
+            const shift = Math.abs(Number(base.textVerticalShift ?? 0))
+            return { textTruncate: true, textMaxWidth: 2 * width, ...(above ? { textVerticalShift: shift } : {}), ...host?.(group, base) }
+        }
+    }
+
+    /**
+     * The fit leaves labels out, and in the narrow panel a group's label can run off its side.
+     * Centre on the labels too, and zoom out just enough to bring them in, never so far that
+     * labels stop being drawn.
+     */
+    private fitLabelsIn(): void {
+        const ego = this.egoGraph
+        if (!ego?.simplify.getDrawnGroups().length) return
+        const layer = ego.renderer.getZoomGroup() as SVGGElement | null
+        const svg = layer?.ownerSVGElement
+        const matrix = layer?.transform.baseVal.consolidate()?.matrix
+        if (!layer || !matrix || !svg?.clientWidth || !svg.clientHeight) return
+        const box = layer.getBBox()
+        if (!box.width || !box.height) return
+        const { a: scale, e: dx, f: dy } = matrix
+        const inside = box.x * scale + dx >= 0 && box.y * scale + dy >= 0
+            && (box.x + box.width) * scale + dx <= svg.clientWidth
+            && (box.y + box.height) * scale + dy <= svg.clientHeight
+        if (inside) return
+        const fits = Math.min(svg.clientWidth / box.width, svg.clientHeight / box.height) * 0.95
+        const floor = (ego.renderer.getOptions().minLabelFontSize ?? 0) / SidebarNeighbors.GROUP_LABEL_PX
+        ego.renderer.setViewport({ x: box.x + box.width / 2, y: box.y + box.height / 2, scale: Math.max(Math.min(scale, fits), floor) })
+    }
+
+    /** "42 × ip-dst · → resolves-to": the group's types, then how its members join the centre. */
+    private connectionTitle(connections: NeighborConnection[] | undefined, group: GroupInfo): string | undefined {
+        const relations = (connections ?? [])
+            .map((connection) => this.relationText(connection))
+            .filter((text): text is string => text !== undefined)
+        if (!relations.length) return undefined
+        return this.i18n.t('sidebar.neighbors.group.title', {
+            types: this.uiManager.graph.simplify.typesLabelOf(group),
+            relation: this.i18n.formatList(relations),
+        })
+    }
+
+    private relationText(connection: NeighborConnection): string | undefined {
+        const { direction, label } = connection
+        if (direction === 'none') return label || undefined
+        if (!label) return this.i18n.t(direction === 'out' ? 'sidebar.neighbors.relation.outgoing' : 'sidebar.neighbors.relation.incoming')
+        return this.i18n.t(direction === 'out' ? 'sidebar.neighbors.relation.out' : 'sidebar.neighbors.relation.in', { label })
+    }
+
+    /** A panel group's members as the main canvas draws them. */
+    private drawnMembers(group: GroupNode): Node[] {
+        const drawn = new Set<Node>()
+        for (const node of this.mainMembers(group)) drawn.add(node.canvasRepresentative())
+        return [...drawn]
+    }
+
+    private mainMembers(group: GroupNode): Node[] {
+        return group.info.members
+            .map((member) => this.uiManager.graph.getMutableNode(member.id))
+            .filter((node): node is Node => node !== undefined)
+    }
+
+    /** Clicking a panel group selects its members on the main graph, as a Stats label does. */
+    private selectGroupMembers(group: GroupNode): void {
+        const members = this.mainMembers(group)
+        if (!members.length) return
+        this.uiManager.graph.clearEmphasis()
+        this.uiManager.graph.selectElements(members)
     }
 
     private buildList(node: Node) {

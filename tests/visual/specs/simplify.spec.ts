@@ -456,6 +456,27 @@ test.describe('the Simplify flyout', () => {
         await expect(ruleResult(page, 'broken')).toHaveText('This rule failed')
     })
 
+    test('an app rule names its groups, and a title that throws keeps the type breakdown', async ({ page }) => {
+        const errors: string[] = []
+        page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+        await loadSimplify(page, withNeighbours())
+        await page.evaluate(() => {
+            const byType = (type: string) => (view: import('../../../src/interfaces/Simplify').GraphView) =>
+                new Map(view.nodes.filter((node) => view.typeOf(node) === type).map((node) => [node.id, type]))
+            window.__pivotick.graph!.simplify.setRules([
+                { kind: 'custom', id: 'ips', partition: byType('ip'), title: (key, group) => `${group.members.length} addresses (${key})` },
+                { kind: 'custom', id: 'domains', partition: byType('domain'), title: () => { throw new Error('boom') } },
+            ])
+        })
+        // What the canvas draws under each group, the label the tooltip and sidebar show too.
+        const drawnLabels = () => page.evaluate(() => window.__pivotick.graph!.simplify.getDrawnGroups()
+            .map((group) => group.getData().label as string).sort())
+        await expect.poll(drawnLabels).toEqual(['5 × domain', '7 addresses (ip)'])
+        // A throwing title is reported once, not on every redraw.
+        await harness(page, 'setZoomScale', 1.2)
+        expect(errors.filter((text) => text.includes('could not name a group'))).toHaveLength(1)
+    })
+
     test('on a short canvas the panel ends inside it, and only the rules scroll', async ({ page }) => {
         await page.setViewportSize({ width: 1400, height: 600 })
         await loadSimplify(page, { UI: { mode: 'full', simplify: { rules: [

@@ -483,6 +483,7 @@
       "reference/pivotick/namespaces/RendererOptions/interfaces/GraphRendererOptions.md",
       "reference/pivotick/namespaces/RendererOptions/interfaces/NodeBadge.md",
       "reference/pivotick/namespaces/RendererOptions/interfaces/NodeStyle.md",
+      "reference/pivotick/namespaces/Simplify/interfaces/CustomRule.md",
       "ui-styling.md"
     ]
   },
@@ -1127,6 +1128,7 @@
       "reference/pivotick/namespaces/GraphUI/interfaces/LegendOptions.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/LegendSection.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/MainHeader.md",
+      "reference/pivotick/namespaces/GraphUI/interfaces/NeighborsGraphOptions.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/NeighborsPanel.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/PropertiesPanel.md",
       "reference/pivotick/namespaces/GraphUI/interfaces/RailModeDefinition.md",
@@ -13121,6 +13123,12 @@
       "reference/pivotick/namespaces/GraphUI/interfaces/NeighborsGraphOptions.md"
     ]
   },
+  "6cb724c575dc1bc98d35a068": {
+    "source": "Above 12 neighbours, fold the neighbours of one type joined to the selected node by\nthe same edges (direction and label) into one group, named after the connection.\nNeighbours linked to each other stay dots, at most 50 of them; the rest fold by type.\nClicking a group selects its members on the main graph. `false` draws the first 50\nneighbours and one \"N more\" node instead.",
+    "pages": [
+      "reference/pivotick/namespaces/GraphUI/interfaces/NeighborsGraphOptions.md"
+    ]
+  },
   "890c5f370fa68c8ade15a274": {
     "source": "[pivotick](../../../../globals.md) / [GraphUI](../README.md) / NeighborsPanel",
     "pages": [
@@ -17810,6 +17818,12 @@
       "reference/pivotick/namespaces/Simplify/interfaces/CustomRule.md"
     ]
   },
+  "fa89d65e9abada88b67f8e01": {
+    "source": "Name a group made from one key, shown in place of its type breakdown on the canvas, in\nthe tooltip and in the sidebar. `group` is filled in except for its title. Returning\n`undefined`, or throwing, keeps the type breakdown.",
+    "pages": [
+      "reference/pivotick/namespaces/Simplify/interfaces/CustomRule.md"
+    ]
+  },
   "7ffd0c5c7c965c880a77fbfd": {
     "source": "[pivotick](../../../../globals.md) / [Simplify](../README.md) / DegreeRule",
     "pages": [
@@ -20204,6 +20218,12 @@
       "simplify.md"
     ]
   },
+  "8e6cdc0ba26872fbc5d26b14": {
+    "source": "A group is named after its types, such as `12 × sighting`. `title(key, group)` names it instead,\non the canvas, in the tooltip and in the sidebar. It receives the group's key and its\n`GroupInfo`. Returning `undefined`, or throwing, keeps the type breakdown.",
+    "pages": [
+      "simplify.md"
+    ]
+  },
   "1d6cb11d6213c80ba5147c55": {
     "source": "The Simplify mode",
     "pages": [
@@ -20546,8 +20566,8 @@
       "simplify.md"
     ]
   },
-  "627463c26f070e66a47d7a8f": {
-    "source": "A hand-made group's title.",
+  "23853bf74921b0a1b8ad7304": {
+    "source": "A hand-made group's title, or the name a custom rule's `title` gave it.",
     "pages": [
       "simplify.md"
     ]
@@ -22294,6 +22314,48 @@
   },
   "e1baece469124c9a22da0999": {
     "source": "`graph.layout` is merged over the panel's radial layout. The root is always the selected node.",
+    "pages": [
+      "ui-sidebar.md"
+    ]
+  },
+  "f8bf30b33bf58e36b8e8f33b": {
+    "source": "Grouped neighbours",
+    "pages": [
+      "ui-sidebar.md"
+    ]
+  },
+  "ca4cf851fcb9fba8116ff3c0": {
+    "source": "A node with more than 12 neighbours would fill the panel with dots, so the neighbour graph groups the ones that connect to the selected node the same way. Neighbours of one type, joined by edges with the same direction and label, become one group named after that connection, such as `6 × ip · ← resolves-to`. It takes three neighbours to make a group.",
+    "pages": [
+      "ui-sidebar.md"
+    ]
+  },
+  "42efd462bc94c57818f9dcab": {
+    "source": "A neighbour linked to another neighbour stays a dot, because those links are what the small graph is for.",
+    "pages": [
+      "ui-sidebar.md"
+    ]
+  },
+  "08255f30976a2dfaa91d50cb": {
+    "source": "At most 50 dots are drawn. Past that, the ones with the fewest links to other neighbours are grouped by type, and types with too few of them share one group.",
+    "pages": [
+      "ui-sidebar.md"
+    ]
+  },
+  "0faa2a422d63264eca4abd7e": {
+    "source": "Clicking a group selects its members on the main graph, as clicking a label in the Stats tab does. Hovering it highlights them there.",
+    "pages": [
+      "ui-sidebar.md"
+    ]
+  },
+  "3e97cc044342fa7f55a6d17f": {
+    "source": "Groups are drawn and counted as on the main canvas, so `UI.simplify.typeOf`, `typeLabel` and `colorOf` apply to them too.",
+    "pages": [
+      "ui-sidebar.md"
+    ]
+  },
+  "d27860a681bbf4fc4a522d7d": {
+    "source": "`graph.simplify: false` turns grouping off. The panel then draws the first 50 neighbours and puts the rest in one node. The Stats and List tabs list every connection either way.",
     "pages": [
       "ui-sidebar.md"
     ]

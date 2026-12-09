@@ -91,6 +91,13 @@ export type EdgeHookBehavior =
 /** Named `isValidConnection` live-predicate behaviours. */
 export type ValidConnBehavior = 'reject-all' | 'reject-target-b'
 
+/** A group drawn in the neighbours panel's ego graph. */
+export interface EgoGroup {
+    label: string
+    rule: string
+    members: string[]
+}
+
 /**
  * A sidebar extra panel to build page-side (its `title` / `render` are functions,
  * so the panel itself can't cross `page.evaluate`).
@@ -2170,6 +2177,19 @@ export interface HarnessApi {
     egoNodeFill(id: string): string | null
     /** A node's position in the ego graph, in graph units. */
     egoNodePosition(id: string): { x: number, y: number } | null
+    /**
+     * Load a neighbours-panel fixture typed by `data.type`, in full mode with the sidebar
+     * open, so the panel's graph folds.
+     */
+    loadNeighborFold(name: 'neighborFold' | 'neighborCap' | 'neighbors', overrides?: PlainObject): Promise<void>
+    /** The groups the ego graph draws: label, rule and member ids, sorted by label. */
+    egoGroups(): EgoGroup[]
+    /** The real nodes the ego graph draws, centre included, sorted. */
+    egoDots(): string[]
+    /** Where a node or group of the ego graph sits on screen, by id; groups by their label. */
+    egoScreenPoint(idOrLabel: string): { x: number, y: number } | null
+    /** Ids of the main graph's nodes currently emphasised, sorted. */
+    emphasisedNodeIds(): string[]
     /** Load `multiTag` with a properties map giving each tag its own `Tag` entry. */
     loadMultiValuedTags(overrides?: PlainObject): Promise<void>
     /** Selections whose held render is still open, e.g. `'2 nodes'`. */
@@ -5235,6 +5255,58 @@ class Harness implements HarnessApi {
     egoNodePosition(id: string): { x: number, y: number } | null {
         const node = this.egoGraph()?.getMutableNode(id)
         return node && node.x !== undefined && node.y !== undefined ? { x: node.x, y: node.y } : null
+    }
+
+    async loadNeighborFold(name: 'neighborFold' | 'neighborCap' | 'neighbors', overrides: PlainObject = {}): Promise<void> {
+        const options = mergeOptions(mergeOptions(BASE_OPTIONS, {
+            render: {
+                nodeTypeAccessor: (node: Node) => node.getData().type as string | undefined,
+                nodeStyleMap: {
+                    service: { color: '#7c3aed', size: 14 },
+                    ip: { color: '#0ea5e9' },
+                    domain: { color: '#10b981' },
+                    file: { color: '#e11d48' },
+                    host: { color: '#475569' },
+                    router: { color: '#f97316' },
+                },
+            },
+            UI: { mode: 'full', sidebar: { collapsed: false } },
+        }), overrides)
+        return this.bootData(fixtures[name](), options)
+    }
+
+    egoGroups(): EgoGroup[] {
+        const ego = this.egoGraph()
+        if (!ego) return []
+        return ego.simplify.getDrawnGroups()
+            .map((group) => ({
+                label: ego.simplify.labelOf(group.info),
+                rule: group.info.rule,
+                members: group.info.members.map((member) => member.id).sort(),
+            }))
+            .sort((a, b) => a.label.localeCompare(b.label))
+    }
+
+    egoDots(): string[] {
+        return (this.egoGraph()?.getCanvasNodes() ?? []).filter((node) => !node.isGroup).map((node) => node.id).sort()
+    }
+
+    egoScreenPoint(idOrLabel: string): { x: number, y: number } | null {
+        const ego = this.egoGraph()
+        if (!ego) return null
+        const group = ego.simplify.getDrawnGroups().find((drawn) => ego.simplify.labelOf(drawn.info) === idOrLabel)
+        const node = group ?? ego.getCanvasNode(idOrLabel)
+        const shape = (node?.getGraphElement() as Element | undefined)?.querySelector(':scope > .node')
+        if (!shape) return null
+        const box = shape.getBoundingClientRect()
+        return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+    }
+
+    emphasisedNodeIds(): string[] {
+        return this.g.getCanvasNodes()
+            .filter((node) => (node.getGraphElement() as Element | undefined)?.classList.contains('pvt-node-emphasised'))
+            .map((node) => node.id)
+            .sort()
     }
 
     async loadMultiValuedTags(overrides: PlainObject = {}): Promise<void> {

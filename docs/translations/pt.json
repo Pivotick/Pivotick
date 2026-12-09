@@ -3805,5 +3805,16 @@
   "f63e81122a538bf0c2618612": "Pode ser assíncrono (por exemplo, persistir num backend antes de decidir); a pré-visualização da aresta-sombra permanece até a promise ser concluída, e nenhum novo gesto de conexão é aceito enquanto ela estiver pendente. Dispara para conectar por clique e por arraste e para o ⟦0⟧Conectar a…⟦1⟧ do menu do nó (⟦2⟧⟦3⟧.origin⟦4⟧ ⟦5⟧). Também dispara para links nota→nó (⟦6⟧⟦7⟧.kind⟦8⟧ ⟦9⟧), em que os campos específicos de aresta da decisão são ignorados.",
   "082de47dbcebcf13dab1c7a4": "Se uma conexão foi desenhada por clique ou por arraste, ou escolhida no ⟦0⟧Conectar a…⟦1⟧ do menu do nó.",
   "0a0fbe87693b80d843ebd66e": "Uma execução em que todos os nós estão fixados (⟦0⟧ e ⟦1⟧ definidos) não tem nada para mover, então termina após um quadro: ⟦2⟧ dispara uma vez e depois ⟦3⟧. Um layout salvo reaberto com todos os nós fixados e ⟦4⟧ fica ⟦5⟧ imediatamente, e um reaquecimento ou mudança de dados posterior custa um quadro. Um único nó livre deixa a execução esfriar como de costume.",
-  "9dfea9f7b64904260638fa0c": "Grafos fixados"
+  "9dfea9f7b64904260638fa0c": "Grafos fixados",
+  "6cb724c575dc1bc98d35a068": "Com mais de 12 vizinhos, agrupa os vizinhos de um mesmo tipo ligados ao nó selecionado pelas mesmas arestas (direção e rótulo) num único grupo, nomeado pela conexão. Os vizinhos ligados entre si continuam a ser pontos, no máximo 50; os restantes são agrupados por tipo. Clicar num grupo seleciona os seus membros no grafo principal. ⟦0⟧ desenha em vez disso os primeiros 50 vizinhos e um nó «mais N».",
+  "fa89d65e9abada88b67f8e01": "Nomeia um grupo formado a partir de uma chave, mostrado em vez da sua divisão por tipo na tela, na dica e na barra lateral. ⟦0⟧ está preenchido, exceto o título. Devolver ⟦1⟧, ou lançar um erro, mantém a divisão por tipo.",
+  "8e6cdc0ba26872fbc5d26b14": "Um grupo é nomeado pelos seus tipos, por exemplo ⟦0⟧. ⟦1⟧ nomeia-o em vez disso, na tela, na dica e na barra lateral. Recebe a chave do grupo e o seu ⟦2⟧. Devolver ⟦3⟧, ou lançar um erro, mantém a divisão por tipo.",
+  "23853bf74921b0a1b8ad7304": "O título de um grupo criado à mão, ou o nome que lhe deu o ⟦0⟧ de uma regra personalizada.",
+  "f8bf30b33bf58e36b8e8f33b": "Vizinhos agrupados",
+  "ca4cf851fcb9fba8116ff3c0": "Um nó com mais de 12 vizinhos encheria o painel de pontos, por isso o grafo de vizinhos agrupa os que se ligam ao nó selecionado da mesma forma. Vizinhos de um mesmo tipo, ligados por arestas com a mesma direção e rótulo, formam um grupo nomeado por essa conexão, por exemplo ⟦0⟧. São precisos três vizinhos para formar um grupo.",
+  "42efd462bc94c57818f9dcab": "Um vizinho ligado a outro vizinho continua a ser um ponto, porque essas ligações são a razão de ser deste pequeno grafo.",
+  "08255f30976a2dfaa91d50cb": "São desenhados no máximo 50 pontos. Para além disso, os que têm menos ligações a outros vizinhos são agrupados por tipo, e os tipos com poucos partilham um grupo.",
+  "0faa2a422d63264eca4abd7e": "Clicar num grupo seleciona os seus membros no grafo principal, como clicar num rótulo do separador Estatísticas. Passar o cursor destaca-os lá.",
+  "3e97cc044342fa7f55a6d17f": "Os grupos são desenhados e contados como na tela principal, por isso ⟦0⟧, ⟦1⟧ e ⟦2⟧ também se lhes aplicam.",
+  "d27860a681bbf4fc4a522d7d": "⟦0⟧ desativa o agrupamento. O painel desenha então os primeiros 50 vizinhos e coloca os restantes num único nó. Os separadores Estatísticas e Lista listam todas as conexões em qualquer caso."
 }

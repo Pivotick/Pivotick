@@ -1613,6 +1613,55 @@ export const fixtures = {
     },
 
     /**
+     * A hub with 20 neighbours for the neighbours panel to fold: 6 IPs resolving to it, 5
+     * domains it contains, 4 domains requesting it, 2 files it drops (too few to fold), and 3
+     * hosts it manages that are linked to each other (so they stay dots). Typed by `data.type`.
+     */
+    neighborFold(): BuiltFixture {
+        const hub = new Node('hub', { label: 'Gateway', type: 'service' }, {}, 'hub')
+        const nodes: Node[] = [hub]
+        const edges: Edge[] = []
+        const add = (prefix: string, type: string, count: number, label: string, out: boolean) => {
+            for (let i = 0; i < count; i++) {
+                const id = `${prefix}-${i}`
+                const node = new Node(id, { label: id, type }, {}, id)
+                nodes.push(node)
+                edges.push(out ? new Edge(`hub-${id}`, hub, node, { label }) : new Edge(`${id}-hub`, node, hub, { label }))
+            }
+        }
+        add('ip', 'ip', 6, 'resolves-to', false)
+        add('dom-out', 'domain', 5, 'contains', true)
+        add('dom-in', 'domain', 4, 'requests', false)
+        add('file', 'file', 2, 'drops', true)
+        add('host', 'host', 3, 'manages', true)
+        const host = (i: number) => nodes.find((node) => node.id === `host-${i}`)!
+        edges.push(new Edge('host-0-host-1', host(0), host(1), { label: 'peers' }))
+        edges.push(new Edge('host-1-host-2', host(1), host(2), { label: 'peers' }))
+        return { nodes, edges, notes: [] }
+    },
+
+    /**
+     * A hub whose neighbours are all linked to each other, past the panel's cap of 50 dots:
+     * 55 hosts in a chain and two routers linked together, every one managed by the hub.
+     */
+    neighborCap(): BuiltFixture {
+        const hub = new Node('hub', { label: 'Controller', type: 'service' }, {}, 'hub')
+        const nodes: Node[] = [hub]
+        const edges: Edge[] = []
+        const add = (id: string, type: string) => {
+            const node = new Node(id, { label: id, type }, {}, id)
+            nodes.push(node)
+            edges.push(new Edge(`hub-${id}`, hub, node, { label: 'manages' }))
+            return node
+        }
+        const hosts = Array.from({ length: 55 }, (_, i) => add(`host-${String(i).padStart(2, '0')}`, 'host'))
+        hosts.slice(1).forEach((host, i) => edges.push(new Edge(`${hosts[i].id}-${host.id}`, hosts[i], host, { label: 'peers' })))
+        const routers = [add('router-0', 'router'), add('router-1', 'router')]
+        edges.push(new Edge('router-0-router-1', routers[0], routers[1], { label: 'peers' }))
+        return { nodes, edges, notes: [] }
+    },
+
+    /**
      * An event's objects and their references: two detection objects both blocking the
      * same eight URLs, a file with four neighbours (one of them an email it is linked to
      * both ways), and a domain nothing references. Unplaced, for a layout to place.

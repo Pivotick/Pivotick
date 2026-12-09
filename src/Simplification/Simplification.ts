@@ -3,7 +3,7 @@ import type { Node } from '../Node'
 import type { GraphUIMode } from '../interfaces/GraphUI'
 import type { MessageKey } from '../interfaces/I18n'
 import type {
-    GraphView, GroupInfo, ManualGroupRecord, SimplifyOptions, SimplifyRule, SimplifyRuleSetting, SimplifyRuleStatus,
+    CustomRule, GraphView, GroupInfo, ManualGroupRecord, SimplifyOptions, SimplifyRule, SimplifyRuleSetting, SimplifyRuleStatus,
 } from '../interfaces/Simplify'
 import { GroupNode } from './GroupNode'
 import { defaultGroupStyle, groupRadius } from './groupStyle'
@@ -121,6 +121,8 @@ export class Simplification {
     /** What the last run produced, to tell listeners only about a real change. */
     private signature = ''
     private destroyed = false
+    /** Custom rules whose title threw, reported once each. */
+    private readonly titleFailures = new Set<string>()
     /** A search's matches, shown on the groups that hold them. */
     private matches?: { ids: Set<string>, query: string }
     private readonly matchListeners = new Set<() => void>()
@@ -875,12 +877,27 @@ export class Simplification {
             group.info.members = members
             group.info.typeCounts = this.countTypes(parts, view)
             group.info.anchors = this.anchorsOf(parts, view)
+            if (state.rule.kind === 'custom') group.info.title = this.customTitle(state.rule, key, group.info)
             if (!inherited && state.rule.kind === 'manual') this.placeAtClearCentroid(group, [...placed, ...formed])
             else if (!inherited) this.keepOffAnchors(group, [...placed, ...formed])
             this.applyStyle(group)
             formed.push(group)
         }
         return formed
+    }
+
+    /** A custom rule's name for a group, or none: then the group shows its types. */
+    private customTitle(rule: CustomRule, key: string, info: GroupInfo): string | undefined {
+        if (!rule.title) return undefined
+        info.title = undefined
+        try {
+            const title = rule.title(key, info)
+            return typeof title === 'string' && title.trim() !== '' ? title : undefined
+        } catch (error) {
+            if (!this.titleFailures.has(rule.id)) console.error(`[Pivotick] Simplify rule "${rule.id}" could not name a group.`, error)
+            this.titleFailures.add(rule.id)
+            return undefined
+        }
     }
 
     /** A landings group's run, with the pivot its members were vouched for by. */

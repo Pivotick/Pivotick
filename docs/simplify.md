@@ -209,6 +209,19 @@ A node left out of the map stays itself, and ids that are not in `view.nodes` ar
 rule that throws is switched off, its card in the Simplify mode says so, and the other rules
 still run.
 
+A group is named after its types, such as `12 × sighting`. `title(key, group)` names it instead,
+on the canvas, in the tooltip and in the sidebar. It receives the group's key and its
+`GroupInfo`. Returning `undefined`, or throwing, keeps the type breakdown.
+
+```ts
+{
+    kind: 'custom',
+    id: 'bySensor',
+    partition: (view) => /* … */,
+    title: (sensor, group) => `${group.members.length} from ${sensor}`,
+}
+```
+
 ## The Simplify mode
 
 The **Simplify** button on the rail opens one card per rule, in run order: a switch, its
@@ -337,7 +350,7 @@ Each receives a `GroupInfo`:
 | `anchors` | The drawn nodes it links to, groups included. |
 | `open` | Whether its members are back on the canvas. |
 | `level` | The Communities level it was found at. |
-| `title` | A hand-made group's title. |
+| `title` | A hand-made group's title, or the name a custom rule's `title` gave it. |
 | `landing` | A landing group's run and pivot: `{ runId, pivotId, pivotLabel }`. |
 
 The tooltip of a group names its rule, lists what it links to and, for a mixed group, its

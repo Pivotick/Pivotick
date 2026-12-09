@@ -144,6 +144,21 @@ test.describe('i18n: the pseudo-locale sweep', () => {
             }
         })
 
+        test('a node whose neighbours graph folds them into groups', async ({ page }) => {
+            // Fourteen more Greek neighbours of α: two groups of seven, joined either way round.
+            await page.evaluate(() => {
+                const graph = window.__pivotick.graph!
+                for (let i = 0; i < 14; i++) {
+                    graph.addNode({ id: `ν${i}`, data: { label: `γείτονας ${i}`, 'είδος': 'τομέας' } })
+                    const out = i % 2 === 0
+                    graph.addEdge({ id: `ακμή${i}`, from: out ? 'α' : `ν${i}`, to: out ? `ν${i}` : 'α', data: { label: 'σχετίζεται' } })
+                }
+            })
+            await onCanvas(page, 'α').click()
+            await expect(page.locator('.main-egograph-container text', { hasText: 'σχετίζεται' })).toHaveCount(2)
+            expect(await untranslated(page)).toEqual([])
+        })
+
         test('an edge in the sidebar', async ({ page }) => {
             await harness(page, 'selectEdge', 'α-β')
             expect(await untranslated(page)).toEqual([])

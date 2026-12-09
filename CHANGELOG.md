@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Grouped neighbours in the sidebar
+
+- **The neighbours panel's graph groups neighbours that connect the same way.** Past 12
+  neighbours, the ones of one type joined to the selected node by edges with the same direction
+  and label become one group named after that connection, such as `6 × ip · ← resolves-to`.
+  Neighbours linked to each other stay dots, at most 50 of them, ranked by those links; the rest
+  are grouped by type. Clicking a group selects its members on the main graph, hovering it
+  highlights them there, and the groups follow `UI.simplify.typeOf`, `typeLabel` and `colorOf`.
+  This replaces the first 50 neighbours and one "N more" node, which
+  `neighborsPanel.graph.simplify: false` brings back.
+- **A custom Simplify rule can name its groups.** `title(key, group)` sets the name shown in
+  place of the type breakdown on the canvas, in the tooltip and in the sidebar; `undefined`, or
+  a title that throws, keeps the breakdown.
+
 ### Fixes
 
 - **A select's picker acts on the options it shows.** Typing in a single select filtered the

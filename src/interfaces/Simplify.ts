@@ -197,6 +197,14 @@ export interface CustomRule {
      * switched off and the others still run.
      */
     partition: (view: GraphView) => Map<string, string>
+    /**
+     * Name a group made from one key, shown in place of its type breakdown on the canvas, in
+     * the tooltip and in the sidebar. `group` is filled in except for its title. Returning
+     * `undefined`, or throwing, keeps the type breakdown.
+     * @example
+     * title: (key, group) => `${group.members.length} × ${key}`
+     */
+    title?: (key: string, group: GroupInfo) => string | undefined
 }
 
 export type SimplifyRule = NeighboursRule | ChainsRule | DegreeRule | KCoreRule | CommunitiesRule | LandingsRule | ManualRule | CustomRule

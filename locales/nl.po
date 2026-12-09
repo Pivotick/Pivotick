@@ -1338,321 +1338,364 @@ msgctxt "sidebar.neighbors.moreNode"
 msgid "{count} more"
 msgstr "{count} meer"
 
-#. Preserve placeholders: {count}
 #: src/i18n/en/sidebar.ts:71
+msgctxt "sidebar.neighbors.rule.connection"
+msgid "Same connection"
+msgstr "Dezelfde verbinding"
+
+#: src/i18n/en/sidebar.ts:72
+msgctxt "sidebar.neighbors.rule.overflow"
+msgid "More neighbors"
+msgstr "Meer buren"
+
+#. Preserve placeholders: {relation}, {types}
+#: src/i18n/en/sidebar.ts:73
+msgctxt "sidebar.neighbors.group.title"
+msgid "{types} · {relation}"
+msgstr "{types} · {relation}"
+
+#: src/i18n/en/sidebar.ts:74
+msgctxt "sidebar.neighbors.group.hint"
+msgid "Click to select them on the graph"
+msgstr "Klik om ze in de grafiek te selecteren"
+
+#. Preserve placeholders: {label}
+#: src/i18n/en/sidebar.ts:75
+msgctxt "sidebar.neighbors.relation.out"
+msgid "→ {label}"
+msgstr "→ {label}"
+
+#. Preserve placeholders: {label}
+#: src/i18n/en/sidebar.ts:76
+msgctxt "sidebar.neighbors.relation.in"
+msgid "← {label}"
+msgstr "← {label}"
+
+#: src/i18n/en/sidebar.ts:77
+msgctxt "sidebar.neighbors.relation.outgoing"
+msgid "outgoing"
+msgstr "uitgaand"
+
+#: src/i18n/en/sidebar.ts:78
+msgctxt "sidebar.neighbors.relation.incoming"
+msgid "incoming"
+msgstr "inkomend"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/sidebar.ts:79
 msgctxt "sidebar.neighbors.aggregate.count"
 msgid "+{count}"
 msgstr "+{count}"
 
-#: src/i18n/en/sidebar.ts:72
+#: src/i18n/en/sidebar.ts:80
 msgctxt "sidebar.neighbors.aggregate.group"
 msgid "Group"
 msgstr "Groeperen"
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/sidebar.ts:73
+#: src/i18n/en/sidebar.ts:81
 msgctxt "sidebar.neighbors.row.outgoing"
 msgid "Outgoing connection — {node}"
 msgstr "Uitgaande verbinding — {node}"
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/sidebar.ts:74
+#: src/i18n/en/sidebar.ts:82
 msgctxt "sidebar.neighbors.row.incoming"
 msgid "Incoming connection — {node}"
 msgstr "Inkomende verbinding — {node}"
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/sidebar.ts:75
+#: src/i18n/en/sidebar.ts:83
 msgctxt "sidebar.neighbors.row.undirected"
 msgid "Connection — {node}"
 msgstr "Verbinding — {node}"
 
-#: src/i18n/en/sidebar.ts:76
+#: src/i18n/en/sidebar.ts:84
 msgctxt "sidebar.neighbors.stats.degree"
 msgid "Degree"
 msgstr "Graad"
 
-#: src/i18n/en/sidebar.ts:77
+#: src/i18n/en/sidebar.ts:85
 msgctxt "sidebar.neighbors.stats.degree.title"
 msgid "Total connections"
 msgstr "Totaal aantal verbindingen"
 
-#: src/i18n/en/sidebar.ts:78
+#: src/i18n/en/sidebar.ts:86
 msgctxt "sidebar.neighbors.stats.outgoing.title"
 msgid "Outgoing edges"
 msgstr "Uitgaande verbindingen"
 
-#: src/i18n/en/sidebar.ts:79
+#: src/i18n/en/sidebar.ts:87
 msgctxt "sidebar.neighbors.stats.incoming.title"
 msgid "Incoming edges"
 msgstr "Inkomende verbindingen"
 
-#: src/i18n/en/sidebar.ts:80
+#: src/i18n/en/sidebar.ts:88
 msgctxt "sidebar.neighbors.stats.label"
 msgid "Label"
 msgstr "Label"
 
-#: src/i18n/en/sidebar.ts:81
+#: src/i18n/en/sidebar.ts:89
 msgctxt "sidebar.neighbors.stats.select.title"
 msgid "Select nodes linked with this label"
 msgstr "Knopen selecteren die via dit label verbonden zijn"
 
-#: src/i18n/en/sidebar.ts:82
+#: src/i18n/en/sidebar.ts:90
 msgctxt "sidebar.neighbors.stats.exclude.title"
 msgid "Exclude nodes linked with this label"
 msgstr "Knopen uitsluiten die via dit label verbonden zijn"
 
-#: src/i18n/en/sidebar.ts:85
+#: src/i18n/en/sidebar.ts:93
 msgctxt "sidebar.group.open"
 msgid "Open"
 msgstr "Openen"
 
-#: src/i18n/en/sidebar.ts:86
+#: src/i18n/en/sidebar.ts:94
 msgctxt "sidebar.group.cancel"
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: src/i18n/en/sidebar.ts:87
+#: src/i18n/en/sidebar.ts:95
 msgctxt "sidebar.group.close"
 msgid "Close"
 msgstr "Sluiten"
 
-#: src/i18n/en/sidebar.ts:88
+#: src/i18n/en/sidebar.ts:96
 msgctxt "sidebar.group.selectMembers"
 msgid "Select members"
 msgstr "Leden selecteren"
 
-#: src/i18n/en/sidebar.ts:89
+#: src/i18n/en/sidebar.ts:97
 msgctxt "sidebar.group.rename"
 msgid "Rename"
 msgstr "Hernoemen"
 
-#: src/i18n/en/sidebar.ts:90
+#: src/i18n/en/sidebar.ts:98
 msgctxt "sidebar.group.ungroup"
 msgid "Ungroup"
 msgstr "Groepering opheffen"
 
-#: src/i18n/en/sidebar.ts:91
+#: src/i18n/en/sidebar.ts:99
 msgctxt "sidebar.group.ungroup.title"
 msgid "Draw the members as they were before this group"
 msgstr "De leden weergeven zoals vóór het groeperen"
 
-#: src/i18n/en/sidebar.ts:92
+#: src/i18n/en/sidebar.ts:100
 msgctxt "sidebar.group.viewInTable"
 msgid "View in table"
 msgstr "In tabel bekijken"
 
-#: src/i18n/en/sidebar.ts:93
+#: src/i18n/en/sidebar.ts:101
 msgctxt "sidebar.group.viewInTable.title"
 msgid "List the members in the data dock, to filter and search them"
 msgstr "De leden in het gegevenspaneel tonen om ze te filteren en doorzoeken"
 
-#: src/i18n/en/sidebar.ts:94
+#: src/i18n/en/sidebar.ts:102
 msgctxt "sidebar.group.pivot"
 msgid "Pivot ▸"
 msgstr "Pivot ▸"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/sidebar.ts:95
+#: src/i18n/en/sidebar.ts:103
 msgctxt "sidebar.group.delete"
 msgid "Delete {count}"
 msgstr "{count} verwijderen"
 
-#: src/i18n/en/sidebar.ts:96
+#: src/i18n/en/sidebar.ts:104
 msgctxt "sidebar.group.edit"
 msgid "Edit"
 msgstr "Bewerken"
 
-#: src/i18n/en/sidebar.ts:97
+#: src/i18n/en/sidebar.ts:105
 msgctxt "sidebar.group.edit.title"
 msgid "A group has no data of its own to edit"
 msgstr "Een groep heeft geen eigen gegevens om te bewerken"
 
-#: src/i18n/en/sidebar.ts:98
+#: src/i18n/en/sidebar.ts:106
 msgctxt "sidebar.group.members"
 msgid "Members"
 msgstr "Leden"
 
-#: src/i18n/en/sidebar.ts:99
+#: src/i18n/en/sidebar.ts:107
 msgctxt "sidebar.group.pullOut"
 msgid "Pull out"
 msgstr "Eruit halen"
 
-#: src/i18n/en/sidebar.ts:100
+#: src/i18n/en/sidebar.ts:108
 msgctxt "sidebar.group.pullOut.title"
 msgid "Keep this node out of the group"
 msgstr "Deze knoop buiten de groep houden"
 
 #. Preserve placeholders: {rule}
-#: src/i18n/en/sidebar.ts:103
+#: src/i18n/en/sidebar.ts:111
 msgctxt "groupSummary.subtitle"
 msgid "Group · {rule}"
 msgstr "Groep · {rule}"
 
 #. Preserve placeholders: {count}, {total}
-#: src/i18n/en/sidebar.ts:104
+#: src/i18n/en/sidebar.ts:112
 msgctxt "groupSummary.match"
 msgid "{count} of {total} match"
 msgstr "{count} van {total} komen overeen"
 
 #. Preserve placeholders: {count}, {query}, {total}
-#: src/i18n/en/sidebar.ts:105
+#: src/i18n/en/sidebar.ts:113
 msgctxt "groupSummary.matchQuery"
 msgid "{count} of {total} match \"{query}\""
 msgstr "{count} van {total} komen overeen met \"{query}\""
 
-#: src/i18n/en/sidebar.ts:106
+#: src/i18n/en/sidebar.ts:114
 msgctxt "groupSummary.members"
 msgid "Members"
 msgstr "Leden"
 
-#: src/i18n/en/sidebar.ts:107
+#: src/i18n/en/sidebar.ts:115
 msgctxt "groupSummary.linkedTo"
 msgid "Linked to"
 msgstr "Verbonden met"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/sidebar.ts:108
+#: src/i18n/en/sidebar.ts:116
 msgctxt "groupSummary.more"
 msgid "{count} more"
 msgstr "{count} meer"
 
 #. Preserve placeholders: {group}
-#: src/i18n/en/sidebar.ts:111
+#: src/i18n/en/sidebar.ts:119
 msgctxt "groupActions.openAsk"
 msgid "Put {group} on the canvas?"
 msgstr "{group} op het canvas plaatsen?"
 
-#: src/i18n/en/sidebar.ts:112
+#: src/i18n/en/sidebar.ts:120
 msgctxt "groupActions.open"
 msgid "Open"
 msgstr "Openen"
 
-#: src/i18n/en/sidebar.ts:113
+#: src/i18n/en/sidebar.ts:121
 msgctxt "groupActions.titleField.aria"
 msgid "Group title"
 msgstr "Groepstitel"
 
-#: src/i18n/en/sidebar.ts:114
+#: src/i18n/en/sidebar.ts:122
 msgctxt "groupActions.group.heading"
 msgid "Group nodes"
 msgstr "Knopen groeperen"
 
-#: src/i18n/en/sidebar.ts:115
+#: src/i18n/en/sidebar.ts:123
 msgctxt "groupActions.group.submit"
 msgid "Group"
 msgstr "Groeperen"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/sidebar.ts:116
+#: src/i18n/en/sidebar.ts:124
 msgctxt "groupActions.group.left"
 msgid "{count} of the selected node stays out: annotated, or an open cluster."
 msgid_plural "{count} of the selected nodes stay out: annotated, or an open cluster."
 msgstr[0] "{count} geselecteerde knoop blijft erbuiten: voorzien van een annotatie of een open cluster."
 msgstr[1] "{count} geselecteerde knopen blijven erbuiten: voorzien van een annotatie of een open cluster."
 
-#: src/i18n/en/sidebar.ts:120
+#: src/i18n/en/sidebar.ts:128
 msgctxt "groupActions.rename.heading"
 msgid "Rename group"
 msgstr "Groep hernoemen"
 
-#: src/i18n/en/sidebar.ts:121
+#: src/i18n/en/sidebar.ts:129
 msgctxt "groupActions.rename.submit"
 msgid "Rename"
 msgstr "Hernoemen"
 
 #. Preserve placeholders: {group}
-#: src/i18n/en/sidebar.ts:122
+#: src/i18n/en/sidebar.ts:130
 msgctxt "groupActions.tableScope"
 msgid "Members of {group}"
 msgstr "Leden van {group}"
 
-#: src/i18n/en/sidebar.ts:125
+#: src/i18n/en/sidebar.ts:133
 msgctxt "tooltip.pin"
 msgid "Pin Tooltip"
 msgstr "Tooltip vastzetten"
 
-#: src/i18n/en/sidebar.ts:126
+#: src/i18n/en/sidebar.ts:134
 msgctxt "tooltip.close"
 msgid "Close Tooltip"
 msgstr "Tooltip sluiten"
 
-#: src/i18n/en/sidebar.ts:127
+#: src/i18n/en/sidebar.ts:135
 msgctxt "tooltip.focus"
 msgid "Focus Element in Graph"
 msgstr "Element centreren in de grafiek"
 
-#: src/i18n/en/sidebar.ts:128
+#: src/i18n/en/sidebar.ts:136
 msgctxt "tooltip.select"
 msgid "Select Element in Graph"
 msgstr "Element selecteren in de grafiek"
 
-#: src/i18n/en/sidebar.ts:129
+#: src/i18n/en/sidebar.ts:137
 msgctxt "tooltip.image.title"
 msgid "Click to view full size"
 msgstr "Klik om op ware grootte te bekijken"
 
-#: src/i18n/en/sidebar.ts:130
+#: src/i18n/en/sidebar.ts:138
 msgctxt "tooltip.groupHint"
 msgid "Double-click to open · Select for the member list"
 msgstr "Dubbelklik om te openen · Selecteer voor de ledenlijst"
 
-#: src/i18n/en/sidebar.ts:133
+#: src/i18n/en/sidebar.ts:141
 msgctxt "noteSidebar.empty"
 msgid "No notes yet"
 msgstr "Nog geen notities"
 
-#: src/i18n/en/sidebar.ts:134
+#: src/i18n/en/sidebar.ts:142
 msgctxt "noteSidebar.untitled"
 msgid "Untitled note"
 msgstr "Notitie zonder titel"
 
-#: src/i18n/en/sidebar.ts:135
+#: src/i18n/en/sidebar.ts:143
 msgctxt "noteSidebar.hide.title"
 msgid "Hide note"
 msgstr "Notitie verbergen"
 
-#: src/i18n/en/sidebar.ts:136
+#: src/i18n/en/sidebar.ts:144
 msgctxt "noteSidebar.restore.title"
 msgid "Restore hidden note"
 msgstr "Verborgen notitie herstellen"
 
-#: src/i18n/en/sidebar.ts:137
+#: src/i18n/en/sidebar.ts:145
 msgctxt "noteSidebar.remove.title"
 msgid "Remove note"
 msgstr "Notitie verwijderen"
 
-#: src/i18n/en/sidebar.ts:138
+#: src/i18n/en/sidebar.ts:146
 msgctxt "noteSidebar.add"
 msgid "Add Note"
 msgstr "Notitie toevoegen"
 
-#: src/i18n/en/sidebar.ts:139
+#: src/i18n/en/sidebar.ts:147
 msgctxt "noteSidebar.hideAll"
 msgid "Hide all"
 msgstr "Alles verbergen"
 
-#: src/i18n/en/sidebar.ts:140
+#: src/i18n/en/sidebar.ts:148
 msgctxt "noteSidebar.hideAll.title"
 msgid "Hide all notes"
 msgstr "Alle notities verbergen"
 
-#: src/i18n/en/sidebar.ts:141
+#: src/i18n/en/sidebar.ts:149
 msgctxt "noteSidebar.hidden.heading"
 msgid "Hidden notes"
 msgstr "Verborgen notities"
 
-#: src/i18n/en/sidebar.ts:142
+#: src/i18n/en/sidebar.ts:150
 msgctxt "noteSidebar.showAll"
 msgid "Show all notes"
 msgstr "Alle notities tonen"
 
-#: src/i18n/en/sidebar.ts:143
+#: src/i18n/en/sidebar.ts:151
 msgctxt "noteSidebar.showAll.title"
 msgid "Restore hidden notes"
 msgstr "Verborgen notities herstellen"
 
-#: src/i18n/en/sidebar.ts:146
+#: src/i18n/en/sidebar.ts:154
 msgctxt "nodePreview.imageUnavailable"
 msgid "Image unavailable"
 msgstr "Afbeelding niet beschikbaar"

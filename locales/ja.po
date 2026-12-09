@@ -1310,320 +1310,363 @@ msgctxt "sidebar.neighbors.moreNode"
 msgid "{count} more"
 msgstr "ほか {count} 件"
 
-#. Preserve placeholders: {count}
 #: src/i18n/en/sidebar.ts:71
+msgctxt "sidebar.neighbors.rule.connection"
+msgid "Same connection"
+msgstr "同じ接続"
+
+#: src/i18n/en/sidebar.ts:72
+msgctxt "sidebar.neighbors.rule.overflow"
+msgid "More neighbors"
+msgstr "その他の隣接ノード"
+
+#. Preserve placeholders: {relation}, {types}
+#: src/i18n/en/sidebar.ts:73
+msgctxt "sidebar.neighbors.group.title"
+msgid "{types} · {relation}"
+msgstr "{types} · {relation}"
+
+#: src/i18n/en/sidebar.ts:74
+msgctxt "sidebar.neighbors.group.hint"
+msgid "Click to select them on the graph"
+msgstr "クリックしてグラフ上で選択"
+
+#. Preserve placeholders: {label}
+#: src/i18n/en/sidebar.ts:75
+msgctxt "sidebar.neighbors.relation.out"
+msgid "→ {label}"
+msgstr "→ {label}"
+
+#. Preserve placeholders: {label}
+#: src/i18n/en/sidebar.ts:76
+msgctxt "sidebar.neighbors.relation.in"
+msgid "← {label}"
+msgstr "← {label}"
+
+#: src/i18n/en/sidebar.ts:77
+msgctxt "sidebar.neighbors.relation.outgoing"
+msgid "outgoing"
+msgstr "出力"
+
+#: src/i18n/en/sidebar.ts:78
+msgctxt "sidebar.neighbors.relation.incoming"
+msgid "incoming"
+msgstr "入力"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/sidebar.ts:79
 msgctxt "sidebar.neighbors.aggregate.count"
 msgid "+{count}"
 msgstr "+{count}"
 
-#: src/i18n/en/sidebar.ts:72
+#: src/i18n/en/sidebar.ts:80
 msgctxt "sidebar.neighbors.aggregate.group"
 msgid "Group"
 msgstr "グループ化"
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/sidebar.ts:73
+#: src/i18n/en/sidebar.ts:81
 msgctxt "sidebar.neighbors.row.outgoing"
 msgid "Outgoing connection — {node}"
 msgstr "出力接続 — {node}"
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/sidebar.ts:74
+#: src/i18n/en/sidebar.ts:82
 msgctxt "sidebar.neighbors.row.incoming"
 msgid "Incoming connection — {node}"
 msgstr "入力接続 — {node}"
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/sidebar.ts:75
+#: src/i18n/en/sidebar.ts:83
 msgctxt "sidebar.neighbors.row.undirected"
 msgid "Connection — {node}"
 msgstr "接続 — {node}"
 
-#: src/i18n/en/sidebar.ts:76
+#: src/i18n/en/sidebar.ts:84
 msgctxt "sidebar.neighbors.stats.degree"
 msgid "Degree"
 msgstr "次数"
 
-#: src/i18n/en/sidebar.ts:77
+#: src/i18n/en/sidebar.ts:85
 msgctxt "sidebar.neighbors.stats.degree.title"
 msgid "Total connections"
 msgstr "接続の合計"
 
-#: src/i18n/en/sidebar.ts:78
+#: src/i18n/en/sidebar.ts:86
 msgctxt "sidebar.neighbors.stats.outgoing.title"
 msgid "Outgoing edges"
 msgstr "出力エッジ"
 
-#: src/i18n/en/sidebar.ts:79
+#: src/i18n/en/sidebar.ts:87
 msgctxt "sidebar.neighbors.stats.incoming.title"
 msgid "Incoming edges"
 msgstr "入力エッジ"
 
-#: src/i18n/en/sidebar.ts:80
+#: src/i18n/en/sidebar.ts:88
 msgctxt "sidebar.neighbors.stats.label"
 msgid "Label"
 msgstr "ラベル"
 
-#: src/i18n/en/sidebar.ts:81
+#: src/i18n/en/sidebar.ts:89
 msgctxt "sidebar.neighbors.stats.select.title"
 msgid "Select nodes linked with this label"
 msgstr "このラベルで接続されたノードを選択"
 
-#: src/i18n/en/sidebar.ts:82
+#: src/i18n/en/sidebar.ts:90
 msgctxt "sidebar.neighbors.stats.exclude.title"
 msgid "Exclude nodes linked with this label"
 msgstr "このラベルで接続されたノードを除外"
 
-#: src/i18n/en/sidebar.ts:85
+#: src/i18n/en/sidebar.ts:93
 msgctxt "sidebar.group.open"
 msgid "Open"
 msgstr "開く"
 
-#: src/i18n/en/sidebar.ts:86
+#: src/i18n/en/sidebar.ts:94
 msgctxt "sidebar.group.cancel"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/i18n/en/sidebar.ts:87
+#: src/i18n/en/sidebar.ts:95
 msgctxt "sidebar.group.close"
 msgid "Close"
 msgstr "閉じる"
 
-#: src/i18n/en/sidebar.ts:88
+#: src/i18n/en/sidebar.ts:96
 msgctxt "sidebar.group.selectMembers"
 msgid "Select members"
 msgstr "メンバーを選択"
 
-#: src/i18n/en/sidebar.ts:89
+#: src/i18n/en/sidebar.ts:97
 msgctxt "sidebar.group.rename"
 msgid "Rename"
 msgstr "名前を変更"
 
-#: src/i18n/en/sidebar.ts:90
+#: src/i18n/en/sidebar.ts:98
 msgctxt "sidebar.group.ungroup"
 msgid "Ungroup"
 msgstr "グループ解除"
 
-#: src/i18n/en/sidebar.ts:91
+#: src/i18n/en/sidebar.ts:99
 msgctxt "sidebar.group.ungroup.title"
 msgid "Draw the members as they were before this group"
 msgstr "グループ化前の状態でメンバーを表示"
 
-#: src/i18n/en/sidebar.ts:92
+#: src/i18n/en/sidebar.ts:100
 msgctxt "sidebar.group.viewInTable"
 msgid "View in table"
 msgstr "表で表示"
 
-#: src/i18n/en/sidebar.ts:93
+#: src/i18n/en/sidebar.ts:101
 msgctxt "sidebar.group.viewInTable.title"
 msgid "List the members in the data dock, to filter and search them"
 msgstr "メンバーをデータドックに一覧表示してフィルターや検索を行う"
 
-#: src/i18n/en/sidebar.ts:94
+#: src/i18n/en/sidebar.ts:102
 msgctxt "sidebar.group.pivot"
 msgid "Pivot ▸"
 msgstr "ピボット ▸"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/sidebar.ts:95
+#: src/i18n/en/sidebar.ts:103
 msgctxt "sidebar.group.delete"
 msgid "Delete {count}"
 msgstr "{count} 件を削除"
 
-#: src/i18n/en/sidebar.ts:96
+#: src/i18n/en/sidebar.ts:104
 msgctxt "sidebar.group.edit"
 msgid "Edit"
 msgstr "編集"
 
-#: src/i18n/en/sidebar.ts:97
+#: src/i18n/en/sidebar.ts:105
 msgctxt "sidebar.group.edit.title"
 msgid "A group has no data of its own to edit"
 msgstr "グループ自体には編集するデータがありません"
 
-#: src/i18n/en/sidebar.ts:98
+#: src/i18n/en/sidebar.ts:106
 msgctxt "sidebar.group.members"
 msgid "Members"
 msgstr "メンバー"
 
-#: src/i18n/en/sidebar.ts:99
+#: src/i18n/en/sidebar.ts:107
 msgctxt "sidebar.group.pullOut"
 msgid "Pull out"
 msgstr "取り出す"
 
-#: src/i18n/en/sidebar.ts:100
+#: src/i18n/en/sidebar.ts:108
 msgctxt "sidebar.group.pullOut.title"
 msgid "Keep this node out of the group"
 msgstr "このノードをグループの外に保持"
 
 #. Preserve placeholders: {rule}
-#: src/i18n/en/sidebar.ts:103
+#: src/i18n/en/sidebar.ts:111
 msgctxt "groupSummary.subtitle"
 msgid "Group · {rule}"
 msgstr "グループ · {rule}"
 
 #. Preserve placeholders: {count}, {total}
-#: src/i18n/en/sidebar.ts:104
+#: src/i18n/en/sidebar.ts:112
 msgctxt "groupSummary.match"
 msgid "{count} of {total} match"
 msgstr "{total} 件中 {count} 件が一致"
 
 #. Preserve placeholders: {count}, {query}, {total}
-#: src/i18n/en/sidebar.ts:105
+#: src/i18n/en/sidebar.ts:113
 msgctxt "groupSummary.matchQuery"
 msgid "{count} of {total} match \"{query}\""
 msgstr "{total} 件中 {count} 件が「{query}」に一致"
 
-#: src/i18n/en/sidebar.ts:106
+#: src/i18n/en/sidebar.ts:114
 msgctxt "groupSummary.members"
 msgid "Members"
 msgstr "メンバー"
 
-#: src/i18n/en/sidebar.ts:107
+#: src/i18n/en/sidebar.ts:115
 msgctxt "groupSummary.linkedTo"
 msgid "Linked to"
 msgstr "接続先"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/sidebar.ts:108
+#: src/i18n/en/sidebar.ts:116
 msgctxt "groupSummary.more"
 msgid "{count} more"
 msgstr "ほか {count} 件"
 
 #. Preserve placeholders: {group}
-#: src/i18n/en/sidebar.ts:111
+#: src/i18n/en/sidebar.ts:119
 msgctxt "groupActions.openAsk"
 msgid "Put {group} on the canvas?"
 msgstr "{group} をキャンバスに表示しますか？"
 
-#: src/i18n/en/sidebar.ts:112
+#: src/i18n/en/sidebar.ts:120
 msgctxt "groupActions.open"
 msgid "Open"
 msgstr "開く"
 
-#: src/i18n/en/sidebar.ts:113
+#: src/i18n/en/sidebar.ts:121
 msgctxt "groupActions.titleField.aria"
 msgid "Group title"
 msgstr "グループのタイトル"
 
-#: src/i18n/en/sidebar.ts:114
+#: src/i18n/en/sidebar.ts:122
 msgctxt "groupActions.group.heading"
 msgid "Group nodes"
 msgstr "ノードをグループ化"
 
-#: src/i18n/en/sidebar.ts:115
+#: src/i18n/en/sidebar.ts:123
 msgctxt "groupActions.group.submit"
 msgid "Group"
 msgstr "グループ化"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/sidebar.ts:116
+#: src/i18n/en/sidebar.ts:124
 msgctxt "groupActions.group.left"
 msgid "{count} of the selected node stays out: annotated, or an open cluster."
 msgid_plural "{count} of the selected nodes stay out: annotated, or an open cluster."
 msgstr[0] "選択したノードのうち {count} 個は、注釈付きまたは展開済みクラスターのため除外されます。"
 
-#: src/i18n/en/sidebar.ts:120
+#: src/i18n/en/sidebar.ts:128
 msgctxt "groupActions.rename.heading"
 msgid "Rename group"
 msgstr "グループ名を変更"
 
-#: src/i18n/en/sidebar.ts:121
+#: src/i18n/en/sidebar.ts:129
 msgctxt "groupActions.rename.submit"
 msgid "Rename"
 msgstr "名前を変更"
 
 #. Preserve placeholders: {group}
-#: src/i18n/en/sidebar.ts:122
+#: src/i18n/en/sidebar.ts:130
 msgctxt "groupActions.tableScope"
 msgid "Members of {group}"
 msgstr "{group} のメンバー"
 
-#: src/i18n/en/sidebar.ts:125
+#: src/i18n/en/sidebar.ts:133
 msgctxt "tooltip.pin"
 msgid "Pin Tooltip"
 msgstr "ツールチップを固定"
 
-#: src/i18n/en/sidebar.ts:126
+#: src/i18n/en/sidebar.ts:134
 msgctxt "tooltip.close"
 msgid "Close Tooltip"
 msgstr "ツールチップを閉じる"
 
-#: src/i18n/en/sidebar.ts:127
+#: src/i18n/en/sidebar.ts:135
 msgctxt "tooltip.focus"
 msgid "Focus Element in Graph"
 msgstr "グラフ内の要素にフォーカス"
 
-#: src/i18n/en/sidebar.ts:128
+#: src/i18n/en/sidebar.ts:136
 msgctxt "tooltip.select"
 msgid "Select Element in Graph"
 msgstr "グラフ内の要素を選択"
 
-#: src/i18n/en/sidebar.ts:129
+#: src/i18n/en/sidebar.ts:137
 msgctxt "tooltip.image.title"
 msgid "Click to view full size"
 msgstr "クリックして原寸表示"
 
-#: src/i18n/en/sidebar.ts:130
+#: src/i18n/en/sidebar.ts:138
 msgctxt "tooltip.groupHint"
 msgid "Double-click to open · Select for the member list"
 msgstr "ダブルクリックで開く · 選択してメンバー一覧を表示"
 
-#: src/i18n/en/sidebar.ts:133
+#: src/i18n/en/sidebar.ts:141
 msgctxt "noteSidebar.empty"
 msgid "No notes yet"
 msgstr "メモはまだありません"
 
-#: src/i18n/en/sidebar.ts:134
+#: src/i18n/en/sidebar.ts:142
 msgctxt "noteSidebar.untitled"
 msgid "Untitled note"
 msgstr "無題のメモ"
 
-#: src/i18n/en/sidebar.ts:135
+#: src/i18n/en/sidebar.ts:143
 msgctxt "noteSidebar.hide.title"
 msgid "Hide note"
 msgstr "メモを非表示"
 
-#: src/i18n/en/sidebar.ts:136
+#: src/i18n/en/sidebar.ts:144
 msgctxt "noteSidebar.restore.title"
 msgid "Restore hidden note"
 msgstr "非表示のメモを復元"
 
-#: src/i18n/en/sidebar.ts:137
+#: src/i18n/en/sidebar.ts:145
 msgctxt "noteSidebar.remove.title"
 msgid "Remove note"
 msgstr "メモを削除"
 
-#: src/i18n/en/sidebar.ts:138
+#: src/i18n/en/sidebar.ts:146
 msgctxt "noteSidebar.add"
 msgid "Add Note"
 msgstr "メモを追加"
 
-#: src/i18n/en/sidebar.ts:139
+#: src/i18n/en/sidebar.ts:147
 msgctxt "noteSidebar.hideAll"
 msgid "Hide all"
 msgstr "すべて非表示"
 
-#: src/i18n/en/sidebar.ts:140
+#: src/i18n/en/sidebar.ts:148
 msgctxt "noteSidebar.hideAll.title"
 msgid "Hide all notes"
 msgstr "すべてのメモを非表示"
 
-#: src/i18n/en/sidebar.ts:141
+#: src/i18n/en/sidebar.ts:149
 msgctxt "noteSidebar.hidden.heading"
 msgid "Hidden notes"
 msgstr "非表示のメモ"
 
-#: src/i18n/en/sidebar.ts:142
+#: src/i18n/en/sidebar.ts:150
 msgctxt "noteSidebar.showAll"
 msgid "Show all notes"
 msgstr "すべてのメモを表示"
 
-#: src/i18n/en/sidebar.ts:143
+#: src/i18n/en/sidebar.ts:151
 msgctxt "noteSidebar.showAll.title"
 msgid "Restore hidden notes"
 msgstr "非表示のメモを復元"
 
-#: src/i18n/en/sidebar.ts:146
+#: src/i18n/en/sidebar.ts:154
 msgctxt "nodePreview.imageUnavailable"
 msgid "Image unavailable"
 msgstr "画像を表示できません"

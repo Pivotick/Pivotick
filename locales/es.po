@@ -1338,321 +1338,364 @@ msgctxt "sidebar.neighbors.moreNode"
 msgid "{count} more"
 msgstr "{count} más"
 
-#. Preserve placeholders: {count}
 #: src/i18n/en/sidebar.ts:71
+msgctxt "sidebar.neighbors.rule.connection"
+msgid "Same connection"
+msgstr "Misma conexión"
+
+#: src/i18n/en/sidebar.ts:72
+msgctxt "sidebar.neighbors.rule.overflow"
+msgid "More neighbors"
+msgstr "Más vecinos"
+
+#. Preserve placeholders: {relation}, {types}
+#: src/i18n/en/sidebar.ts:73
+msgctxt "sidebar.neighbors.group.title"
+msgid "{types} · {relation}"
+msgstr "{types} · {relation}"
+
+#: src/i18n/en/sidebar.ts:74
+msgctxt "sidebar.neighbors.group.hint"
+msgid "Click to select them on the graph"
+msgstr "Haz clic para seleccionarlos en el grafo"
+
+#. Preserve placeholders: {label}
+#: src/i18n/en/sidebar.ts:75
+msgctxt "sidebar.neighbors.relation.out"
+msgid "→ {label}"
+msgstr "→ {label}"
+
+#. Preserve placeholders: {label}
+#: src/i18n/en/sidebar.ts:76
+msgctxt "sidebar.neighbors.relation.in"
+msgid "← {label}"
+msgstr "← {label}"
+
+#: src/i18n/en/sidebar.ts:77
+msgctxt "sidebar.neighbors.relation.outgoing"
+msgid "outgoing"
+msgstr "saliente"
+
+#: src/i18n/en/sidebar.ts:78
+msgctxt "sidebar.neighbors.relation.incoming"
+msgid "incoming"
+msgstr "entrante"
+
+#. Preserve placeholders: {count}
+#: src/i18n/en/sidebar.ts:79
 msgctxt "sidebar.neighbors.aggregate.count"
 msgid "+{count}"
 msgstr "+{count}"
 
-#: src/i18n/en/sidebar.ts:72
+#: src/i18n/en/sidebar.ts:80
 msgctxt "sidebar.neighbors.aggregate.group"
 msgid "Group"
 msgstr "Agrupar"
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/sidebar.ts:73
+#: src/i18n/en/sidebar.ts:81
 msgctxt "sidebar.neighbors.row.outgoing"
 msgid "Outgoing connection — {node}"
 msgstr "Conexión saliente — {node}"
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/sidebar.ts:74
+#: src/i18n/en/sidebar.ts:82
 msgctxt "sidebar.neighbors.row.incoming"
 msgid "Incoming connection — {node}"
 msgstr "Conexión entrante — {node}"
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/sidebar.ts:75
+#: src/i18n/en/sidebar.ts:83
 msgctxt "sidebar.neighbors.row.undirected"
 msgid "Connection — {node}"
 msgstr "Conexión — {node}"
 
-#: src/i18n/en/sidebar.ts:76
+#: src/i18n/en/sidebar.ts:84
 msgctxt "sidebar.neighbors.stats.degree"
 msgid "Degree"
 msgstr "Grado"
 
-#: src/i18n/en/sidebar.ts:77
+#: src/i18n/en/sidebar.ts:85
 msgctxt "sidebar.neighbors.stats.degree.title"
 msgid "Total connections"
 msgstr "Total de conexiones"
 
-#: src/i18n/en/sidebar.ts:78
+#: src/i18n/en/sidebar.ts:86
 msgctxt "sidebar.neighbors.stats.outgoing.title"
 msgid "Outgoing edges"
 msgstr "Aristas salientes"
 
-#: src/i18n/en/sidebar.ts:79
+#: src/i18n/en/sidebar.ts:87
 msgctxt "sidebar.neighbors.stats.incoming.title"
 msgid "Incoming edges"
 msgstr "Aristas entrantes"
 
-#: src/i18n/en/sidebar.ts:80
+#: src/i18n/en/sidebar.ts:88
 msgctxt "sidebar.neighbors.stats.label"
 msgid "Label"
 msgstr "Etiqueta"
 
-#: src/i18n/en/sidebar.ts:81
+#: src/i18n/en/sidebar.ts:89
 msgctxt "sidebar.neighbors.stats.select.title"
 msgid "Select nodes linked with this label"
 msgstr "Seleccionar nodos conectados con esta etiqueta"
 
-#: src/i18n/en/sidebar.ts:82
+#: src/i18n/en/sidebar.ts:90
 msgctxt "sidebar.neighbors.stats.exclude.title"
 msgid "Exclude nodes linked with this label"
 msgstr "Excluir nodos conectados con esta etiqueta"
 
-#: src/i18n/en/sidebar.ts:85
+#: src/i18n/en/sidebar.ts:93
 msgctxt "sidebar.group.open"
 msgid "Open"
 msgstr "Abrir"
 
-#: src/i18n/en/sidebar.ts:86
+#: src/i18n/en/sidebar.ts:94
 msgctxt "sidebar.group.cancel"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/i18n/en/sidebar.ts:87
+#: src/i18n/en/sidebar.ts:95
 msgctxt "sidebar.group.close"
 msgid "Close"
 msgstr "Cerrar"
 
-#: src/i18n/en/sidebar.ts:88
+#: src/i18n/en/sidebar.ts:96
 msgctxt "sidebar.group.selectMembers"
 msgid "Select members"
 msgstr "Seleccionar miembros"
 
-#: src/i18n/en/sidebar.ts:89
+#: src/i18n/en/sidebar.ts:97
 msgctxt "sidebar.group.rename"
 msgid "Rename"
 msgstr "Renombrar"
 
-#: src/i18n/en/sidebar.ts:90
+#: src/i18n/en/sidebar.ts:98
 msgctxt "sidebar.group.ungroup"
 msgid "Ungroup"
 msgstr "Desagrupar"
 
-#: src/i18n/en/sidebar.ts:91
+#: src/i18n/en/sidebar.ts:99
 msgctxt "sidebar.group.ungroup.title"
 msgid "Draw the members as they were before this group"
 msgstr "Mostrar los miembros como estaban antes de agruparlos"
 
-#: src/i18n/en/sidebar.ts:92
+#: src/i18n/en/sidebar.ts:100
 msgctxt "sidebar.group.viewInTable"
 msgid "View in table"
 msgstr "Ver en la tabla"
 
-#: src/i18n/en/sidebar.ts:93
+#: src/i18n/en/sidebar.ts:101
 msgctxt "sidebar.group.viewInTable.title"
 msgid "List the members in the data dock, to filter and search them"
 msgstr "Listar los miembros en el panel de datos para filtrarlos y buscarlos"
 
-#: src/i18n/en/sidebar.ts:94
+#: src/i18n/en/sidebar.ts:102
 msgctxt "sidebar.group.pivot"
 msgid "Pivot ▸"
 msgstr "Pivote ▸"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/sidebar.ts:95
+#: src/i18n/en/sidebar.ts:103
 msgctxt "sidebar.group.delete"
 msgid "Delete {count}"
 msgstr "Eliminar {count}"
 
-#: src/i18n/en/sidebar.ts:96
+#: src/i18n/en/sidebar.ts:104
 msgctxt "sidebar.group.edit"
 msgid "Edit"
 msgstr "Editar"
 
-#: src/i18n/en/sidebar.ts:97
+#: src/i18n/en/sidebar.ts:105
 msgctxt "sidebar.group.edit.title"
 msgid "A group has no data of its own to edit"
 msgstr "Un grupo no tiene datos propios que editar"
 
-#: src/i18n/en/sidebar.ts:98
+#: src/i18n/en/sidebar.ts:106
 msgctxt "sidebar.group.members"
 msgid "Members"
 msgstr "Miembros"
 
-#: src/i18n/en/sidebar.ts:99
+#: src/i18n/en/sidebar.ts:107
 msgctxt "sidebar.group.pullOut"
 msgid "Pull out"
 msgstr "Sacar"
 
-#: src/i18n/en/sidebar.ts:100
+#: src/i18n/en/sidebar.ts:108
 msgctxt "sidebar.group.pullOut.title"
 msgid "Keep this node out of the group"
 msgstr "Mantener este nodo fuera del grupo"
 
 #. Preserve placeholders: {rule}
-#: src/i18n/en/sidebar.ts:103
+#: src/i18n/en/sidebar.ts:111
 msgctxt "groupSummary.subtitle"
 msgid "Group · {rule}"
 msgstr "Grupo · {rule}"
 
 #. Preserve placeholders: {count}, {total}
-#: src/i18n/en/sidebar.ts:104
+#: src/i18n/en/sidebar.ts:112
 msgctxt "groupSummary.match"
 msgid "{count} of {total} match"
 msgstr "{count} de {total} coinciden"
 
 #. Preserve placeholders: {count}, {query}, {total}
-#: src/i18n/en/sidebar.ts:105
+#: src/i18n/en/sidebar.ts:113
 msgctxt "groupSummary.matchQuery"
 msgid "{count} of {total} match \"{query}\""
 msgstr "{count} de {total} coinciden con «{query}»"
 
-#: src/i18n/en/sidebar.ts:106
+#: src/i18n/en/sidebar.ts:114
 msgctxt "groupSummary.members"
 msgid "Members"
 msgstr "Miembros"
 
-#: src/i18n/en/sidebar.ts:107
+#: src/i18n/en/sidebar.ts:115
 msgctxt "groupSummary.linkedTo"
 msgid "Linked to"
 msgstr "Conectado con"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/sidebar.ts:108
+#: src/i18n/en/sidebar.ts:116
 msgctxt "groupSummary.more"
 msgid "{count} more"
 msgstr "{count} más"
 
 #. Preserve placeholders: {group}
-#: src/i18n/en/sidebar.ts:111
+#: src/i18n/en/sidebar.ts:119
 msgctxt "groupActions.openAsk"
 msgid "Put {group} on the canvas?"
 msgstr "¿Colocar {group} en el lienzo?"
 
-#: src/i18n/en/sidebar.ts:112
+#: src/i18n/en/sidebar.ts:120
 msgctxt "groupActions.open"
 msgid "Open"
 msgstr "Abrir"
 
-#: src/i18n/en/sidebar.ts:113
+#: src/i18n/en/sidebar.ts:121
 msgctxt "groupActions.titleField.aria"
 msgid "Group title"
 msgstr "Título del grupo"
 
-#: src/i18n/en/sidebar.ts:114
+#: src/i18n/en/sidebar.ts:122
 msgctxt "groupActions.group.heading"
 msgid "Group nodes"
 msgstr "Agrupar nodos"
 
-#: src/i18n/en/sidebar.ts:115
+#: src/i18n/en/sidebar.ts:123
 msgctxt "groupActions.group.submit"
 msgid "Group"
 msgstr "Agrupar"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/sidebar.ts:116
+#: src/i18n/en/sidebar.ts:124
 msgctxt "groupActions.group.left"
 msgid "{count} of the selected node stays out: annotated, or an open cluster."
 msgid_plural "{count} of the selected nodes stay out: annotated, or an open cluster."
 msgstr[0] "{count} nodo seleccionado queda fuera: tiene anotaciones o es un clúster abierto."
 msgstr[1] "{count} nodos seleccionados quedan fuera: tienen anotaciones o son clústeres abiertos."
 
-#: src/i18n/en/sidebar.ts:120
+#: src/i18n/en/sidebar.ts:128
 msgctxt "groupActions.rename.heading"
 msgid "Rename group"
 msgstr "Renombrar grupo"
 
-#: src/i18n/en/sidebar.ts:121
+#: src/i18n/en/sidebar.ts:129
 msgctxt "groupActions.rename.submit"
 msgid "Rename"
 msgstr "Renombrar"
 
 #. Preserve placeholders: {group}
-#: src/i18n/en/sidebar.ts:122
+#: src/i18n/en/sidebar.ts:130
 msgctxt "groupActions.tableScope"
 msgid "Members of {group}"
 msgstr "Miembros de {group}"
 
-#: src/i18n/en/sidebar.ts:125
+#: src/i18n/en/sidebar.ts:133
 msgctxt "tooltip.pin"
 msgid "Pin Tooltip"
 msgstr "Fijar información emergente"
 
-#: src/i18n/en/sidebar.ts:126
+#: src/i18n/en/sidebar.ts:134
 msgctxt "tooltip.close"
 msgid "Close Tooltip"
 msgstr "Cerrar información emergente"
 
-#: src/i18n/en/sidebar.ts:127
+#: src/i18n/en/sidebar.ts:135
 msgctxt "tooltip.focus"
 msgid "Focus Element in Graph"
 msgstr "Enfocar elemento en el grafo"
 
-#: src/i18n/en/sidebar.ts:128
+#: src/i18n/en/sidebar.ts:136
 msgctxt "tooltip.select"
 msgid "Select Element in Graph"
 msgstr "Seleccionar elemento en el grafo"
 
-#: src/i18n/en/sidebar.ts:129
+#: src/i18n/en/sidebar.ts:137
 msgctxt "tooltip.image.title"
 msgid "Click to view full size"
 msgstr "Clic para ver a tamaño completo"
 
-#: src/i18n/en/sidebar.ts:130
+#: src/i18n/en/sidebar.ts:138
 msgctxt "tooltip.groupHint"
 msgid "Double-click to open · Select for the member list"
 msgstr "Doble clic para abrir · Selecciona para ver los miembros"
 
-#: src/i18n/en/sidebar.ts:133
+#: src/i18n/en/sidebar.ts:141
 msgctxt "noteSidebar.empty"
 msgid "No notes yet"
 msgstr "Aún no hay notas"
 
-#: src/i18n/en/sidebar.ts:134
+#: src/i18n/en/sidebar.ts:142
 msgctxt "noteSidebar.untitled"
 msgid "Untitled note"
 msgstr "Nota sin título"
 
-#: src/i18n/en/sidebar.ts:135
+#: src/i18n/en/sidebar.ts:143
 msgctxt "noteSidebar.hide.title"
 msgid "Hide note"
 msgstr "Ocultar nota"
 
-#: src/i18n/en/sidebar.ts:136
+#: src/i18n/en/sidebar.ts:144
 msgctxt "noteSidebar.restore.title"
 msgid "Restore hidden note"
 msgstr "Restaurar nota oculta"
 
-#: src/i18n/en/sidebar.ts:137
+#: src/i18n/en/sidebar.ts:145
 msgctxt "noteSidebar.remove.title"
 msgid "Remove note"
 msgstr "Eliminar nota"
 
-#: src/i18n/en/sidebar.ts:138
+#: src/i18n/en/sidebar.ts:146
 msgctxt "noteSidebar.add"
 msgid "Add Note"
 msgstr "Añadir nota"
 
-#: src/i18n/en/sidebar.ts:139
+#: src/i18n/en/sidebar.ts:147
 msgctxt "noteSidebar.hideAll"
 msgid "Hide all"
 msgstr "Ocultar todo"
 
-#: src/i18n/en/sidebar.ts:140
+#: src/i18n/en/sidebar.ts:148
 msgctxt "noteSidebar.hideAll.title"
 msgid "Hide all notes"
 msgstr "Ocultar todas las notas"
 
-#: src/i18n/en/sidebar.ts:141
+#: src/i18n/en/sidebar.ts:149
 msgctxt "noteSidebar.hidden.heading"
 msgid "Hidden notes"
 msgstr "Notas ocultas"
 
-#: src/i18n/en/sidebar.ts:142
+#: src/i18n/en/sidebar.ts:150
 msgctxt "noteSidebar.showAll"
 msgid "Show all notes"
 msgstr "Mostrar todas las notas"
 
-#: src/i18n/en/sidebar.ts:143
+#: src/i18n/en/sidebar.ts:151
 msgctxt "noteSidebar.showAll.title"
 msgid "Restore hidden notes"
 msgstr "Restaurar notas ocultas"
 
-#: src/i18n/en/sidebar.ts:146
+#: src/i18n/en/sidebar.ts:154
 msgctxt "nodePreview.imageUnavailable"
 msgid "Image unavailable"
 msgstr "Imagen no disponible"

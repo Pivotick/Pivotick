@@ -259,6 +259,27 @@ const options = {
 }
 ```
 
+### Grouped neighbours
+
+A node with more than 12 neighbours would fill the panel with dots, so the neighbour graph groups the ones that connect to the selected node the same way. Neighbours of one type, joined by edges with the same direction and label, become one group named after that connection, such as `6 × ip · ← resolves-to`. It takes three neighbours to make a group.
+
+- A neighbour linked to another neighbour stays a dot, because those links are what the small graph is for.
+- At most 50 dots are drawn. Past that, the ones with the fewest links to other neighbours are grouped by type, and types with too few of them share one group.
+- Clicking a group selects its members on the main graph, as clicking a label in the Stats tab does. Hovering it highlights them there.
+- Groups are drawn and counted as on the main canvas, so `UI.simplify.typeOf`, `typeLabel` and `colorOf` apply to them too.
+
+`graph.simplify: false` turns grouping off. The panel then draws the first 50 neighbours and puts the rest in one node. The Stats and List tabs list every connection either way.
+
+```ts
+const options = {
+    UI: {
+        neighborsPanel: {
+            graph: { simplify: false },
+        },
+    },
+}
+```
+
 ## Extra Panels <sup>[interface](/api/html/interfaces/GraphUI.ExtraPanel.html)</sup>
 Allows adding fully custom panels with dynamic or static content. These panels are ideal for showing additional contextual information, custom controls, or interactive widgets related to the selected element.
 
