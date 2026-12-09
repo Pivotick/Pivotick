@@ -11,8 +11,8 @@ const SVG_NS = 'http://www.w3.org/2000/svg'
 
 /**
  * What the canvas draws that is not the graph: interaction feedback and drawings on their
- * way out. The rest of the zoom layer — edges, nodes, labels, clusters, groups, notes — is
- * the picture.
+ * way out. The rest of the zoom layer — edges, nodes, labels, clusters, groups, notes, and
+ * the drawings with their labels — is the picture.
  */
 const NOT_THE_GRAPH = [
     '.shadow-edges',
@@ -20,6 +20,13 @@ const NOT_THE_GRAPH = [
     '.pvt-lasso-overlay',
     '.pvt-detail-ghosts',
     '.pvt-forecast',
+    // The drawing tools' feedback: a shape being drawn, what an end would attach to, the
+    // text being written, and a selected drawing's frame and handles.
+    '.pvt-drawings-preview',
+    '.pvt-drawings-targets',
+    '.pvt-drawings-editor',
+    '.pvt-drawing-selection',
+    '.pvt-drawing-handle',
     // Counter-scaled to the zoom so it holds its size on screen: framed in graph units it
     // would come out at whatever size the zoom happened to give it.
     '.pvt-node-focus',
