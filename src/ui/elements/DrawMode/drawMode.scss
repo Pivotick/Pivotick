@@ -257,21 +257,46 @@
     }
 }
 
+
+// The picture: a block of its own under the style, the picture large enough to read.
 .pvt-draw-image {
     display: flex;
-    align-items: center;
-    gap: 4px;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--pvt-chrome-border);
+}
+
+.pvt-draw-image-heading {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--pvt-text-color-5);
 }
 
 .pvt-draw-image-pick {
-    flex: none;
-    width: 44px;
-    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 110px;
+    padding: 6px;
     border: 1px dashed var(--pvt-chrome-border);
+    border-radius: 8px;
+    background: var(--pvt-bg-color-2);
+    color: var(--pvt-text-color-4);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
 
     svg {
-        width: 18px;
-        height: 18px;
+        width: 20px;
+        height: 20px;
+    }
+
+    &:hover {
+        border-color: var(--pvt-theme-primary);
+        color: var(--pvt-theme-primary);
     }
 }
 
@@ -279,4 +304,20 @@
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    border-radius: 4px;
+}
+
+.pvt-draw-image-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .pvt-draw-choices {
+        flex: none;
+    }
+}
+
+.pvt-draw-image-remove {
+    flex: none;
+    margin-left: auto;
 }

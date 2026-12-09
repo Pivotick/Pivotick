@@ -136,7 +136,7 @@ export class DrawPanel {
             ], id => id === 'sketchy' ? set('sketchy', !(value('sketchy') ?? true)) : set('route', id as ArrowRoute))),
             this.row('', kind === 'arrow', this.group(HEADS.map(h => ({ id: h, title: this.t(`draw.panel.heads.${h}`), icon: HEAD_ICONS[h], pressed: (value('heads') ?? 'end') === h })), id => set('heads', id as ArrowHeads))),
             this.row(this.t('draw.panel.shape'), shapes, this.shapePicker(shape, s => set('shape', s))),
-            this.row(this.t('draw.panel.image'), drawing?.kind === 'shape' && drawing.shape !== 'text', drawing ? this.imageField(drawing) : document.createElement('div')),
+            drawing?.kind === 'shape' && drawing.shape !== 'text' ? this.imageField(drawing) : null,
         ].filter(part => part !== null))
     }
 
@@ -197,9 +197,16 @@ export class DrawPanel {
     }
 
     /** Pick a picture from a file for the shape: a button, and the picture once chosen. */
+    /**
+     * The shape's picture, as a block of its own under the style: a heading, the picture
+     * large enough to read — a click picks another — and how it sits in the shape.
+     */
     private imageField(drawing: Drawing): HTMLDivElement {
-        const row = document.createElement('div')
-        row.className = 'pvt-draw-image'
+        const block = document.createElement('div')
+        block.className = 'pvt-draw-image'
+        const heading = document.createElement('div')
+        heading.className = 'pvt-draw-image-heading'
+        heading.textContent = this.t('draw.panel.image')
         const file = document.createElement('input')
         file.type = 'file'
         file.accept = 'image/*'
@@ -211,42 +218,54 @@ export class DrawPanel {
             this.uiManager.graph.drawingManager.editDrawing(drawing)
             this.refresh()
         })
-        const pick = this.iconButton(this.t(drawing.image ? 'draw.panel.image.change' : 'draw.panel.image.pick'), image, () => file.click())
-        pick.classList.add('pvt-draw-image-pick')
+        const pick = document.createElement('button')
+        pick.type = 'button'
+        pick.className = 'pvt-draw-image-pick'
+        pick.title = this.t(drawing.image ? 'draw.panel.image.change' : 'draw.panel.image.pick')
+        pick.addEventListener('click', () => file.click())
         if (drawing.image) {
             const thumb = document.createElement('img')
             thumb.className = 'pvt-draw-image-thumb'
             thumb.src = drawing.image
             thumb.alt = ''
-            pick.replaceChildren(thumb)
+            pick.append(thumb)
+        } else {
+            pick.innerHTML = image
+            pick.append(this.t('draw.panel.image.pick'))
         }
-        row.append(pick, file)
-        if (drawing.image) {
-            const remove = this.iconButton(this.t('draw.panel.image.remove'), trash, () => {
-                drawing.image = undefined
-                this.uiManager.graph.drawingManager.editDrawing(drawing)
-                this.refresh()
-            })
-            remove.classList.add('pvt-draw-delete')
-            // 100 % fills the room; less leaves a margin round the picture.
-            const size = this.numberField(Math.round(drawing.imageScale * 100), { min: 10, max: 100, step: 10 }, '%', this.t('draw.panel.image.size'), value => {
+        block.append(heading, pick, file)
+        if (!drawing.image) return block
+
+        const controls = document.createElement('div')
+        controls.className = 'pvt-draw-image-controls'
+        // Fit shows the whole picture; fill covers the whole shape, cut to its outline.
+        const fit = this.group((['fit', 'fill'] as const).map(mode => ({
+            id: mode,
+            title: this.t(`draw.panel.image.${mode}`),
+            icon: mode === 'fit' ? FIT_ICON : FILL_ICON,
+            pressed: drawing.imageFit === mode,
+        })), mode => {
+            drawing.imageFit = mode as 'fit' | 'fill'
+            this.uiManager.graph.drawingManager.editDrawing(drawing)
+            this.refresh()
+        })
+        controls.append(fit)
+        // 100 % fills the room; less leaves a margin round the picture.
+        if (drawing.imageFit === 'fit') {
+            controls.append(this.numberField(Math.round(drawing.imageScale * 100), { min: 10, max: 100, step: 10 }, '%', this.t('draw.panel.image.size'), value => {
                 drawing.imageScale = value / 100
                 this.uiManager.graph.drawingManager.editDrawing(drawing)
-            })
-            // Fit shows the whole picture; fill covers the whole shape, cut to its outline.
-            const fit = this.group((['fit', 'fill'] as const).map(mode => ({
-                id: mode,
-                title: this.t(`draw.panel.image.${mode}`),
-                icon: mode === 'fit' ? FIT_ICON : FILL_ICON,
-                pressed: drawing.imageFit === mode,
-            })), mode => {
-                drawing.imageFit = mode as 'fit' | 'fill'
-                this.uiManager.graph.drawingManager.editDrawing(drawing)
-                this.refresh()
-            })
-            row.append(fit, ...(drawing.imageFit === 'fit' ? [size] : []), remove)
+            }))
         }
-        return row
+        const remove = this.iconButton(this.t('draw.panel.image.remove'), trash, () => {
+            drawing.image = undefined
+            this.uiManager.graph.drawingManager.editDrawing(drawing)
+            this.refresh()
+        })
+        remove.classList.add('pvt-draw-delete', 'pvt-draw-image-remove')
+        controls.append(remove)
+        block.append(controls)
+        return block
     }
 
     private swatches(colours: string[], current: string | undefined, pick: (colour: string) => void, withNone = false): HTMLDivElement {
