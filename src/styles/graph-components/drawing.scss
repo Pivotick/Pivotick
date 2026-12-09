@@ -121,7 +121,7 @@
 }
 
 .pvt-drawing-end {
-    cursor: crosshair;
+    cursor: grab;
 }
 
 .pvt-drawings-preview {
@@ -130,4 +130,34 @@
 
 .pvt-drawing-preview {
     opacity: 0.75;
+}
+
+// What an arrow end would attach to, while one is drawn or dragged.
+.pvt-drawing-target {
+    fill: color-mix(in srgb, var(--pvt-theme-primary) 10%, transparent);
+    stroke: var(--pvt-theme-primary);
+    stroke-dasharray: 5 3;
+    pointer-events: none;
+    animation: pvt-drawing-target-in 0.12s ease-out;
+}
+
+@keyframes pvt-drawing-target-in {
+    from { opacity: 0; }
+}
+
+// A gesture under way sets the cursor for the whole graph: the pointer leaves the element
+// that started it.
+svg[data-draw-cursor='attach'],
+svg[data-draw-cursor='attach'] * {
+    cursor: cell !important;
+}
+
+svg[data-draw-cursor='grabbing'],
+svg[data-draw-cursor='grabbing'] * {
+    cursor: grabbing !important;
+}
+
+svg[data-draw-cursor='move'],
+svg[data-draw-cursor='move'] * {
+    cursor: move !important;
 }

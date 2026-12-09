@@ -64,6 +64,8 @@ export class DrawingDrawer {
     private readonly front: SVGGElement
     /** What a Draw tool shows while its gesture is under way: a stroke, a box, an arrow. */
     private readonly preview: SVGGElement
+    /** What an arrow end would attach to, outlined while one is drawn or dragged. */
+    private readonly targets: SVGGElement
     private selectedId: string | null = null
     private listeners: DrawingDrawerListener[] = []
     private frame = 0
@@ -74,9 +76,11 @@ export class DrawingDrawer {
         this.back = svg('g', { class: 'pvt-drawings' })
         this.front = svg('g', { class: 'pvt-drawings-front' })
         this.preview = svg('g', { class: 'pvt-drawings-preview' })
+        this.targets = svg('g', { class: 'pvt-drawings-targets' })
         zoomLayer.prepend(this.back)
         zoomLayer.insertBefore(this.front, frontBefore)
         zoomLayer.insertBefore(this.preview, frontBefore)
+        zoomLayer.insertBefore(this.targets, frontBefore)
     }
 
     /** Whether drawings can be picked, moved and edited here. */
@@ -120,6 +124,39 @@ export class DrawingDrawer {
             if (style.dashed) path.style.strokeDasharray = `${style.lineWidth * 3} ${style.lineWidth * 2.5}`
         }
         this.preview.replaceChildren(path)
+    }
+
+    /**
+     * Outline what these arrow ends attach to, so it shows before the pointer is
+     * released; free points are left out. The canvas cursor says whether the pointer is
+     * over something to attach to. `[]` clears both.
+     */
+    public showTargets(ends: Array<ArrowEnd | null | undefined>): void {
+        const scale = this.zoomScale()
+        const pad = 5 / scale
+        const rings = ends.flatMap(end => {
+            const target = end ? this.targetBox(end) : null
+            if (!target) return []
+            const { x, y, width, height } = target.box
+            return [svg(target.node ? 'ellipse' : 'rect', target.node
+                ? { class: 'pvt-drawing-target', cx: x + width / 2, cy: y + height / 2, rx: width / 2 + pad, ry: height / 2 + pad }
+                : { class: 'pvt-drawing-target', x: x - pad, y: y - pad, width: width + pad * 2, height: height + pad * 2, rx: 6 / scale })]
+        })
+        rings.forEach(ring => ring.style.strokeWidth = `${2 / scale}px`)
+        this.targets.replaceChildren(...rings)
+        const last = ends[ends.length - 1]
+        this.setCursor(ends.length ? (last && arrowEndTarget(last) ? 'attach' : null) : null)
+    }
+
+    /**
+     * Override the cursor over the whole graph while a gesture runs, since the pointer
+     * leaves the element that started it: `attach` over a target, `grabbing` while an
+     * end is carried, `move` while a drawing is. `null` gives the cursors back.
+     */
+    public setCursor(cursor: 'attach' | 'grabbing' | 'move' | null): void {
+        const root = this.back.ownerSVGElement
+        if (cursor) root?.setAttribute('data-draw-cursor', cursor)
+        else root?.removeAttribute('data-draw-cursor')
     }
 
     /** Select a drawing and bring it to the middle of the view: a table row, a search result. */
@@ -179,6 +216,8 @@ export class DrawingDrawer {
         this.back.remove()
         this.front.remove()
         this.preview.remove()
+        this.targets.remove()
+        this.setCursor(null)
         this.listeners = []
     }
 
@@ -361,12 +400,16 @@ export class DrawingDrawer {
             const handle = svg('circle', { class: 'pvt-drawing-handle pvt-drawing-end', cx: p.x, cy: p.y, r: 6 / scale })
             this.drag(handle, () => ({
                 move: (_dx, _dy, event) => {
-                    // While dragged, the end follows the pointer.
-                    drawing[key] = this.toGraph(event)
+                    // While dragged, the end follows the pointer, and what it would land on shows.
+                    const p = this.toGraph(event)
+                    drawing[key] = p
                     this.render()
+                    this.showTargets([this.endAt(p, drawing.id)])
+                    if (this.back.ownerSVGElement?.dataset.drawCursor !== 'attach') this.setCursor('grabbing')
                 },
                 end: event => {
                     drawing[key] = this.endAt(this.toGraph(event), drawing.id)
+                    this.showTargets([])
                     this.graph.drawingManager.editDrawing(drawing)
                 },
             }))
@@ -387,8 +430,12 @@ export class DrawingDrawer {
                     drawing.translate(step[0] - moved[0], step[1] - moved[1])
                     moved = step
                     this.render()
+                    this.setCursor('move')
                 },
-                end: () => this.graph.drawingManager.editDrawing(drawing),
+                end: () => {
+                    this.setCursor(null)
+                    this.graph.drawingManager.editDrawing(drawing)
+                },
             }
         })
         g.addEventListener('dblclick', event => this.requestEdit(event, drawing))
