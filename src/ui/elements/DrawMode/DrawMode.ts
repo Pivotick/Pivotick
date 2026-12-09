@@ -355,11 +355,11 @@ export class DrawMode extends UIComponent {
 const LINE = 1.5
 
 /**
- * A text's box and its size, kept to each other: one drawn by hand sets the size from its
- * height; a click makes a box one line tall for the size chosen in the panel.
+ * A text's box: one drawn by hand is kept as drawn, written from its top-left corner in
+ * the size chosen in the panel; a click makes a box one line tall for that size.
  */
 function textBox(at: Point, drawn: { x: number, y: number, width: number, height: number } | null, size: number) {
-    if (drawn) return { ...drawn, textSize: clampText(drawn.height / LINE) }
+    if (drawn) return { ...drawn, textSize: size }
     const height = Math.round(size * LINE)
     const width = Math.round(size * 10)
     return { x: at.x - width / 2, y: at.y - height / 2, width, height, textSize: size }

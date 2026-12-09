@@ -249,13 +249,7 @@ export class DrawingDrawer {
                 ? { width: drawing.width - 28, height: drawing.height - 24 }
                 : area
             const over = { x: Math.max(0, width - room.width), y: Math.max(0, height - room.height) }
-            if (plain && height !== drawing.height) {
-                // A text is as tall as its lines, no more: a new line adds one, a removed one takes it back.
-                drawing.width = Math.ceil(drawing.width + over.x)
-                drawing.height = Math.max(Math.round(drawing.textSize * 1.5), Math.ceil(height))
-                area = this.textArea(drawing) ?? area
-                this.render()
-            } else if (drawing.isBox() && (over.x || over.y)) {
+            if (drawing.isBox() && (over.x || over.y)) {
                 drawing.width = Math.ceil(drawing.width + over.x)
                 drawing.height = Math.ceil(drawing.height + over.y)
                 area = this.textArea(drawing) ?? area
