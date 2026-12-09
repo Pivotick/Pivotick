@@ -94,6 +94,22 @@ export class DrawMode extends UIComponent {
             node.freeze()
             drawer.welcome(section)
         })
+        // A note dragged over a section shows it too, and lighting it up on the drop.
+        const sectionHolding = (note: { x: number, y: number, width: number, height: number }) =>
+            this.uiManager.graph.drawingManager.sectionAt(note.x + note.width / 2, note.y + note.height / 2)
+        let noteDragged = false
+        this.trackInteraction('noteDragging', (_event, note) => {
+            noteDragged = true
+            const section = sectionHolding(note)
+            drawer.showTargets(section ? [{ drawing: section.id }] : [])
+        })
+        this.trackInteraction('notePointerUp', (_event, note) => {
+            if (!noteDragged) return
+            noteDragged = false
+            drawer.showTargets([])
+            const section = sectionHolding(note)
+            if (section) drawer.welcome(section)
+        })
         this.track(drawer.subscribe({
             selectionChange: () => {
                 this.panel?.refresh()

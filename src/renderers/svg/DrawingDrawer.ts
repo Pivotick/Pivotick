@@ -624,6 +624,7 @@ export class DrawingDrawer {
         const boxes = [
             ...manager.contentsOf(section).flatMap(d => d.getBox() ?? []),
             ...manager.nodesIn(section).map(node => this.nodeBox(node)),
+            ...manager.notesIn(section).map(note => ({ x: note.x, y: note.y, width: note.width, height: note.height })),
         ]
         return boxes.reduce((least, box) => ({
             width: Math.max(least.width, box.x + box.width - section.x + pad),
@@ -685,6 +686,7 @@ export class DrawingDrawer {
             // And the nodes standing in it, pinned so the layout leaves them there.
             const nodes = manager.nodesIn(drawing)
             nodes.forEach(node => node.freeze())
+            const notes = manager.notesIn(drawing)
             let moved: [number, number] = [0, 0]
             return {
                 move: (dx, dy) => {
@@ -696,6 +698,10 @@ export class DrawingDrawer {
                         node.y = node.fy = (node.y ?? 0) + step[1] - moved[1]
                     }
                     if (nodes.length) this.graph.nextTickFor(nodes)
+                    for (const note of notes) {
+                        note.setPosition(note.x + step[0] - moved[0], note.y + step[1] - moved[1])
+                        this.graph.noteManager.editNote(note)
+                    }
                     moved = step
                     this.render()
                     // The section a drawing is dropped into. What a section carries just moves

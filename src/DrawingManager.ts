@@ -1,5 +1,6 @@
 import type { Graph } from './Graph'
 import type { Node } from './Node'
+import type { Note } from './Note'
 import { Drawing, arrowEndTarget, type DrawingOptions } from './Drawing'
 
 /**
@@ -143,6 +144,17 @@ export class DrawingManager {
             const y = node.y ?? 0
             return x >= box.x && y >= box.y && x <= box.x + box.width && y <= box.y + box.height
         })
+    }
+
+    /**
+     * The notes lying wholly inside a section: moved with it. A note pinned to a node
+     * follows its node instead.
+     */
+    public notesIn(section: Drawing): Note[] {
+        const box = section.getBox()
+        if (section.kind !== 'section' || !box) return []
+        return this.graph.noteManager.getVisibleNotes().filter(note => !note.getAttachedElement()
+            && note.x >= box.x && note.y >= box.y && note.x + note.width <= box.x + box.width && note.y + note.height <= box.y + box.height)
     }
 
     /** The smallest section holding this point, if any. */
