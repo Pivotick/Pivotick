@@ -1,15 +1,17 @@
 import type { Edge } from '../../../Edge'
 import type { Node } from '../../../Node'
+import type { Drawing } from '../../../Drawing'
+import { drawingDrawerOf } from '../../../renderers/svg/DrawingDrawer'
 import type { TableColumn, TableSortDirection, TableTab } from '../../../interfaces/GraphUI'
 import type { UIManager } from '../../UIManager'
-import { LABEL_COLUMN_KEY, VISIBILITY_COLUMN_KEY, readCell, resolveColumns, visibilityLabel } from './TableColumns'
+import { LABEL_COLUMN_KEY, VISIBILITY_COLUMN_KEY, drawingColumns, readCell, resolveColumns, visibilityLabel } from './TableColumns'
 import { buildRowFilterControl, columnChoices, isRowFilterActive, rowFilterMatches } from './TableRowFilters'
 import type { RowFilter } from './TableRowFilters'
 import { nestedOffered, revealNested } from './TableNested'
 import { arrowDown, arrowUp, dataTable } from '../../icons'
 import type { I18n } from '../../../i18n/I18n'
 
-type Element = Node | Edge
+type Element = Node | Edge | Drawing
 
 /** A row's identity and its resolved cell values, computed once per rebuild. */
 interface Row {
@@ -223,7 +225,10 @@ export class TableGrid {
      */
     public rebuild(): void {
         const elements = this.collectElements()
-        this.columns = resolveColumns(this.uiManager, this.tab, this.source ? elements : undefined)
+        // A tab's columns only ever read that tab's rows, which is what makes the widening safe.
+        this.columns = (this.tab === 'drawings'
+            ? drawingColumns(this.uiManager)
+            : resolveColumns(this.uiManager, this.tab, this.source ? elements as Node[] : undefined)) as TableColumn<Element>[]
         // A short list of its own, read at a glance: sorting is enough.
         if (this.source) this.columns = this.columns.map((column) => ({ ...column, filterable: false }))
         const shown = this.source?.shownColumns
@@ -253,6 +258,7 @@ export class TableGrid {
         if (this.source) return this.source.rows()
         const graph = this.uiManager.graph
         if (this.tab === 'edges') return graph.getMutableEdges()
+        if (this.tab === 'drawings') return graph.getDrawings()
         // The superset: hidden nodes are listed, not omitted — that is what the
         // `Visibility` column is for, and with the switch on a cluster's contents are
         // listed too, as peers with their path in `Cluster` (see TableNested).
@@ -526,9 +532,10 @@ export class TableGrid {
         // The canvas's menu for the row's element, so a row offers what its dot does.
         element.addEventListener('contextmenu', (event) => {
             const menu = this.uiManager.contextMenu
-            if (!menu) return
+            // A drawing has no canvas menu: the Draw panel is where it is acted on.
+            if (!menu || this.tab === 'drawings') return
             event.preventDefault()
-            menu.openFor(event, row.element)
+            menu.openFor(event, graphElement(row))
         })
 
         const i18n = this.i18n
@@ -600,7 +607,7 @@ export class TableGrid {
         text.textContent = narrowed
             ? this.i18n.t('table.empty.filtered')
             : this.scope ? this.i18n.t('table.empty.scope', { scope: this.scope.label() })
-                : this.i18n.t(this.tab === 'edges' ? 'table.empty.edges' : 'table.empty.nodes')
+                : this.i18n.t(`table.empty.${this.tab}`)
         empty.appendChild(text)
         return empty
     }
@@ -616,6 +623,8 @@ export class TableGrid {
      * the whole point.
      */
     private wireRow(element: HTMLElement, row: Row): void {
+        if (this.tab === 'drawings') return this.wireDrawingRow(element, row.element as Drawing)
+        const target = graphElement(row)
         // Shift-click is a range gesture here, but it is also the browser's own "extend
         // the text selection to here" — which drags a blue smear across every row the
         // range covers. Cancelled at mousedown, where that selection is actually made.
@@ -641,30 +650,45 @@ export class TableGrid {
                 return
             }
 
-            this.uiManager.graph.selectElements([row.element])
-            if (this.rowActivate === 'selectAndCenter') this.uiManager.graph.focusElement(row.element)
+            this.uiManager.graph.selectElements([target])
+            if (this.rowActivate === 'selectAndCenter') this.uiManager.graph.focusElement(target)
         })
 
         // A double-click is the "take me there" gesture, whatever a single click does. For
         // a nested row "there" is behind a shut cluster, so it opens one, where clusters
         // can open, and aims at it (see `revealNested`).
         element.addEventListener('dblclick', () => {
-            this.uiManager.graph.selectElements([row.element])
+            this.uiManager.graph.selectElements([target])
             if (row.nested) {
-                revealNested(this.uiManager.graph, row.element as Node)
+                revealNested(this.uiManager.graph, target as Node)
                 return
             }
-            this.uiManager.graph.focusElement(row.element)
+            this.uiManager.graph.focusElement(target)
         })
 
         // Hovering a row lights the element up on the canvas, so a row and a dot can be
         // matched by eye. Only rendered rows can fire this, so it costs nothing at scale.
-        element.addEventListener('pointerenter', () => this.uiManager.graph.highlightElement(row.element))
-        element.addEventListener('pointerleave', () => this.uiManager.graph.unHighlightElement(row.element))
+        element.addEventListener('pointerenter', () => this.uiManager.graph.highlightElement(target))
+        element.addEventListener('pointerleave', () => this.uiManager.graph.unHighlightElement(target))
+    }
+
+    /**
+     * A drawing's row: one drawing is selected at a time, so a click selects it and
+     * brings it into view, and a double-click opens its text in the Draw panel.
+     */
+    private wireDrawingRow(element: HTMLElement, drawing: Drawing): void {
+        const drawer = drawingDrawerOf(this.uiManager.graph)
+        if (!drawer) return
+        element.addEventListener('click', () => {
+            if (this.rowActivate === 'none') return
+            drawer.focus(drawing)
+            this.syncSelection(false)
+        })
+        element.addEventListener('dblclick', () => drawer.edit(drawing))
     }
 
     private selectRange(from: number, to: number): void {
-        const elements = this.visible.slice(from, to + 1).map((row) => row.element)
+        const elements = this.visible.slice(from, to + 1).map(graphElement)
         this.uiManager.graph.selectElements(elements)
     }
 
@@ -674,7 +698,7 @@ export class TableGrid {
         if (this.tab === 'edges') {
             // Edges have no additive setter in the interaction layer, so Ctrl-click on an
             // edge row behaves like a plain click rather than pretending to toggle.
-            graph.selectElements([row.element])
+            graph.selectElements([graphElement(row)])
             return
         }
         if (selected.includes(row.id)) graph.removeFromSelection([row.element as Node])
@@ -683,8 +707,8 @@ export class TableGrid {
 
     /** Select every row currently listed — post-sort, post-narrowing. */
     public selectAllListed(): void {
-        if (this.tab === 'edges') return
-        this.uiManager.graph.selectElements(this.visible.map((row) => row.element))
+        if (this.tab !== 'nodes') return
+        this.uiManager.graph.selectElements(this.visible.map(graphElement))
     }
 
     /**
@@ -696,7 +720,9 @@ export class TableGrid {
         // The renderer is built after the UI, so an early render can land before there is
         // an interaction layer to read. Nothing is selected yet in that case.
         const interaction = this.uiManager.graph.renderer?.getGraphInteraction()
-        const selected = new Set(interaction?.getSelectedNodeIDs() ?? [])
+        const selected = new Set(this.tab === 'drawings'
+            ? [drawingDrawerOf(this.uiManager.graph)?.getSelected()?.id ?? '']
+            : interaction?.getSelectedNodeIDs() ?? [])
         let first: HTMLElement | null = null
 
         for (const element of this.root.querySelectorAll<HTMLElement>('.pvt-table-row')) {
@@ -732,12 +758,12 @@ export class TableGrid {
      */
     public describe(): string {
         const i18n = this.i18n
-        const edges = this.tab === 'edges'
         const total = this.rows.length
         const shown = this.visible.length
+        const some = { nodes: 'table.summary.someNodes', edges: 'table.summary.someEdges', drawings: 'table.summary.someDrawings' } as const
         const counted = shown === total
-            ? i18n.t(edges ? 'count.edges' : 'count.nodes', { count: total })
-            : i18n.t(edges ? 'table.summary.someEdges' : 'table.summary.someNodes', { shown, count: total })
+            ? i18n.t(`count.${this.tab}`, { count: total })
+            : i18n.t(some[this.tab], { shown, count: total })
         return this.graphFilterCount > 0
             ? `${counted} · ${i18n.t('table.summary.hidden', { count: this.graphFilterCount })}`
             : counted
@@ -755,6 +781,11 @@ export class TableGrid {
         const key = this.tab === 'edges' ? 'table.summary.hiddenEdges.title' : 'table.summary.hiddenNodes.title'
         this.summary.title = this.graphFilterCount > 0 ? this.i18n.t(key, { count: this.graphFilterCount }) : ''
     }
+}
+
+/** A row of the nodes or edges tab: the only rows the graph's selection and menus act on. */
+function graphElement(row: Row): Node | Edge {
+    return row.element as Node | Edge
 }
 
 /**

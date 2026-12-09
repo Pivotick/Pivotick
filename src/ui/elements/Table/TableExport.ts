@@ -1,9 +1,10 @@
 import type { Edge } from '../../../Edge'
 import type { Node } from '../../../Node'
+import type { Drawing } from '../../../Drawing'
 import type { TableColumn } from '../../../interfaces/GraphUI'
 import { downloadBlob } from '../../../utils/download'
 
-type Element = Node | Edge
+type Element = Node | Edge | Drawing
 
 /** A row as the grid holds it: the element, plus its raw values by column key. */
 export interface ExportRow {

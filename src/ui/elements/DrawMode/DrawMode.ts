@@ -1,5 +1,5 @@
 import { arrowEndTarget, Drawing, type ArrowEnd, type DrawingKind, type DrawingOptions } from '../../../Drawing'
-import { DRAW_MODE, type DrawingDrawer } from '../../../renderers/svg/DrawingDrawer'
+import { DRAW_MODE, drawingDrawerOf, type DrawingDrawer } from '../../../renderers/svg/DrawingDrawer'
 import { simplify, smoothPath, type Point } from '../../../utils/DrawingGeometry'
 import { UIComponent } from '../../UIComponent'
 import type { UIManager } from '../../UIManager'
@@ -36,7 +36,7 @@ export class DrawMode extends UIComponent {
     }
 
     private get drawer(): DrawingDrawer | undefined {
-        return (this.uiManager.graph.renderer as { drawingDrawer?: DrawingDrawer }).drawingDrawer
+        return drawingDrawerOf(this.uiManager.graph)
     }
 
     private get store() {

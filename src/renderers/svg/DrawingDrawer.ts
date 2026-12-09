@@ -16,6 +16,14 @@ const MIN_SIZE = 24
 /** The rail mode drawings are made in. */
 export const DRAW_MODE = 'draw'
 
+/**
+ * The drawer of a graph, while `UI.draw` is on and the renderer is the SVG one — the
+ * door the Draw mode, the table and the search reach drawings through.
+ */
+export function drawingDrawerOf(graph: Graph): DrawingDrawer | undefined {
+    return (graph.renderer as { drawingDrawer?: DrawingDrawer } | undefined)?.drawingDrawer
+}
+
 /** Where an arrow is: its two ends, the route between them, and its middle for the label. */
 interface ArrowGeometry {
     ends: [Point, Point]
@@ -112,6 +120,27 @@ export class DrawingDrawer {
             if (style.dashed) path.style.strokeDasharray = `${style.lineWidth * 3} ${style.lineWidth * 2.5}`
         }
         this.preview.replaceChildren(path)
+    }
+
+    /** Select a drawing and bring it to the middle of the view: a table row, a search result. */
+    public focus(drawing: Drawing): void {
+        this.select(drawing)
+        const box = drawing.getBox() ?? this.arrowBox(drawing)
+        if (box) this.graph.renderer.setViewport({ x: box.x + box.width / 2, y: box.y + box.height / 2, animate: true })
+    }
+
+    /** Ask for the drawing's text to be edited, as a double-click on it does. */
+    public edit(drawing: Drawing): void {
+        this.select(drawing)
+        this.listeners.forEach(l => l.edit?.(drawing))
+    }
+
+    /** The box an arrow spans between its two ends. */
+    private arrowBox(arrow: Drawing): Box | null {
+        const geometry = this.arrowGeometry(arrow)
+        if (!geometry) return null
+        const [a, b] = geometry.ends
+        return { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y) }
     }
 
     /** Redraw everything: after the drawings changed. */
@@ -367,8 +396,7 @@ export class DrawingDrawer {
 
     private requestEdit(event: MouseEvent, drawing: Drawing): void {
         event.stopPropagation()
-        this.select(drawing)
-        this.listeners.forEach(l => l.edit?.(drawing))
+        this.edit(drawing)
     }
 
     /**
