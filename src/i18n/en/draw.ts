@@ -48,7 +48,6 @@ export const drawMessages = {
     'draw.panel.image.fit': 'Show the whole picture inside the shape',
     'draw.panel.image.fill': 'Fill the whole shape with the picture',
     'draw.panel.delete': 'Delete',
-    'draw.panel.toFront': 'Bring to front',
     'draw.shape.rect': 'Rectangle',
     'draw.shape.rounded': 'Rounded',
     'draw.shape.ellipse': 'Ellipse',

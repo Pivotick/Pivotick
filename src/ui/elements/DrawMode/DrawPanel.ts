@@ -158,10 +158,9 @@ export class DrawPanel {
         title.textContent = drawing ? `${this.t('draw.panel.selected')} · ${this.kindName(drawing)}` : this.t('draw.panel.next')
         header.append(title)
         if (drawing) {
-            const front = this.iconButton(this.t('draw.panel.toFront'), lineIcon('M5 11h9v-7M9 4h10v8h-5', 'stroke-linejoin="round"'), () => this.uiManager.graph.drawingManager.bringToFront(drawing))
             const remove = this.iconButton(this.t('draw.panel.delete'), trash, () => this.uiManager.graph.removeDrawing(drawing))
             remove.classList.add('pvt-draw-delete')
-            header.append(front, remove)
+            header.append(remove)
         }
         return header
     }
