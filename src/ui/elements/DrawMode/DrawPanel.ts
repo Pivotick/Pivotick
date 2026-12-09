@@ -13,6 +13,7 @@ export interface DrawStyle {
     textSize?: number
     dashed?: boolean
     titled?: boolean
+    opacity?: number
     sketchy?: boolean
     route?: ArrowRoute
     heads?: ArrowHeads
@@ -137,6 +138,7 @@ export class DrawPanel {
                 ...WIDTHS.map(w => ({ id: String(w), title: this.t('draw.panel.width.title', { width: w }), icon: lineIcon('M3 8H21', `style="stroke-width: ${Math.min(w, 4)}"`), pressed: value('lineWidth') === w })),
                 { id: 'dashed', title: this.t('draw.panel.dashed'), icon: DASHED_ICON, pressed: value('dashed') ?? false },
             ], id => id === 'dashed' ? set('dashed', !(value('dashed') ?? false)) : set('lineWidth', Number(id)))),
+            this.row(this.t('draw.panel.opacity'), filled, this.numberField(Math.round((value('opacity') ?? 1) * 100), { min: 10, max: 100, step: 10 }, '%', this.t('draw.panel.opacity.title'), percent => set('opacity', percent / 100))),
             this.row(this.t('draw.panel.textSize'), kind !== 'stroke' && !(kind === 'section' && !(value('titled') ?? true)), this.sizeField(value('textSize') ?? new Drawing({ kind: kind ?? 'shape' }).textSize, size => set('textSize', size))),
             this.row(this.t('draw.panel.arrow'), kind === 'arrow', this.group([
                 ...ROUTES.map(r => ({ id: r, title: this.t(`draw.panel.route.${r}`), icon: ROUTE_ICONS[r], pressed: (value('route') ?? 'straight') === r })),
