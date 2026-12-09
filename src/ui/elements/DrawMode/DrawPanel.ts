@@ -308,26 +308,54 @@ export class DrawPanel {
     }
 
     /** The text size in px, typed or stepped with the arrows. */
-    private sizeField(current: number, change: (size: number) => void): HTMLLabelElement {
+    private sizeField(current: number, change: (size: number) => void): HTMLDivElement {
         return this.numberField(current, { ...TEXT_SIZE, step: 1 }, 'px', this.t('draw.panel.textSize'), change)
     }
 
-    /** A number typed or stepped, kept within its bounds, with its unit after it. */
-    private numberField(current: number, bounds: { min: number, max: number, step: number }, unit: string, label: string, change: (value: number) => void): HTMLLabelElement {
-        const wrap = document.createElement('label')
-        wrap.className = 'pvt-draw-size'
+    /**
+     * A number typed or stepped, kept within its bounds: − and + either side of the
+     * value, its unit inside the field.
+     */
+    private numberField(current: number, bounds: { min: number, max: number, step: number }, unit: string, label: string, change: (value: number) => void): HTMLDivElement {
+        const wrap = document.createElement('div')
+        wrap.className = 'pvt-draw-number'
+        wrap.setAttribute('role', 'group')
+        wrap.setAttribute('aria-label', label)
         const field = document.createElement('input')
-        field.type = 'number'
-        field.min = String(bounds.min)
-        field.max = String(bounds.max)
-        field.step = String(bounds.step)
+        field.type = 'text'
+        field.inputMode = 'numeric'
         field.value = String(current)
         field.setAttribute('aria-label', label)
-        field.addEventListener('change', () => {
-            const value = Math.round(Number(field.value))
-            if (Number.isFinite(value)) change(Math.min(bounds.max, Math.max(bounds.min, value)))
+        let value = current
+        const set = (next: number) => {
+            if (!Number.isFinite(next)) return void (field.value = String(value))
+            value = Math.min(bounds.max, Math.max(bounds.min, Math.round(next)))
+            field.value = String(value)
+            change(value)
+        }
+        field.addEventListener('change', () => set(Number(field.value)))
+        field.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
+            event.preventDefault()
+            set(value + (event.key === 'ArrowUp' ? bounds.step : -bounds.step))
         })
-        wrap.append(field, unit)
+        const step = (sign: 1 | -1) => {
+            const button = document.createElement('button')
+            button.type = 'button'
+            button.className = 'pvt-draw-number-step'
+            button.textContent = sign > 0 ? '+' : '−'
+            button.tabIndex = -1
+            button.setAttribute('aria-hidden', 'true')
+            button.addEventListener('click', () => set(value + sign * bounds.step))
+            return button
+        }
+        const suffix = document.createElement('span')
+        suffix.className = 'pvt-draw-number-unit'
+        suffix.textContent = unit
+        const box = document.createElement('label')
+        box.className = 'pvt-draw-number-value'
+        box.append(field, suffix)
+        wrap.append(step(-1), box, step(1))
         return wrap
     }
 

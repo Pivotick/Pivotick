@@ -238,24 +238,6 @@
     cursor: text;
 }
 
-.pvt-draw-size {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    color: var(--pvt-text-color-4);
-
-    input {
-        width: 58px;
-        padding: 3px 6px;
-        border: 1px solid var(--pvt-chrome-border);
-        border-radius: 6px;
-        background: var(--pvt-bg-color-0);
-        color: var(--pvt-text-color-6);
-        font-family: inherit;
-        font-size: 12px;
-    }
-}
 
 
 // The picture: a block of its own under the style, the picture large enough to read.
@@ -320,4 +302,72 @@
 .pvt-draw-image-remove {
     flex: none;
     margin-left: auto;
+}
+
+// A number with − and + either side, its unit inside: the text size, a picture's share.
+.pvt-draw-number {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    height: 26px;
+    padding: 2px;
+    border-radius: 7px;
+    background: var(--pvt-bg-color-2);
+}
+
+.pvt-draw-number-step {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--pvt-text-color-5);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--pvt-bg-color-4);
+        color: var(--pvt-text-color-6);
+    }
+}
+
+.pvt-draw-number-value {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+    min-width: 46px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: var(--pvt-chrome-bg);
+    box-shadow: 0 0 0 1px var(--pvt-chrome-border);
+    cursor: text;
+
+    &:focus-within {
+        box-shadow: 0 0 0 1.5px var(--pvt-theme-primary);
+    }
+
+    input {
+        width: 3ch;
+        padding: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--pvt-text-color-6);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        line-height: 22px;
+        text-align: right;
+    }
+}
+
+.pvt-draw-number-unit {
+    font-size: 11px;
+    color: var(--pvt-text-color-4);
 }
