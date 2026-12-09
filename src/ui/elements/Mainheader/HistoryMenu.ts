@@ -1,5 +1,5 @@
 import type { HistoryEntry, HistoryPreview } from '../../../interfaces/History'
-import { addCircle, arrowDown, arrowUp, circleDashed, groupNodes, hide, pin, show, sparkles, trash, ungroupNodes } from '../../icons'
+import { addCircle, drawMode, arrowDown, arrowUp, circleDashed, groupNodes, hide, pin, show, sparkles, trash, ungroupNodes } from '../../icons'
 import type { UIManager } from '../../UIManager'
 import { UIComponent } from '../../UIComponent'
 import type { I18n } from '../../../i18n/I18n'
@@ -540,6 +540,7 @@ const KIND_ICONS: Record<HistoryEntry['kind'], string> = {
     create: addCircle,
     removal: trash,
     group: groupNodes,
+    drawing: drawMode,
 }
 
 function kindIcon(entry: HistoryEntry): string {

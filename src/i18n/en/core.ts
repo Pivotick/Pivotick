@@ -18,6 +18,9 @@ export const coreMessages = {
     'history.entry.ungrouped': 'Ungrouped “{group}”',
     'history.entry.ungroupedMany': { one: 'Ungrouped {count} group', other: 'Ungrouped {count} groups' },
     'history.entry.renamed': 'Renamed to “{group}”',
+    'history.entry.drew': { one: 'Drew a drawing', other: 'Drew {count} drawings' },
+    'history.entry.editedDrawing': { one: 'Edited a drawing', other: 'Edited {count} drawings' },
+    'history.entry.erased': { one: 'Erased a drawing', other: 'Erased {count} drawings' },
 
     // Simplify: one part of a group, "12 × ip"
     'simplify.typeLabel': '{count} × {type}',
