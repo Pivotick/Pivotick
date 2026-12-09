@@ -54,6 +54,8 @@ export class DrawingDrawer {
     private readonly nodeDrawer: NodeDrawer
     private readonly back: SVGGElement
     private readonly front: SVGGElement
+    /** What a Draw tool shows while its gesture is under way: a stroke, a box, an arrow. */
+    private readonly preview: SVGGElement
     private selectedId: string | null = null
     private listeners: DrawingDrawerListener[] = []
     private frame = 0
@@ -63,8 +65,10 @@ export class DrawingDrawer {
         this.nodeDrawer = nodeDrawer
         this.back = svg('g', { class: 'pvt-drawings' })
         this.front = svg('g', { class: 'pvt-drawings-front' })
+        this.preview = svg('g', { class: 'pvt-drawings-preview' })
         zoomLayer.prepend(this.back)
         zoomLayer.insertBefore(this.front, frontBefore)
+        zoomLayer.insertBefore(this.preview, frontBefore)
     }
 
     /** Whether drawings can be picked, moved and edited here. */
@@ -90,6 +94,24 @@ export class DrawingDrawer {
         this.render()
         const selected = this.getSelected()
         this.listeners.forEach(l => l.selectionChange?.(selected))
+    }
+
+    /**
+     * Show what a gesture would draw — a path in graph units, styled like a drawing — or
+     * nothing with `null`.
+     */
+    public setPreview(d: string | null, style?: { color: string, lineWidth: number, dashed?: boolean }): void {
+        if (d === null) {
+            this.preview.replaceChildren()
+            return
+        }
+        const path = svg('path', { class: 'pvt-drawing-line pvt-drawing-preview', d })
+        if (style) {
+            path.style.stroke = style.color
+            path.style.strokeWidth = `${style.lineWidth}px`
+            if (style.dashed) path.style.strokeDasharray = `${style.lineWidth * 3} ${style.lineWidth * 2.5}`
+        }
+        this.preview.replaceChildren(path)
     }
 
     /** Redraw everything: after the drawings changed. */
@@ -127,6 +149,7 @@ export class DrawingDrawer {
         cancelAnimationFrame(this.frame)
         this.back.remove()
         this.front.remove()
+        this.preview.remove()
         this.listeners = []
     }
 
@@ -330,8 +353,10 @@ export class DrawingDrawer {
             let moved: [number, number] = [0, 0]
             return {
                 move: (dx, dy) => {
-                    drawing.translate(dx - moved[0], dy - moved[1])
-                    moved = [dx, dy]
+                    // In whole graph units, so the drawing's data stays readable.
+                    const step: [number, number] = [Math.round(dx), Math.round(dy)]
+                    drawing.translate(step[0] - moved[0], step[1] - moved[1])
+                    moved = step
                     this.render()
                 },
                 end: () => this.graph.drawingManager.editDrawing(drawing),

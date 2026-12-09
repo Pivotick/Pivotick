@@ -28,6 +28,7 @@ import { Legend } from './elements/Legend/Legend'
 import { EmptyState } from './elements/EmptyState/EmptyState'
 import { Dock, type DockConfig } from './elements/Dock/Dock'
 import { PivotMode, PIVOT_MODE } from './elements/Pivot/PivotMode'
+import { DrawMode } from './elements/DrawMode/DrawMode'
 import { PivotTriage } from './elements/Pivot/PivotTriage'
 import { Table } from './elements/Table/Table'
 import { clearNodeSelection, hideNodes, selectedNodes } from './selectionActions'
@@ -353,6 +354,13 @@ const UI_ELEMENTS: UIElementSpec[] = [
         key: 'pivotMode', modes: ['full', 'light'],
         enabled: o => o.pivotMode !== false,
         make: ui => new PivotMode(ui), slot: () => undefined
+    },
+    {
+        // The Draw rail mode registers itself, and only while `UI.draw` is on. Drawings
+        // still show in `viewer` and `static`; only making and editing them needs a rail.
+        key: 'drawMode', modes: ['full', 'light'],
+        enabled: o => o.draw?.enabled === true,
+        make: ui => new DrawMode(ui), slot: () => undefined
     },
     {
         // A contributor to the dock as well, and costing nothing until a pivot is run:
