@@ -90,14 +90,49 @@ export class DrawingManager {
 
     /** Tell everyone `drawing` changed — its geometry, its text or its look. */
     public editDrawing(drawing: Drawing): void {
-        if (!this.drawings.has(drawing.id)) return
-        const before = this.committed.get(drawing.id) ?? null
-        const after = drawing.toJSON()
-        this.committed.set(drawing.id, after)
-        if (JSON.stringify(before) !== JSON.stringify(after)) this.graph.history.recordDrawing('edit', [{ id: drawing.id, before, after }])
-        drawing.markDirty()
-        this.graph.drawingChange(drawing)
+        this.editDrawings([drawing])
+    }
+
+    /** Tell everyone these drawings changed by one act — a section moved with what it holds. */
+    public editDrawings(drawings: Drawing[]): void {
+        const states = drawings.filter(drawing => this.drawings.has(drawing.id)).flatMap(drawing => {
+            const before = this.committed.get(drawing.id) ?? null
+            const after = drawing.toJSON()
+            this.committed.set(drawing.id, after)
+            drawing.markDirty()
+            this.graph.drawingChange(drawing)
+            return JSON.stringify(before) === JSON.stringify(after) ? [] : [{ id: drawing.id, before, after }]
+        })
+        this.graph.history.recordDrawing('edit', states)
         this.graph.onChange()
+    }
+
+    /**
+     * What a section holds: the drawings lying wholly inside it, smaller sections and
+     * what they hold included, and the arrows whose free ends all lie inside it. Moving
+     * the section moves them with it.
+     */
+    public contentsOf(section: Drawing): Drawing[] {
+        const outer = section.getBox()
+        if (section.kind !== 'section' || !outer) return []
+        const inside = (x: number, y: number) => x >= outer.x && y >= outer.y && x <= outer.x + outer.width && y <= outer.y + outer.height
+        return this.getVisibleDrawings().filter(drawing => {
+            if (drawing === section) return false
+            if (drawing.kind === 'arrow') {
+                const free = [drawing.from, drawing.to].filter((end): end is { x: number, y: number } => !!end && 'x' in end)
+                return free.length > 0 && free.every(end => inside(end.x, end.y))
+            }
+            const box = drawing.getBox()
+            return !!box && inside(box.x, box.y) && inside(box.x + box.width, box.y + box.height)
+                && !(drawing.kind === 'section' && box.width * box.height >= outer.width * outer.height)
+        })
+    }
+
+    /** The smallest section `drawing` lies wholly inside, if any: where it would be carried. */
+    public sectionOf(drawing: Drawing): Drawing | undefined {
+        return this.getVisibleDrawings()
+            .filter(section => section.kind === 'section' && section !== drawing && this.contentsOf(section).includes(drawing))
+            .sort((a, b) => a.width * a.height - b.width * b.height)[0]
     }
 
     /**
