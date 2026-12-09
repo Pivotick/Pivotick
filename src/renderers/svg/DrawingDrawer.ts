@@ -182,16 +182,13 @@ export class DrawingDrawer {
         this.setCursor(ends.length ? (last && arrowEndTarget(last) ? 'attach' : null) : null)
     }
 
-    /** A ring that spreads from a node, and the section lighting up: the node went in. */
-    public welcome(node: Node, section: Drawing): void {
-        const scale = this.zoomScale()
-        const ring = svg('circle', { class: 'pvt-drawing-welcome', cx: node.x ?? 0, cy: node.y ?? 0, r: 30 / scale })
-        ring.style.strokeWidth = `${3 / scale}px`
+    /** The section lighting up for a moment: something went in. */
+    public welcome(section: Drawing): void {
         const flash = svg('rect', { class: 'pvt-drawing-welcome-section', x: section.x, y: section.y, width: section.width, height: section.height, rx: 16 })
-        flash.style.strokeWidth = `${3 / scale}px`
-        this.targets.append(flash, ring)
+        flash.style.strokeWidth = `${3 / this.zoomScale()}px`
+        this.targets.append(flash)
         // Gone with its animation, whatever the target layer does in between.
-        for (const el of [ring, flash]) el.addEventListener('animationend', () => el.remove(), { once: true })
+        flash.addEventListener('animationend', () => flash.remove(), { once: true })
     }
 
     /**

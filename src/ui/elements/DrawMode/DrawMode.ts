@@ -81,7 +81,7 @@ export class DrawMode extends UIComponent {
         const drawer = this.drawer
         if (!drawer) return
         // A node dragged over a section shows it; dropped there, it stays: pinned, as the
-        // pin action does, with a pulse to say it went in.
+        // pin action does, and the section lights up to say it went in.
         const sectionUnder = (node: { x?: number, y?: number }) => this.uiManager.graph.drawingManager.sectionAt(node.x ?? 0, node.y ?? 0)
         this.trackInteraction('dragging', (_event, node) => {
             const section = sectionUnder(node)
@@ -92,7 +92,7 @@ export class DrawMode extends UIComponent {
             const section = sectionUnder(node)
             if (!section) return
             node.freeze()
-            drawer.welcome(node, section)
+            drawer.welcome(section)
         })
         this.track(drawer.subscribe({
             selectionChange: () => {
