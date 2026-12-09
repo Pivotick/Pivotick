@@ -2,7 +2,7 @@ import type { Graph } from '../../../Graph'
 import type { ExportOptions } from '../../../interfaces/Export'
 import type { MenuActionItemOptions, TopBarAction } from '../../../interfaces/GraphUI'
 import type { MessageKey } from '../../../interfaces/I18n'
-import { copy as copyIcon, download, expand, focusElement, image, imageOff, vector } from '../../icons'
+import { copy as copyIcon, dataTable, download, expand, focusElement, image, imageOff, vector } from '../../icons'
 
 /** The built-in action's id: its pill's `data-action`. */
 export const EXPORT_ACTION_ID = 'pvt-export'
@@ -33,7 +33,7 @@ const canCopyImages = () => typeof ClipboardItem !== 'undefined' && Boolean(navi
 /**
  * The top bar's **Export** button, beside undo and redo: a click downloads a PNG of the
  * whole graph, and the arrow lists each format, and the clipboard, with the whole graph or
- * the visible area. A switch under them, no background, applies to every export, the
+ * the visible area, and the graph as JSON data. A switch under them, no background, applies to every export, the
  * button's included, and stays as set while the page lives.
  *
  * A {@link TopBarAction} like any host's, drawn by the same code: it goes through the
@@ -125,6 +125,16 @@ export function exportTopBarAction(graph: Graph): TopBarAction {
         if (canCopyImages()) {
             rows.push(formatRow({ key: 'topBar.export.copy', options: { format: 'png' }, icon: copyIcon }, copy))
         }
+        // The graph as data rather than a picture: no framing, no background to choose.
+        rows.push({
+            text: t('topBar.export.json'),
+            title: t('topBar.export.json.title'),
+            svgIcon: dataTable,
+            dividerBefore: true,
+            onclick: () => {
+                if (!graph.exporter.downloadJson()) graph.notifier?.warning(t('topBar.export.blocked'), t('topBar.export.blocked.message'))
+            },
+        })
         rows.push(switchRow('noBackground', 'topBar.export.noBackground', true))
         return rows
     }

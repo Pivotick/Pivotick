@@ -121,6 +121,32 @@ export class GraphExport {
     }
 
     /**
+     * The graph as data, as `new Pivotick(container, data)` or `graph.setData` take it
+     * back: every node (a cluster's contents under it, with where it stands), edge, note
+     * and drawing, filtered out or not. Styles keep only what JSON can hold.
+     */
+    public toData(): Record<'nodes' | 'edges' | 'notes' | 'drawings', unknown[]> {
+        const graph = this.graph
+        return {
+            nodes: graph.getMutableNodes().filter(node => !node.isChild).map(node => node.toDict()),
+            // A stand-in drawn for edges folded into a cluster is not data of its own.
+            edges: graph.getMutableEdges().filter(edge => !edge.representedEdges).map(edge => edge.toDict()),
+            notes: graph.noteManager.getNotes().map(note => note.toJSON()),
+            drawings: graph.drawingManager.getDrawings().map(drawing => drawing.toJSON()),
+        }
+    }
+
+    /** {@link toData} as JSON text. */
+    public toJson(): string {
+        return JSON.stringify(this.toData(), null, 2)
+    }
+
+    /** Save {@link toJson} through the browser's download; `false` when the page refused it. */
+    public downloadJson(filename: string = this.graph.getAppID()): boolean {
+        return downloadBlob(`${filename}.json`, new Blob([this.toJson()], { type: 'application/json;charset=utf-8' }))
+    }
+
+    /**
      * Save the export through the browser's download. Resolves `false` when the page does not
      * allow downloads — a sandboxed iframe can refuse them.
      */

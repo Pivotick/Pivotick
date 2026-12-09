@@ -566,6 +566,7 @@ const options = {
       // Open the dock on load. The shipped default is folded to its bar.
       dock: { open: true },
       draw: { enabled: true },
+      export: { enabled: true },
     },
     callbacks: {
         // onNodeEdit: (session) => {

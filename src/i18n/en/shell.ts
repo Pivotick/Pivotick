@@ -168,6 +168,8 @@ export const shellMessages = {
     'topBar.export.svg.title': 'Sharp at any size, and editable.',
     'topBar.export.copy': 'Copy image',
     'topBar.export.copy.title': 'Put a PNG on the clipboard, to paste into a document or a chat.',
+    'topBar.export.json': 'JSON data',
+    'topBar.export.json.title': 'Every node, edge, note and drawing, to load back into a graph.',
     'topBar.export.graph': 'Whole graph',
     'topBar.export.viewport': 'Visible area only',
     'topBar.export.title': 'Download a PNG of the whole graph. The arrow offers the other formats.',
