@@ -20,6 +20,9 @@
   nothing from the page. The grid and the editing chrome are left out.
 - **The whole graph is exported as a fit shows it**, whatever the zoom, and the view comes
   back after. A visible-area export holds only what the canvas shows.
+- **A large export says so.** Copying a large graph's styles holds the page for a moment, so
+  above a couple of thousand drawn elements the busy cue goes up first, over a veil that keeps
+  clicks and drags off the canvas until the file is made. `UI.busyIndicator: false` turns it off.
 
 ### Fixes
 

@@ -16,6 +16,7 @@ export const messagesEs: Messages = {
     "keys.escape": "Esc",
     "asyncContent.error": "No se pudo cargar el contenido",
     "busy.label": "Esperando…",
+    "busy.export": "Creando la imagen… un grafo grande puede tardar unos segundos",
     "confirm.title": "Confirmar",
     "confirm.submit": "Confirmar",
     "emptyState.message": "Aún no hay nada en el lienzo",

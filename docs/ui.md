@@ -243,6 +243,13 @@ then goes back, so the file has the same size, labels and level of detail whatev
 zoom was. The visible area holds only what the canvas shows, and a node off screen is not
 in the file at all.
 
+Copying the styles holds the page: about a tenth of a second for a couple of thousand drawn
+elements (a few hundred nodes with their labels and edges), and more past that. So a large
+export puts the [busy cue](/callbacks#busy-indicator) up first, at once and saying the image
+is being built, over a veil that keeps clicks and drags off the canvas until the file is made.
+This applies to `graph.exporter` as much as to the button. `UI.busyIndicator: false` turns it
+off.
+
 A picture or a font the page may not read (another origin that sends no CORS header) cannot
 be embedded: the SVG keeps its link, and a raster leaves it out.
 

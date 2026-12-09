@@ -1789,7 +1789,6 @@
   "67d4b0b8c57579746b0b29ba": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧⟦3⟧⟦4⟧ / ⟦5⟧",
   "f8a404ba87f56ca777e8830b": "Um nó como dados simples – o que um consumidor entrega ao gráfico e o que um pivô retorna. O padrão de ⟦0⟧ é ⟦1⟧, portanto, um resultado simples não carrega nenhum padrão.",
   "24040edec960ca62cfc3cecb": "⟦0⟧pivotick⟦1⟧ / ⟦2⟧⟦3⟧⟦4⟧ / ⟦5⟧",
-  "84fcab41ad39f094b26ab46b": "⟦0⟧: a sugestão mostrada enquanto um gancho assíncrono está em voo.",
   "d9527447615cafaefc0652c5": "Ele fica no final da borda de visualização para ⟦0⟧, no ponto de lançamento para ⟦1⟧ e, caso contrário, na parte inferior central da tela. Embora seja exibido, a raiz do gráfico carrega ⟦2⟧.",
   "500375a6bbcd2eb0196b9e5f": "Milissegundos para esperar antes de mostrar qualquer coisa, para que um gancho rápido nunca pisque. Aplica-se novamente sempre que um prompt do gancho aberto é fechado.",
   "920b8e39df751c9553d509f5": "Anunciado para tecnologia assistiva e mostrado ao lado do botão giratório na parte inferior central.",
@@ -3849,5 +3848,9 @@
   "a9f9d877d69a3da024b5ccf9": "⟦0⟧ enquadra tudo o que está desenhado, tal como um ajuste o mostra; ⟦1⟧ é o que a tela mostra.",
   "ddd2f6439620d35f0fe7ae87": "Tamanho em relação ao grafo no ecrã, depois de um ajuste para ⟦0⟧. Um raster é também multiplicado por ⟦1⟧.",
   "6665d1697ce8a1654a9b3783": "Linhas atrás de uma seta: a pílula torna-se um botão dividido, a etiqueta executa ⟦0⟧ e a seta abre estas linhas. O mesmo tipo de linha dos menus de contexto, com um nível de ⟦1⟧ (as linhas de um submenu não abrem mais nada). Uma linha que devolve uma promessa desativa a pílula até ela se resolver, tal como ⟦2⟧. A forma de função recebe o contexto, para que uma linha também possa perguntar; é chamada em cada atualização e cada abertura, e sem linhas não há seta.",
-  "fc04ec33ece5b161a8a46dc0": "⟦0⟧O que mostra.⟦1⟧ ⟦2⟧, ⟦3⟧, ⟦4⟧ e ⟦5⟧ aceitam um valor ou uma função do grafo. As funções são lidas de novo após cada alteração de dados, em ⟦6⟧, e quando se resolve uma promessa devolvida por ⟦7⟧ ou por uma linha de menu. Enquanto essa promessa está pendente, a pílula fica desativada, para que uma gravação lenta não possa ser iniciada duas vezes."
+  "fc04ec33ece5b161a8a46dc0": "⟦0⟧O que mostra.⟦1⟧ ⟦2⟧, ⟦3⟧, ⟦4⟧ e ⟦5⟧ aceitam um valor ou uma função do grafo. As funções são lidas de novo após cada alteração de dados, em ⟦6⟧, e quando se resolve uma promessa devolvida por ⟦7⟧ ou por uma linha de menu. Enquanto essa promessa está pendente, a pílula fica desativada, para que uma gravação lenta não possa ser iniciada duas vezes.",
+  "05184253aa36d504875001e4": "Copiar os estilos trava a página, por isso uma exportação grande mostra primeiro o indicador de ocupado, sobre um véu que mantém o ponteiro fora da tela até o arquivo ficar pronto. Veja ⟦0⟧⟦1⟧.⟦2⟧⟦3⟧.",
+  "7267734fb150f9f0c29cbe79": "⟦0⟧: o indicador mostrado enquanto um hook assíncrono está em andamento, ou enquanto uma exportação de imagem grande trava a página.",
+  "76eda8726562e4f909e6de6b": "Uma exportação grande o mostra de imediato, com as suas próprias palavras, sobre um véu que mantém o ponteiro fora da tela: ⟦0⟧ e ⟦1⟧ são para hooks.",
+  "29cb0c02630508041a1130da": "Copiar os estilos trava a página: cerca de um décimo de segundo para alguns milhares de elementos desenhados (algumas centenas de nós com os seus rótulos e arestas), e mais do que isso acima disso. Por isso uma exportação grande mostra primeiro o ⟦0⟧indicador de ocupado⟦1⟧, de imediato e dizendo que a imagem está sendo gerada, sobre um véu que impede cliques e arrastos na tela até o arquivo ficar pronto. Isso vale tanto para ⟦2⟧ quanto para o botão. ⟦3⟧ o desativa."
 }

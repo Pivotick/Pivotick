@@ -330,11 +330,15 @@ export interface EmptyStateOptions extends FeatureToggle {
 }
 
 /**
- * `UI.busyIndicator`: the cue shown while an async hook is in flight.
+ * `UI.busyIndicator`: the cue shown while an async hook is in flight, or while a large
+ * image export holds the page.
  *
  * It sits at the end of the preview edge for `onBeforeEdgeCreate`, at the drop point
  * for `onBeforeNodeCreate`, and at the bottom-centre of the canvas otherwise. While it
  * shows, the graph's root carries `data-pvt-busy`.
+ *
+ * A large export shows it at once, with its own words, over a veil that keeps pointer
+ * input off the canvas: `delay` and `label` are for hooks.
  *
  * @category UI Options
  */

@@ -16,6 +16,7 @@ export const messagesPt: Messages = {
     "keys.escape": "Esc",
     "asyncContent.error": "Não foi possível carregar o conteúdo",
     "busy.label": "Aguardando…",
+    "busy.export": "Criando a imagem… um grafo grande pode levar alguns segundos",
     "confirm.title": "Confirmar",
     "confirm.submit": "Confirmar",
     "emptyState.message": "Ainda não há nada na tela",

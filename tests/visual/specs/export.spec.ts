@@ -453,3 +453,70 @@ test.describe('image export: the top bar button', () => {
         await expect(pill(page)).toHaveCount(0)
     })
 })
+
+test.describe('image export: a large graph says so', () => {
+    /** Enough pinned nodes that copying their styles holds the page past the cue's threshold. */
+    const LARGE = 1200
+
+    /**
+     * Export a PNG and report what the busy cue did meanwhile: whether it went up, what it
+     * said, whether a click in the middle of the canvas would land on its veil, and whether
+     * everything was gone once the file was made.
+     */
+    async function cueDuringExport(page: Page, options: Record<string, unknown> = {}) {
+        return page.evaluate(async (exportOptions) => {
+            const seen = { shown: false, label: null as string | null, holdsCanvas: false, rootBusy: false }
+            const canvas = document.querySelector('svg.pvt-canvas-element')!.getBoundingClientRect()
+            const observer = new MutationObserver(() => {
+                const veil = document.querySelector('.pvt-busy-veil')
+                if (!veil || seen.shown) return
+                seen.shown = true
+                seen.label = veil.querySelector('[role="status"]')?.textContent ?? null
+                seen.holdsCanvas = document.elementFromPoint(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2)
+                    ?.closest('.pvt-busy-veil') === veil
+                seen.rootBusy = Boolean(document.querySelector('[data-pvt-busy]'))
+            })
+            observer.observe(document.body, { childList: true, subtree: true })
+            await window.__pivotick.exportImage({ format: 'png', ...exportOptions })
+            observer.disconnect()
+            return { ...seen, cleared: !document.querySelector('.pvt-busy-veil, [data-pvt-busy]') }
+        }, options)
+    }
+
+    test.beforeEach(async ({ page }) => {
+        await gotoHarness(page)
+    })
+
+    test('a large export holds the canvas under the busy cue until the file is made', async ({ page }) => {
+        await harness(page, 'loadManyNodes', LARGE)
+
+        expect(await cueDuringExport(page)).toEqual({
+            shown: true,
+            label: 'Building the image… a large graph can take a few seconds',
+            holdsCanvas: true,
+            rootBusy: true,
+            cleared: true,
+        })
+    })
+
+    test('a small export shows no cue', async ({ page }) => {
+        await loadFixture(page, 'basic')
+
+        expect((await cueDuringExport(page)).shown).toBe(false)
+    })
+
+    test('a visible-area export of a few nodes of a large graph shows no cue', async ({ page }) => {
+        await harness(page, 'loadManyNodes', LARGE)
+        await harness(page, 'setViewport', { x: 0, y: 0, scale: 4 })
+        await waitForViewSettled(page)
+
+        expect((await cueDuringExport(page, { area: 'viewport' })).shown).toBe(false)
+        expect((await cueDuringExport(page)).shown).toBe(true)
+    })
+
+    test('UI.busyIndicator: false leaves a large export without one', async ({ page }) => {
+        await harness(page, 'loadManyNodes', LARGE, { UI: { busyIndicator: false } })
+
+        expect((await cueDuringExport(page)).shown).toBe(false)
+    })
+})

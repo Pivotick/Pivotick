@@ -14,6 +14,7 @@ export const messagesZh: Messages = {
     "keys.escape": "Esc",
     "asyncContent.error": "无法加载内容",
     "busy.label": "正在等待…",
+    "busy.export": "正在生成图像… 大型图可能需要几秒钟",
     "confirm.title": "确认",
     "confirm.submit": "确认",
     "emptyState.message": "画布上还没有内容",

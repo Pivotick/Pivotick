@@ -24,6 +24,7 @@ export const messagesAr: Messages = {
     "keys.escape": "Esc",
     "asyncContent.error": "تعذر تحميل المحتوى",
     "busy.label": "جارٍ الانتظار…",
+    "busy.export": "جارٍ إنشاء الصورة… قد يستغرق الرسم البياني الكبير بضع ثوانٍ",
     "confirm.title": "تأكيد",
     "confirm.submit": "تأكيد",
     "emptyState.message": "لا يوجد شيء على اللوحة بعد",

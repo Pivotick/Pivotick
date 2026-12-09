@@ -7757,7 +7757,7 @@
     ]
   },
   "daae2f446ae522a9ef31778f": {
-    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/f581d5e80564a69d7b3a45d2735a0446c963b9e4/src/Edge.ts#L48)",
+    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/870f4a2273874350210253e62e37885f8fda83ba/src/Edge.ts#L48)",
     "pages": [
       "reference/classes/Edge.md",
       "reference/classes/Flyout.md",
@@ -9891,6 +9891,12 @@
   },
   "2cd9f258c54568458437e8c2": {
     "source": "Reached as `graph.exporter`. Needs the SVG renderer, the default.",
+    "pages": [
+      "reference/interfaces/GraphExport.md"
+    ]
+  },
+  "05184253aa36d504875001e4": {
+    "source": "Copying the styles holds the page, so a large export puts the busy cue up first, over a\nveil that keeps pointer input off the canvas until the file is made. See\n[GraphUI.BusyIndicatorOptions](../pivotick/namespaces/GraphUI/interfaces/BusyIndicatorOptions.md).",
     "pages": [
       "reference/interfaces/GraphExport.md"
     ]
@@ -12216,14 +12222,20 @@
       "reference/pivotick/namespaces/GraphUI/interfaces/BusyIndicatorOptions.md"
     ]
   },
-  "84fcab41ad39f094b26ab46b": {
-    "source": "`UI.busyIndicator`: the cue shown while an async hook is in flight.",
+  "7267734fb150f9f0c29cbe79": {
+    "source": "`UI.busyIndicator`: the cue shown while an async hook is in flight, or while a large\nimage export holds the page.",
     "pages": [
       "reference/pivotick/namespaces/GraphUI/interfaces/BusyIndicatorOptions.md"
     ]
   },
   "d9527447615cafaefc0652c5": {
     "source": "It sits at the end of the preview edge for `onBeforeEdgeCreate`, at the drop point\nfor `onBeforeNodeCreate`, and at the bottom-centre of the canvas otherwise. While it\nshows, the graph's root carries `data-pvt-busy`.",
+    "pages": [
+      "reference/pivotick/namespaces/GraphUI/interfaces/BusyIndicatorOptions.md"
+    ]
+  },
+  "76eda8726562e4f909e6de6b": {
+    "source": "A large export shows it at once, with its own words, over a veil that keeps pointer\ninput off the canvas: `delay` and `label` are for hooks.",
     "pages": [
       "reference/pivotick/namespaces/GraphUI/interfaces/BusyIndicatorOptions.md"
     ]
@@ -23997,6 +24009,12 @@
   },
   "e0c324edbf8e0d3ca97267b8": {
     "source": "The whole graph is exported as a fit shows it: the view fits the graph for the capture and\nthen goes back, so the file has the same size, labels and level of detail whatever the\nzoom was. The visible area holds only what the canvas shows, and a node off screen is not\nin the file at all.",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "29cb0c02630508041a1130da": {
+    "source": "Copying the styles holds the page: about a tenth of a second for a couple of thousand drawn\nelements (a few hundred nodes with their labels and edges), and more past that. So a large\nexport puts the [busy cue](/callbacks#busy-indicator) up first, at once and saying the image\nis being built, over a veil that keeps clicks and drags off the canvas until the file is made.\nThis applies to `graph.exporter` as much as to the button. `UI.busyIndicator: false` turns it\noff.",
     "pages": [
       "ui.md"
     ]

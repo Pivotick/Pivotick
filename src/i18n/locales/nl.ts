@@ -16,6 +16,7 @@ export const messagesNl: Messages = {
     "keys.escape": "esc",
     "asyncContent.error": "Inhoud kon niet worden geladen",
     "busy.label": "Wachten…",
+    "busy.export": "Afbeelding wordt gemaakt… een grote graaf kan enkele seconden duren",
     "confirm.title": "Bevestigen",
     "confirm.submit": "Bevestigen",
     "emptyState.message": "Er staat nog niets op het canvas",

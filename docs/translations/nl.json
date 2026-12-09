@@ -1794,7 +1794,6 @@
   "67d4b0b8c57579746b0b29ba": "⟦0⟧draaipunt⟦1⟧ / ⟦2⟧⟦3⟧⟦4⟧ / ⟦5⟧",
   "f8a404ba87f56ca777e8830b": "Een knooppunt als gewone gegevens: wat een consument de grafiek overhandigt en wat een draaipunt oplevert.\n⟦0⟧ is standaard ⟦1⟧, dus een vlak resultaat heeft geen standaardresultaat.",
   "24040edec960ca62cfc3cecb": "⟦0⟧draaipunt⟦1⟧ / ⟦2⟧⟦3⟧⟦4⟧ / ⟦5⟧",
-  "84fcab41ad39f094b26ab46b": "⟦0⟧: de keu die wordt weergegeven terwijl een asynchrone hook in vlucht is.",
   "d9527447615cafaefc0652c5": "Het bevindt zich aan het einde van de voorbeeldrand voor ⟦0⟧, op het neerzetpunt\nvoor ⟦1⟧, en anders onderaan in het midden van het canvas. Terwijl het\nlaat zien dat de wortel van de grafiek ⟦2⟧ draagt.",
   "500375a6bbcd2eb0196b9e5f": "Milliseconden wachten voordat er iets wordt weergegeven, zodat een snelle hook nooit flikkert.\nIs opnieuw van toepassing elke keer dat er een melding verschijnt dat de geopende haak sluit.",
   "920b8e39df751c9553d509f5": "Aangekondigd voor ondersteunende technologie en getoond naast de spinner op de\nmiddenonder.",
@@ -3846,5 +3845,9 @@
   "a9f9d877d69a3da024b5ccf9": "⟦0⟧ omkadert alles wat getekend is, zoals passend maken het toont; ⟦1⟧ is wat het canvas toont.",
   "ddd2f6439620d35f0fe7ae87": "Grootte ten opzichte van de graaf op het scherm, voor ⟦0⟧ na het passend maken. Een rasterafbeelding wordt ook vermenigvuldigd met ⟦1⟧.",
   "6665d1697ce8a1654a9b3783": "Rijen achter een pijl: de pil wordt een gesplitste knop, het label voert ⟦0⟧ uit en de pijl opent deze rijen. Hetzelfde rijtype als de contextmenu's, met één niveau ⟦1⟧ (de rijen van een submenu openen niets verder). Een rij die een promise teruggeeft, schakelt de pil uit tot die is afgehandeld, zoals ⟦2⟧ dat doet. De functievorm krijgt de context, zodat een rij ook kan vragen; ze wordt bij elke verversing en elke opening aangeroepen, en geen rijen betekent geen pijl.",
-  "fc04ec33ece5b161a8a46dc0": "⟦0⟧Wat er staat.⟦1⟧ ⟦2⟧, ⟦3⟧, ⟦4⟧ en ⟦5⟧ nemen een waarde of een functie van de graaf. De functies worden opnieuw gelezen na elke gegevenswijziging, bij ⟦6⟧, en zodra een promise die ⟦7⟧ of een menurij teruggeeft is afgehandeld. Zolang die promise loopt, is de pil uitgeschakeld, zodat een trage opslag niet twee keer kan worden gestart."
+  "fc04ec33ece5b161a8a46dc0": "⟦0⟧Wat er staat.⟦1⟧ ⟦2⟧, ⟦3⟧, ⟦4⟧ en ⟦5⟧ nemen een waarde of een functie van de graaf. De functies worden opnieuw gelezen na elke gegevenswijziging, bij ⟦6⟧, en zodra een promise die ⟦7⟧ of een menurij teruggeeft is afgehandeld. Zolang die promise loopt, is de pil uitgeschakeld, zodat een trage opslag niet twee keer kan worden gestart.",
+  "05184253aa36d504875001e4": "Het kopiëren van de stijlen houdt de pagina vast, dus een grote export toont eerst de bezig-indicator, boven een sluier die aanwijzerinvoer van het canvas weghoudt tot het bestand klaar is. Zie ⟦0⟧⟦1⟧.⟦2⟧⟦3⟧.",
+  "7267734fb150f9f0c29cbe79": "⟦0⟧: de indicator die wordt getoond terwijl een asynchrone hook bezig is, of terwijl een grote afbeeldingsexport de pagina vasthoudt.",
+  "76eda8726562e4f909e6de6b": "Een grote export toont hem meteen, met eigen woorden, boven een sluier die aanwijzerinvoer van het canvas weghoudt: ⟦0⟧ en ⟦1⟧ zijn voor hooks.",
+  "29cb0c02630508041a1130da": "Het kopiëren van de stijlen houdt de pagina vast: ongeveer een tiende seconde voor een paar duizend getekende elementen (een paar honderd knopen met hun labels en randen), en langer daarboven. Daarom toont een grote export eerst de ⟦0⟧bezig-indicator⟦1⟧, meteen en met de melding dat de afbeelding wordt gemaakt, boven een sluier die klikken en slepen van het canvas weghoudt tot het bestand klaar is. Dat geldt voor ⟦2⟧ net zo goed als voor de knop. ⟦3⟧ zet het uit."
 }

@@ -10,6 +10,7 @@ export const shellMessages = {
 
     // Busy indicator, while a host hook is awaited
     'busy.label': 'Waiting…',
+    'busy.export': 'Building the image… a large graph can take a few seconds',
 
     // Confirmation modal
     'confirm.title': 'Confirm',

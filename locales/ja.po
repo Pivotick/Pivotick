@@ -41,778 +41,783 @@ msgctxt "busy.label"
 msgid "Waiting…"
 msgstr "待機中…"
 
-#: src/i18n/en/shell.ts:15
+#: src/i18n/en/shell.ts:13
+msgctxt "busy.export"
+msgid "Building the image… a large graph can take a few seconds"
+msgstr "画像を作成中… 大きなグラフでは数秒かかることがあります"
+
+#: src/i18n/en/shell.ts:16
 msgctxt "confirm.title"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/i18n/en/shell.ts:16
+#: src/i18n/en/shell.ts:17
 msgctxt "confirm.submit"
 msgid "Confirm"
 msgstr "確認"
 
-#: src/i18n/en/shell.ts:19
+#: src/i18n/en/shell.ts:20
 msgctxt "emptyState.message"
 msgid "Nothing on the canvas yet"
 msgstr "キャンバスにはまだ何もありません"
 
-#: src/i18n/en/shell.ts:22
+#: src/i18n/en/shell.ts:23
 msgctxt "prompt.title"
 msgid "Details"
 msgstr "詳細"
 
-#: src/i18n/en/shell.ts:23
+#: src/i18n/en/shell.ts:24
 msgctxt "prompt.submit"
 msgid "Add"
 msgstr "追加"
 
-#: src/i18n/en/shell.ts:24
+#: src/i18n/en/shell.ts:25
 msgctxt "prompt.cancel"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/i18n/en/shell.ts:25
+#: src/i18n/en/shell.ts:26
 msgctxt "prompt.nodeTitle"
 msgid "Node details"
 msgstr "ノードの詳細"
 
-#: src/i18n/en/shell.ts:26
+#: src/i18n/en/shell.ts:27
 msgctxt "prompt.edgeTitle"
 msgid "Edge details"
 msgstr "エッジの詳細"
 
-#: src/i18n/en/shell.ts:27
+#: src/i18n/en/shell.ts:28
 msgctxt "prompt.edgeLabelTitle"
 msgid "Edge label"
 msgstr "エッジのラベル"
 
-#: src/i18n/en/shell.ts:28
+#: src/i18n/en/shell.ts:29
 msgctxt "prompt.edgeLabelPlaceholder"
 msgid "Label…"
 msgstr "ラベル…"
 
-#: src/i18n/en/shell.ts:31
+#: src/i18n/en/shell.ts:32
 msgctxt "history.menu.aria"
 msgid "Graph history"
 msgstr "グラフの履歴"
 
-#: src/i18n/en/shell.ts:32
+#: src/i18n/en/shell.ts:33
 msgctxt "history.menu.title"
 msgid "History"
 msgstr "履歴"
 
-#: src/i18n/en/shell.ts:33
+#: src/i18n/en/shell.ts:34
 msgctxt "history.menu.undoSide"
 msgid "Undo side"
 msgstr "元に戻す側"
 
-#: src/i18n/en/shell.ts:34
+#: src/i18n/en/shell.ts:35
 msgctxt "history.menu.redoSide"
 msgid "Redo side"
 msgstr "やり直す側"
 
 #. Preserve placeholders: {count}, {limit}
-#: src/i18n/en/shell.ts:35
+#: src/i18n/en/shell.ts:36
 msgctxt "history.menu.count"
 msgid "{count} of {limit}"
 msgstr "{limit} 件中 {count} 件"
 
 #. Preserve placeholders: {count}, {limit}
-#: src/i18n/en/shell.ts:36
+#: src/i18n/en/shell.ts:37
 msgctxt "history.menu.countFull"
 msgid "{count} of {limit} · oldest evicted"
 msgstr "{limit} 件中 {count} 件 · 最古の履歴を削除済み"
 
-#: src/i18n/en/shell.ts:37
+#: src/i18n/en/shell.ts:38
 msgctxt "history.menu.empty"
 msgid "Nothing has happened yet"
 msgstr "まだ履歴がありません"
 
-#: src/i18n/en/shell.ts:38
+#: src/i18n/en/shell.ts:39
 msgctxt "history.menu.nothingAhead"
 msgid "Nothing ahead — nothing has been undone"
 msgstr "先の履歴はありません — 元に戻した操作はありません"
 
-#: src/i18n/en/shell.ts:39
+#: src/i18n/en/shell.ts:40
 msgctxt "history.menu.start"
 msgid "The start of the session"
 msgstr "セッションの開始"
 
-#: src/i18n/en/shell.ts:40
+#: src/i18n/en/shell.ts:41
 msgctxt "history.menu.now"
 msgid "NOW"
 msgstr "現在"
 
 #. Preserve placeholders: {done}, {undone}
-#: src/i18n/en/shell.ts:41
+#: src/i18n/en/shell.ts:42
 msgctxt "history.menu.nowMeta"
 msgid "{undone} undone · {done} done"
 msgstr "{undone} 件取り消し · {done} 件実行済み"
 
-#: src/i18n/en/shell.ts:42
+#: src/i18n/en/shell.ts:43
 msgctxt "history.menu.jump.title"
 msgid "Scroll back to now"
 msgstr "現在の位置にスクロール"
 
 #. Preserve placeholders: {label}, {ordinal}
-#: src/i18n/en/shell.ts:43
+#: src/i18n/en/shell.ts:44
 msgctxt "history.row.pivotRun"
 msgid "{label} #{ordinal}"
 msgstr "{label} #{ordinal}"
 
-#: src/i18n/en/shell.ts:44
+#: src/i18n/en/shell.ts:45
 msgctxt "history.row.kept"
 msgid "kept"
 msgstr "保持済み"
 
-#: src/i18n/en/shell.ts:45
+#: src/i18n/en/shell.ts:46
 msgctxt "history.row.locked"
 msgid "locked"
 msgstr "ロック済み"
 
-#: src/i18n/en/shell.ts:46
+#: src/i18n/en/shell.ts:47
 msgctxt "history.row.saved"
 msgid "saved"
 msgstr "保存済み"
 
-#: src/i18n/en/shell.ts:47
+#: src/i18n/en/shell.ts:48
 msgctxt "history.row.nothingLeft"
 msgid "Nothing left the canvas"
 msgstr "キャンバスから何も取り除かれていません"
 
-#: src/i18n/en/shell.ts:48
+#: src/i18n/en/shell.ts:49
 msgctxt "history.foot.idle"
 msgid "Point at a row to travel there."
 msgstr "行をポイントすると、その時点に移動します。"
 
 #. Preserve placeholders: {ahead}, {behind}
-#: src/i18n/en/shell.ts:49
+#: src/i18n/en/shell.ts:50
 msgctxt "history.foot.position"
 msgid "{ahead} ahead · {behind} behind"
 msgstr "{ahead} 件先 · {behind} 件前"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:50
+#: src/i18n/en/shell.ts:51
 msgctxt "history.foot.undoesSteps"
 msgid "Undoes {count} step"
 msgid_plural "Undoes {count} steps"
 msgstr[0] "{count} ステップを元に戻す"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:51
+#: src/i18n/en/shell.ts:52
 msgctxt "history.foot.redoesSteps"
 msgid "Redoes {count} step"
 msgid_plural "Redoes {count} steps"
 msgstr[0] "{count} ステップをやり直す"
 
 #. Preserve placeholders: {acting}, {total}
-#: src/i18n/en/shell.ts:52
+#: src/i18n/en/shell.ts:53
 msgctxt "history.foot.undoesSome"
 msgid "Undoes {acting} of {total}"
 msgstr "{total} 件中 {acting} 件を元に戻す"
 
 #. Preserve placeholders: {acting}, {total}
-#: src/i18n/en/shell.ts:53
+#: src/i18n/en/shell.ts:54
 msgctxt "history.foot.redoesSome"
 msgid "Redoes {acting} of {total}"
 msgstr "{total} 件中 {acting} 件をやり直す"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:54
+#: src/i18n/en/shell.ts:55
 msgctxt "history.foot.keptSaved"
 msgid "{count} saved item kept"
 msgid_plural "{count} saved items kept"
 msgstr[0] "保存済みの {count} 件を保持"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:55
+#: src/i18n/en/shell.ts:56
 msgctxt "history.foot.alreadyApplied"
 msgid "{count} already applied"
 msgstr "{count} 件適用済み"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:56
+#: src/i18n/en/shell.ts:57
 msgctxt "history.foot.savedUpstream"
 msgid "{count} item saved upstream"
 msgid_plural "{count} items saved upstream"
 msgstr[0] "{count} 件をソースに保存済み"
 
-#: src/i18n/en/shell.ts:57
+#: src/i18n/en/shell.ts:58
 msgctxt "history.foot.nothingToReverse"
 msgid "Nothing to reverse"
 msgstr "元に戻す操作はありません"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:58
+#: src/i18n/en/shell.ts:59
 msgctxt "history.delta.nodesAdded"
 msgid "+{count} node"
 msgid_plural "+{count} nodes"
 msgstr[0] "+{count} 個のノード"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:59
+#: src/i18n/en/shell.ts:60
 msgctxt "history.delta.nodesRemoved"
 msgid "−{count} node"
 msgid_plural "−{count} nodes"
 msgstr[0] "−{count} 個のノード"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:60
+#: src/i18n/en/shell.ts:61
 msgctxt "history.delta.edgesAdded"
 msgid "+{count} edge"
 msgid_plural "+{count} edges"
 msgstr[0] "+{count} 本のエッジ"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:61
+#: src/i18n/en/shell.ts:62
 msgctxt "history.delta.edgesRemoved"
 msgid "−{count} edge"
 msgid_plural "−{count} edges"
 msgstr[0] "−{count} 本のエッジ"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:62
+#: src/i18n/en/shell.ts:63
 msgctxt "history.delta.shownNodes"
 msgid "{count} node back in view"
 msgid_plural "{count} nodes back in view"
 msgstr[0] "{count} 個のノードを再表示"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:63
+#: src/i18n/en/shell.ts:64
 msgctxt "history.delta.shown"
 msgid "{count} back in view"
 msgstr "{count} 件を再表示"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:64
+#: src/i18n/en/shell.ts:65
 msgctxt "history.delta.hiddenNodes"
 msgid "{count} node hidden"
 msgid_plural "{count} nodes hidden"
 msgstr[0] "{count} 個のノードを非表示"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:65
+#: src/i18n/en/shell.ts:66
 msgctxt "history.delta.hidden"
 msgid "{count} hidden"
 msgstr "{count} 件非表示"
 
-#: src/i18n/en/shell.ts:66
+#: src/i18n/en/shell.ts:67
 msgctxt "history.delta.groups"
 msgid "groups change"
 msgstr "グループを変更"
 
-#: src/i18n/en/shell.ts:67
+#: src/i18n/en/shell.ts:68
 msgctxt "history.delta.none"
 msgid "nothing changes"
 msgstr "変更なし"
 
-#: src/i18n/en/shell.ts:68
+#: src/i18n/en/shell.ts:69
 msgctxt "history.time.now"
 msgid "now"
 msgstr "今"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:69
+#: src/i18n/en/shell.ts:70
 msgctxt "history.time.minutes"
 msgid "{count}m"
 msgstr "{count} 分"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:70
+#: src/i18n/en/shell.ts:71
 msgctxt "history.time.hours"
 msgid "{count}h"
 msgstr "{count} 時間"
 
 #. Preserve placeholders: {hours}, {minutes}
-#: src/i18n/en/shell.ts:71
+#: src/i18n/en/shell.ts:72
 msgctxt "history.time.hoursMinutes"
 msgid "{hours}h {minutes}m"
 msgstr "{hours} 時間 {minutes} 分"
 
-#: src/i18n/en/shell.ts:74
+#: src/i18n/en/shell.ts:75
 msgctxt "jsonViewer.copy"
 msgid "Copy JSON"
 msgstr "JSON をコピー"
 
-#: src/i18n/en/shell.ts:75
+#: src/i18n/en/shell.ts:76
 msgctxt "jsonViewer.copied"
 msgid "Copied!"
 msgstr "コピーしました！"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:76
+#: src/i18n/en/shell.ts:77
 msgctxt "jsonViewer.items"
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} 件の項目"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:77
+#: src/i18n/en/shell.ts:78
 msgctxt "jsonViewer.properties"
 msgid "{count} property"
 msgid_plural "{count} properties"
 msgstr[0] "{count} 件のプロパティ"
 
-#: src/i18n/en/shell.ts:80
+#: src/i18n/en/shell.ts:81
 msgctxt "modal.ok"
 msgid "Ok"
 msgstr "OK"
 
-#: src/i18n/en/shell.ts:81
+#: src/i18n/en/shell.ts:82
 msgctxt "modal.close.aria"
 msgid "Close"
 msgstr "閉じる"
 
-#: src/i18n/en/shell.ts:82
+#: src/i18n/en/shell.ts:83
 msgctxt "modal.editNode.heading"
 msgid "Editing node:"
 msgstr "編集中のノード:"
 
-#: src/i18n/en/shell.ts:83
+#: src/i18n/en/shell.ts:84
 msgctxt "modal.editNode.submit"
 msgid "Edit Node"
 msgstr "ノードを編集"
 
-#: src/i18n/en/shell.ts:84
+#: src/i18n/en/shell.ts:85
 msgctxt "modal.editEdge.heading"
 msgid "Editing edge:"
 msgstr "編集中のエッジ:"
 
-#: src/i18n/en/shell.ts:85
+#: src/i18n/en/shell.ts:86
 msgctxt "modal.editEdge.submit"
 msgid "Edit Edge"
 msgstr "エッジを編集"
 
 #. Preserve placeholders: {from}, {to}
-#: src/i18n/en/shell.ts:86
+#: src/i18n/en/shell.ts:87
 msgctxt "modal.editEdge.endpoints"
 msgid "{from} → {to}"
 msgstr "{from} → {to}"
 
-#: src/i18n/en/shell.ts:87
+#: src/i18n/en/shell.ts:88
 msgctxt "modal.editEdge.labelField"
 msgid "Label"
 msgstr "ラベル"
 
-#: src/i18n/en/shell.ts:88
+#: src/i18n/en/shell.ts:89
 msgctxt "modal.inspect.properties"
 msgid "Properties"
 msgstr "プロパティ"
 
-#: src/i18n/en/shell.ts:89
+#: src/i18n/en/shell.ts:90
 msgctxt "modal.inspect.json"
 msgid "JSON"
 msgstr "JSON"
 
-#: src/i18n/en/shell.ts:92
+#: src/i18n/en/shell.ts:93
 msgctxt "navigation.fit"
 msgid "Fit and center"
 msgstr "全体を中央に表示"
 
-#: src/i18n/en/shell.ts:93
+#: src/i18n/en/shell.ts:94
 msgctxt "navigation.zoomIn"
 msgid "Zoom In"
 msgstr "拡大"
 
-#: src/i18n/en/shell.ts:94
+#: src/i18n/en/shell.ts:95
 msgctxt "navigation.zoomOut"
 msgid "Zoom Out"
 msgstr "縮小"
 
-#: src/i18n/en/shell.ts:95
+#: src/i18n/en/shell.ts:96
 msgctxt "navigation.fullscreen"
 msgid "Toggle Fullscreen"
 msgstr "全画面表示を切り替え"
 
-#: src/i18n/en/shell.ts:98
+#: src/i18n/en/shell.ts:99
 msgctxt "notification.dismiss.aria"
 msgid "Dismiss"
 msgstr "閉じる"
 
-#: src/i18n/en/shell.ts:101
+#: src/i18n/en/shell.ts:102
 msgctxt "rail.select"
 msgid "Select"
 msgstr "選択"
 
-#: src/i18n/en/shell.ts:102
+#: src/i18n/en/shell.ts:103
 msgctxt "rail.create"
 msgid "Create"
 msgstr "作成"
 
-#: src/i18n/en/shell.ts:103
+#: src/i18n/en/shell.ts:104
 msgctxt "rail.view"
 msgid "View"
 msgstr "表示"
 
-#: src/i18n/en/shell.ts:104
+#: src/i18n/en/shell.ts:105
 msgctxt "rail.physics"
 msgid "Physics"
 msgstr "物理"
 
-#: src/i18n/en/shell.ts:105
+#: src/i18n/en/shell.ts:106
 msgctxt "rail.simplify"
 msgid "Simplify"
 msgstr "簡略化"
 
-#: src/i18n/en/shell.ts:106
+#: src/i18n/en/shell.ts:107
 msgctxt "rail.lasso"
 msgid "Lasso"
 msgstr "投げ縄"
 
-#: src/i18n/en/shell.ts:107
+#: src/i18n/en/shell.ts:108
 msgctxt "rail.edge"
 msgid "Edge"
 msgstr "エッジ"
 
 #. Preserve placeholders: {label}, {shortcut}
-#: src/i18n/en/shell.ts:108
+#: src/i18n/en/shell.ts:109
 msgctxt "rail.button.title"
 msgid "{label} ({shortcut})"
 msgstr "{label} ({shortcut})"
 
 #. Preserve placeholders: {folded}, {groups}
-#: src/i18n/en/shell.ts:109
+#: src/i18n/en/shell.ts:110
 msgctxt "rail.simplify.summary"
 msgid "Simplify: {groups}, {folded}"
 msgstr "簡略化: {groups}、{folded}"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:110
+#: src/i18n/en/shell.ts:111
 msgctxt "rail.simplify.groups"
 msgid "{count} group"
 msgid_plural "{count} groups"
 msgstr[0] "{count} 個のグループ"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:111
+#: src/i18n/en/shell.ts:112
 msgctxt "rail.simplify.folded"
 msgid "{count} node folded"
 msgid_plural "{count} nodes folded"
 msgstr[0] "{count} 個のノードを折りたたみ"
 
-#: src/i18n/en/shell.ts:114
+#: src/i18n/en/shell.ts:115
 msgctxt "slidePanel.empty"
 msgid "- empty panel -"
 msgstr "- 空のパネル -"
 
-#: src/i18n/en/shell.ts:117
+#: src/i18n/en/shell.ts:118
 msgctxt "search.placeholder"
 msgid "Search"
 msgstr "検索"
 
-#: src/i18n/en/shell.ts:118
+#: src/i18n/en/shell.ts:119
 msgctxt "search.hint.navigate"
 msgid "to navigate"
 msgstr "で移動"
 
-#: src/i18n/en/shell.ts:119
+#: src/i18n/en/shell.ts:120
 msgctxt "search.hint.select"
 msgid "to select"
 msgstr "で選択"
 
-#: src/i18n/en/shell.ts:120
+#: src/i18n/en/shell.ts:121
 msgctxt "search.hint.showAll"
 msgid "to show all"
 msgstr "ですべて表示"
 
-#: src/i18n/en/shell.ts:121
+#: src/i18n/en/shell.ts:122
 msgctxt "search.hint.close"
 msgid "to close"
 msgstr "で閉じる"
 
 #. Preserve placeholders: {group}
-#: src/i18n/en/shell.ts:122
+#: src/i18n/en/shell.ts:123
 msgctxt "search.result.inGroup"
 msgid "in {group}"
 msgstr "{group} 内"
 
-#: src/i18n/en/shell.ts:123
+#: src/i18n/en/shell.ts:124
 msgctxt "search.summary.none"
 msgid "No results found"
 msgstr "結果が見つかりません"
 
 #. Preserve placeholders: {count}, {shown}
-#: src/i18n/en/shell.ts:124
+#: src/i18n/en/shell.ts:125
 msgctxt "search.summary.top"
 msgid "Showing top {shown} of {count} results"
 msgstr "{count} 件中上位 {shown} 件を表示"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:125
+#: src/i18n/en/shell.ts:126
 msgctxt "search.summary.all"
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} 件の結果"
 
-#: src/i18n/en/shell.ts:126
+#: src/i18n/en/shell.ts:127
 msgctxt "search.showAll"
 msgid "Show all on the canvas"
 msgstr "すべてキャンバスに表示"
 
-#: src/i18n/en/shell.ts:129
+#: src/i18n/en/shell.ts:130
 msgctxt "toolPanel.select"
 msgid "Select"
 msgstr "選択"
 
-#: src/i18n/en/shell.ts:130
+#: src/i18n/en/shell.ts:131
 msgctxt "toolPanel.create"
 msgid "Create"
 msgstr "作成"
 
-#: src/i18n/en/shell.ts:131
+#: src/i18n/en/shell.ts:132
 msgctxt "toolPanel.pointer"
 msgid "Pointer"
 msgstr "ポインター"
 
-#: src/i18n/en/shell.ts:132
+#: src/i18n/en/shell.ts:133
 msgctxt "toolPanel.lasso"
 msgid "Lasso"
 msgstr "投げ縄"
 
-#: src/i18n/en/shell.ts:133
+#: src/i18n/en/shell.ts:134
 msgctxt "toolPanel.pathSelect"
 msgid "Path select"
 msgstr "パス選択"
 
-#: src/i18n/en/shell.ts:134
+#: src/i18n/en/shell.ts:135
 msgctxt "toolPanel.invertSelection"
 msgid "Invert selection"
 msgstr "選択を反転"
 
-#: src/i18n/en/shell.ts:135
+#: src/i18n/en/shell.ts:136
 msgctxt "toolPanel.addNode"
 msgid "Add node"
 msgstr "ノードを追加"
 
-#: src/i18n/en/shell.ts:136
+#: src/i18n/en/shell.ts:137
 msgctxt "toolPanel.addEdge"
 msgid "Add edge"
 msgstr "エッジを追加"
 
-#: src/i18n/en/shell.ts:137
+#: src/i18n/en/shell.ts:138
 msgctxt "toolPanel.addNote"
 msgid "Add note"
 msgstr "メモを追加"
 
-#: src/i18n/en/shell.ts:138
+#: src/i18n/en/shell.ts:139
 msgctxt "toolPanel.editNode"
 msgid "Edit node"
 msgstr "ノードを編集"
 
-#: src/i18n/en/shell.ts:139
+#: src/i18n/en/shell.ts:140
 msgctxt "toolPanel.soon"
 msgid "SOON"
 msgstr "近日公開"
 
 #. Preserve placeholders: {tool}
-#: src/i18n/en/shell.ts:140
+#: src/i18n/en/shell.ts:141
 msgctxt "toolPanel.soon.title"
 msgid "{tool} — coming soon"
 msgstr "{tool} — 近日公開"
 
-#: src/i18n/en/shell.ts:141
+#: src/i18n/en/shell.ts:142
 msgctxt "toolPanel.resize.aria"
 msgid "Resize the tool panel"
 msgstr "ツールパネルのサイズを変更"
 
-#: src/i18n/en/shell.ts:144
+#: src/i18n/en/shell.ts:145
 msgctxt "topBar.search"
 msgid "Search"
 msgstr "検索"
 
-#: src/i18n/en/shell.ts:145
+#: src/i18n/en/shell.ts:146
 msgctxt "topBar.search.aria"
 msgid "Search for a node"
 msgstr "ノードを検索"
 
-#: src/i18n/en/shell.ts:146
+#: src/i18n/en/shell.ts:147
 msgctxt "topBar.filter"
 msgid "Filter Graph"
 msgstr "グラフをフィルター"
 
-#: src/i18n/en/shell.ts:147
+#: src/i18n/en/shell.ts:148
 msgctxt "topBar.filter.aria"
 msgid "Filter the graph"
 msgstr "グラフをフィルター"
 
-#: src/i18n/en/shell.ts:148
+#: src/i18n/en/shell.ts:149
 msgctxt "topBar.filter.panelTitle"
 msgid "Graph Filters"
 msgstr "グラフのフィルター"
 
-#: src/i18n/en/shell.ts:149
+#: src/i18n/en/shell.ts:150
 msgctxt "topBar.notes"
 msgid "Notes"
 msgstr "メモ"
 
-#: src/i18n/en/shell.ts:150
+#: src/i18n/en/shell.ts:151
 msgctxt "topBar.undo"
 msgid "Undo"
 msgstr "元に戻す"
 
 #. Preserve placeholders: {shortcut}
-#: src/i18n/en/shell.ts:151
+#: src/i18n/en/shell.ts:152
 msgctxt "topBar.undo.title"
 msgid "Undo ({shortcut})"
 msgstr "元に戻す ({shortcut})"
 
 #. Preserve placeholders: {entry}, {shortcut}
-#: src/i18n/en/shell.ts:152
+#: src/i18n/en/shell.ts:153
 msgctxt "topBar.undo.titleNamed"
 msgid "Undo — {entry} ({shortcut})"
 msgstr "元に戻す — {entry} ({shortcut})"
 
 #. Preserve placeholders: {entry}
-#: src/i18n/en/shell.ts:153
+#: src/i18n/en/shell.ts:154
 msgctxt "topBar.undo.ariaNamed"
 msgid "Undo {entry}"
 msgstr "{entry} を元に戻す"
 
-#: src/i18n/en/shell.ts:154
+#: src/i18n/en/shell.ts:155
 msgctxt "topBar.redo"
 msgid "Redo"
 msgstr "やり直す"
 
 #. Preserve placeholders: {shortcut}
-#: src/i18n/en/shell.ts:155
+#: src/i18n/en/shell.ts:156
 msgctxt "topBar.redo.title"
 msgid "Redo ({shortcut})"
 msgstr "やり直す ({shortcut})"
 
 #. Preserve placeholders: {entry}, {shortcut}
-#: src/i18n/en/shell.ts:156
+#: src/i18n/en/shell.ts:157
 msgctxt "topBar.redo.titleNamed"
 msgid "Redo — {entry} ({shortcut})"
 msgstr "やり直す — {entry} ({shortcut})"
 
 #. Preserve placeholders: {entry}
-#: src/i18n/en/shell.ts:157
+#: src/i18n/en/shell.ts:158
 msgctxt "topBar.redo.ariaNamed"
 msgid "Redo {entry}"
 msgstr "{entry} をやり直す"
 
-#: src/i18n/en/shell.ts:158
+#: src/i18n/en/shell.ts:159
 msgctxt "topBar.undoHistory.aria"
 msgid "Undo history"
 msgstr "元に戻す履歴"
 
-#: src/i18n/en/shell.ts:159
+#: src/i18n/en/shell.ts:160
 msgctxt "topBar.redoHistory.aria"
 msgid "Redo history"
 msgstr "やり直す履歴"
 
 #. Preserve placeholders: {action}
-#: src/i18n/en/shell.ts:160
+#: src/i18n/en/shell.ts:161
 msgctxt "topBar.action.more.aria"
 msgid "More: {action}"
 msgstr "その他: {action}"
 
-#: src/i18n/en/shell.ts:161
+#: src/i18n/en/shell.ts:162
 msgctxt "topBar.promptSubmit"
 msgid "OK"
 msgstr "OK"
 
-#: src/i18n/en/shell.ts:162
+#: src/i18n/en/shell.ts:163
 msgctxt "topBar.export"
 msgid "Export"
 msgstr "エクスポート"
 
-#: src/i18n/en/shell.ts:163
+#: src/i18n/en/shell.ts:164
 msgctxt "topBar.export.png"
 msgid "PNG image"
 msgstr "PNG 画像"
 
-#: src/i18n/en/shell.ts:164
+#: src/i18n/en/shell.ts:165
 msgctxt "topBar.export.png.title"
 msgid "For documents and slides."
 msgstr "文書やスライド向け。"
 
-#: src/i18n/en/shell.ts:165
+#: src/i18n/en/shell.ts:166
 msgctxt "topBar.export.jpeg"
 msgid "JPEG image"
 msgstr "JPEG 画像"
 
-#: src/i18n/en/shell.ts:166
+#: src/i18n/en/shell.ts:167
 msgctxt "topBar.export.svg"
 msgid "SVG vector file"
 msgstr "SVG ベクターファイル"
 
-#: src/i18n/en/shell.ts:167
+#: src/i18n/en/shell.ts:168
 msgctxt "topBar.export.svg.title"
 msgid "Sharp at any size, and editable."
 msgstr "どのサイズでも鮮明で、編集できます。"
 
-#: src/i18n/en/shell.ts:168
+#: src/i18n/en/shell.ts:169
 msgctxt "topBar.export.copy"
 msgid "Copy image"
 msgstr "画像をコピー"
 
-#: src/i18n/en/shell.ts:169
+#: src/i18n/en/shell.ts:170
 msgctxt "topBar.export.copy.title"
 msgid "Put a PNG on the clipboard, to paste into a document or a chat."
 msgstr "PNG をクリップボードに入れ、文書やチャットに貼り付けられるようにします。"
 
-#: src/i18n/en/shell.ts:170
+#: src/i18n/en/shell.ts:171
 msgctxt "topBar.export.graph"
 msgid "Whole graph"
 msgstr "グラフ全体"
 
-#: src/i18n/en/shell.ts:171
+#: src/i18n/en/shell.ts:172
 msgctxt "topBar.export.viewport"
 msgid "Visible area only"
 msgstr "表示範囲のみ"
 
-#: src/i18n/en/shell.ts:172
+#: src/i18n/en/shell.ts:173
 msgctxt "topBar.export.title"
 msgid "Download a PNG of the whole graph. The arrow offers the other formats."
 msgstr "グラフ全体の PNG をダウンロードします。矢印から他の形式を選べます。"
 
-#: src/i18n/en/shell.ts:173
+#: src/i18n/en/shell.ts:174
 msgctxt "topBar.export.jpeg.title"
 msgid "A smaller file, always on a background."
 msgstr "軽いファイル。常に背景付き。"
 
-#: src/i18n/en/shell.ts:174
+#: src/i18n/en/shell.ts:175
 msgctxt "topBar.export.graph.title"
 msgid "Everything drawn."
 msgstr "描画されたすべて。"
 
-#: src/i18n/en/shell.ts:175
+#: src/i18n/en/shell.ts:176
 msgctxt "topBar.export.viewport.title"
 msgid "Exactly what the canvas shows now."
 msgstr "キャンバスに今表示されているものそのまま。"
 
-#: src/i18n/en/shell.ts:176
+#: src/i18n/en/shell.ts:177
 msgctxt "topBar.export.noBackground"
 msgid "No background"
 msgstr "背景なし"
 
-#: src/i18n/en/shell.ts:177
+#: src/i18n/en/shell.ts:178
 msgctxt "topBar.export.noBackground.title"
 msgid "Nothing behind the graph; a JPEG keeps a white one. Applies to every export from this menu."
 msgstr "グラフの背後に何も置きません（JPEG は白い背景のまま）。このメニューのすべてのエクスポートに適用されます。"
 
-#: src/i18n/en/shell.ts:178
+#: src/i18n/en/shell.ts:179
 msgctxt "topBar.export.copied"
 msgid "Image copied to the clipboard"
 msgstr "画像をクリップボードにコピーしました"
 
-#: src/i18n/en/shell.ts:179
+#: src/i18n/en/shell.ts:180
 msgctxt "topBar.export.copyFailed"
 msgid "This browser did not allow copying the image."
 msgstr "このブラウザーでは画像をコピーできませんでした。"
 
-#: src/i18n/en/shell.ts:180
+#: src/i18n/en/shell.ts:181
 msgctxt "topBar.export.failed"
 msgid "The export failed"
 msgstr "エクスポートに失敗しました"
 
-#: src/i18n/en/shell.ts:181
+#: src/i18n/en/shell.ts:182
 msgctxt "topBar.export.blocked"
 msgid "Download blocked"
 msgstr "ダウンロードがブロックされました"
 
-#: src/i18n/en/shell.ts:182
+#: src/i18n/en/shell.ts:183
 msgctxt "topBar.export.blocked.message"
 msgid "This page does not allow downloads."
 msgstr "このページではダウンロードが許可されていません。"

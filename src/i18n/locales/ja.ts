@@ -14,6 +14,7 @@ export const messagesJa: Messages = {
     "keys.escape": "Esc",
     "asyncContent.error": "コンテンツを読み込めませんでした",
     "busy.label": "待機中…",
+    "busy.export": "画像を作成中… 大きなグラフでは数秒かかることがあります",
     "confirm.title": "確認",
     "confirm.submit": "確認",
     "emptyState.message": "キャンバスにはまだ何もありません",

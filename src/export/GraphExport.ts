@@ -1,3 +1,4 @@
+import { holdCanvas } from '../editing/HookBusy'
 import type { Graph } from '../Graph'
 import type { GraphBounds, ViewportTarget } from '../GraphRenderer'
 import type { ExportFormat, ExportOptions } from '../interfaces/Export'
@@ -41,6 +42,14 @@ const SETTLE_FRAMES = 3
 /** Screen pixels past the canvas edge within which a drawing still counts as on screen. */
 const ON_SCREEN_MARGIN = 4
 
+/**
+ * Past this many elements, copying the styles holds the page for a tenth of a second or
+ * more, so the busy cue goes up first. An HTML element counts as {@link HTML_WEIGHT}: it is
+ * copied with every CSS property, an SVG one with the few that draw.
+ */
+const SLOW_CAPTURE = 2000
+const HTML_WEIGHT = 3
+
 /** What a browser canvas holds at most: 16384px a side, and about 268 million pixels. */
 const MAX_CANVAS_SIDE = 16384
 const MAX_CANVAS_AREA = 268_000_000
@@ -72,6 +81,10 @@ interface Snapshot {
  *
  * Reached as `graph.exporter`. Needs the SVG renderer, the default.
  *
+ * Copying the styles holds the page, so a large export puts the busy cue up first, over a
+ * veil that keeps pointer input off the canvas until the file is made. See
+ * {@link GraphUI.BusyIndicatorOptions}.
+ *
  * @example
  * ```js
  * await graph.exporter.download({ format: 'png', scale: 2 })
@@ -89,15 +102,15 @@ export class GraphExport {
 
     /** The export as SVG markup. */
     public async toSvg(options: ExportOptions = {}): Promise<string> {
-        return (await this.snapshot({ ...options, format: 'svg' })).markup
+        return this.exclusive({ ...options, format: 'svg' }, snapshot => snapshot.markup)
     }
 
     /** The export as a file's contents, in `options.format`. */
     public async toBlob(options: ExportOptions = {}): Promise<Blob> {
         const format = options.format ?? 'png'
-        const snapshot = await this.snapshot({ ...options, format })
-        if (format === 'svg') return new Blob([snapshot.markup], { type: `${MIME.svg};charset=utf-8` })
-        return this.rasterise(snapshot, format, options)
+        return this.exclusive({ ...options, format }, snapshot => format === 'svg'
+            ? new Blob([snapshot.markup], { type: `${MIME.svg};charset=utf-8` })
+            : this.rasterise(snapshot, format, options))
     }
 
     /**
@@ -131,10 +144,44 @@ export class GraphExport {
 
     /* ---------- building the SVG ---------- */
 
-    private snapshot(options: ExportOptions): Promise<Snapshot> {
-        const run = this.queue.then(() => this.takeSnapshot(options))
+    /**
+     * Run one export at a time, as a whole-graph one moves the view and back. A large one
+     * puts the busy cue up first, over the canvas, until its file is made.
+     */
+    private exclusive<T>(options: ExportOptions, finish: (snapshot: Snapshot) => T | Promise<T>): Promise<T> {
+        const run = this.queue.then(async () => {
+            const release = this.isSlow(options) ? holdCanvas(this.graph, this.graph.i18n.t('busy.export')) : null
+            try {
+                return await finish(await this.takeSnapshot(options))
+            } finally {
+                release?.()
+            }
+        })
         this.queue = run.catch(() => undefined)
         return run
+    }
+
+    /** Whether copying the drawing will hold the page long enough to notice. */
+    private isSlow(options: ExportOptions): boolean {
+        const zoomLayer = this.graph.renderer.getZoomGroup()
+        if (!zoomLayer) return false
+        let weight = zoomLayer.getElementsByTagName('*').length
+        for (const card of zoomLayer.getElementsByTagName('foreignObject')) {
+            weight += (HTML_WEIGHT - 1) * card.getElementsByTagName('*').length
+        }
+        if (options.area === 'viewport') weight *= this.shareOnScreen()
+        return weight > SLOW_CAPTURE
+    }
+
+    /** The share of the nodes the canvas shows: what a visible-area export copies. */
+    private shareOnScreen(): number {
+        const visible = this.graph.renderer.getVisibleBounds()
+        const nodes = this.graph.getMutableNodes()
+        if (!visible || !nodes.length) return 1
+        const shown = nodes.filter(({ x, y }) => x !== undefined && y !== undefined
+            && x >= visible.x && x <= visible.x + visible.width
+            && y >= visible.y && y <= visible.y + visible.height)
+        return shown.length / nodes.length
     }
 
     private async takeSnapshot(options: ExportOptions): Promise<Snapshot> {

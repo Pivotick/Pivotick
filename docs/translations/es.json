@@ -1794,7 +1794,6 @@
   "67d4b0b8c57579746b0b29ba": "⟦0⟧pivotic⟦1⟧ / ⟦2⟧⟦3⟧⟦4⟧ / ⟦5⟧",
   "f8a404ba87f56ca777e8830b": "Un nodo como datos simples: lo que un consumidor entrega al gráfico y lo que devuelve un pivote.\n⟦0⟧ tiene por defecto ⟦1⟧, por lo que un resultado plano no tiene texto repetitivo.",
   "24040edec960ca62cfc3cecb": "⟦0⟧pivotic⟦1⟧ / ⟦2⟧⟦3⟧⟦4⟧ / ⟦5⟧",
-  "84fcab41ad39f094b26ab46b": "⟦0⟧: la señal que se muestra mientras un gancho asíncrono está en vuelo.",
   "d9527447615cafaefc0652c5": "Se encuentra al final del borde de vista previa para ⟦0⟧, en el punto de caída\npara ⟦1⟧, y en la parte inferior central del lienzo en caso contrario. mientras\nComo muestra, la raíz del gráfico lleva ⟦2⟧.",
   "500375a6bbcd2eb0196b9e5f": "Hay que esperar milisegundos antes de mostrar algo, para que un gancho rápido nunca parpadee.\nSe aplica nuevamente cada vez que se cierra un mensaje que abrió el gancho.",
   "920b8e39df751c9553d509f5": "Anunciado en tecnología de asistencia y mostrado junto a la ruleta en el\ncentro inferior.",
@@ -3846,5 +3845,9 @@
   "a9f9d877d69a3da024b5ccf9": "⟦0⟧ encuadra todo lo dibujado, tal como lo muestra un ajuste; ⟦1⟧ es lo que muestra el lienzo.",
   "ddd2f6439620d35f0fe7ae87": "Tamaño respecto al grafo en pantalla, tras un ajuste para ⟦0⟧. Un ráster también se multiplica por ⟦1⟧.",
   "6665d1697ce8a1654a9b3783": "Filas tras una flecha: la píldora se convierte en un botón dividido; la etiqueta ejecuta ⟦0⟧ y la flecha abre estas filas. El mismo tipo de fila que los menús contextuales, con un nivel de ⟦1⟧ (las filas de un submenú no abren nada más). Una fila que devuelve una promesa desactiva la píldora hasta que se resuelve, como hace ⟦2⟧. La forma de función recibe el contexto, así que una fila también puede preguntar; se llama en cada actualización y cada apertura, y sin filas no hay flecha.",
-  "fc04ec33ece5b161a8a46dc0": "⟦0⟧Lo que muestra.⟦1⟧ ⟦2⟧, ⟦3⟧, ⟦4⟧ y ⟦5⟧ aceptan un valor o una función del grafo. Las funciones se vuelven a leer tras cada cambio de datos, en ⟦6⟧, y cuando se resuelve una promesa devuelta por ⟦7⟧ o por una fila del menú. Mientras esa promesa está pendiente, la píldora queda desactivada, así que un guardado lento no puede iniciarse dos veces."
+  "fc04ec33ece5b161a8a46dc0": "⟦0⟧Lo que muestra.⟦1⟧ ⟦2⟧, ⟦3⟧, ⟦4⟧ y ⟦5⟧ aceptan un valor o una función del grafo. Las funciones se vuelven a leer tras cada cambio de datos, en ⟦6⟧, y cuando se resuelve una promesa devuelta por ⟦7⟧ o por una fila del menú. Mientras esa promesa está pendiente, la píldora queda desactivada, así que un guardado lento no puede iniciarse dos veces.",
+  "05184253aa36d504875001e4": "Copiar los estilos bloquea la página, así que una exportación grande muestra primero el indicador de ocupado, sobre un velo que mantiene el puntero fuera del lienzo hasta que el archivo está listo. Consulta ⟦0⟧⟦1⟧.⟦2⟧⟦3⟧.",
+  "7267734fb150f9f0c29cbe79": "⟦0⟧: el indicador que se muestra mientras un hook asíncrono está en curso, o mientras una exportación de imagen grande bloquea la página.",
+  "76eda8726562e4f909e6de6b": "Una exportación grande lo muestra al instante, con sus propias palabras, sobre un velo que mantiene el puntero fuera del lienzo: ⟦0⟧ y ⟦1⟧ son para los hooks.",
+  "29cb0c02630508041a1130da": "Copiar los estilos bloquea la página: alrededor de una décima de segundo para un par de miles de elementos dibujados (unos cientos de nodos con sus etiquetas y aristas), y más por encima de eso. Por eso una exportación grande muestra primero el ⟦0⟧indicador de ocupado⟦1⟧, al instante y diciendo que la imagen se está creando, sobre un velo que impide clics y arrastres en el lienzo hasta que el archivo está listo. Esto se aplica a ⟦2⟧ igual que al botón. ⟦3⟧ lo desactiva."
 }

@@ -16,6 +16,7 @@ export const messagesFr: Messages = {
     "keys.escape": "Échap",
     "asyncContent.error": "Impossible de charger le contenu",
     "busy.label": "En attente…",
+    "busy.export": "Création de l’image… un grand graphe peut prendre quelques secondes",
     "confirm.title": "Confirmer",
     "confirm.submit": "Confirmer",
     "emptyState.message": "Le canevas est encore vide",
