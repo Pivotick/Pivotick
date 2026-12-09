@@ -5,6 +5,7 @@ import type { ConfirmOptions, EdgeLabelPromptMode, PromptDataOptions } from './I
 import type { Graph } from '../Graph'
 import type { Node } from '../Node'
 import type { Note } from '../Note'
+import type { Drawing } from '../Drawing'
 import type { UIElement, UIManager } from '../ui/UIManager'
 import type { Flyout } from '../ui/elements/Flyout/Flyout'
 import type { FieldConfig } from '../utils/FormFactory'
@@ -1468,7 +1469,11 @@ export interface RegisteredDockTab extends DockTab {
 export interface TableOptions {
     /** @default true whenever `UI.table` isn't `false` */
     enabled?: boolean,
-    /** Which tabs to offer, in order. @default ['nodes', 'edges'] */
+    /**
+     * Which tabs to offer, in order. `drawings` lists the sections, arrows, shapes and
+     * strokes, and is only offered while `UI.draw` is on.
+     * @default ['nodes', 'edges'], and 'drawings' while `UI.draw` is on
+     */
     tabs?: TableTab[],
     /**
      * The node columns. Omit to have them resolved for you: from declared
@@ -1539,7 +1544,7 @@ export interface TableOptions {
 }
 
 /** Which set of rows the dock is showing. */
-export type TableTab = 'nodes' | 'edges'
+export type TableTab = 'nodes' | 'edges' | 'drawings'
 
 export type TableSortDirection = 'asc' | 'desc'
 
@@ -1558,7 +1563,7 @@ export type TableExportFormat = 'csv' | 'json'
  * { key: 'severity', label: 'Severity', type: 'numberRange', align: 'right', filterable: true }
  * ```
  */
-export interface TableColumn<T extends Node | Edge = Node> extends Pick<FilterFacet, 'key' | 'label' | 'type' | 'order'> {
+export interface TableColumn<T extends Node | Edge | Drawing = Node> extends Pick<FilterFacet, 'key' | 'label' | 'type' | 'order'> {
     /**
      * How to read this column off an element. Defaults to `element.getData()[key]`, which
      * is what makes a {@link FilterFacet} usable as a column unchanged.

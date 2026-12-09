@@ -1,6 +1,7 @@
 import type { Edge } from '../../../Edge'
 import type { Node } from '../../../Node'
 import type { Graph } from '../../../Graph'
+import { arrowEndTarget, type ArrowEnd, type Drawing } from '../../../Drawing'
 import type { MainHeader, TableColumn, TableTab } from '../../../interfaces/GraphUI'
 import type { UIManager } from '../../UIManager'
 import { collectDataAttributes, inferAttributeType } from '../../../utils/DataAttributes'
@@ -30,6 +31,10 @@ const RESERVED = {
     group: 'pvt:group',
     source: 'pvt:source',
     target: 'pvt:target',
+    kind: 'pvt:kind',
+    colour: 'pvt:colour',
+    from: 'pvt:from',
+    to: 'pvt:to',
 } as const
 
 /**
@@ -361,7 +366,54 @@ function dataColumns(uiManager: UIManager, tab: TableTab, listed?: Array<Node | 
 }
 
 /** Read one cell's raw value. The default accessor is the element's data key. */
-export function readCell(column: TableColumn<Node | Edge>, element: Node | Edge): unknown {
+export function readCell<T extends Node | Edge | Drawing>(column: TableColumn<T>, element: T): unknown {
     if (column.accessor) return column.accessor(element)
-    return element.getData()?.[column.key]
+    // A drawing has no data: every one of its columns brings an accessor.
+    return 'getData' in element ? element.getData()?.[column.key] : undefined
+}
+
+/** A drawing's kind as the reader names it: a shape that is only text reads as Text. */
+export function drawingKindName(drawing: Drawing, i18n: I18n): string {
+    return i18n.t(drawing.kind === 'shape' && drawing.shape === 'text' ? 'draw.kind.text' : `draw.kind.${drawing.kind}`)
+}
+
+/**
+ * The Drawings tab's columns. Drawings carry no data of their own to scan, so the set is
+ * fixed: the same status gutter as the other tabs, then what a drawing is, what it says,
+ * its colour, and for an arrow what it joins.
+ */
+export function drawingColumns(uiManager: UIManager): TableColumn<Drawing>[] {
+    const graph = uiManager.graph
+    const i18n = graph.i18n
+    const mainHeader = uiManager.getOptions().mainHeader
+    // What an arrow end is attached to, by the name the rest of the UI gives it.
+    const endName = (end: ArrowEnd | undefined): string => {
+        const target = arrowEndTarget(end)
+        if (!target) return ''
+        if (target.type === 'node') {
+            const node = graph.getMutableNode(target.id)
+            return node ? nodeNameGetter(node, mainHeader, i18n) : ''
+        }
+        if (target.type === 'note') return graph.getNote(target.id)?.content.split('\n')[0].replace(/[*_`#>]/g, '').trim() ?? ''
+        const drawing = graph.getDrawing(target.id)
+        return drawing ? drawing.text.split('\n')[0] || drawingKindName(drawing, i18n) : ''
+    }
+    const swatch = (value: unknown): HTMLElement => {
+        const cell = document.createElement('span')
+        cell.className = 'pvt-table-colour'
+        const dot = document.createElement('span')
+        dot.className = 'pvt-table-colour-dot'
+        dot.style.backgroundColor = String(value)
+        cell.append(dot, String(value))
+        return cell
+    }
+    return [
+        { ...tableColumns.visibility, label: i18n.t('table.column.visibility'), accessor: (drawing: Drawing) => drawing.visible ? 'visible' : 'filtered' },
+        { key: RESERVED.kind, label: i18n.t('table.column.kind'), type: 'select', width: 120, accessor: (drawing: Drawing) => drawingKindName(drawing, i18n) },
+        // The Label key, so the grid's default sort picks it as it picks a node's name.
+        { key: RESERVED.label, label: i18n.t('table.column.text'), type: 'text', accessor: (drawing: Drawing) => drawing.text },
+        { key: RESERVED.colour, label: i18n.t('table.column.colour'), type: 'select', width: 140, accessor: (drawing: Drawing) => drawing.color, format: swatch },
+        { key: RESERVED.from, label: i18n.t('table.column.from'), type: 'text', accessor: (drawing: Drawing) => endName(drawing.from) },
+        { key: RESERVED.to, label: i18n.t('table.column.to'), type: 'text', accessor: (drawing: Drawing) => endName(drawing.to) },
+    ].map((column) => ({ ...column, filterable: true, sortable: true })) as TableColumn<Drawing>[]
 }
