@@ -288,9 +288,11 @@ export class DrawMode extends UIComponent {
             drawer.setPreview(`M${b.x},${b.y}h${b.width}v${b.height}h${-b.width}Z`, defaults)
         }, (p, e) => {
             const dragged = Math.hypot(e.clientX - event.clientX, e.clientY - event.clientY) > CLICK
-            // A click places the kind's own size, centred on the click.
+            if (tool === 'text') return this.create({ kind, shape, fill: 'none', ...textBox(start, dragged ? box(p) : null, defaults.textSize) })
+            // A click places the kind's own size, centred on the click. A box drawn by hand
+            // takes a text size in keeping with its height, as a resize would give it.
             const b = dragged ? box(p) : { x: start.x - defaults.width / 2, y: start.y - defaults.height / 2, width: defaults.width, height: defaults.height }
-            this.create({ kind, shape, ...b, ...(tool === 'text' && { fill: 'none' }) })
+            this.create({ kind, shape, ...b, textSize: scaledText(defaults.textSize, defaults.height, b.height) })
         })
     }
 
@@ -347,4 +349,28 @@ export class DrawMode extends UIComponent {
         this.drawer?.showTargets([])
         this.reflectTool()
     }
+}
+
+/** How tall one line of text is, for its size: the field's line height and a little room. */
+const LINE = 1.5
+
+/**
+ * A text's box and its size, kept to each other: one drawn by hand sets the size from its
+ * height; a click makes a box one line tall for the size chosen in the panel.
+ */
+function textBox(at: Point, drawn: { x: number, y: number, width: number, height: number } | null, size: number) {
+    if (drawn) return { ...drawn, textSize: clampText(drawn.height / LINE) }
+    const height = Math.round(size * LINE)
+    const width = Math.round(size * 10)
+    return { x: at.x - width / 2, y: at.y - height / 2, width, height, textSize: size }
+}
+
+/** A text size within what the panel offers. */
+function clampText(size: number): number {
+    return Math.round(Math.min(120, Math.max(8, size)))
+}
+
+/** A text size grown or shrunk with its box's height, from the size it has at `from`. */
+function scaledText(size: number, from: number, to: number): number {
+    return clampText(size * to / (from || 1))
 }

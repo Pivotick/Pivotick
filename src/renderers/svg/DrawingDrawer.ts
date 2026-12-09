@@ -569,13 +569,12 @@ export class DrawingDrawer {
                 const from = { width: drawing.width, height: drawing.height, textSize: drawing.textSize }
                 // A section cannot shrink past what it holds: read once, as the drag starts.
                 const least = this.contentsExtent(drawing)
-                // A text is its letters: resizing it resizes them, with its height.
-                const lettering = drawing.kind === 'shape' && drawing.shape === 'text'
+                // Its text grows and shrinks with its height, whatever the box.
                 return {
                     move: (dx, dy) => {
                         drawing.width = Math.round(Math.max(MIN_SIZE, least.width, from.width + dx))
                         drawing.height = Math.round(Math.max(MIN_SIZE, least.height, from.height + dy))
-                        if (lettering) drawing.textSize = Math.round(Math.min(120, Math.max(8, from.textSize * drawing.height / from.height)))
+                        drawing.textSize = Math.round(Math.min(120, Math.max(8, from.textSize * drawing.height / from.height)))
                         this.render()
                     },
                     end: () => this.graph.drawingManager.editDrawing(drawing),
