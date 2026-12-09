@@ -415,19 +415,26 @@ export class DrawingDrawer {
     private bindBody(g: SVGGElement, drawing: Drawing): void {
         this.drag(g, () => {
             this.select(drawing)
+            const manager = this.graph.drawingManager
+            // A section carries what lies inside it, read once as the drag starts.
+            const carried = [drawing, ...manager.contentsOf(drawing)]
             let moved: [number, number] = [0, 0]
             return {
                 move: (dx, dy) => {
                     // In whole graph units, so the drawing's data stays readable.
                     const step: [number, number] = [Math.round(dx), Math.round(dy)]
-                    drawing.translate(step[0] - moved[0], step[1] - moved[1])
+                    carried.forEach(d => d.translate(step[0] - moved[0], step[1] - moved[1]))
                     moved = step
                     this.render()
+                    // What goes along with a section, or the section a drawing is dropped into.
+                    const section = drawing.kind === 'section' ? undefined : manager.sectionOf(drawing)
+                    this.showTargets((section ? [section] : carried.slice(1)).map(d => ({ drawing: d.id })))
                     this.setCursor('move')
                 },
                 end: () => {
+                    this.showTargets([])
                     this.setCursor(null)
-                    this.graph.drawingManager.editDrawing(drawing)
+                    manager.editDrawings(carried)
                 },
             }
         })
