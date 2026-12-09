@@ -11,14 +11,14 @@ import { randomUUID } from './utils/utils'
 export type DrawingKind = 'section' | 'arrow' | 'shape' | 'stroke'
 
 /**
- * The outline of a `shape` drawing. `text` draws no outline, only the text; `image`
- * draws none either, only {@link DrawingOptions.image}.
+ * The outline of a `shape` drawing. `text` draws no outline, only the text; any other
+ * can hold a picture, {@link DrawingOptions.image}.
  *
  * @category Drawings
  */
 export type DrawingShape =
     | 'rect' | 'rounded' | 'ellipse' | 'diamond' | 'triangle' | 'hexagon'
-    | 'star' | 'cloud' | 'cylinder' | 'callout' | 'text' | 'image'
+    | 'star' | 'cloud' | 'cylinder' | 'callout' | 'text'
 
 /**
  * The way an arrow goes from one end to the other.
@@ -71,8 +71,8 @@ export interface DrawingOptions {
     /** `shape`: its outline. @default 'rounded' */
     shape?: DrawingShape
     /**
-     * `shape`: a picture shown inside the shape, its text then a caption under it; the
-     * whole box for `shape: 'image'`. A URL, or a `data:` image picked from a file.
+     * `shape`: a picture shown inside the shape, its text then a caption under it. A URL,
+     * or a `data:` image picked from a file.
      */
     image?: string
     /**

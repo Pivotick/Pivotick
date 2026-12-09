@@ -16,7 +16,6 @@ const xy = (x: number, y: number) => `${round(x)},${round(y)}`
 export function outlinePath(shape: DrawingShape, w: number, h: number): string {
     switch (shape) {
         case 'rect':
-        case 'image':
             return `M0,0H${round(w)}V${round(h)}H0Z`
         case 'ellipse':
             return `M0,${round(h / 2)}A${round(w / 2)},${round(h / 2)} 0 1 0 ${xy(w, h / 2)}A${round(w / 2)},${round(h / 2)} 0 1 0 ${xy(0, h / 2)}Z`

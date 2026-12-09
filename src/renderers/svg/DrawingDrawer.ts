@@ -294,7 +294,7 @@ export class DrawingDrawer {
         if (drawing.kind === 'section') return { x: drawing.x + 14, y: drawing.y + 12, width: Math.max(80, drawing.width - 28), height: line }
         if (drawing.kind === 'shape') {
             const { width: w, height: h } = drawing
-            const caption = drawing.shape === 'image' || (drawing.shape !== 'text' && !!drawing.image)
+            const caption = drawing.shape !== 'text' && !!drawing.image
             const room = caption ? { x: 0, y: h + 4, width: w, height: line } : textBox(drawing.shape, w, h)
             return { x: drawing.x + room.x, y: drawing.y + room.y, width: room.width, height: room.height }
         }
@@ -408,10 +408,7 @@ export class DrawingDrawer {
         const { width: w, height: h } = drawing
         // The whole box takes the pointer, even where the outline is thin or absent.
         g.append(svg('rect', { class: 'pvt-drawing-hit', width: w, height: h }))
-        if (drawing.shape === 'image') {
-            if (drawing.image) g.append(this.picture(drawing, { x: 0, y: 0, width: w, height: h }))
-            else g.append(svg('rect', { class: 'pvt-drawing-placeholder', width: w, height: h, rx: 6 }))
-        } else if (drawing.shape !== 'text') {
+        if (drawing.shape !== 'text') {
             const outline = svg('path', { class: 'pvt-drawing-outline', d: outlinePath(drawing.shape, w, h) })
             outline.style.fill = drawing.fill
             this.lineStyle(outline, drawing)
@@ -431,7 +428,7 @@ export class DrawingDrawer {
         }
         if (!drawing.text || this.writing(drawing)) return
         // Under a picture as a caption; inside any other shape, wrapped to its room.
-        const caption = drawing.shape === 'image' || (drawing.shape !== 'text' && !!drawing.image)
+        const caption = drawing.shape !== 'text' && !!drawing.image
         const box = caption ? { x: 0, y: h + 4, width: w, height: drawing.textSize * 3 } : textBox(drawing.shape, w, h)
         const fo = svg('foreignObject', { x: box.x, y: box.y, width: box.width, height: box.height, class: 'pvt-drawing-text-box' })
         const div = document.createElementNS(XHTML_NS, 'div') as HTMLDivElement

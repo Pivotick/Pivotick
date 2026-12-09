@@ -54,7 +54,6 @@ export const drawMessages = {
     'draw.shape.cloud': 'Cloud',
     'draw.shape.cylinder': 'Cylinder',
     'draw.shape.callout': 'Callout',
-    'draw.shape.image': 'Picture',
     'draw.kind.section': 'Section',
     'draw.kind.arrow': 'Arrow',
     'draw.kind.shape': 'Shape',
