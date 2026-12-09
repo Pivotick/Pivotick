@@ -158,18 +158,27 @@
 }
 
 .pvt-draw-text {
-    padding: 6px 8px;
+    min-height: 38px;
+    max-height: 160px;
+    padding: 8px 10px;
     border: 1px solid var(--pvt-chrome-border);
-    border-radius: 7px;
+    border-radius: 8px;
     background-color: var(--pvt-bg-color-0);
     color: var(--pvt-text-color-6);
     font-family: inherit;
     font-size: 13px;
-    resize: vertical;
+    line-height: 1.45;
+    resize: none;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+
+    &::placeholder {
+        color: var(--pvt-text-color-3);
+    }
 
     &:focus {
-        outline: 2px solid var(--pvt-theme-primary);
-        outline-offset: -1px;
+        outline: none;
+        border-color: var(--pvt-theme-primary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--pvt-theme-primary) 18%, transparent);
     }
 }
 

@@ -216,3 +216,28 @@ svg[data-draw-cursor='move'] * {
         opacity: 1;
     }
 }
+
+// Text written on the canvas: a field laid over the drawing's text, in its size and colour.
+.pvt-drawing-editor {
+    overflow: visible;
+}
+
+.pvt-drawing-editor-field {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 2px 4px;
+    border: none;
+    border-radius: 4px;
+    outline: 1.5px dashed var(--pvt-theme-primary);
+    outline-offset: 2px;
+    background: color-mix(in srgb, var(--pvt-bg-color-0) 85%, transparent);
+    color: var(--pvt-text-color-6);
+    font-family: inherit;
+    font-weight: inherit;
+    line-height: 1.25;
+    overflow: hidden;
+    resize: none;
+}

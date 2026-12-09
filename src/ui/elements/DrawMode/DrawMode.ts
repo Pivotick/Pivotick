@@ -99,10 +99,9 @@ export class DrawMode extends UIComponent {
                 this.panel?.refresh()
                 this.bindSelectionKeys(drawer.getSelection().length > 0)
             },
+            // Text is written on the canvas; the Draw mode comes up for the rest of the style.
             edit: () => {
                 if (this.store.getMode() !== DRAW_MODE) this.store.setMode(DRAW_MODE)
-                this.store.setPanelOpen(DRAW_MODE, true)
-                this.panel?.focusText()
             },
         }))
         // On the graph's own drawing surface, not the chrome laid over the canvas (the tool
@@ -252,8 +251,8 @@ export class DrawMode extends UIComponent {
         if (!drawing) return
         if (!keepTool) this.store.armTool(DRAW_MODE, 'pointer')
         this.drawer?.select(drawing)
-        // A box with text to write: straight into its text field.
-        if (drawing.kind !== 'stroke' && drawing.kind !== 'arrow') this.panel?.focusText()
+        // A box with text to write: written straight on the canvas.
+        if (drawing.kind !== 'stroke' && drawing.kind !== 'arrow') this.drawer?.edit(drawing)
     }
 
     private drawStroke(event: PointerEvent): void {
