@@ -416,8 +416,18 @@ export class DrawingDrawer {
             outline.style.fill = drawing.fill
             this.lineStyle(outline, drawing)
             g.append(outline)
-            // A picture inside the shape, in the room its text would have had.
-            if (drawing.image) g.append(this.picture(drawing, textBox(drawing.shape, w, h)))
+            if (drawing.image && drawing.imageFit === 'fill') {
+                // The whole shape covered, cut to its outline, and the outline drawn again over it.
+                const clip = svg('clipPath', { id: `${drawing.domID}-clip` })
+                clip.append(svg('path', { d: outlinePath(drawing.shape, w, h) }))
+                const picture = svg('image', { href: drawing.image, width: w, height: h, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#${drawing.domID}-clip)` })
+                const rim = outline.cloneNode() as SVGPathElement
+                rim.style.fill = 'none'
+                g.append(clip, picture, rim)
+            } else if (drawing.image) {
+                // A picture inside the shape, in the room its text would have had.
+                g.append(this.picture(drawing, textBox(drawing.shape, w, h)))
+            }
         }
         if (!drawing.text || this.writing(drawing)) return
         // Under a picture as a caption; inside any other shape, wrapped to its room.

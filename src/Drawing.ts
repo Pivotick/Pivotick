@@ -80,6 +80,11 @@ export interface DrawingOptions {
      * a smaller one leaves a margin around the picture's middle. @default 1
      */
     imageScale?: number
+    /**
+     * `shape`: `fit` shows the whole picture inside the shape; `fill` covers the whole
+     * shape with it, cut to its outline. @default 'fit'
+     */
+    imageFit?: 'fit' | 'fill'
     /** `stroke`: the points the hand went through, in graph units. */
     points?: Array<[number, number]>
     /** `arrow`: where it starts and where it ends. */
@@ -155,6 +160,7 @@ export class Drawing {
     public shape: DrawingShape
     public image?: string
     public imageScale: number
+    public imageFit: 'fit' | 'fill'
     public points: Array<[number, number]>
     public from?: ArrowEnd
     public to?: ArrowEnd
@@ -189,6 +195,7 @@ export class Drawing {
         this.shape = options.shape ?? defaults.shape ?? 'rounded'
         this.image = options.image
         this.imageScale = Math.min(1, Math.max(0.1, options.imageScale ?? 1))
+        this.imageFit = options.imageFit === 'fill' ? 'fill' : 'fit'
         this.points = options.points?.map(([x, y]) => [x, y]) ?? []
         this.from = options.from && { ...options.from }
         this.to = options.to && { ...options.to }
@@ -260,6 +267,7 @@ export class Drawing {
             json.shape = this.shape
             if (this.image) json.image = this.image
             if (this.image && this.imageScale !== 1) json.imageScale = this.imageScale
+            if (this.image && this.imageFit === 'fill') json.imageFit = 'fill'
         }
         if (this.kind === 'stroke') json.points = this.points.map(([x, y]) => [x, y])
         if (this.kind === 'arrow') {
