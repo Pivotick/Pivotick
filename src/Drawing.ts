@@ -98,6 +98,11 @@ export interface DrawingOptions {
     /** `arrow`: how far its label was moved from the middle of the arrow. */
     labelOffset?: [number, number]
     /**
+     * `arrow`: the points it bends at, in graph units, from start to end. With any, it
+     * runs straight from bend to bend and its `route` is not used.
+     */
+    bends?: Array<[number, number]>
+    /**
      * What the drawing says: a section's title, a shape's text, an arrow's label. Plain
      * text; a new line is a line break.
      */
@@ -157,6 +162,7 @@ export class Drawing {
     public heads: ArrowHeads
     public sketchy: boolean
     public labelOffset?: [number, number]
+    public bends: Array<[number, number]>
     public text: string
     public textSize: number
     public color: string
@@ -190,6 +196,7 @@ export class Drawing {
         this.heads = options.heads ?? defaults.heads ?? 'end'
         this.sketchy = options.sketchy ?? defaults.sketchy ?? false
         this.labelOffset = options.labelOffset && [...options.labelOffset]
+        this.bends = (options.bends ?? []).map(([x, y]) => [x, y])
         this.text = options.text ?? ''
         this.textSize = options.textSize ?? defaults.textSize ?? 14
         this.color = safeColor(options.color, defaults.color) ?? '#000000'
@@ -237,6 +244,7 @@ export class Drawing {
                     end.y += dy
                 }
             }
+            this.bends = this.bends.map(([x, y]) => [x + dx, y + dy])
         }
         this.markDirty()
     }
@@ -257,6 +265,7 @@ export class Drawing {
         if (this.kind === 'arrow') {
             Object.assign(json, { from: this.from && { ...this.from }, to: this.to && { ...this.to }, route: this.route, heads: this.heads, sketchy: this.sketchy })
             if (this.labelOffset) json.labelOffset = [...this.labelOffset]
+            if (this.bends.length) json.bends = this.bends.map(([x, y]) => [x, y])
         }
         if (this.text) json.text = this.text
         if (this.kind !== 'stroke') json.textSize = this.textSize

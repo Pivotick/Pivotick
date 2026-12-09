@@ -442,7 +442,7 @@ export class DrawingDrawer {
         if (drawing.kind !== 'arrow') return []
         const geometry = this.arrowGeometry(drawing)
         if (!geometry) return []
-        return (['from', 'to'] as const).map((key, i) => {
+        const ends = (['from', 'to'] as const).map((key, i) => {
             const p = geometry.ends[i]
             const handle = svg('circle', { class: 'pvt-drawing-handle pvt-drawing-end', cx: p.x, cy: p.y, r: 6 / scale })
             this.drag(handle, () => ({
@@ -462,6 +462,50 @@ export class DrawingDrawer {
             }))
             return handle
         })
+        return [...ends, ...this.bendHandles(drawing, geometry.ends, scale)]
+    }
+
+    /**
+     * An arrow's bends, to drag or double-click away, and between each two points a
+     * smaller one: dragged, it puts in a new bend there.
+     */
+    private bendHandles(arrow: Drawing, [a, b]: [Point, Point], scale: number): SVGElement[] {
+        const points = [a, ...arrow.bends.map(([x, y]) => ({ x, y })), b]
+        const bends = arrow.bends.map(([x, y], i) => {
+            const handle = svg('circle', { class: 'pvt-drawing-handle pvt-drawing-bend', cx: x, cy: y, r: 5 / scale })
+            this.drag(handle, () => this.bendDrag(arrow, i))
+            handle.addEventListener('dblclick', () => {
+                arrow.bends.splice(i, 1)
+                this.graph.drawingManager.editDrawing(arrow)
+            })
+            return handle
+        })
+        const ghosts = points.slice(1).map((q, i) => {
+            const p = points[i]
+            const handle = svg('circle', { class: 'pvt-drawing-handle pvt-drawing-bend-new', cx: (p.x + q.x) / 2, cy: (p.y + q.y) / 2, r: 4 / scale })
+            this.drag(handle, () => {
+                arrow.bends.splice(i, 0, [Math.round((p.x + q.x) / 2), Math.round((p.y + q.y) / 2)])
+                return this.bendDrag(arrow, i)
+            })
+            return handle
+        })
+        return [...ghosts, ...bends]
+    }
+
+    /** Carry bend `i` with the pointer, in whole graph units. */
+    private bendDrag(arrow: Drawing, i: number): { move: (dx: number, dy: number, event: PointerEvent) => void, end: () => void } {
+        return {
+            move: (_dx, _dy, event) => {
+                const p = this.toGraph(event)
+                arrow.bends[i] = [p.x, p.y]
+                this.render()
+                this.setCursor('grabbing')
+            },
+            end: () => {
+                this.setCursor(null)
+                this.graph.drawingManager.editDrawing(arrow)
+            },
+        }
     }
 
     /* ---------- gestures ---------- */
@@ -603,18 +647,21 @@ export class DrawingDrawer {
         if (!arrow.from || !arrow.to) return null
         const ends = [arrow.from, arrow.to].map(end => ({ end, target: this.targetBox(end) }))
         if (ends.some(({ end, target }) => !target && arrowEndTarget(end))) return null
+        const bends = arrow.bends.map(([x, y]) => ({ x, y }))
+        // An end aims at its nearest bend, if any, rather than at the other end.
         const reference = ends.map(({ end, target }) => target ? center(target.box) : end as Point)
+        const aim = (i: number) => bends.length ? bends[i === 0 ? 0 : bends.length - 1] : reference[1 - i]
         // Free points, anchored ends and drawings first; then nodes aim at them.
         const points: Array<Point | null> = ends.map(({ end, target }, i) => {
             if (!target) return { x: (end as Point).x, y: (end as Point).y }
             if ('at' in end && end.at) return { x: target.box.x + end.at[0] * target.box.width, y: target.box.y + end.at[1] * target.box.height }
-            if (target.drawing?.kind === 'shape') return shapeBorder(target.drawing.shape, target.box, reference[1 - i])
-            if (target.drawing?.kind === 'section') return facingBorder(target.box, reference[1 - i])
+            if (target.drawing?.kind === 'shape') return shapeBorder(target.drawing.shape, target.box, aim(i))
+            if (target.drawing?.kind === 'section') return facingBorder(target.box, aim(i))
             return null
         })
         ends.forEach(({ target }, i) => {
             if (points[i] || !target) return
-            const toward = points[1 - i] ?? reference[1 - i]
+            const toward = bends.length ? aim(i) : points[1 - i] ?? reference[1 - i]
             if (target.node) {
                 const c = center(target.box)
                 const length = Math.hypot(toward.x - c.x, toward.y - c.y) || 1
@@ -627,6 +674,15 @@ export class DrawingDrawer {
             }
         })
         const [a, b] = points as [Point, Point]
+        if (bends.length) {
+            const route = [a, ...bends, b]
+            return {
+                ends: [a, b],
+                d: arrow.sketchy ? sketchyPath(route, arrow.id) : polylinePath(route),
+                tips: { start: [route[1], route[0]], end: [route[route.length - 2], route[route.length - 1]] },
+                middle: routeMiddle(route),
+            }
+        }
         if (arrow.route === 'curved') {
             const control = curveControl(a, b)
             return {
