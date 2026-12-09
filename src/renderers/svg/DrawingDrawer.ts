@@ -228,7 +228,10 @@ export class DrawingDrawer {
         field.value = drawing.text
         field.style.fontSize = `${drawing.textSize}px`
         field.style.color = drawing.kind === 'shape' && drawing.shape !== 'text' && !drawing.image ? '' : drawing.color
-        field.style.textAlign = drawing.kind === 'section' ? 'left' : 'center'
+        // A section's title and a text read left to right from the top; a shape's text sits centred.
+        const plain = drawing.kind === 'shape' && drawing.shape === 'text'
+        field.style.textAlign = drawing.kind === 'section' || plain ? 'left' : 'center'
+        field.classList.toggle('is-plain', plain)
         field.setAttribute('aria-label', this.graph.i18n.t('draw.panel.text'))
         fo.append(field)
         // Lines are broken only where the writer breaks them. Text that runs past its room
@@ -246,7 +249,13 @@ export class DrawingDrawer {
                 ? { width: drawing.width - 28, height: drawing.height - 24 }
                 : area
             const over = { x: Math.max(0, width - room.width), y: Math.max(0, height - room.height) }
-            if (drawing.isBox() && (over.x || over.y)) {
+            if (plain && height !== drawing.height) {
+                // A text is as tall as its lines, no more: a new line adds one, a removed one takes it back.
+                drawing.width = Math.ceil(drawing.width + over.x)
+                drawing.height = Math.max(Math.round(drawing.textSize * 1.5), Math.ceil(height))
+                area = this.textArea(drawing) ?? area
+                this.render()
+            } else if (drawing.isBox() && (over.x || over.y)) {
                 drawing.width = Math.ceil(drawing.width + over.x)
                 drawing.height = Math.ceil(drawing.height + over.y)
                 area = this.textArea(drawing) ?? area

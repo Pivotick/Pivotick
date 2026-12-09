@@ -60,7 +60,9 @@
     font-family: inherit;
     user-select: none;
 
+    // A text reads from its top-left corner, as it was typed.
     &.is-plain {
+        align-items: flex-start;
         justify-content: flex-start;
         text-align: left;
     }
@@ -222,4 +224,9 @@ svg[data-draw-cursor='move'] * {
     resize: none;
     caret-color: var(--pvt-theme-primary);
     cursor: text;
+
+    // A text's field lies exactly over the text it writes, so nothing jumps when it closes.
+    &.is-plain {
+        padding: 0;
+    }
 }
