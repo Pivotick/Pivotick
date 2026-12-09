@@ -16,6 +16,7 @@ import { SelectionBox } from './SelectionBox'
 import type { EdgeStyle, GraphRendererOptions, NodeStyle, SelectionBox as SelectionBoxI } from '../../interfaces/RendererOptions'
 import { ClusterDrawer } from './ClusterDrawer'
 import { NoteDrawer } from './NoteDrawer'
+import { DrawingDrawer } from './DrawingDrawer'
 import { Note } from '../../Note'
 import type { Point } from '../../utils/GeometryHelper'
 import { defaultMarkerStyleMap, defaultNodeStyle, defaultEdgeStyle, defaultLabelStyle } from '../../styles/defaults'
@@ -76,6 +77,8 @@ export class GraphSvgRenderer extends GraphRenderer {
     /** Which labels are worth drawing at the current zoom. Shared by both drawers. */
     public labelGate: LabelGate
     public noteDrawer: NoteDrawer
+    /** The sections, arrows, shapes and strokes; only built while `UI.draw` is on. */
+    public drawingDrawer?: DrawingDrawer
     public lassoOverlay: LassoOverlay
 
     private svgCanvas: SVGSVGElement
@@ -211,6 +214,13 @@ export class GraphSvgRenderer extends GraphRenderer {
 
         this.handleLayer = this.zoomGroup.append('g').attr('class', 'connection-handle-layer')
 
+        if (this.graph.UIManager?.isFeatureEnabled('draw')) {
+            const drawer = new DrawingDrawer(this.graph, this.nodeDrawer, this.zoomGroup.node()!, this.handleLayer.node()!)
+            this.drawingDrawer = drawer
+            const redraw = () => drawer.render()
+            for (const event of ['drawingAdd', 'drawingChange', 'drawingRemove', 'noteChange', 'noteRemove'] as const) this.graph.on(event, redraw)
+        }
+
         this.defs = this.svg.append('defs')
         this.edgeDrawer.renderDefinitions()
 
@@ -322,6 +332,7 @@ export class GraphSvgRenderer extends GraphRenderer {
         this.canvasSizeObserver?.disconnect()
         this.canvasSizeObserver = null
         this.cancelDeferredFit()
+        this.drawingDrawer?.destroy()
     }
 
     /**
@@ -858,6 +869,8 @@ export class GraphSvgRenderer extends GraphRenderer {
                     .attr('d', d => this.noteEdgePath(d.note, d.target)),
                 exit => exit.remove()
             )
+        // Nodes came and went: the arrows attached to them follow.
+        this.drawingDrawer?.render()
     }
 
     public getCanvasSelection(): Selection<SVGSVGElement, unknown, null, undefined> {
@@ -875,6 +888,7 @@ export class GraphSvgRenderer extends GraphRenderer {
         this.updateNodePositions()
         this.groupOutlineDrawer.tick()
         this.groupMatchDrawer.tick()
+        this.drawingDrawer?.tick()
     }
 
     public nextTickFor(nodes: Node[]): void {
@@ -882,6 +896,7 @@ export class GraphSvgRenderer extends GraphRenderer {
         this.updateNodePositions(nodes)
         this.groupOutlineDrawer.tick()
         this.groupMatchDrawer.tick()
+        this.drawingDrawer?.tick()
     }
 
     public zoomIn(): void {

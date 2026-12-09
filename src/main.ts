@@ -415,6 +415,12 @@ const data = {
         { 'id': 'note-3', content: '# Note #3', color: '#93C5FD', x: -217, y: 1050},
         { 'id': 'note-x', content: '[[Victor]] [[A1]] and [[Jane]]', color: '#FDE68A', x: 245, y: 1230},
   ],
+  drawings: [
+        { id: 'section-a', kind: 'section', text: 'Team A', x: -700, y: -500, width: 620, height: 460, color: '#2563eb', fill: 'rgba(37, 99, 235, 0.05)' },
+        { id: 'shape-idea', kind: 'shape', shape: 'cloud', text: 'Where the leak started?', x: 420, y: -420, width: 220, height: 130, color: '#7c3aed', fill: '#f5f3ff' },
+        { id: 'arrow-idea', kind: 'arrow', from: { drawing: 'shape-idea' }, to: { node: 'A1' }, text: 'suspect', route: 'curved' },
+        { id: 'arrow-note', kind: 'arrow', from: { note: 'note-2' }, to: { drawing: 'section-a' }, heads: 'both', sketchy: false, color: '#0f766e' },
+  ],
   'nodes': [
     { 'id': 'A1', 'data': {'label': 'Alice', 'group': 'A', 'gender': 'female', 'is_active': true, 'nested1': {'nested2': [1,2,3]}}},
     { 'id': 'A2', 'data': {'label': 'Bob', 'group': 'A', 'gender': 'male', 'is_active': true}},
@@ -542,6 +548,7 @@ const options = {
       mode: 'full',
       // Open the dock on load. The shipped default is folded to its bar.
       dock: { open: true },
+      draw: { enabled: true },
     },
     callbacks: {
         // onNodeEdit: (session) => {

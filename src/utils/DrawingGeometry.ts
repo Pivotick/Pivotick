@@ -1,0 +1,277 @@
+import type { ArrowHeads, DrawingShape } from '../Drawing'
+
+/**
+ * The geometry of what is drawn on the canvas: shape outlines, the room their text has,
+ * hand-drawn strokes, and where an arrow meets what it points at. Pure functions, in
+ * graph units.
+ */
+
+export interface Point { x: number, y: number }
+export interface Box { x: number, y: number, width: number, height: number }
+
+const round = (n: number) => Math.round(n * 10) / 10
+const xy = (x: number, y: number) => `${round(x)},${round(y)}`
+
+/** The outline of a shape in a `w` × `h` box with its top-left at 0, 0, as an SVG path. */
+export function outlinePath(shape: DrawingShape, w: number, h: number): string {
+    switch (shape) {
+        case 'rect':
+        case 'image':
+            return `M0,0H${round(w)}V${round(h)}H0Z`
+        case 'ellipse':
+            return `M0,${round(h / 2)}A${round(w / 2)},${round(h / 2)} 0 1 0 ${xy(w, h / 2)}A${round(w / 2)},${round(h / 2)} 0 1 0 ${xy(0, h / 2)}Z`
+        case 'diamond':
+            return `M${xy(w / 2, 0)}L${xy(w, h / 2)}L${xy(w / 2, h)}L${xy(0, h / 2)}Z`
+        case 'triangle':
+            return `M${xy(w / 2, 0)}L${xy(w, h)}L${xy(0, h)}Z`
+        case 'hexagon': {
+            const d = Math.min(w / 4, h / 2)
+            return `M${xy(d, 0)}L${xy(w - d, 0)}L${xy(w, h / 2)}L${xy(w - d, h)}L${xy(d, h)}L${xy(0, h / 2)}Z`
+        }
+        case 'star': {
+            const points: string[] = []
+            for (let i = 0; i < 10; i++) {
+                const angle = -Math.PI / 2 + (i * Math.PI) / 5
+                const k = i % 2 ? 0.42 : 1
+                points.push(xy(w / 2 + Math.cos(angle) * (w / 2) * k, h * 0.53 + Math.sin(angle) * (h * 0.53) * k))
+            }
+            return `M${points.join('L')}Z`
+        }
+        case 'cloud': {
+            // Bumps along an ellipse: a cloud at any proportions.
+            const bumps = 9
+            const rx = w / 2 * 0.86
+            const ry = h / 2 * 0.78
+            let d = ''
+            for (let i = 0; i < bumps; i++) {
+                const a = (2 * Math.PI * i) / bumps
+                const b = (2 * Math.PI * (i + 1)) / bumps
+                const mid = (a + b) / 2
+                if (i === 0) d += `M${xy(w / 2 + Math.cos(a) * rx, h / 2 + Math.sin(a) * ry)}`
+                // The bump's top, pushed outwards from the centre.
+                d += `Q${xy(w / 2 + Math.cos(mid) * rx * 1.32, h / 2 + Math.sin(mid) * ry * 1.32)} ${xy(w / 2 + Math.cos(b) * rx, h / 2 + Math.sin(b) * ry)}`
+            }
+            return `${d}Z`
+        }
+        case 'cylinder': {
+            const ry = Math.min(h * 0.15, 22)
+            return `M0,${round(ry)}A${round(w / 2)},${round(ry)} 0 0 1 ${xy(w, ry)}V${round(h - ry)}A${round(w / 2)},${round(ry)} 0 0 1 ${xy(0, h - ry)}Z`
+                + `M0,${round(ry)}A${round(w / 2)},${round(ry)} 0 0 0 ${xy(w, ry)}`
+        }
+        case 'callout': {
+            // A speech bubble: the box takes the top 80 %, the tail points down-left.
+            const b = h * 0.8
+            const k = Math.min(12, w / 6, b / 3)
+            return `M${xy(k, 0)}H${round(w - k)}Q${xy(w, 0)} ${xy(w, k)}V${round(b - k)}Q${xy(w, b)} ${xy(w - k, b)}`
+                + `H${round(w * 0.38)}L${xy(w * 0.2, h)}L${xy(w * 0.24, b)}H${round(k)}Q${xy(0, b)} ${xy(0, b - k)}V${round(k)}Q${xy(0, 0)} ${xy(k, 0)}Z`
+        }
+        case 'text':
+            return ''
+        case 'rounded':
+        default: {
+            const k = Math.min(16, w / 4, h / 4)
+            return `M${xy(k, 0)}H${round(w - k)}Q${xy(w, 0)} ${xy(w, k)}V${round(h - k)}Q${xy(w, h)} ${xy(w - k, h)}H${round(k)}Q${xy(0, h)} ${xy(0, h - k)}V${round(k)}Q${xy(0, 0)} ${xy(k, 0)}Z`
+        }
+    }
+}
+
+/** Where the text goes inside a shape: the part of its box the text fits in. */
+export function textBox(shape: DrawingShape, w: number, h: number): Box {
+    const insets: Partial<Record<DrawingShape, [number, number]>> = {
+        diamond: [0.22, 0.22], triangle: [0.25, 0.42], star: [0.3, 0.38], ellipse: [0.13, 0.13],
+        cloud: [0.18, 0.2], hexagon: [0.18, 0.06], text: [0, 0],
+    }
+    const inset = insets[shape] ?? [0.04, 0.06]
+    const top = shape === 'triangle' ? h * 0.42 : shape === 'cylinder' ? Math.min(h * 0.3, 44) : h * inset[1]
+    const bottom = shape === 'callout' ? h * 0.24 : shape === 'triangle' ? h * 0.04 : h * inset[1]
+    return { x: w * inset[0], y: top, width: Math.max(1, w * (1 - 2 * inset[0])), height: Math.max(1, h - top - bottom) }
+}
+
+/**
+ * Fewer points along the same line (Ramer–Douglas–Peucker): a hand-drawn stroke keeps its
+ * shape and loses its jitter.
+ */
+export function simplify(points: Array<[number, number]>, tolerance: number): Array<[number, number]> {
+    if (points.length < 3) return points.slice()
+    const [ax, ay] = points[0]
+    const [bx, by] = points[points.length - 1]
+    const length = Math.hypot(bx - ax, by - ay)
+    let worst = 0
+    let index = 0
+    for (let i = 1; i < points.length - 1; i++) {
+        const [px, py] = points[i]
+        const d = length
+            ? Math.abs((by - ay) * px - (bx - ax) * py + bx * ay - by * ax) / length
+            : Math.hypot(px - ax, py - ay)
+        if (d > worst) {
+            worst = d
+            index = i
+        }
+    }
+    if (worst <= tolerance) return [points[0], points[points.length - 1]]
+    return [...simplify(points.slice(0, index + 1), tolerance).slice(0, -1), ...simplify(points.slice(index), tolerance)]
+}
+
+/** A smooth path through the points: curves through the midpoints, the ends kept. */
+export function smoothPath(points: Array<[number, number]>): string {
+    if (!points.length) return ''
+    const p = ([x, y]: [number, number]) => xy(x, y)
+    if (points.length < 3) return `M${points.map(p).join('L')}`
+    let d = `M${p(points[0])}`
+    for (let i = 1; i < points.length - 1; i++) {
+        const last = i === points.length - 2
+        const next: [number, number] = last ? points[i + 1] : [(points[i][0] + points[i + 1][0]) / 2, (points[i][1] + points[i + 1][1]) / 2]
+        d += `Q${p(points[i])} ${p(next)}`
+    }
+    return d
+}
+
+export function center(box: Box): Point {
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+}
+
+export function contains(box: Box, p: Point, margin = 0): boolean {
+    return p.x >= box.x - margin && p.x <= box.x + box.width + margin && p.y >= box.y - margin && p.y <= box.y + box.height + margin
+}
+
+/** Where the line from the box's centre to `target` crosses the box's border. */
+export function boxBorder(box: Box, target: Point): Point {
+    const c = center(box)
+    const dx = target.x - c.x
+    const dy = target.y - c.y
+    if (!dx && !dy) return c
+    const scale = Math.min(dx ? box.width / 2 / Math.abs(dx) : Infinity, dy ? box.height / 2 / Math.abs(dy) : Infinity)
+    return { x: c.x + dx * Math.min(scale, 1), y: c.y + dy * Math.min(scale, 1) }
+}
+
+/**
+ * Where an arrow towards `target` leaves a large box, a section: straight up or down when
+ * the target is above or below it, sideways when it is beside it.
+ */
+export function facingBorder(box: Box, target: Point): Point {
+    const inX = target.x >= box.x && target.x <= box.x + box.width
+    const inY = target.y >= box.y && target.y <= box.y + box.height
+    if (inX && !inY) return { x: target.x, y: target.y < box.y ? box.y : box.y + box.height }
+    if (inY && !inX) return { x: target.x < box.x ? box.x : box.x + box.width, y: target.y }
+    return boxBorder(box, target)
+}
+
+/**
+ * Where the line from a shape's centre to `target` meets its outline: on the ellipse of
+ * the round shapes, on the rhombus of a diamond, on the box otherwise.
+ */
+export function shapeBorder(shape: DrawingShape, box: Box, target: Point): Point {
+    const c = center(box)
+    const dx = target.x - c.x
+    const dy = target.y - c.y
+    if (!dx && !dy) return c
+    const rx = box.width / 2
+    const ry = box.height / 2
+    let t: number
+    if (shape === 'ellipse' || shape === 'cloud' || shape === 'star') t = 1 / Math.hypot(dx / rx, dy / ry)
+    else if (shape === 'diamond') t = 1 / (Math.abs(dx) / rx + Math.abs(dy) / ry)
+    else return boxBorder(box, target)
+    // Stars and clouds: a little inside the ellipse, where their outline mostly is.
+    if (shape === 'star') t *= 0.75
+    else if (shape === 'cloud') t *= 0.95
+    return { x: c.x + dx * Math.min(t, 1), y: c.y + dy * Math.min(t, 1) }
+}
+
+/** The point's place on the box, as fractions, moved onto the nearest side. */
+export function anchorOnBorder(box: Box, p: Point): [number, number] {
+    const clamp = (n: number) => Math.min(1, Math.max(0, Number.isFinite(n) ? n : 0.5))
+    const u = clamp((p.x - box.x) / box.width)
+    const v = clamp((p.y - box.y) / box.height)
+    const distances = [u * box.width, (1 - u) * box.width, v * box.height, (1 - v) * box.height]
+    const side = distances.indexOf(Math.min(...distances))
+    const at: [number, number] = side === 0 ? [0, v] : side === 1 ? [1, v] : side === 2 ? [u, 0] : [u, 1]
+    return [Math.round(at[0] * 1000) / 1000, Math.round(at[1] * 1000) / 1000]
+}
+
+/** A right-angled route: it leaves vertically from a top or bottom side, sideways otherwise. */
+export function elbowRoute(a: Point, b: Point, boxA: Box | null): Point[] {
+    if (Math.abs(a.x - b.x) < 1 || Math.abs(a.y - b.y) < 1) return [a, b]
+    const vertical = boxA
+        ? Math.abs(a.y - boxA.y) < 1 || Math.abs(a.y - (boxA.y + boxA.height)) < 1
+        : Math.abs(b.y - a.y) > Math.abs(b.x - a.x)
+    if (vertical) {
+        const y = (a.y + b.y) / 2
+        return [a, { x: a.x, y }, { x: b.x, y }, b]
+    }
+    const x = (a.x + b.x) / 2
+    return [a, { x, y: a.y }, { x, y: b.y }, b]
+}
+
+/** The control point of a curved arrow: bowing to the left of its way, by a fifth of its length. */
+export function curveControl(a: Point, b: Point): Point {
+    return { x: (a.x + b.x) / 2 - (b.y - a.y) * 0.2, y: (a.y + b.y) / 2 + (b.x - a.x) * 0.2 }
+}
+
+/** Halfway along a route of straight segments. */
+export function routeMiddle(route: Point[]): Point {
+    const lengths = route.slice(1).map((p, i) => Math.hypot(p.x - route[i].x, p.y - route[i].y))
+    let half = lengths.reduce((sum, l) => sum + l, 0) / 2
+    for (let i = 0; i < lengths.length; i++) {
+        if (half <= lengths[i] || i === lengths.length - 1) {
+            const t = lengths[i] ? half / lengths[i] : 0
+            return { x: route[i].x + (route[i + 1].x - route[i].x) * t, y: route[i].y + (route[i + 1].y - route[i].y) * t }
+        }
+        half -= lengths[i]
+    }
+    return route[0]
+}
+
+/** A number from 0 to 1 that only depends on the seed: the same drawing wobbles the same way every time. */
+function seeded(seed: string, salt: number): number {
+    let h = 2166136261 ^ salt
+    for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619)
+    return ((h >>> 0) % 1000) / 1000
+}
+
+/**
+ * A route drawn as a hand would: each straight segment bows a little, one way or the
+ * other. The bow depends on `seed`, so an arrow keeps its look from one frame to the next.
+ */
+export function sketchyPath(route: Point[], seed: string): string {
+    let d = `M${xy(route[0].x, route[0].y)}`
+    for (let i = 1; i < route.length; i++) {
+        const a = route[i - 1]
+        const b = route[i]
+        const length = Math.hypot(b.x - a.x, b.y - a.y)
+        const bow = Math.min(length * 0.025, 5) * (seeded(seed, i) * 2 - 1)
+        const nx = length ? -(b.y - a.y) / length : 0
+        const ny = length ? (b.x - a.x) / length : 0
+        d += `Q${xy((a.x + b.x) / 2 + nx * bow, (a.y + b.y) / 2 + ny * bow)} ${xy(b.x, b.y)}`
+    }
+    return d
+}
+
+/**
+ * An arrow's heads at the tips of its line, `from` → `tip` giving the direction. Sketchy,
+ * a head is two open strokes; plain, a filled triangle.
+ */
+export function arrowHeads(heads: ArrowHeads, start: [Point, Point], end: [Point, Point], size: number, sketchy: boolean): string {
+    const head = ([from, tip]: [Point, Point]) => {
+        const angle = Math.atan2(tip.y - from.y, tip.x - from.x)
+        const spread = sketchy ? 0.5 : 0.42
+        const left = { x: tip.x - size * Math.cos(angle - spread), y: tip.y - size * Math.sin(angle - spread) }
+        const right = { x: tip.x - size * Math.cos(angle + spread), y: tip.y - size * Math.sin(angle + spread) }
+        return sketchy
+            ? `M${xy(left.x, left.y)}L${xy(tip.x, tip.y)}L${xy(right.x, right.y)}`
+            : `M${xy(left.x, left.y)}L${xy(tip.x, tip.y)}L${xy(right.x, right.y)}Z`
+    }
+    let d = ''
+    if (heads === 'end' || heads === 'both') d += head(end)
+    if (heads === 'start' || heads === 'both') d += head(start)
+    return d
+}
+
+/** A straight route as an SVG path. */
+export function polylinePath(route: Point[]): string {
+    return `M${route.map(p => xy(p.x, p.y)).join('L')}`
+}
+
+/** A curved route, from `a` to `b` around `control`, as an SVG path. */
+export function curvePath(a: Point, control: Point, b: Point): string {
+    return `M${xy(a.x, a.y)}Q${xy(control.x, control.y)} ${xy(b.x, b.y)}`
+}
