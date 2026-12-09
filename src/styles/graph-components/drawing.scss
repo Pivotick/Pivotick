@@ -21,7 +21,6 @@
 
 .pvt-drawing-section-title {
     font-weight: 600;
-    // A section is moved by its title band and its frame; its inside stays the canvas's.
     pointer-events: none;
     user-select: none;
 }
@@ -31,9 +30,10 @@
     opacity: 0.6;
 }
 
-// The frame takes the pointer, not the empty inside: nodes in a section stay reachable.
+// The whole section takes the pointer, filled or not. Sections are drawn under the
+// nodes, so a node inside one still takes its own clicks first.
 .pvt-drawing-section .pvt-drawing-section-frame {
-    pointer-events: stroke;
+    pointer-events: all;
     stroke-linejoin: round;
 }
 
