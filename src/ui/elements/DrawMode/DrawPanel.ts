@@ -1,4 +1,4 @@
-import type { ArrowHeads, ArrowRoute, Drawing, DrawingKind, DrawingShape } from '../../../Drawing'
+import { Drawing, type ArrowHeads, type ArrowRoute, type DrawingKind, type DrawingShape } from '../../../Drawing'
 import { DRAW_MODE } from '../../../renderers/svg/DrawingDrawer'
 import type { MessageKey } from '../../../interfaces/I18n'
 import { outlinePath } from '../../../utils/DrawingGeometry'
@@ -21,7 +21,7 @@ export interface DrawStyle {
 const COLOURS = ['#1e293b', '#e11d74', '#dc2626', '#ea580c', '#ca8a04', '#16a34a', '#0891b2', '#2563eb', '#7c3aed']
 const FILLS = ['#ffffff', '#fef3c7', '#fee2e2', '#dcfce7', '#dbeafe', '#ede9fe', 'rgba(100, 116, 139, 0.08)']
 const WIDTHS = [1, 2, 3, 5]
-const TEXT_SIZES: Array<[string, number]> = [['S', 12], ['M', 16], ['L', 22], ['XL', 32]]
+const TEXT_SIZE = { min: 8, max: 120 }
 const SHAPES: Array<Exclude<DrawingShape, 'text'>> = ['rect', 'rounded', 'ellipse', 'diamond', 'triangle', 'hexagon', 'star', 'cloud', 'cylinder', 'callout', 'image']
 const ROUTES: ArrowRoute[] = ['straight', 'curved', 'elbow']
 const HEADS: ArrowHeads[] = ['end', 'start', 'both', 'none']
@@ -134,7 +134,7 @@ export class DrawPanel {
                 ...WIDTHS.map(w => ({ id: String(w), title: this.t('draw.panel.width.title', { width: w }), icon: lineIcon('M3 8H21', `style="stroke-width: ${Math.min(w, 4)}"`), pressed: value('lineWidth') === w })),
                 { id: 'dashed', title: this.t('draw.panel.dashed'), icon: DASHED_ICON, pressed: value('dashed') ?? false },
             ], id => id === 'dashed' ? set('dashed', !(value('dashed') ?? false)) : set('lineWidth', Number(id)))),
-            this.row(this.t('draw.panel.textSize'), kind !== 'stroke', this.group(TEXT_SIZES.map(([label, size]) => ({ id: String(size), title: label, text: label, pressed: value('textSize') === size })), id => set('textSize', Number(id)))),
+            this.row(this.t('draw.panel.textSize'), kind !== 'stroke', this.sizeField(value('textSize') ?? new Drawing({ kind: kind ?? 'shape' }).textSize, size => set('textSize', size))),
             this.row(this.t('draw.panel.arrow'), kind === 'arrow', this.group([
                 ...ROUTES.map(r => ({ id: r, title: this.t(`draw.panel.route.${r}`), icon: ROUTE_ICONS[r], pressed: (value('route') ?? 'straight') === r })),
                 { id: 'sketchy', title: this.t('draw.panel.sketchy.title'), icon: SKETCHY_ICON, pressed: value('sketchy') ?? true },
@@ -236,16 +236,33 @@ export class DrawPanel {
         return row
     }
 
-    private group(buttons: Array<{ id: string, title: string, icon?: string, text?: string, pressed: boolean }>, pick: (id: string) => void): HTMLDivElement {
+    private group(buttons: Array<{ id: string, title: string, icon: string, pressed: boolean }>, pick: (id: string) => void): HTMLDivElement {
         const group = document.createElement('div')
         group.className = 'pvt-draw-choices'
-        for (const { id, title, icon, text, pressed } of buttons) {
-            const button = this.iconButton(title, icon ?? '', () => pick(id))
-            if (text) button.textContent = text
+        for (const { id, title, icon, pressed } of buttons) {
+            const button = this.iconButton(title, icon, () => pick(id))
             button.setAttribute('aria-pressed', String(pressed))
             group.append(button)
         }
         return group
+    }
+
+    /** The text size in px, typed or stepped with the arrows. */
+    private sizeField(current: number, change: (size: number) => void): HTMLLabelElement {
+        const wrap = document.createElement('label')
+        wrap.className = 'pvt-draw-size'
+        const field = document.createElement('input')
+        field.type = 'number'
+        field.min = String(TEXT_SIZE.min)
+        field.max = String(TEXT_SIZE.max)
+        field.value = String(current)
+        field.setAttribute('aria-label', this.t('draw.panel.textSize'))
+        field.addEventListener('change', () => {
+            const size = Math.round(Number(field.value))
+            if (Number.isFinite(size)) change(Math.min(TEXT_SIZE.max, Math.max(TEXT_SIZE.min, size)))
+        })
+        wrap.append(field, 'px')
+        return wrap
     }
 
     private iconButton(title: string, icon: string, click: () => void): HTMLButtonElement {

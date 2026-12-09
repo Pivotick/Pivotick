@@ -161,3 +161,10 @@ svg[data-draw-cursor='move'],
 svg[data-draw-cursor='move'] * {
     cursor: move !important;
 }
+
+// The selected box's own outline, under its resize handle.
+.pvt-drawing-selection {
+    fill: none;
+    stroke: var(--pvt-theme-primary);
+    pointer-events: none;
+}

@@ -375,6 +375,14 @@ export class DrawingDrawer {
         const scale = this.zoomScale()
         if (drawing.isBox()) {
             const size = HANDLE / scale
+            // The box itself, outlined: a text or a picture has no frame of its own.
+            const pad = 4 / scale
+            const frame = svg('rect', {
+                class: 'pvt-drawing-selection',
+                x: drawing.x - pad, y: drawing.y - pad, width: drawing.width + pad * 2, height: drawing.height + pad * 2, rx: 4 / scale,
+            })
+            frame.style.strokeWidth = `${1.5 / scale}px`
+            frame.style.strokeDasharray = `${5 / scale} ${3 / scale}`
             const handle = svg('rect', {
                 class: 'pvt-drawing-handle pvt-drawing-resize',
                 x: drawing.x + drawing.width - size / 2, y: drawing.y + drawing.height - size / 2, width: size, height: size, rx: size / 4,
@@ -390,7 +398,7 @@ export class DrawingDrawer {
                     end: () => this.graph.drawingManager.editDrawing(drawing),
                 }
             })
-            return [handle]
+            return [frame, handle]
         }
         if (drawing.kind !== 'arrow') return []
         const geometry = this.arrowGeometry(drawing)
