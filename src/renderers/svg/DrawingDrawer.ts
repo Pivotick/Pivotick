@@ -72,7 +72,7 @@ export class DrawingDrawer {
     private readonly targets: SVGGElement
     /** The text being written on the canvas, over the drawing it belongs to. */
     private readonly editLayer: SVGGElement
-    private editor: { drawing: Drawing, close: () => void } | null = null
+    private editor: { drawing: Drawing, close: () => void, follow: () => void } | null = null
     private selectedIds: string[] = []
     private listeners: DrawingDrawerListener[] = []
     private frame = 0
@@ -281,7 +281,15 @@ export class DrawingDrawer {
             this.render()
         }
         field.addEventListener('blur', close)
-        this.editor = { drawing, close }
+        // A drawing moved while its text is written takes the field with it.
+        const follow = () => {
+            const moved = this.textArea(drawing)
+            if (!moved) return
+            area = moved
+            fo.setAttribute('x', String(moved.x))
+            fo.setAttribute('y', String(moved.y))
+        }
+        this.editor = { drawing, close, follow }
         this.editLayer.replaceChildren(fo)
         this.render()
         fit()
@@ -327,6 +335,7 @@ export class DrawingDrawer {
         const sorted = [...drawings].sort((a, b) => order(a) - order(b))
         this.back.replaceChildren(...sorted.map(d => this.drawBody(d, editable)).filter((g): g is SVGGElement => g !== null))
         drawings.forEach(d => d.clearDirty())
+        this.editor?.follow()
         this.renderFront(editable)
     }
 

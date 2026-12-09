@@ -26,6 +26,8 @@ export const drawMessages = {
     'draw.panel.colour': 'Colour',
     'draw.panel.fill': 'Fill',
     'draw.panel.fill.none': 'No fill',
+    'draw.panel.opacity': 'Opacity',
+    'draw.panel.opacity.title': 'How opaque the drawing is: 100 % hides what is under it',
     'draw.panel.width': 'Line',
     'draw.panel.textSize': 'Text',
     'draw.panel.dashed': 'Dashed',
