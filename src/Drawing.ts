@@ -121,6 +121,8 @@ export interface DrawingOptions {
     /** Line width, in graph units. */
     lineWidth?: number
     dashed?: boolean
+    /** `section`: show its text as a title band. Off, the section is a bare frame. @default true */
+    titled?: boolean
     /** From 0 to 1. @default 1 */
     opacity?: number
 }
@@ -175,6 +177,7 @@ export class Drawing {
     public fill: string
     public lineWidth: number
     public dashed: boolean
+    public titled: boolean
     public opacity: number
     /** Hidden by the filter: a view state, not part of the drawing. */
     public visible = true
@@ -210,6 +213,7 @@ export class Drawing {
         this.fill = safeColor(options.fill, defaults.fill) ?? 'none'
         this.lineWidth = options.lineWidth ?? defaults.lineWidth ?? 2
         this.dashed = options.dashed ?? false
+        this.titled = options.titled ?? true
         this.opacity = options.opacity ?? 1
     }
 
@@ -281,6 +285,7 @@ export class Drawing {
         if (this.isBox()) json.fill = this.fill
         json.lineWidth = this.lineWidth
         if (this.dashed) json.dashed = true
+        if (this.kind === 'section' && !this.titled) json.titled = false
         if (this.opacity !== 1) json.opacity = this.opacity
         return json
     }

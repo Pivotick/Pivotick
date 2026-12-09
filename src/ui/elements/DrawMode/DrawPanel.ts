@@ -12,6 +12,7 @@ export interface DrawStyle {
     lineWidth?: number
     textSize?: number
     dashed?: boolean
+    titled?: boolean
     sketchy?: boolean
     route?: ArrowRoute
     heads?: ArrowHeads
@@ -44,6 +45,8 @@ const HEAD_ICONS: Record<ArrowHeads, string> = {
 }
 const FIT_ICON = lineIcon('M5 2h14v12H5zM9 6h6v4H9z', 'stroke-linejoin="round"')
 const FILL_ICON = '<svg viewBox="0 0 24 16" aria-hidden="true"><path d="M5 2h14v12H5z" fill="currentColor" fill-opacity="0.45" stroke="currentColor"/></svg>'
+const TITLE_ICON = lineIcon('M3 2h18v12H3zM6 6h8', 'stroke-linejoin="round"')
+const FRAME_ICON = lineIcon('M3 2h18v12H3z', 'stroke-linejoin="round"')
 const DASHED_ICON = lineIcon('M3 8H21', 'stroke-dasharray="4 3"')
 const SKETCHY_ICON = lineIcon('M3 10C7 5 9 12 13 7S19 5 21 8')
 
@@ -122,14 +125,19 @@ export class DrawPanel {
 
         this.body.replaceChildren(...[
             this.header(drawing),
-            drawing && drawing.kind !== 'stroke' ? this.textField(drawing) : null,
+            // A section's title can be switched off; its text is kept for when it comes back.
+            kind === 'section' ? this.row(this.t('draw.panel.title'), true, this.group([
+                { id: 'on', title: this.t('draw.panel.title.on'), icon: TITLE_ICON, pressed: value('titled') ?? true },
+                { id: 'off', title: this.t('draw.panel.title.off'), icon: FRAME_ICON, pressed: !(value('titled') ?? true) },
+            ], id => set('titled', id === 'on'))) : null,
+            drawing && drawing.kind !== 'stroke' && !(drawing.kind === 'section' && !drawing.titled) ? this.textField(drawing) : null,
             this.row(this.t('draw.panel.colour'), true, this.swatches(COLOURS, value('color'), c => set('color', c))),
             this.row(this.t('draw.panel.fill'), filled, this.swatches(FILLS, value('fill'), c => set('fill', c), true)),
             this.row(this.t('draw.panel.width'), lined, this.group([
                 ...WIDTHS.map(w => ({ id: String(w), title: this.t('draw.panel.width.title', { width: w }), icon: lineIcon('M3 8H21', `style="stroke-width: ${Math.min(w, 4)}"`), pressed: value('lineWidth') === w })),
                 { id: 'dashed', title: this.t('draw.panel.dashed'), icon: DASHED_ICON, pressed: value('dashed') ?? false },
             ], id => id === 'dashed' ? set('dashed', !(value('dashed') ?? false)) : set('lineWidth', Number(id)))),
-            this.row(this.t('draw.panel.textSize'), kind !== 'stroke', this.sizeField(value('textSize') ?? new Drawing({ kind: kind ?? 'shape' }).textSize, size => set('textSize', size))),
+            this.row(this.t('draw.panel.textSize'), kind !== 'stroke' && !(kind === 'section' && !(value('titled') ?? true)), this.sizeField(value('textSize') ?? new Drawing({ kind: kind ?? 'shape' }).textSize, size => set('textSize', size))),
             this.row(this.t('draw.panel.arrow'), kind === 'arrow', this.group([
                 ...ROUTES.map(r => ({ id: r, title: this.t(`draw.panel.route.${r}`), icon: ROUTE_ICONS[r], pressed: (value('route') ?? 'straight') === r })),
                 { id: 'sketchy', title: this.t('draw.panel.sketchy.title'), icon: SKETCHY_ICON, pressed: value('sketchy') ?? true },

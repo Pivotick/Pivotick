@@ -220,7 +220,7 @@ export class DrawingDrawer {
      * click elsewhere ends it; every keystroke is the drawing's text at once.
      */
     public edit(drawing: Drawing): void {
-        if (drawing.kind === 'stroke' || !this.editable()) return
+        if (drawing.kind === 'stroke' || (drawing.kind === 'section' && !drawing.titled) || !this.editable()) return
         this.select(drawing)
         this.editor?.close()
         let area = this.textArea(drawing)
@@ -390,7 +390,7 @@ export class DrawingDrawer {
         frame.style.fill = drawing.fill
         this.lineStyle(frame, drawing)
         g.append(frame)
-        if (!drawing.text || this.writing(drawing)) return
+        if (!drawing.titled || !drawing.text || this.writing(drawing)) return
         // The title keeps its line breaks, and the rule goes under its last line.
         const pad = 20
         const lines = drawing.text.split('\n')
