@@ -1765,6 +1765,8 @@ export interface HarnessApi {
     counts(): { nodes: number; edges: number; notes: number }
     /** Every node's current `(x, y)` (graph coordinates) — for layout assertions. */
     nodePositions(): Record<string, { x: number; y: number }>
+    /** Each drawing's box in graph units, by id: `null` for an arrow, which has none of its own. */
+    drawingBoxes(): Record<string, { x: number; y: number; width: number; height: number } | null>
     /** Drive a plain renderer update, the way any library-internal redraw does. */
     rerender(): void
     /**
@@ -3765,6 +3767,10 @@ class Harness implements HarnessApi {
             out[node.id] = { x: node.x ?? 0, y: node.y ?? 0 }
         }
         return out
+    }
+
+    drawingBoxes(): Record<string, { x: number; y: number; width: number; height: number } | null> {
+        return Object.fromEntries(this.g.getDrawings().map(drawing => [drawing.id, drawing.getBox()]))
     }
 
     rerender(): void {

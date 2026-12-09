@@ -10,6 +10,7 @@
  * stateful and get mutated by the graph, so a fresh set must be produced per load.
  */
 import { Node, Edge } from '../../../src/index'
+import type { DrawingOptions } from '../../../src/Drawing'
 import type {
     NodeStyle,
     EdgeStyle,
@@ -38,6 +39,7 @@ export interface BuiltFixture {
     nodes: Node[]
     edges: Edge[]
     notes: RawNote[]
+    drawings?: DrawingOptions[]
 }
 
 /** Two leaves of every hub in {@link fixtures.simplifyHubs}: the members of a host's group. */
@@ -309,6 +311,25 @@ export const fixtures = {
             new Edge('hub-c', n.hub, n.c),
         ]
         return { nodes: Object.values(n), edges, notes: [] }
+    },
+
+    /**
+     * A section holding a node and a text shape, a second node to its right, and an
+     * arrow from the shape to that node. Needs `UI.draw.enabled`.
+     */
+    drawings(): BuiltFixture {
+        const inside = mkNode('inside', 0, 40, { label: 'Inside' })
+        const outside = mkNode('outside', 360, 40, { label: 'Outside' })
+        return {
+            nodes: [inside, outside],
+            edges: [],
+            notes: [],
+            drawings: [
+                { id: 'frame', kind: 'section', text: 'Team', x: -140, y: -100, width: 280, height: 220, color: '#2563eb' },
+                { id: 'box', kind: 'shape', shape: 'rounded', text: 'Note to self', x: -110, y: -50, width: 140, height: 50, color: '#e11d74', fill: '#fff1f7' },
+                { id: 'link', kind: 'arrow', from: { drawing: 'box' }, to: { node: 'outside' }, color: '#0f766e' },
+            ],
+        }
     },
 
     /** Two well-separated nodes — ideal for driving edge-creation interactions. */
