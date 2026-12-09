@@ -155,6 +155,15 @@ export interface GraphUI {
      */
     notes?: FeatureToggle,
     /**
+     * Drawing on the canvas: sections, arrows, shapes and hand-drawn strokes, through the
+     * rail's **Draw** mode, the table's **Drawings** tab, the search and the filter.
+     *
+     * Off by default. Off, `graph.addDrawing` refuses and `data.drawings` is ignored, so
+     * nothing lands on a canvas that offers no way to edit or remove it.
+     * @default { enabled: false }
+     */
+    draw?: FeatureToggle,
+    /**
      * Node search: the header's **Search** button, its picker modal and `Shift+J`.
      * `graph.selectElement` and the pickers other features open are untouched.
      * @default { enabled: true }
