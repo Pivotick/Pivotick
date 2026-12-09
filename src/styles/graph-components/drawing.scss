@@ -1,0 +1,125 @@
+// The drawings: sections, shapes, strokes and arrows (renderers/svg/DrawingDrawer.ts).
+// Colours, widths and dashes are the drawing's own data, set inline; this sheet holds
+// what every drawing shares.
+
+.pvt-drawing {
+    cursor: move;
+
+    &.is-selected {
+        .pvt-drawing-section-frame,
+        .pvt-drawing-outline,
+        .pvt-drawing-line {
+            filter: drop-shadow(0 0 3px var(--pvt-theme-primary));
+        }
+    }
+}
+
+.pvt-drawing-section-frame,
+.pvt-drawing-outline {
+    vector-effect: non-scaling-stroke;
+}
+
+.pvt-drawing-section-title {
+    font-weight: 600;
+    // A section is moved by its title band and its frame; its inside stays the canvas's.
+    pointer-events: none;
+    user-select: none;
+}
+
+.pvt-drawing-section-underline {
+    stroke-width: 1.5px;
+    opacity: 0.6;
+}
+
+// The frame takes the pointer, not the empty inside: nodes in a section stay reachable.
+.pvt-drawing-section .pvt-drawing-section-frame {
+    pointer-events: stroke;
+    stroke-linejoin: round;
+}
+
+.pvt-drawing-hit {
+    fill: transparent;
+}
+
+.pvt-drawing-placeholder {
+    fill: color-mix(in srgb, var(--pvt-text-color-6) 8%, transparent);
+    stroke: var(--pvt-text-color-3);
+    stroke-dasharray: 6 4;
+}
+
+.pvt-drawing-text-box {
+    pointer-events: none;
+}
+
+.pvt-drawing-text {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    line-height: 1.25;
+    color: var(--pvt-text-color-6);
+    font-family: inherit;
+    user-select: none;
+
+    &.is-plain {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    &.is-caption {
+        align-items: flex-start;
+    }
+}
+
+.pvt-drawing-line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pvt-drawing-heads {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+// A wide, invisible twin of a thin line, so it can be clicked without aiming.
+.pvt-drawing-line-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 14px;
+    stroke-linecap: round;
+}
+
+.pvt-drawing-label {
+    cursor: move;
+
+    rect {
+        fill: var(--pvt-bg-color-1);
+        opacity: 0.92;
+    }
+
+    text {
+        font-weight: 500;
+        user-select: none;
+    }
+}
+
+.pvt-drawing-handle {
+    fill: #fff;
+    stroke: var(--pvt-theme-primary);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+}
+
+.pvt-drawing-resize {
+    cursor: nwse-resize;
+}
+
+.pvt-drawing-end {
+    cursor: crosshair;
+}

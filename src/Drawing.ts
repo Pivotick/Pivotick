@@ -208,6 +208,11 @@ export class Drawing {
         return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y }
     }
 
+    /** Whether an end of this arrow is attached to something, and so moves with it. */
+    public isAttached(): boolean {
+        return arrowEndTarget(this.from) !== null || arrowEndTarget(this.to) !== null
+    }
+
     /** Move it by `dx`, `dy` graph units. An arrow moves with its ends, so only its free points move. */
     public translate(dx: number, dy: number): void {
         if (this.isBox()) {
