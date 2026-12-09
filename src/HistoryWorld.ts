@@ -39,6 +39,8 @@ export type HistoryPayload =
     | { kind: 'group', before: ManualGroupRecord[], after: ManualGroupRecord[] }
     /** Drawings before and after: `null` where one did not exist. */
     | { kind: 'drawing', states: DrawingState[] }
+    /** The drawings' order, by id, before and after: which is drawn over which. */
+    | { kind: 'drawingOrder', before: string[], after: string[] }
 
 /** One drawing on either side of a change. @private */
 export interface DrawingState {
@@ -91,6 +93,8 @@ export interface HistoryWorld {
     setManualGroups(records: ManualGroupRecord[]): void
     /** Put these drawings back as given; `null` takes one away. Not seen by a preview. */
     setDrawings(states: Array<[string, DrawingOptions | null]>): void
+    /** Put the drawings back in this order. Not seen by a preview. */
+    setDrawingOrder(ids: string[]): void
 }
 
 /** Take one entry back. Sealed entries never reach here. */
@@ -124,6 +128,9 @@ export function reverse(payload: HistoryPayload, world: HistoryWorld): void {
             return
         case 'drawing':
             world.setDrawings(payload.states.map(state => [state.id, state.before]))
+            return
+        case 'drawingOrder':
+            world.setDrawingOrder(payload.before)
     }
 }
 
@@ -168,6 +175,9 @@ export function reapply(payload: HistoryPayload, world: HistoryWorld): void {
             return
         case 'drawing':
             world.setDrawings(payload.states.map(state => [state.id, state.after]))
+            return
+        case 'drawingOrder':
+            world.setDrawingOrder(payload.after)
     }
 }
 
@@ -313,6 +323,10 @@ export class LiveWorld implements HistoryWorld {
 
     setDrawings(states: Array<[string, DrawingOptions | null]>): void {
         this.graph.drawingManager.restore(states)
+    }
+
+    setDrawingOrder(ids: string[]): void {
+        this.graph.drawingManager.setOrder(ids)
     }
 }
 
@@ -510,6 +524,7 @@ export class ScratchWorld implements HistoryWorld {
     /** Groups change no presence, visibility or vouching: nothing for the effect to count. */
     setManualGroups(): void {}
     setDrawings(): void {}
+    setDrawingOrder(): void {}
 
     private hasNode(id: string): boolean {
         return this.nodePresent.get(id) ?? Boolean(this.graph.getMutableNode(id))

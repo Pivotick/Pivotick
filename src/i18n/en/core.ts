@@ -20,6 +20,7 @@ export const coreMessages = {
     'history.entry.renamed': 'Renamed to “{group}”',
     'history.entry.drew': { one: 'Drew a drawing', other: 'Drew {count} drawings' },
     'history.entry.editedDrawing': { one: 'Edited a drawing', other: 'Edited {count} drawings' },
+    'history.entry.reordered': 'Changed which drawing is in front',
     'history.entry.erased': { one: 'Erased a drawing', other: 'Erased {count} drawings' },
 
     // Simplify: one part of a group, "12 × ip"

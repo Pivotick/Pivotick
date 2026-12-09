@@ -195,6 +195,48 @@ export class DrawingManager {
         }
     }
 
+    /** The drawings' ids in drawing order: the last is on top. */
+    public getOrder(): string[] {
+        return [...this.drawings.keys()]
+    }
+
+    /** Put the drawings in this order; any not named keep their place after those named. */
+    public setOrder(ids: string[]): void {
+        const named = ids.flatMap(id => this.drawings.get(id) ?? [])
+        const rest = this.getDrawings().filter(drawing => !named.includes(drawing))
+        this.drawings = new Map([...named, ...rest].map(drawing => [drawing.id, drawing]))
+        // A redraw: nothing in a drawing changed, only what is over what.
+        named.forEach(drawing => this.graph.drawingChange(drawing))
+        this.graph.onChange()
+    }
+
+    /**
+     * Bring drawings forward or send them back, one step or all the way. Only among
+     * their own layer — sections, arrows, the rest — since the layers keep their order.
+     */
+    public reorder(drawings: Drawing[], where: 'forward' | 'backward' | 'front' | 'back'): void {
+        const before = this.getOrder()
+        const order = [...before]
+        const layer = (id: string) => layerOf(this.drawings.get(id)!)
+        const moving = new Set(drawings.map(drawing => drawing.id))
+        // Stepping, the one nearest its goal goes first, so two neighbours do not swap back.
+        const ids = order.filter(id => moving.has(id))
+        if (where === 'forward' || where === 'back') ids.reverse()
+        for (const id of ids) {
+            const at = order.indexOf(id)
+            order.splice(at, 1)
+            const peers = order.map((other, i) => [other, i] as const).filter(([other]) => layer(other) === layer(id))
+            let to = at
+            if (where === 'front') to = (peers[peers.length - 1]?.[1] ?? at - 1) + 1
+            else if (where === 'back') to = peers[0]?.[1] ?? at
+            else if (where === 'forward') to = (peers.find(([, i]) => i >= at)?.[1] ?? at - 1) + 1
+            else to = [...peers].reverse().find(([, i]) => i < at)?.[1] ?? at
+            order.splice(to, 0, id)
+        }
+        this.setOrder(order)
+        this.graph.history.recordDrawingOrder(before, order)
+    }
+
     public getDrawing(id: string): Drawing | undefined {
         return this.drawings.get(id)
     }
@@ -237,4 +279,9 @@ export class DrawingManager {
         }
         this.graph.onChange()
     }
+}
+
+/** The layer a drawing is drawn in: sections at the back, arrows at the front. */
+function layerOf(drawing: Drawing): number {
+    return drawing.kind === 'section' ? 0 : drawing.kind === 'arrow' ? 2 : 1
 }

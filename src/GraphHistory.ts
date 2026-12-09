@@ -415,6 +415,23 @@ export class GraphHistory implements GraphHistoryLike {
         })
     }
 
+    /** @private Drawings brought forward or sent back: the order on either side. */
+    public recordDrawingOrder(before: string[], after: string[]): void {
+        if (this.applying || before.join() === after.join()) return
+        this.push({
+            id: newId(),
+            kind: 'drawing',
+            act: 'reorder',
+            nodeIds: [],
+            edgeIds: [],
+            label: this.graph.i18n.t('history.entry.reordered'),
+            sealed: false,
+            persisted: false,
+            at: Date.now(),
+            payload: { kind: 'drawingOrder', before, after },
+        })
+    }
+
     /**
      * @private
      * Coalesce every visibility change made inside `fn` into one entry — hiding a

@@ -22,7 +22,7 @@ export type HistoryKind = 'pivot' | 'delete' | 'visibility' | 'create' | 'remova
  *
  * @category History
  */
-export type HistoryAct = 'hide' | 'show' | 'group' | 'ungroup' | 'rename' | 'draw' | 'edit' | 'erase'
+export type HistoryAct = 'hide' | 'show' | 'group' | 'ungroup' | 'rename' | 'draw' | 'edit' | 'erase' | 'reorder'
 
 /**
  * One reversible thing that happened, as one row in the history.

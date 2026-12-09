@@ -3,7 +3,7 @@ import { DRAW_MODE } from '../../../renderers/svg/DrawingDrawer'
 import type { MessageKey } from '../../../interfaces/I18n'
 import { outlinePath } from '../../../utils/DrawingGeometry'
 import type { UIManager } from '../../UIManager'
-import { image, trash } from '../../icons'
+import { drawBackward, drawForward, image, trash } from '../../icons'
 
 /** What the panel sets on the next drawing; what is left out takes the kind's default. */
 export interface DrawStyle {
@@ -166,9 +166,12 @@ export class DrawPanel {
         title.textContent = drawing ? `${this.t('draw.panel.selected')} · ${this.kindName(drawing)}` : this.t('draw.panel.next')
         header.append(title)
         if (drawing) {
+            const order = (where: 'forward' | 'backward') => () => this.uiManager.graph.drawingManager.reorder([drawing], where)
+            const forward = this.iconButton(this.t('draw.order.forward'), drawForward, order('forward'))
+            const backward = this.iconButton(this.t('draw.order.backward'), drawBackward, order('backward'))
             const remove = this.iconButton(this.t('draw.panel.delete'), trash, () => this.uiManager.graph.removeDrawing(drawing))
             remove.classList.add('pvt-draw-delete')
-            header.append(remove)
+            header.append(forward, backward, remove)
         }
         return header
     }
