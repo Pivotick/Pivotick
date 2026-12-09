@@ -429,6 +429,16 @@ test.describe('image export: the top bar button', () => {
         }
     })
 
+    test('JSON data downloads the graph as data', async ({ page }) => {
+        await pill(page).locator('.pvt-topbar-caret').click()
+        const [file] = await Promise.all([page.waitForEvent('download'), menu(page).getByText('JSON data', { exact: true }).click()])
+        expect(file.suggestedFilename()).toMatch(/\.json$/)
+        const data = JSON.parse(Buffer.concat(await (await file.createReadStream()).toArray()).toString('utf8'))
+        expect(data.nodes).toHaveLength(6)
+        expect(data.edges).toHaveLength(7)
+        expect(data.drawings).toEqual([])
+    })
+
     test('a format from the menu keeps the pill busy until its file is written', async ({ page }) => {
         // Every busy state the pill goes through, recorded in the page: an export of a small
         // graph is over within a few frames.
