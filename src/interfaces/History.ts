@@ -14,15 +14,15 @@ import type { Node } from '../Node'
  *
  * @category History
  */
-export type HistoryKind = 'pivot' | 'delete' | 'visibility' | 'create' | 'removal' | 'group'
+export type HistoryKind = 'pivot' | 'delete' | 'visibility' | 'create' | 'removal' | 'group' | 'drawing'
 
 /**
- * Which of a kind's opposite acts an entry records, for a `visibility` or `group` entry:
+ * Which of a kind's opposite acts an entry records, for a `visibility`, `group` or `drawing` entry:
  * the label says the same thing in words, in the graph's language.
  *
  * @category History
  */
-export type HistoryAct = 'hide' | 'show' | 'group' | 'ungroup' | 'rename'
+export type HistoryAct = 'hide' | 'show' | 'group' | 'ungroup' | 'rename' | 'draw' | 'edit' | 'erase'
 
 /**
  * One reversible thing that happened, as one row in the history.

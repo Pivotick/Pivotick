@@ -3,7 +3,7 @@ import type { Graph } from './Graph'
 import type { ForecastEdge, ForecastNode, GraphForecast } from './GraphRenderer'
 import {
     LiveWorld, ScratchWorld, reapply, reverse,
-    type HistoryPayload, type SourceClaim,
+    type DrawingState, type HistoryPayload, type SourceClaim,
 } from './HistoryWorld'
 import type {
     GraphHistoryLike, HistoryEffect, HistoryEntry, HistoryPreview,
@@ -49,6 +49,19 @@ interface Dropped {
  * provenance lives on the elements, so `graph.removeBySource` still reaches it.
  */
 const MAX_ENTRIES = 30
+
+/** How close together two edits of the same drawing must be to merge — a typing pause. */
+const EDIT_MERGE_MS = 1500
+
+function sameIds(a: DrawingState[], b: DrawingState[]): boolean {
+    return a.length === b.length && a.every((state, i) => state.id === b[i].id)
+}
+
+/** Whether a change touched the drawing's text and nothing else: a keystroke. */
+function textOnly(state: DrawingState): boolean {
+    if (!state.before || !state.after) return false
+    return JSON.stringify({ ...state.before, text: '' }) === JSON.stringify({ ...state.after, text: '' })
+}
 
 /**
  * A bounded, session-scoped history of what the canvas holds and shows.
@@ -362,6 +375,39 @@ export class GraphHistory implements GraphHistoryLike {
             persisted: false,
             at: Date.now(),
             payload: { kind: 'group', before, after },
+        })
+    }
+
+    /**
+     * @private
+     * Drawings drawn, changed or erased by one act — an erase takes the arrows attached
+     * to it along. Typing changes a drawing once per key: text edits of the same
+     * drawing that follow each other closely merge into one entry.
+     */
+    public recordDrawing(act: 'draw' | 'edit' | 'erase', states: DrawingState[]): void {
+        if (this.applying || !states.length) return
+        const now = Date.now()
+        const last = this.records[this.cursor - 1]
+        if (act === 'edit' && last?.payload.kind === 'drawing' && last.act === 'edit' && this.cursor === this.records.length
+            && now - last.at < EDIT_MERGE_MS && sameIds(last.payload.states, states)
+            && [...last.payload.states, ...states].every(textOnly)) {
+            const merged = last.payload.states
+            states.forEach((state, i) => merged[i].after = state.after)
+            last.at = now
+            this.notify()
+            return
+        }
+        this.push({
+            id: newId(),
+            kind: 'drawing',
+            act,
+            nodeIds: [],
+            edgeIds: [],
+            label: this.graph.i18n.t(act === 'draw' ? 'history.entry.drew' : act === 'edit' ? 'history.entry.editedDrawing' : 'history.entry.erased', { count: states.length }),
+            sealed: false,
+            persisted: false,
+            at: now,
+            payload: { kind: 'drawing', states },
         })
     }
 
