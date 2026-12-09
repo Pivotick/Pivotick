@@ -91,13 +91,6 @@ export class DrawPanel {
         this.refresh()
     }
 
-    /** Put the caret in the selected drawing's text: a double-click on it, a new box. */
-    public focusText(): void {
-        const field = this.root.querySelector<HTMLTextAreaElement>('.pvt-draw-text')
-        field?.focus()
-        field?.select()
-    }
-
     /** Rebuild for the selection, or for the armed tool's next drawing. */
     public refresh(): void {
         const drawing = this.selected()
@@ -187,10 +180,17 @@ export class DrawPanel {
         field.setAttribute('aria-label', this.t('draw.panel.text'))
         field.value = drawing.text
         field.placeholder = this.t('draw.panel.text.placeholder')
+        // As tall as its lines, up to the stylesheet's cap; then it scrolls.
+        const fit = () => {
+            field.style.height = 'auto'
+            field.style.height = `${field.scrollHeight + 2}px`
+        }
         field.addEventListener('input', () => {
             drawing.text = field.value
             this.uiManager.graph.drawingManager.editDrawing(drawing)
+            fit()
         })
+        requestAnimationFrame(fit)
         return field
     }
 

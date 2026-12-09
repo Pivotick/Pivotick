@@ -67,6 +67,9 @@ export class DrawingDrawer {
     private readonly preview: SVGGElement
     /** What an arrow end would attach to, outlined while one is drawn or dragged. */
     private readonly targets: SVGGElement
+    /** The text being written on the canvas, over the drawing it belongs to. */
+    private readonly editLayer: SVGGElement
+    private editor: { drawing: Drawing, close: () => void } | null = null
     private selectedIds: string[] = []
     private listeners: DrawingDrawerListener[] = []
     private frame = 0
@@ -82,6 +85,8 @@ export class DrawingDrawer {
         zoomLayer.insertBefore(this.front, frontBefore)
         zoomLayer.insertBefore(this.preview, frontBefore)
         zoomLayer.insertBefore(this.targets, frontBefore)
+        this.editLayer = svg('g', { class: 'pvt-drawings-editor' })
+        zoomLayer.insertBefore(this.editLayer, frontBefore)
     }
 
     /** Whether drawings can be picked, moved and edited here. */
@@ -112,6 +117,7 @@ export class DrawingDrawer {
 
     public selectMany(drawings: Drawing[]): void {
         const ids = drawings.map(drawing => drawing.id)
+        if (this.editor && !ids.includes(this.editor.drawing.id)) this.editor.close()
         if (ids.length === this.selectedIds.length && ids.every((id, i) => id === this.selectedIds[i])) return
         this.selectedIds = ids
         this.render()
@@ -205,10 +211,84 @@ export class DrawingDrawer {
         this.graph.drawingManager.editDrawing(arrow)
     }
 
-    /** Ask for the drawing's text to be edited, as a double-click on it does. */
+    /**
+     * Write the drawing's text where it shows, as a double-click on it does: a field over
+     * the text, in its size and colour, growing with its lines. Escape, Ctrl+Enter or a
+     * click elsewhere ends it; every keystroke is the drawing's text at once.
+     */
     public edit(drawing: Drawing): void {
+        if (drawing.kind === 'stroke' || !this.editable()) return
         this.select(drawing)
+        this.editor?.close()
+        const area = this.textArea(drawing)
+        if (!area) return
+        const fo = svg('foreignObject', { x: area.x, y: area.y, width: area.width, height: area.height, class: 'pvt-drawing-editor' })
+        const field = document.createElementNS(XHTML_NS, 'textarea') as HTMLTextAreaElement
+        field.className = 'pvt-drawing-editor-field'
+        field.value = drawing.text
+        field.style.fontSize = `${drawing.textSize}px`
+        field.style.color = drawing.kind === 'shape' && drawing.shape !== 'text' && !drawing.image ? '' : drawing.color
+        field.style.textAlign = drawing.kind === 'section' ? 'left' : 'center'
+        field.setAttribute('aria-label', this.graph.i18n.t('draw.panel.text'))
+        fo.append(field)
+        // The field grows with its lines, never shrinking below the room it opened in.
+        const fit = () => {
+            field.style.height = '0'
+            const height = Math.max(area.height, field.scrollHeight)
+            field.style.height = '100%'
+            fo.setAttribute('height', String(height))
+        }
+        // Keep the canvas, the zoom and the shortcuts out of the typing.
+        for (const type of ['pointerdown', 'mousedown', 'click', 'dblclick', 'keydown', 'wheel']) {
+            field.addEventListener(type, e => e.stopPropagation())
+        }
+        field.addEventListener('input', () => {
+            drawing.text = field.value
+            this.graph.drawingManager.editDrawing(drawing)
+            fit()
+        })
+        field.addEventListener('keydown', event => {
+            if (event.key === 'Escape' || (event.key === 'Enter' && (event.ctrlKey || event.metaKey))) {
+                event.preventDefault()
+                close()
+            }
+        })
+        const close = () => {
+            if (this.editor?.drawing !== drawing) return
+            this.editor = null
+            fo.remove()
+            this.render()
+        }
+        field.addEventListener('blur', close)
+        this.editor = { drawing, close }
+        this.editLayer.replaceChildren(fo)
+        this.render()
+        fit()
+        field.focus()
+        field.select()
         this.listeners.forEach(l => l.edit?.(drawing))
+    }
+
+    /** Where a drawing's text is written, in graph units: its title band, its room, its label. */
+    private textArea(drawing: Drawing): Box | null {
+        const line = drawing.textSize * 1.5
+        if (drawing.kind === 'section') return { x: drawing.x + 14, y: drawing.y + 12, width: Math.max(80, drawing.width - 28), height: line }
+        if (drawing.kind === 'shape') {
+            const { width: w, height: h } = drawing
+            const caption = drawing.shape === 'image' || (drawing.shape !== 'text' && !!drawing.image)
+            const room = caption ? { x: 0, y: h + 4, width: w, height: line } : textBox(drawing.shape, w, h)
+            return { x: drawing.x + room.x, y: drawing.y + room.y, width: room.width, height: room.height }
+        }
+        const geometry = this.arrowGeometry(drawing)
+        if (!geometry) return null
+        const [dx, dy] = drawing.labelOffset ?? [0, 0]
+        const width = 220
+        return { x: geometry.middle.x + dx - width / 2, y: geometry.middle.y + dy - line / 2, width, height: line }
+    }
+
+    /** Whether this drawing's text is being written on the canvas, so it is not drawn twice. */
+    private writing(drawing: Drawing): boolean {
+        return this.editor?.drawing === drawing
     }
 
     /** Redraw everything: after the drawings changed. */
@@ -250,6 +330,8 @@ export class DrawingDrawer {
         this.front.remove()
         this.preview.remove()
         this.targets.remove()
+        this.editor?.close()
+        this.editLayer.remove()
         this.setCursor(null)
         this.listeners = []
     }
@@ -284,13 +366,21 @@ export class DrawingDrawer {
         frame.style.fill = drawing.fill
         this.lineStyle(frame, drawing)
         g.append(frame)
-        if (!drawing.text) return
+        if (!drawing.text || this.writing(drawing)) return
+        // The title keeps its line breaks, and the rule goes under its last line.
         const pad = 20
+        const lines = drawing.text.split('\n')
+        const leading = drawing.textSize * 1.25
         const title = svg('text', { class: 'pvt-drawing-section-title', x: pad, y: pad + drawing.textSize * 0.85 })
         title.style.fontSize = `${drawing.textSize}px`
         title.style.fill = drawing.color
-        title.textContent = drawing.text.split('\n')[0]
-        const underline = svg('line', { class: 'pvt-drawing-section-underline', x1: pad, x2: Math.max(pad, drawing.width - pad), y1: pad + drawing.textSize + 8, y2: pad + drawing.textSize + 8 })
+        lines.forEach((text, i) => {
+            const span = svg('tspan', { x: pad, dy: i === 0 ? 0 : leading })
+            span.textContent = text
+            title.append(span)
+        })
+        const rule = pad + drawing.textSize + 8 + (lines.length - 1) * leading
+        const underline = svg('line', { class: 'pvt-drawing-section-underline', x1: pad, x2: Math.max(pad, drawing.width - pad), y1: rule, y2: rule })
         underline.style.stroke = drawing.color
         g.append(title, underline)
     }
@@ -310,7 +400,7 @@ export class DrawingDrawer {
             // A picture inside the shape, in the room its text would have had.
             if (drawing.image) g.append(this.picture(drawing, textBox(drawing.shape, w, h)))
         }
-        if (!drawing.text) return
+        if (!drawing.text || this.writing(drawing)) return
         // Under a picture as a caption; inside any other shape, wrapped to its room.
         const caption = drawing.shape === 'image' || (drawing.shape !== 'text' && !!drawing.image)
         const box = caption ? { x: 0, y: h + 4, width: w, height: drawing.textSize * 3 } : textBox(drawing.shape, w, h)
@@ -371,7 +461,7 @@ export class DrawingDrawer {
     private renderFront(editable: boolean): void {
         const children: SVGElement[] = []
         for (const arrow of this.graph.drawingManager.getVisibleDrawings()) {
-            if (arrow.kind !== 'arrow' || !arrow.text) continue
+            if (arrow.kind !== 'arrow' || !arrow.text || this.writing(arrow)) continue
             const geometry = this.arrowGeometry(arrow)
             if (geometry) children.push(this.arrowLabel(arrow, geometry.middle, editable))
         }
