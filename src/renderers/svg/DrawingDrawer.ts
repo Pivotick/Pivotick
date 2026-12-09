@@ -20,6 +20,9 @@ export const DRAW_MODE = 'draw'
  * The drawer of a graph, while `UI.draw` is on and the renderer is the SVG one — the
  * door the Draw mode, the table and the search reach drawings through.
  */
+/** A stroke of this many points or fewer is drawn as straight lines, not smoothed. */
+const STRAIGHT_STROKE = 4
+
 export function drawingDrawerOf(graph: Graph): DrawingDrawer | undefined {
     return (graph.renderer as { drawingDrawer?: DrawingDrawer } | undefined)?.drawingDrawer
 }
@@ -220,7 +223,7 @@ export class DrawingDrawer {
         if (drawing.kind === 'stroke' || !this.editable()) return
         this.select(drawing)
         this.editor?.close()
-        const area = this.textArea(drawing)
+        let area = this.textArea(drawing)
         if (!area) return
         const fo = svg('foreignObject', { x: area.x, y: area.y, width: area.width, height: area.height, class: 'pvt-drawing-editor' })
         const field = document.createElementNS(XHTML_NS, 'textarea') as HTMLTextAreaElement
@@ -231,12 +234,25 @@ export class DrawingDrawer {
         field.style.textAlign = drawing.kind === 'section' ? 'left' : 'center'
         field.setAttribute('aria-label', this.graph.i18n.t('draw.panel.text'))
         fo.append(field)
-        // The field grows with its lines, never shrinking below the room it opened in.
+        // Lines are broken only where the writer breaks them. Text that runs past its room
+        // pushes the box out, right and down, never in; an arrow's label just grows.
+        field.wrap = 'off'
         const fit = () => {
+            if (!area) return
             field.style.height = '0'
-            const height = Math.max(area.height, field.scrollHeight)
+            const height = field.scrollHeight
+            const width = field.scrollWidth
             field.style.height = '100%'
-            fo.setAttribute('height', String(height))
+            const over = { x: Math.max(0, width - area.width), y: Math.max(0, height - area.height) }
+            if (drawing.isBox() && (over.x || over.y)) {
+                drawing.width = Math.ceil(drawing.width + over.x)
+                drawing.height = Math.ceil(drawing.height + over.y)
+                area = this.textArea(drawing) ?? area
+                this.render()
+            }
+            for (const [k, v] of Object.entries({ x: area.x, y: area.y, width: Math.max(area.width, width), height: Math.max(area.height, height) })) {
+                fo.setAttribute(k, String(v))
+            }
         }
         // Keep the canvas, the zoom and the shortcuts out of the typing.
         for (const type of ['pointerdown', 'mousedown', 'click', 'dblclick', 'keydown', 'wheel']) {
@@ -244,8 +260,8 @@ export class DrawingDrawer {
         }
         field.addEventListener('input', () => {
             drawing.text = field.value
-            this.graph.drawingManager.editDrawing(drawing)
             fit()
+            this.graph.drawingManager.editDrawing(drawing)
         })
         field.addEventListener('keydown', event => {
             if (event.key === 'Escape' || (event.key === 'Enter' && (event.ctrlKey || event.metaKey))) {
@@ -256,7 +272,10 @@ export class DrawingDrawer {
         const close = () => {
             if (this.editor?.drawing !== drawing) return
             this.editor = null
+            // Focus back to the graph, or its shortcuts — Ctrl+Z first — stop answering.
+            const refocus = document.activeElement === field || document.activeElement === document.body
             fo.remove()
+            if (refocus) this.back.ownerSVGElement?.closest<HTMLElement>('[tabindex]')?.focus({ preventScroll: true })
             this.render()
         }
         field.addEventListener('blur', close)
@@ -429,7 +448,8 @@ export class DrawingDrawer {
     }
 
     private paintStroke(g: SVGGElement, drawing: Drawing): void {
-        const d = smoothPath(drawing.points)
+        // A hand's many points are smoothed; a few placed on purpose stay straight lines.
+        const d = drawing.points.length > STRAIGHT_STROKE ? smoothPath(drawing.points) : polylinePath(drawing.points.map(([x, y]) => ({ x, y })))
         const line = svg('path', { class: 'pvt-drawing-line', d })
         this.lineStyle(line, drawing)
         g.append(svg('path', { class: 'pvt-drawing-line-hit', d }), line)
