@@ -18,7 +18,6 @@ export const drawMessages = {
     'draw.panel.next': 'Next drawing',
     'draw.panel.text': 'Text',
     'draw.panel.text.placeholder': 'Write here…',
-    'draw.panel.text.none': 'Select a drawing to write in it',
     'draw.panel.arrow': 'Arrow',
     'draw.panel.width.title': '{width} px line',
     'draw.panel.colour': 'Colour',

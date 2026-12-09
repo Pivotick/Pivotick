@@ -49,8 +49,7 @@ const SKETCHY_ICON = lineIcon('M3 10C7 5 9 12 13 7S19 5 21 8')
  * The Draw mode's panel, under its tools: the style of the selected drawing, or of the
  * next one when nothing is selected.
  *
- * Every row is always there, in the same place: a row the drawing has no use for is
- * dimmed rather than removed, so switching tool never moves the rest of the panel.
+ * Only the rows that drawing has a use for are shown, always in the same order.
  */
 export class DrawPanel {
     private readonly uiManager: UIManager
@@ -126,9 +125,9 @@ export class DrawPanel {
         const filled = kind === 'section' || (kind === 'shape' && !isText && shape !== 'image')
         const shapes = kind === 'shape' && !isText
 
-        this.body.replaceChildren(
+        this.body.replaceChildren(...[
             this.header(drawing),
-            this.textField(drawing),
+            drawing && drawing.kind !== 'stroke' ? this.textField(drawing) : null,
             this.row(this.t('draw.panel.colour'), true, this.swatches(COLOURS, value('color'), c => set('color', c))),
             this.row(this.t('draw.panel.fill'), filled, this.swatches(FILLS, value('fill'), c => set('fill', c), true)),
             this.row(this.t('draw.panel.width'), lined, this.group([
@@ -142,8 +141,8 @@ export class DrawPanel {
             ], id => id === 'sketchy' ? set('sketchy', !(value('sketchy') ?? true)) : set('route', id as ArrowRoute))),
             this.row('', kind === 'arrow', this.group(HEADS.map(h => ({ id: h, title: this.t(`draw.panel.heads.${h}`), icon: HEAD_ICONS[h], pressed: (value('heads') ?? 'end') === h })), id => set('heads', id as ArrowHeads))),
             this.row(this.t('draw.panel.shape'), shapes, this.shapePicker(shape, s => set('shape', s))),
-            ...(drawing?.shape === 'image' ? [this.imageField(drawing)] : []),
-        )
+            drawing?.shape === 'image' ? this.imageField(drawing) : null,
+        ].filter(part => part !== null))
     }
 
     /** What the rows apply to, and what can be done to it: always one line, so nothing moves. */
@@ -162,12 +161,11 @@ export class DrawPanel {
         return header
     }
 
-    /** One labelled row; a row the drawing has no use for stays, dimmed. */
-    private row(label: string, applies: boolean, control: HTMLElement): HTMLDivElement {
+    /** One labelled row, or nothing when the drawing has no use for it. */
+    private row(label: string, applies: boolean, control: HTMLElement): HTMLDivElement | null {
+        if (!applies) return null
         const row = document.createElement('div')
         row.className = 'pvt-draw-row'
-        row.classList.toggle('pvt-draw-row-off', !applies)
-        if (!applies) row.inert = true
         const name = document.createElement('span')
         name.className = 'pvt-draw-row-label'
         name.textContent = label
@@ -182,17 +180,11 @@ export class DrawPanel {
 
     /* ---------- controls ---------- */
 
-    private textField(drawing: Drawing | null): HTMLTextAreaElement {
+    private textField(drawing: Drawing): HTMLTextAreaElement {
         const field = document.createElement('textarea')
         field.className = 'pvt-draw-text'
         field.rows = 2
         field.setAttribute('aria-label', this.t('draw.panel.text'))
-        // A stroke has no text, and the next drawing's is written once it exists.
-        if (!drawing || drawing.kind === 'stroke') {
-            field.disabled = true
-            field.placeholder = drawing ? '' : this.t('draw.panel.text.none')
-            return field
-        }
         field.value = drawing.text
         field.placeholder = this.t('draw.panel.text.placeholder')
         field.addEventListener('input', () => {
