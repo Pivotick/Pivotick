@@ -251,8 +251,9 @@ export class DrawMode extends UIComponent {
         if (!drawing) return
         if (!keepTool) this.store.armTool(DRAW_MODE, 'pointer')
         this.drawer?.select(drawing)
-        // A box with text to write: written straight on the canvas.
-        if (drawing.kind !== 'stroke' && drawing.kind !== 'arrow') this.drawer?.edit(drawing)
+        // A text, or a section's title, is written straight away; a shape's text waits for a double-click.
+        const writes = drawing.kind === 'section' || (drawing.kind === 'shape' && drawing.shape === 'text')
+        if (writes) this.drawer?.edit(drawing)
     }
 
     private drawStroke(event: PointerEvent): void {
