@@ -163,26 +163,12 @@ svg[data-draw-cursor='move'] * {
     pointer-events: none;
 }
 
-// A node dropped into a section: a ring spreads from it, and the section lights up.
-.pvt-drawing-welcome {
-    fill: none;
-    stroke: var(--pvt-theme-primary);
-    pointer-events: none;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: pvt-drawing-welcome 0.6s ease-out forwards;
-}
-
+// A node dropped into a section: the section lights up for a moment.
 .pvt-drawing-welcome-section {
     fill: color-mix(in srgb, var(--pvt-theme-primary) 12%, transparent);
     stroke: var(--pvt-theme-primary);
     pointer-events: none;
     animation: pvt-drawing-welcome-section 0.7s ease-out forwards;
-}
-
-@keyframes pvt-drawing-welcome {
-    from { transform: scale(0.4); opacity: 1; }
-    to { transform: scale(1.8); opacity: 0; }
 }
 
 @keyframes pvt-drawing-welcome-section {
@@ -191,7 +177,6 @@ svg[data-draw-cursor='move'] * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pvt-drawing-welcome,
     .pvt-drawing-welcome-section {
         animation-duration: 0.01s;
     }
