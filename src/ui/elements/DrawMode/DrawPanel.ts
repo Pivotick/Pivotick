@@ -22,7 +22,7 @@ const COLOURS = ['#1e293b', '#e11d74', '#dc2626', '#ea580c', '#ca8a04', '#16a34a
 const FILLS = ['#ffffff', '#fef3c7', '#fee2e2', '#dcfce7', '#dbeafe', '#ede9fe', 'rgba(100, 116, 139, 0.08)']
 const WIDTHS = [1, 2, 3, 5]
 const TEXT_SIZE = { min: 8, max: 120 }
-const SHAPES: Array<Exclude<DrawingShape, 'text'>> = ['rect', 'rounded', 'ellipse', 'diamond', 'triangle', 'hexagon', 'star', 'cloud', 'cylinder', 'callout', 'image']
+const SHAPES: Array<Exclude<DrawingShape, 'text'>> = ['rect', 'rounded', 'ellipse', 'diamond', 'triangle', 'hexagon', 'star', 'cloud', 'cylinder', 'callout']
 const ROUTES: ArrowRoute[] = ['straight', 'curved', 'elbow']
 const HEADS: ArrowHeads[] = ['end', 'start', 'both', 'none']
 
@@ -117,7 +117,7 @@ export class DrawPanel {
         }
 
         const lined = !isText
-        const filled = kind === 'section' || (kind === 'shape' && !isText && shape !== 'image')
+        const filled = kind === 'section' || (kind === 'shape' && !isText)
         const shapes = kind === 'shape' && !isText
 
         this.body.replaceChildren(...[

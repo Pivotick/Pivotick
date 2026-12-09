@@ -41,12 +41,6 @@
     fill: transparent;
 }
 
-.pvt-drawing-placeholder {
-    fill: color-mix(in srgb, var(--pvt-text-color-6) 8%, transparent);
-    stroke: var(--pvt-text-color-3);
-    stroke-dasharray: 6 4;
-}
-
 .pvt-drawing-text-box {
     pointer-events: none;
 }
