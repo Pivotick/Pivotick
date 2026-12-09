@@ -486,6 +486,14 @@ export const fixtures = {
     },
 
     /**
+     * Same scene, with the picture served by the dev server rather than inlined — what an
+     * export has to fetch and embed for the file to stand alone.
+     */
+    imageNodeServed(): BuiltFixture {
+        return imageScene('/pivotick.svg', 'Served picture')
+    },
+
+    /**
      * Same scene, but the picture's source is a URL that 404s — drives the graceful
      * "image unavailable" fallback in the preview, tooltip and lightbox.
      */

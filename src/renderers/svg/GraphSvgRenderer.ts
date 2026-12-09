@@ -948,13 +948,7 @@ export class GraphSvgRenderer extends GraphRenderer {
         if (forceScale) {
             scale = forceScale
         } else {
-            // Scale so that content fits (with some padding)
-            scale = Math.min(
-                fullWidth / width,
-                fullHeight / height
-            ) * 0.8
-            // Never past 3×, nor past a lower `maxZoom` the host set.
-            scale = Math.min(scale, 3, this.options.maxZoom)
+            scale = this.fitScale(width, height, fullWidth, fullHeight)
 
             const floor = this.options.minFitScale
             if (floor !== undefined && floor > 0 && scale < floor) {
@@ -1003,6 +997,28 @@ export class GraphSvgRenderer extends GraphRenderer {
      *
      * Resolves once the fit is applied, or held for a canvas with no size yet.
      */
+    /** The scale that fits `width` × `height` on the canvas with room to spare, never past 3× nor `maxZoom`. */
+    private fitScale(width: number, height: number, fullWidth: number, fullHeight: number): number {
+        return Math.min(Math.min(fullWidth / width, fullHeight / height) * 0.8, 3, this.options.maxZoom)
+    }
+
+    /**
+     * The view {@link fitAndCenter} would move to, without moving, and without the
+     * `minFitScale` floor: the whole graph on screen. `null` when there is nothing to frame,
+     * or no canvas to frame it on.
+     */
+    public getFitViewport(): ViewportTarget | null {
+        const zoomLayerEl = this.zoomGroup?.node() as SVGGElement | null
+        if (!zoomLayerEl || !this.hasSize()) return null
+        const bounds = this.measureZoomLayer(zoomLayerEl)
+        if (bounds.width === 0 || bounds.height === 0) return null
+        return {
+            x: bounds.x + bounds.width / 2,
+            y: bounds.y + bounds.height / 2,
+            scale: this.fitScale(bounds.width, bounds.height, this.svgCanvas.clientWidth, this.svgCanvas.clientHeight),
+        }
+    }
+
     public fitAndCenterWhenSettled(forceScale?: number): Promise<void> {
         const zoomLayerEl = this.zoomGroup.node()
         if (!zoomLayerEl) {

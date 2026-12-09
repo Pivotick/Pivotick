@@ -62,6 +62,19 @@ export async function runHook<T>(
     }
 }
 
+/**
+ * Put the cue up at once over a veil that keeps pointer input off the canvas, for work
+ * that holds the page itself: a delay would only run out once it is done. Call the result
+ * to take it down. `null` when `UI.busyIndicator` is off.
+ */
+export function holdCanvas(graph: Graph, label: string): (() => void) | null {
+    const options = resolveOptions(graph)
+    if (!options) return null
+    const busy = new HookBusy(graph, 'canvas', { ...options, label }, true)
+    busy.show()
+    return () => busy.end()
+}
+
 function resolveOptions(graph: Graph): Required<Omit<BusyIndicatorOptions, 'enabled'>> | null {
     const declared = graph.UIManager?.getOptions().busyIndicator
     if (declared === false) return null
@@ -78,6 +91,7 @@ class HookBusy {
     private graph: Graph
     private anchor: BusyAnchor
     private options: { delay: number, label: string }
+    private veiled: boolean
 
     /** Prompts open right now; the cue is down while any is. */
     private pauses = 1
@@ -85,11 +99,14 @@ class HookBusy {
     private timer: ReturnType<typeof setTimeout> | null = null
     private frame: number | null = null
     private element: HTMLElement | null = null
+    /** What `show` put in the canvas: the cue, or the veil holding it. */
+    private mounted: HTMLElement | null = null
 
-    constructor(graph: Graph, anchor: BusyAnchor, options: { delay: number, label: string }) {
+    constructor(graph: Graph, anchor: BusyAnchor, options: { delay: number, label: string }, veiled = false) {
         this.graph = graph
         this.anchor = anchor
         this.options = options
+        this.veiled = veiled
     }
 
     public pause(): void {
@@ -114,7 +131,7 @@ class HookBusy {
         this.hide()
     }
 
-    private show(): void {
+    public show(): void {
         const canvas = this.graph.UIManager.layout?.canvas
         if (!canvas) return
 
@@ -129,8 +146,14 @@ class HookBusy {
         label.className = 'pvt-busy-label'
         label.textContent = this.options.label
         element.append(spinner, label)
-        canvas.appendChild(element)
         this.element = element
+        this.mounted = element
+        if (this.veiled) {
+            this.mounted = document.createElement('div')
+            this.mounted.className = 'pvt-busy-veil'
+            this.mounted.appendChild(element)
+        }
+        canvas.appendChild(this.mounted)
 
         let shown = shownPerGraph.get(this.graph)
         if (!shown) shownPerGraph.set(this.graph, shown = new Set())
@@ -147,7 +170,8 @@ class HookBusy {
         this.frame = null
         if (!this.element) return
 
-        this.element.remove()
+        this.mounted?.remove()
+        this.mounted = null
         this.element = null
         const shown = shownPerGraph.get(this.graph)
         shown?.delete(this)

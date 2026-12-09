@@ -50,6 +50,7 @@ All three share `vite.config.base.js`. Note: the entry is declared as `src/index
 - `queryEngine` (`GraphQueryEngine.ts`) — filtering / node hiding
 - `editing` (`editing/GraphEditingManager.ts`) — interactive editing sessions
 - `notifier` (`ui/Notifier.ts`) — user notifications
+- `exporter` (`export/GraphExport.ts`) — writes the drawn graph to a standalone SVG or a PNG / JPEG (styles inlined, pictures and fonts embedded); the top bar's Export button (`ui/elements/Mainheader/ExportAction.ts`) drives it
 
 `Graph` maintains nodes/edges as `Map`s and emits a typed **data** event bus (`.on(event, handler)`) for: `ready`, `nodeAdd/Remove/Change`, `edgeAdd/Remove/Change`, `noteAdd/Remove/Change`, and `dataBatchChanged`. The `GraphUI.mode` option (`'full' | 'light' | 'viewer' | 'static'`) drives capability defaults — e.g. `'static'` force-disables simulation, zoom, drag, selection box, tooltips, and context menus in the constructor.
 

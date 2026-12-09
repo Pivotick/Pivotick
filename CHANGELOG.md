@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+### Exporting the graph as an image
+
+- **An Export button beside undo and redo**, off unless `UI.export.enabled: true`, downloads
+  a PNG of the whole graph. Its arrow lists PNG, JPEG, SVG and Copy image, each with the whole
+  graph or the visible area, and a No background switch for all of them. The menu exports at
+  twice the screen size.
+- **A top-bar action's menu rows may have one level of `submenu`**, drawn beside the row
+  as the context menu draws it. A row that returns a promise disables its pill until it
+  settles, as the pill's own `onclick` does.
+- **`graph.exporter`** does the same from code: `download(options)`, `toBlob(options)`,
+  `toSvg(options)` and `copyToClipboard(options)`, with `format`, `area`, `scale`, `padding`,
+  `background`, `quality` and `filename`. See [Exporting an image](https://pivotick.github.io/Pivotick/ui#export).
+- **The file looks like the canvas.** It is built from what the renderer drew, so the theme,
+  a page stylesheet's rules, labels, badges, clusters, notes and HTML cards all carry over;
+  styles are written into the file and pictures and icon fonts embedded, so an SVG needs
+  nothing from the page. The grid and the editing chrome are left out.
+- **The whole graph is exported as a fit shows it**, whatever the zoom, and the view comes
+  back after. A visible-area export holds only what the canvas shows.
+- **A large export says so.** Copying a large graph's styles holds the page for a moment, so
+  above a couple of thousand drawn elements the busy cue goes up first, over a veil that keeps
+  clicks and drags off the canvas until the file is made. `UI.busyIndicator: false` turns it off.
+
 ### Grouped neighbours in the sidebar
 
 - **The neighbours panel's graph groups neighbours that connect the same way.** Past 12

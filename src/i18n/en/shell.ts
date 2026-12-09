@@ -10,6 +10,7 @@ export const shellMessages = {
 
     // Busy indicator, while a host hook is awaited
     'busy.label': 'Waiting…',
+    'busy.export': 'Building the image… a large graph can take a few seconds',
 
     // Confirmation modal
     'confirm.title': 'Confirm',
@@ -159,4 +160,25 @@ export const shellMessages = {
     'topBar.redoHistory.aria': 'Redo history',
     'topBar.action.more.aria': 'More: {action}',
     'topBar.promptSubmit': 'OK',
+    'topBar.export': 'Export',
+    'topBar.export.png': 'PNG image',
+    'topBar.export.png.title': 'For documents and slides.',
+    'topBar.export.jpeg': 'JPEG image',
+    'topBar.export.svg': 'SVG vector file',
+    'topBar.export.svg.title': 'Sharp at any size, and editable.',
+    'topBar.export.copy': 'Copy image',
+    'topBar.export.copy.title': 'Put a PNG on the clipboard, to paste into a document or a chat.',
+    'topBar.export.graph': 'Whole graph',
+    'topBar.export.viewport': 'Visible area only',
+    'topBar.export.title': 'Download a PNG of the whole graph. The arrow offers the other formats.',
+    'topBar.export.jpeg.title': 'A smaller file, always on a background.',
+    'topBar.export.graph.title': 'Everything drawn.',
+    'topBar.export.viewport.title': 'Exactly what the canvas shows now.',
+    'topBar.export.noBackground': 'No background',
+    'topBar.export.noBackground.title': 'Nothing behind the graph; a JPEG keeps a white one. Applies to every export from this menu.',
+    'topBar.export.copied': 'Image copied to the clipboard',
+    'topBar.export.copyFailed': 'This browser did not allow copying the image.',
+    'topBar.export.failed': 'The export failed',
+    'topBar.export.blocked': 'Download blocked',
+    'topBar.export.blocked.message': 'This page does not allow downloads.',
 } satisfies Record<string, MessageValue>

@@ -43,158 +43,163 @@ msgctxt "busy.label"
 msgid "Waiting…"
 msgstr "Aguardando…"
 
-#: src/i18n/en/shell.ts:15
+#: src/i18n/en/shell.ts:13
+msgctxt "busy.export"
+msgid "Building the image… a large graph can take a few seconds"
+msgstr "Criando a imagem… um grafo grande pode levar alguns segundos"
+
+#: src/i18n/en/shell.ts:16
 msgctxt "confirm.title"
 msgid "Confirm"
 msgstr "Confirmar"
 
-#: src/i18n/en/shell.ts:16
+#: src/i18n/en/shell.ts:17
 msgctxt "confirm.submit"
 msgid "Confirm"
 msgstr "Confirmar"
 
-#: src/i18n/en/shell.ts:19
+#: src/i18n/en/shell.ts:20
 msgctxt "emptyState.message"
 msgid "Nothing on the canvas yet"
 msgstr "Ainda não há nada na tela"
 
-#: src/i18n/en/shell.ts:22
+#: src/i18n/en/shell.ts:23
 msgctxt "prompt.title"
 msgid "Details"
 msgstr "Detalhes"
 
-#: src/i18n/en/shell.ts:23
+#: src/i18n/en/shell.ts:24
 msgctxt "prompt.submit"
 msgid "Add"
 msgstr "Adicionar"
 
-#: src/i18n/en/shell.ts:24
+#: src/i18n/en/shell.ts:25
 msgctxt "prompt.cancel"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/i18n/en/shell.ts:25
+#: src/i18n/en/shell.ts:26
 msgctxt "prompt.nodeTitle"
 msgid "Node details"
 msgstr "Detalhes do nó"
 
-#: src/i18n/en/shell.ts:26
+#: src/i18n/en/shell.ts:27
 msgctxt "prompt.edgeTitle"
 msgid "Edge details"
 msgstr "Detalhes da aresta"
 
-#: src/i18n/en/shell.ts:27
+#: src/i18n/en/shell.ts:28
 msgctxt "prompt.edgeLabelTitle"
 msgid "Edge label"
 msgstr "Rótulo da aresta"
 
-#: src/i18n/en/shell.ts:28
+#: src/i18n/en/shell.ts:29
 msgctxt "prompt.edgeLabelPlaceholder"
 msgid "Label…"
 msgstr "Rótulo…"
 
-#: src/i18n/en/shell.ts:31
+#: src/i18n/en/shell.ts:32
 msgctxt "history.menu.aria"
 msgid "Graph history"
 msgstr "Histórico do grafo"
 
-#: src/i18n/en/shell.ts:32
+#: src/i18n/en/shell.ts:33
 msgctxt "history.menu.title"
 msgid "History"
 msgstr "Histórico"
 
-#: src/i18n/en/shell.ts:33
+#: src/i18n/en/shell.ts:34
 msgctxt "history.menu.undoSide"
 msgid "Undo side"
 msgstr "Lado de desfazer"
 
-#: src/i18n/en/shell.ts:34
+#: src/i18n/en/shell.ts:35
 msgctxt "history.menu.redoSide"
 msgid "Redo side"
 msgstr "Lado de refazer"
 
 #. Preserve placeholders: {count}, {limit}
-#: src/i18n/en/shell.ts:35
+#: src/i18n/en/shell.ts:36
 msgctxt "history.menu.count"
 msgid "{count} of {limit}"
 msgstr "{count} de {limit}"
 
 #. Preserve placeholders: {count}, {limit}
-#: src/i18n/en/shell.ts:36
+#: src/i18n/en/shell.ts:37
 msgctxt "history.menu.countFull"
 msgid "{count} of {limit} · oldest evicted"
 msgstr "{count} de {limit} · os mais antigos foram removidos"
 
-#: src/i18n/en/shell.ts:37
+#: src/i18n/en/shell.ts:38
 msgctxt "history.menu.empty"
 msgid "Nothing has happened yet"
 msgstr "Ainda não aconteceu nada"
 
-#: src/i18n/en/shell.ts:38
+#: src/i18n/en/shell.ts:39
 msgctxt "history.menu.nothingAhead"
 msgid "Nothing ahead — nothing has been undone"
 msgstr "Nada adiante — nada foi desfeito"
 
-#: src/i18n/en/shell.ts:39
+#: src/i18n/en/shell.ts:40
 msgctxt "history.menu.start"
 msgid "The start of the session"
 msgstr "Início da sessão"
 
-#: src/i18n/en/shell.ts:40
+#: src/i18n/en/shell.ts:41
 msgctxt "history.menu.now"
 msgid "NOW"
 msgstr "AGORA"
 
 #. Preserve placeholders: {done}, {undone}
-#: src/i18n/en/shell.ts:41
+#: src/i18n/en/shell.ts:42
 msgctxt "history.menu.nowMeta"
 msgid "{undone} undone · {done} done"
 msgstr "{undone} desfeitas · {done} feitas"
 
-#: src/i18n/en/shell.ts:42
+#: src/i18n/en/shell.ts:43
 msgctxt "history.menu.jump.title"
 msgid "Scroll back to now"
 msgstr "Voltar à posição atual"
 
 #. Preserve placeholders: {label}, {ordinal}
-#: src/i18n/en/shell.ts:43
+#: src/i18n/en/shell.ts:44
 msgctxt "history.row.pivotRun"
 msgid "{label} #{ordinal}"
 msgstr "{label} nº {ordinal}"
 
-#: src/i18n/en/shell.ts:44
+#: src/i18n/en/shell.ts:45
 msgctxt "history.row.kept"
 msgid "kept"
 msgstr "mantido"
 
-#: src/i18n/en/shell.ts:45
+#: src/i18n/en/shell.ts:46
 msgctxt "history.row.locked"
 msgid "locked"
 msgstr "bloqueado"
 
-#: src/i18n/en/shell.ts:46
+#: src/i18n/en/shell.ts:47
 msgctxt "history.row.saved"
 msgid "saved"
 msgstr "salvo"
 
-#: src/i18n/en/shell.ts:47
+#: src/i18n/en/shell.ts:48
 msgctxt "history.row.nothingLeft"
 msgid "Nothing left the canvas"
 msgstr "Nada saiu da tela"
 
-#: src/i18n/en/shell.ts:48
+#: src/i18n/en/shell.ts:49
 msgctxt "history.foot.idle"
 msgid "Point at a row to travel there."
 msgstr "Passe o cursor sobre uma linha para ir até ela."
 
 #. Preserve placeholders: {ahead}, {behind}
-#: src/i18n/en/shell.ts:49
+#: src/i18n/en/shell.ts:50
 msgctxt "history.foot.position"
 msgid "{ahead} ahead · {behind} behind"
 msgstr "{ahead} adiante · {behind} atrás"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:50
+#: src/i18n/en/shell.ts:51
 msgctxt "history.foot.undoesSteps"
 msgid "Undoes {count} step"
 msgid_plural "Undoes {count} steps"
@@ -202,7 +207,7 @@ msgstr[0] "Desfaz {count} etapa"
 msgstr[1] "Desfaz {count} etapas"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:51
+#: src/i18n/en/shell.ts:52
 msgctxt "history.foot.redoesSteps"
 msgid "Redoes {count} step"
 msgid_plural "Redoes {count} steps"
@@ -210,19 +215,19 @@ msgstr[0] "Refaz {count} etapa"
 msgstr[1] "Refaz {count} etapas"
 
 #. Preserve placeholders: {acting}, {total}
-#: src/i18n/en/shell.ts:52
+#: src/i18n/en/shell.ts:53
 msgctxt "history.foot.undoesSome"
 msgid "Undoes {acting} of {total}"
 msgstr "Desfaz {acting} de {total}"
 
 #. Preserve placeholders: {acting}, {total}
-#: src/i18n/en/shell.ts:53
+#: src/i18n/en/shell.ts:54
 msgctxt "history.foot.redoesSome"
 msgid "Redoes {acting} of {total}"
 msgstr "Refaz {acting} de {total}"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:54
+#: src/i18n/en/shell.ts:55
 msgctxt "history.foot.keptSaved"
 msgid "{count} saved item kept"
 msgid_plural "{count} saved items kept"
@@ -230,26 +235,26 @@ msgstr[0] "{count} item salvo mantido"
 msgstr[1] "{count} itens salvos mantidos"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:55
+#: src/i18n/en/shell.ts:56
 msgctxt "history.foot.alreadyApplied"
 msgid "{count} already applied"
 msgstr "{count} já aplicadas"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:56
+#: src/i18n/en/shell.ts:57
 msgctxt "history.foot.savedUpstream"
 msgid "{count} item saved upstream"
 msgid_plural "{count} items saved upstream"
 msgstr[0] "{count} item salvo na origem"
 msgstr[1] "{count} itens salvos na origem"
 
-#: src/i18n/en/shell.ts:57
+#: src/i18n/en/shell.ts:58
 msgctxt "history.foot.nothingToReverse"
 msgid "Nothing to reverse"
 msgstr "Nada para reverter"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:58
+#: src/i18n/en/shell.ts:59
 msgctxt "history.delta.nodesAdded"
 msgid "+{count} node"
 msgid_plural "+{count} nodes"
@@ -257,7 +262,7 @@ msgstr[0] "+{count} nó"
 msgstr[1] "+{count} nós"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:59
+#: src/i18n/en/shell.ts:60
 msgctxt "history.delta.nodesRemoved"
 msgid "−{count} node"
 msgid_plural "−{count} nodes"
@@ -265,7 +270,7 @@ msgstr[0] "−{count} nó"
 msgstr[1] "−{count} nós"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:60
+#: src/i18n/en/shell.ts:61
 msgctxt "history.delta.edgesAdded"
 msgid "+{count} edge"
 msgid_plural "+{count} edges"
@@ -273,7 +278,7 @@ msgstr[0] "+{count} aresta"
 msgstr[1] "+{count} arestas"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:61
+#: src/i18n/en/shell.ts:62
 msgctxt "history.delta.edgesRemoved"
 msgid "−{count} edge"
 msgid_plural "−{count} edges"
@@ -281,7 +286,7 @@ msgstr[0] "−{count} aresta"
 msgstr[1] "−{count} arestas"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:62
+#: src/i18n/en/shell.ts:63
 msgctxt "history.delta.shownNodes"
 msgid "{count} node back in view"
 msgid_plural "{count} nodes back in view"
@@ -289,13 +294,13 @@ msgstr[0] "{count} nó visível novamente"
 msgstr[1] "{count} nós visíveis novamente"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:63
+#: src/i18n/en/shell.ts:64
 msgctxt "history.delta.shown"
 msgid "{count} back in view"
 msgstr "{count} visíveis novamente"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:64
+#: src/i18n/en/shell.ts:65
 msgctxt "history.delta.hiddenNodes"
 msgid "{count} node hidden"
 msgid_plural "{count} nodes hidden"
@@ -303,56 +308,56 @@ msgstr[0] "{count} nó oculto"
 msgstr[1] "{count} nós ocultos"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:65
+#: src/i18n/en/shell.ts:66
 msgctxt "history.delta.hidden"
 msgid "{count} hidden"
 msgstr "{count} ocultos"
 
-#: src/i18n/en/shell.ts:66
+#: src/i18n/en/shell.ts:67
 msgctxt "history.delta.groups"
 msgid "groups change"
 msgstr "os grupos mudam"
 
-#: src/i18n/en/shell.ts:67
+#: src/i18n/en/shell.ts:68
 msgctxt "history.delta.none"
 msgid "nothing changes"
 msgstr "nada muda"
 
-#: src/i18n/en/shell.ts:68
+#: src/i18n/en/shell.ts:69
 msgctxt "history.time.now"
 msgid "now"
 msgstr "agora"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:69
+#: src/i18n/en/shell.ts:70
 msgctxt "history.time.minutes"
 msgid "{count}m"
 msgstr "{count} min"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:70
+#: src/i18n/en/shell.ts:71
 msgctxt "history.time.hours"
 msgid "{count}h"
 msgstr "{count} h"
 
 #. Preserve placeholders: {hours}, {minutes}
-#: src/i18n/en/shell.ts:71
+#: src/i18n/en/shell.ts:72
 msgctxt "history.time.hoursMinutes"
 msgid "{hours}h {minutes}m"
 msgstr "{hours} h {minutes} min"
 
-#: src/i18n/en/shell.ts:74
+#: src/i18n/en/shell.ts:75
 msgctxt "jsonViewer.copy"
 msgid "Copy JSON"
 msgstr "Copiar JSON"
 
-#: src/i18n/en/shell.ts:75
+#: src/i18n/en/shell.ts:76
 msgctxt "jsonViewer.copied"
 msgid "Copied!"
 msgstr "Copiado!"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:76
+#: src/i18n/en/shell.ts:77
 msgctxt "jsonViewer.items"
 msgid "{count} item"
 msgid_plural "{count} items"
@@ -360,138 +365,138 @@ msgstr[0] "{count} item"
 msgstr[1] "{count} itens"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:77
+#: src/i18n/en/shell.ts:78
 msgctxt "jsonViewer.properties"
 msgid "{count} property"
 msgid_plural "{count} properties"
 msgstr[0] "{count} propriedade"
 msgstr[1] "{count} propriedades"
 
-#: src/i18n/en/shell.ts:80
+#: src/i18n/en/shell.ts:81
 msgctxt "modal.ok"
 msgid "Ok"
 msgstr "OK"
 
-#: src/i18n/en/shell.ts:81
+#: src/i18n/en/shell.ts:82
 msgctxt "modal.close.aria"
 msgid "Close"
 msgstr "Fechar"
 
-#: src/i18n/en/shell.ts:82
+#: src/i18n/en/shell.ts:83
 msgctxt "modal.editNode.heading"
 msgid "Editing node:"
 msgstr "Editando nó:"
 
-#: src/i18n/en/shell.ts:83
+#: src/i18n/en/shell.ts:84
 msgctxt "modal.editNode.submit"
 msgid "Edit Node"
 msgstr "Editar nó"
 
-#: src/i18n/en/shell.ts:84
+#: src/i18n/en/shell.ts:85
 msgctxt "modal.editEdge.heading"
 msgid "Editing edge:"
 msgstr "Editando aresta:"
 
-#: src/i18n/en/shell.ts:85
+#: src/i18n/en/shell.ts:86
 msgctxt "modal.editEdge.submit"
 msgid "Edit Edge"
 msgstr "Editar aresta"
 
 #. Preserve placeholders: {from}, {to}
-#: src/i18n/en/shell.ts:86
+#: src/i18n/en/shell.ts:87
 msgctxt "modal.editEdge.endpoints"
 msgid "{from} → {to}"
 msgstr "{from} → {to}"
 
-#: src/i18n/en/shell.ts:87
+#: src/i18n/en/shell.ts:88
 msgctxt "modal.editEdge.labelField"
 msgid "Label"
 msgstr "Rótulo"
 
-#: src/i18n/en/shell.ts:88
+#: src/i18n/en/shell.ts:89
 msgctxt "modal.inspect.properties"
 msgid "Properties"
 msgstr "Propriedades"
 
-#: src/i18n/en/shell.ts:89
+#: src/i18n/en/shell.ts:90
 msgctxt "modal.inspect.json"
 msgid "JSON"
 msgstr "JSON"
 
-#: src/i18n/en/shell.ts:92
+#: src/i18n/en/shell.ts:93
 msgctxt "navigation.fit"
 msgid "Fit and center"
 msgstr "Ajustar e centralizar"
 
-#: src/i18n/en/shell.ts:93
+#: src/i18n/en/shell.ts:94
 msgctxt "navigation.zoomIn"
 msgid "Zoom In"
 msgstr "Ampliar"
 
-#: src/i18n/en/shell.ts:94
+#: src/i18n/en/shell.ts:95
 msgctxt "navigation.zoomOut"
 msgid "Zoom Out"
 msgstr "Reduzir"
 
-#: src/i18n/en/shell.ts:95
+#: src/i18n/en/shell.ts:96
 msgctxt "navigation.fullscreen"
 msgid "Toggle Fullscreen"
 msgstr "Alternar tela cheia"
 
-#: src/i18n/en/shell.ts:98
+#: src/i18n/en/shell.ts:99
 msgctxt "notification.dismiss.aria"
 msgid "Dismiss"
 msgstr "Dispensar"
 
-#: src/i18n/en/shell.ts:101
+#: src/i18n/en/shell.ts:102
 msgctxt "rail.select"
 msgid "Select"
 msgstr "Selecionar"
 
-#: src/i18n/en/shell.ts:102
+#: src/i18n/en/shell.ts:103
 msgctxt "rail.create"
 msgid "Create"
 msgstr "Criar"
 
-#: src/i18n/en/shell.ts:103
+#: src/i18n/en/shell.ts:104
 msgctxt "rail.view"
 msgid "View"
 msgstr "Visualização"
 
-#: src/i18n/en/shell.ts:104
+#: src/i18n/en/shell.ts:105
 msgctxt "rail.physics"
 msgid "Physics"
 msgstr "Física"
 
-#: src/i18n/en/shell.ts:105
+#: src/i18n/en/shell.ts:106
 msgctxt "rail.simplify"
 msgid "Simplify"
 msgstr "Simplificar"
 
-#: src/i18n/en/shell.ts:106
+#: src/i18n/en/shell.ts:107
 msgctxt "rail.lasso"
 msgid "Lasso"
 msgstr "Laço"
 
-#: src/i18n/en/shell.ts:107
+#: src/i18n/en/shell.ts:108
 msgctxt "rail.edge"
 msgid "Edge"
 msgstr "Aresta"
 
 #. Preserve placeholders: {label}, {shortcut}
-#: src/i18n/en/shell.ts:108
+#: src/i18n/en/shell.ts:109
 msgctxt "rail.button.title"
 msgid "{label} ({shortcut})"
 msgstr "{label} ({shortcut})"
 
 #. Preserve placeholders: {folded}, {groups}
-#: src/i18n/en/shell.ts:109
+#: src/i18n/en/shell.ts:110
 msgctxt "rail.simplify.summary"
 msgid "Simplify: {groups}, {folded}"
 msgstr "Simplificar: {groups}, {folded}"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:110
+#: src/i18n/en/shell.ts:111
 msgctxt "rail.simplify.groups"
 msgid "{count} group"
 msgid_plural "{count} groups"
@@ -499,235 +504,340 @@ msgstr[0] "{count} grupo"
 msgstr[1] "{count} grupos"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:111
+#: src/i18n/en/shell.ts:112
 msgctxt "rail.simplify.folded"
 msgid "{count} node folded"
 msgid_plural "{count} nodes folded"
 msgstr[0] "{count} nó agrupado"
 msgstr[1] "{count} nós agrupados"
 
-#: src/i18n/en/shell.ts:114
+#: src/i18n/en/shell.ts:115
 msgctxt "slidePanel.empty"
 msgid "- empty panel -"
 msgstr "- painel vazio -"
 
-#: src/i18n/en/shell.ts:117
+#: src/i18n/en/shell.ts:118
 msgctxt "search.placeholder"
 msgid "Search"
 msgstr "Pesquisar"
 
-#: src/i18n/en/shell.ts:118
+#: src/i18n/en/shell.ts:119
 msgctxt "search.hint.navigate"
 msgid "to navigate"
 msgstr "para navegar"
 
-#: src/i18n/en/shell.ts:119
+#: src/i18n/en/shell.ts:120
 msgctxt "search.hint.select"
 msgid "to select"
 msgstr "para selecionar"
 
-#: src/i18n/en/shell.ts:120
+#: src/i18n/en/shell.ts:121
 msgctxt "search.hint.showAll"
 msgid "to show all"
 msgstr "para mostrar tudo"
 
-#: src/i18n/en/shell.ts:121
+#: src/i18n/en/shell.ts:122
 msgctxt "search.hint.close"
 msgid "to close"
 msgstr "para fechar"
 
 #. Preserve placeholders: {group}
-#: src/i18n/en/shell.ts:122
+#: src/i18n/en/shell.ts:123
 msgctxt "search.result.inGroup"
 msgid "in {group}"
 msgstr "em {group}"
 
-#: src/i18n/en/shell.ts:123
+#: src/i18n/en/shell.ts:124
 msgctxt "search.summary.none"
 msgid "No results found"
 msgstr "Nenhum resultado encontrado"
 
 #. Preserve placeholders: {count}, {shown}
-#: src/i18n/en/shell.ts:124
+#: src/i18n/en/shell.ts:125
 msgctxt "search.summary.top"
 msgid "Showing top {shown} of {count} results"
 msgstr "Mostrando os primeiros {shown} de {count} resultados"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/shell.ts:125
+#: src/i18n/en/shell.ts:126
 msgctxt "search.summary.all"
 msgid "{count} result"
 msgid_plural "{count} results"
 msgstr[0] "{count} resultado"
 msgstr[1] "{count} resultados"
 
-#: src/i18n/en/shell.ts:126
+#: src/i18n/en/shell.ts:127
 msgctxt "search.showAll"
 msgid "Show all on the canvas"
 msgstr "Mostrar tudo na tela"
 
-#: src/i18n/en/shell.ts:129
+#: src/i18n/en/shell.ts:130
 msgctxt "toolPanel.select"
 msgid "Select"
 msgstr "Selecionar"
 
-#: src/i18n/en/shell.ts:130
+#: src/i18n/en/shell.ts:131
 msgctxt "toolPanel.create"
 msgid "Create"
 msgstr "Criar"
 
-#: src/i18n/en/shell.ts:131
+#: src/i18n/en/shell.ts:132
 msgctxt "toolPanel.pointer"
 msgid "Pointer"
 msgstr "Ponteiro"
 
-#: src/i18n/en/shell.ts:132
+#: src/i18n/en/shell.ts:133
 msgctxt "toolPanel.lasso"
 msgid "Lasso"
 msgstr "Laço"
 
-#: src/i18n/en/shell.ts:133
+#: src/i18n/en/shell.ts:134
 msgctxt "toolPanel.pathSelect"
 msgid "Path select"
 msgstr "Seleção por caminho"
 
-#: src/i18n/en/shell.ts:134
+#: src/i18n/en/shell.ts:135
 msgctxt "toolPanel.invertSelection"
 msgid "Invert selection"
 msgstr "Inverter seleção"
 
-#: src/i18n/en/shell.ts:135
+#: src/i18n/en/shell.ts:136
 msgctxt "toolPanel.addNode"
 msgid "Add node"
 msgstr "Adicionar nó"
 
-#: src/i18n/en/shell.ts:136
+#: src/i18n/en/shell.ts:137
 msgctxt "toolPanel.addEdge"
 msgid "Add edge"
 msgstr "Adicionar aresta"
 
-#: src/i18n/en/shell.ts:137
+#: src/i18n/en/shell.ts:138
 msgctxt "toolPanel.addNote"
 msgid "Add note"
 msgstr "Adicionar nota"
 
-#: src/i18n/en/shell.ts:138
+#: src/i18n/en/shell.ts:139
 msgctxt "toolPanel.editNode"
 msgid "Edit node"
 msgstr "Editar nó"
 
-#: src/i18n/en/shell.ts:139
+#: src/i18n/en/shell.ts:140
 msgctxt "toolPanel.soon"
 msgid "SOON"
 msgstr "EM BREVE"
 
 #. Preserve placeholders: {tool}
-#: src/i18n/en/shell.ts:140
+#: src/i18n/en/shell.ts:141
 msgctxt "toolPanel.soon.title"
 msgid "{tool} — coming soon"
 msgstr "{tool} — em breve"
 
-#: src/i18n/en/shell.ts:141
+#: src/i18n/en/shell.ts:142
 msgctxt "toolPanel.resize.aria"
 msgid "Resize the tool panel"
 msgstr "Redimensionar painel de ferramentas"
 
-#: src/i18n/en/shell.ts:144
+#: src/i18n/en/shell.ts:145
 msgctxt "topBar.search"
 msgid "Search"
 msgstr "Pesquisar"
 
-#: src/i18n/en/shell.ts:145
+#: src/i18n/en/shell.ts:146
 msgctxt "topBar.search.aria"
 msgid "Search for a node"
 msgstr "Pesquisar um nó"
 
-#: src/i18n/en/shell.ts:146
+#: src/i18n/en/shell.ts:147
 msgctxt "topBar.filter"
 msgid "Filter Graph"
 msgstr "Filtrar grafo"
 
-#: src/i18n/en/shell.ts:147
+#: src/i18n/en/shell.ts:148
 msgctxt "topBar.filter.aria"
 msgid "Filter the graph"
 msgstr "Filtrar o grafo"
 
-#: src/i18n/en/shell.ts:148
+#: src/i18n/en/shell.ts:149
 msgctxt "topBar.filter.panelTitle"
 msgid "Graph Filters"
 msgstr "Filtros do grafo"
 
-#: src/i18n/en/shell.ts:149
+#: src/i18n/en/shell.ts:150
 msgctxt "topBar.notes"
 msgid "Notes"
 msgstr "Notas"
 
-#: src/i18n/en/shell.ts:150
+#: src/i18n/en/shell.ts:151
 msgctxt "topBar.undo"
 msgid "Undo"
 msgstr "Desfazer"
 
 #. Preserve placeholders: {shortcut}
-#: src/i18n/en/shell.ts:151
+#: src/i18n/en/shell.ts:152
 msgctxt "topBar.undo.title"
 msgid "Undo ({shortcut})"
 msgstr "Desfazer ({shortcut})"
 
 #. Preserve placeholders: {entry}, {shortcut}
-#: src/i18n/en/shell.ts:152
+#: src/i18n/en/shell.ts:153
 msgctxt "topBar.undo.titleNamed"
 msgid "Undo — {entry} ({shortcut})"
 msgstr "Desfazer — {entry} ({shortcut})"
 
 #. Preserve placeholders: {entry}
-#: src/i18n/en/shell.ts:153
+#: src/i18n/en/shell.ts:154
 msgctxt "topBar.undo.ariaNamed"
 msgid "Undo {entry}"
 msgstr "Desfazer {entry}"
 
-#: src/i18n/en/shell.ts:154
+#: src/i18n/en/shell.ts:155
 msgctxt "topBar.redo"
 msgid "Redo"
 msgstr "Refazer"
 
 #. Preserve placeholders: {shortcut}
-#: src/i18n/en/shell.ts:155
+#: src/i18n/en/shell.ts:156
 msgctxt "topBar.redo.title"
 msgid "Redo ({shortcut})"
 msgstr "Refazer ({shortcut})"
 
 #. Preserve placeholders: {entry}, {shortcut}
-#: src/i18n/en/shell.ts:156
+#: src/i18n/en/shell.ts:157
 msgctxt "topBar.redo.titleNamed"
 msgid "Redo — {entry} ({shortcut})"
 msgstr "Refazer — {entry} ({shortcut})"
 
 #. Preserve placeholders: {entry}
-#: src/i18n/en/shell.ts:157
+#: src/i18n/en/shell.ts:158
 msgctxt "topBar.redo.ariaNamed"
 msgid "Redo {entry}"
 msgstr "Refazer {entry}"
 
-#: src/i18n/en/shell.ts:158
+#: src/i18n/en/shell.ts:159
 msgctxt "topBar.undoHistory.aria"
 msgid "Undo history"
 msgstr "Histórico de desfazer"
 
-#: src/i18n/en/shell.ts:159
+#: src/i18n/en/shell.ts:160
 msgctxt "topBar.redoHistory.aria"
 msgid "Redo history"
 msgstr "Histórico de refazer"
 
 #. Preserve placeholders: {action}
-#: src/i18n/en/shell.ts:160
+#: src/i18n/en/shell.ts:161
 msgctxt "topBar.action.more.aria"
 msgid "More: {action}"
 msgstr "Mais: {action}"
 
-#: src/i18n/en/shell.ts:161
+#: src/i18n/en/shell.ts:162
 msgctxt "topBar.promptSubmit"
 msgid "OK"
 msgstr "OK"
+
+#: src/i18n/en/shell.ts:163
+msgctxt "topBar.export"
+msgid "Export"
+msgstr "Exportar"
+
+#: src/i18n/en/shell.ts:164
+msgctxt "topBar.export.png"
+msgid "PNG image"
+msgstr "Imagem PNG"
+
+#: src/i18n/en/shell.ts:165
+msgctxt "topBar.export.png.title"
+msgid "For documents and slides."
+msgstr "Para documentos e diapositivos."
+
+#: src/i18n/en/shell.ts:166
+msgctxt "topBar.export.jpeg"
+msgid "JPEG image"
+msgstr "Imagem JPEG"
+
+#: src/i18n/en/shell.ts:167
+msgctxt "topBar.export.svg"
+msgid "SVG vector file"
+msgstr "Ficheiro vetorial SVG"
+
+#: src/i18n/en/shell.ts:168
+msgctxt "topBar.export.svg.title"
+msgid "Sharp at any size, and editable."
+msgstr "Nítido em qualquer tamanho e editável."
+
+#: src/i18n/en/shell.ts:169
+msgctxt "topBar.export.copy"
+msgid "Copy image"
+msgstr "Copiar imagem"
+
+#: src/i18n/en/shell.ts:170
+msgctxt "topBar.export.copy.title"
+msgid "Put a PNG on the clipboard, to paste into a document or a chat."
+msgstr "Colocar um PNG na área de transferência, para colar num documento ou numa conversa."
+
+#: src/i18n/en/shell.ts:171
+msgctxt "topBar.export.graph"
+msgid "Whole graph"
+msgstr "Grafo inteiro"
+
+#: src/i18n/en/shell.ts:172
+msgctxt "topBar.export.viewport"
+msgid "Visible area only"
+msgstr "Apenas a área visível"
+
+#: src/i18n/en/shell.ts:173
+msgctxt "topBar.export.title"
+msgid "Download a PNG of the whole graph. The arrow offers the other formats."
+msgstr "Transferir um PNG do grafo inteiro. A seta oferece os outros formatos."
+
+#: src/i18n/en/shell.ts:174
+msgctxt "topBar.export.jpeg.title"
+msgid "A smaller file, always on a background."
+msgstr "Um ficheiro mais leve, sempre com fundo."
+
+#: src/i18n/en/shell.ts:175
+msgctxt "topBar.export.graph.title"
+msgid "Everything drawn."
+msgstr "Tudo o que está desenhado."
+
+#: src/i18n/en/shell.ts:176
+msgctxt "topBar.export.viewport.title"
+msgid "Exactly what the canvas shows now."
+msgstr "Exatamente o que a tela mostra agora."
+
+#: src/i18n/en/shell.ts:177
+msgctxt "topBar.export.noBackground"
+msgid "No background"
+msgstr "Sem fundo"
+
+#: src/i18n/en/shell.ts:178
+msgctxt "topBar.export.noBackground.title"
+msgid "Nothing behind the graph; a JPEG keeps a white one. Applies to every export from this menu."
+msgstr "Nada por trás do grafo; um JPEG mantém um fundo branco. Aplica-se a todas as exportações deste menu."
+
+#: src/i18n/en/shell.ts:179
+msgctxt "topBar.export.copied"
+msgid "Image copied to the clipboard"
+msgstr "Imagem copiada para a área de transferência"
+
+#: src/i18n/en/shell.ts:180
+msgctxt "topBar.export.copyFailed"
+msgid "This browser did not allow copying the image."
+msgstr "Este navegador não permitiu copiar a imagem."
+
+#: src/i18n/en/shell.ts:181
+msgctxt "topBar.export.failed"
+msgid "The export failed"
+msgstr "A exportação falhou"
+
+#: src/i18n/en/shell.ts:182
+msgctxt "topBar.export.blocked"
+msgid "Download blocked"
+msgstr "Transferência bloqueada"
+
+#: src/i18n/en/shell.ts:183
+msgctxt "topBar.export.blocked.message"
+msgid "This page does not allow downloads."
+msgstr "Esta página não permite transferências."
 
 #: src/i18n/en/contextMenu.ts:6
 msgctxt "contextMenu.selectNeighbors"

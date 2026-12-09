@@ -42,6 +42,14 @@
     }
 }
 
+// Work that holds the page: the canvas is washed out and takes no pointer input until it ends.
+.pvt-busy-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-color: color-mix(in srgb, var(--pvt-bg) 55%, transparent);
+}
+
 .pvt-busy-spinner {
     box-sizing: border-box;
     width: 14px;

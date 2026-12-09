@@ -33,6 +33,7 @@ import { Table } from './elements/Table/Table'
 import { clearNodeSelection, hideNodes, selectedNodes } from './selectionActions'
 import type { PivotickPlugin, PluginContext } from '../interfaces/Plugin'
 import type { PivotNarrowing, PivotRunOutcome } from '../interfaces/Pivot'
+import { exportTopBarAction } from './elements/Mainheader/ExportAction'
 
 
 const basicPropertyGetter = (element: Node | Edge): PropertyEntry[] => {
@@ -134,6 +135,7 @@ export const DEFAULT_UI_OPTIONS: GraphUI = {
     notes: { enabled: true },
     search: { enabled: true },
     history: { enabled: true },
+    export: { enabled: false },
     inspector: { enabled: true },
     notifications: { enabled: true },
     viewFlyout: { enabled: true },
@@ -146,7 +148,7 @@ export const DEFAULT_UI_OPTIONS: GraphUI = {
  * `enabled` is read; `filter` reaches `UI.filter.enabled`, the rest their own block.
  */
 export type UIFeature =
-    | 'notes' | 'search' | 'filter' | 'history' | 'inspector' | 'notifications'
+    | 'notes' | 'search' | 'filter' | 'history' | 'export' | 'inspector' | 'notifications'
     | 'sidebar' | 'topBar' | 'propertiesPanel' | 'neighborsPanel'
     | 'viewFlyout' | 'physicsFlyout'
 
@@ -423,6 +425,8 @@ export class UIManager {
     private dockTabSeq = 0
     /** Top-bar pills added at runtime, after the ones `UI.topBar.actions` declares. */
     private topBarActions: TopBarAction[] = []
+    /** The library's own top-bar pills, after the host's: the Export button, when enabled. */
+    private builtInTopBarActions?: TopBarAction[]
     /** The mounted dock, subscribed to registry changes. At most one. */
     private dockTabSubscribers: Array<(change: DockTabChange) => void> = []
     /**
@@ -1038,10 +1042,18 @@ export class UIManager {
         this.mainHeader?.refreshActions()
     }
 
-    /** Every top-bar action, declared then added, in order (a copy). */
+    /**
+     * Every top-bar action, declared then added, in order (a copy). The library's own come
+     * last, so the Export button sits beside undo and redo, whatever the host adds.
+     */
     public getTopBarActions(): TopBarAction[] {
         const declared = this.options.topBar?.actions
-        return [...(typeof declared === 'function' ? declared() : declared ?? []), ...this.topBarActions]
+        this.builtInTopBarActions ??= this.isFeatureEnabled('export') ? [exportTopBarAction(this.graph)] : []
+        return [
+            ...(typeof declared === 'function' ? declared() : declared ?? []),
+            ...this.topBarActions,
+            ...this.builtInTopBarActions,
+        ]
     }
 
     /** The registered tabs, in display order (a copy — mutate through addDockTab / removeDockTab). */
