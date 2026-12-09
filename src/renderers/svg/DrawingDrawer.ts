@@ -2,13 +2,14 @@ import type { Graph } from '../../Graph'
 import type { Node } from '../../Node'
 import { arrowEndTarget, type ArrowEnd, type Drawing } from '../../Drawing'
 import type { NodeDrawer } from './NodeDrawer'
+import { layerOf } from '../../DrawingManager'
+import { createSvgElement as svg } from '../../utils/ElementCreation'
 import {
     anchorOnBorder, arrowHeads, boxBorder, center, contains, curveControl, curvePath, elbowRoute, facingBorder,
-    outlinePath, polylinePath, routeMiddle, shapeBorder, sketchyPath, smoothPath, textBox,
+    outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, smoothPath, textBox,
     type Box, type Point,
 } from '../../utils/DrawingGeometry'
 
-const SVG_NS = 'http://www.w3.org/2000/svg'
 const XHTML_NS = 'http://www.w3.org/1999/xhtml'
 /** Corner handle of a box, in screen pixels: the zoom divides it back. */
 const HANDLE = 12
@@ -16,13 +17,10 @@ const MIN_SIZE = 24
 /** The rail mode drawings are made in. */
 export const DRAW_MODE = 'draw'
 
-/**
- * The drawer of a graph, while `UI.draw` is on and the renderer is the SVG one — the
- * door the Draw mode, the table and the search reach drawings through.
- */
 /** A stroke of this many points or fewer is drawn as straight lines, not smoothed. */
 const STRAIGHT_STROKE = 4
 
+/** The drawer of a graph, while `UI.draw` is on and the renderer is the SVG one. */
 export function drawingDrawerOf(graph: Graph): DrawingDrawer | undefined {
     return (graph.renderer as { drawingDrawer?: DrawingDrawer } | undefined)?.drawingDrawer
 }
@@ -43,10 +41,26 @@ export interface DrawingDrawerListener {
     edit?: (drawing: Drawing) => void
 }
 
-function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number> = {}): SVGElementTagNameMap[K] {
-    const el = document.createElementNS(SVG_NS, tag)
+function setAttrs<E extends Element>(el: E, attrs: Record<string, string | number>): E {
     for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value))
     return el
+}
+
+/** `text` as one `tspan` per line, `leading` apart, each starting at `x`. */
+function textLines(el: SVGTextElement, text: string, x: number, first: string | number, leading: string | number): SVGTextElement {
+    text.split('\n').forEach((line, i) => {
+        const span = svg('tspan', { x, dy: i === 0 ? first : leading })
+        span.textContent = line
+        el.append(span)
+    })
+    return el
+}
+
+/** How a drawing's line is painted: its colour, width and dashes. */
+function lineStyle(el: SVGElement, { color, lineWidth, dashed }: { color: string, lineWidth: number, dashed?: boolean }): void {
+    el.style.stroke = color
+    el.style.strokeWidth = `${lineWidth}px`
+    if (dashed) el.style.strokeDasharray = `${lineWidth * 3} ${lineWidth * 2.5}`
 }
 
 /**
@@ -157,11 +171,7 @@ export class DrawingDrawer {
         const path = svg('path', { class: 'pvt-drawing-line pvt-drawing-preview', d })
         // A path drawn at 0, 0 — a shape's outline — placed where it would land.
         if (at) path.setAttribute('transform', `translate(${at.x},${at.y})`)
-        if (style) {
-            path.style.stroke = style.color
-            path.style.strokeWidth = `${style.lineWidth}px`
-            if (style.dashed) path.style.strokeDasharray = `${style.lineWidth * 3} ${style.lineWidth * 2.5}`
-        }
+        if (style) lineStyle(path, style)
         this.preview.replaceChildren(path)
     }
 
@@ -260,9 +270,7 @@ export class DrawingDrawer {
                 area = this.textArea(drawing) ?? area
                 this.render()
             }
-            for (const [k, v] of Object.entries({ x: area.x, y: area.y, width: Math.max(area.width, width), height: Math.max(area.height, height) })) {
-                fo.setAttribute(k, String(v))
-            }
+            setAttrs(fo, { x: area.x, y: area.y, width: Math.max(area.width, width), height: Math.max(area.height, height) })
         }
         // Keep the canvas, the zoom and the shortcuts out of the typing.
         for (const type of ['pointerdown', 'mousedown', 'click', 'dblclick', 'keydown', 'wheel']) {
@@ -294,8 +302,7 @@ export class DrawingDrawer {
             const moved = this.textArea(drawing)
             if (!moved) return
             area = moved
-            fo.setAttribute('x', String(moved.x))
-            fo.setAttribute('y', String(moved.y))
+            setAttrs(fo, { x: moved.x, y: moved.y })
         }
         this.editor = { drawing, close, follow }
         this.editLayer.replaceChildren(fo)
@@ -340,8 +347,7 @@ export class DrawingDrawer {
         const drawings = this.graph.drawingManager.getVisibleDrawings()
         const editable = this.editable()
         // Sections first, the furthest back; then shapes and strokes in drawing order; arrows on top of them.
-        const order = (d: Drawing) => d.kind === 'section' ? 0 : d.kind === 'arrow' ? 2 : 1
-        const sorted = [...drawings].sort((a, b) => order(a) - order(b))
+        const sorted = [...drawings].sort((a, b) => layerOf(a) - layerOf(b))
         // Behind the graph, or over it when brought all the way to the front.
         const bodies = (over: boolean) => sorted.filter(d => d.overGraph === over).map(d => this.drawBody(d, editable)).filter((g): g is SVGGElement => g !== null)
         this.back.replaceChildren(...bodies(false))
@@ -398,31 +404,19 @@ export class DrawingDrawer {
         return g
     }
 
-    private lineStyle(el: SVGElement, drawing: Drawing): void {
-        el.style.stroke = drawing.color
-        el.style.strokeWidth = `${drawing.lineWidth}px`
-        if (drawing.dashed) el.style.strokeDasharray = `${drawing.lineWidth * 3} ${drawing.lineWidth * 2.5}`
-    }
-
     private paintSection(g: SVGGElement, drawing: Drawing): void {
         const frame = svg('rect', { class: 'pvt-drawing-section-frame', width: drawing.width, height: drawing.height, rx: 16 })
         frame.style.fill = drawing.fill
-        this.lineStyle(frame, drawing)
+        lineStyle(frame, drawing)
         g.append(frame)
         if (!drawing.titled || !drawing.text || this.writing(drawing)) return
         // The title keeps its line breaks, and the rule goes under its last line.
         const pad = 20
-        const lines = drawing.text.split('\n')
         const leading = drawing.textSize * 1.25
-        const title = svg('text', { class: 'pvt-drawing-section-title', x: pad, y: pad + drawing.textSize * 0.85 })
+        const title = textLines(svg('text', { class: 'pvt-drawing-section-title', x: pad, y: pad + drawing.textSize * 0.85 }), drawing.text, pad, 0, leading)
         title.style.fontSize = `${drawing.textSize}px`
         title.style.fill = drawing.color
-        lines.forEach((text, i) => {
-            const span = svg('tspan', { x: pad, dy: i === 0 ? 0 : leading })
-            span.textContent = text
-            title.append(span)
-        })
-        const rule = pad + drawing.textSize + 8 + (lines.length - 1) * leading
+        const rule = pad + drawing.textSize + 8 + (drawing.text.split('\n').length - 1) * leading
         const underline = svg('line', { class: 'pvt-drawing-section-underline', x1: pad, x2: Math.max(pad, drawing.width - pad), y1: rule, y2: rule })
         underline.style.stroke = drawing.color
         g.append(title, underline)
@@ -435,7 +429,7 @@ export class DrawingDrawer {
         if (drawing.shape !== 'text') {
             const outline = svg('path', { class: 'pvt-drawing-outline', d: outlinePath(drawing.shape, w, h) })
             outline.style.fill = drawing.fill
-            this.lineStyle(outline, drawing)
+            lineStyle(outline, drawing)
             g.append(outline)
             if (drawing.image && drawing.imageFit === 'fill') {
                 // The whole shape covered, cut to its outline, and the outline drawn again over it.
@@ -482,7 +476,7 @@ export class DrawingDrawer {
         // A hand's many points are smoothed; a few placed on purpose stay straight lines.
         const d = drawing.points.length > STRAIGHT_STROKE ? smoothPath(drawing.points) : polylinePath(drawing.points.map(([x, y]) => ({ x, y })))
         const line = svg('path', { class: 'pvt-drawing-line', d })
-        this.lineStyle(line, drawing)
+        lineStyle(line, drawing)
         g.append(svg('path', { class: 'pvt-drawing-line-hit', d }), line)
     }
 
@@ -494,7 +488,7 @@ export class DrawingDrawer {
             return false
         }
         const line = svg('path', { class: 'pvt-drawing-line', d: geometry.d })
-        this.lineStyle(line, drawing)
+        lineStyle(line, drawing)
         line.classList.toggle('is-sketchy', drawing.sketchy)
         const heads = svg('path', {
             class: 'pvt-drawing-heads',
@@ -524,24 +518,17 @@ export class DrawingDrawer {
         this.front.querySelectorAll<SVGGElement>('.pvt-drawing-label').forEach(label => {
             const box = label.querySelector('text')?.getBBox()
             const bg = label.querySelector('rect')
-            if (box?.width && bg) {
-                for (const [k, v] of Object.entries({ x: box.x - 6, y: box.y - 3, width: box.width + 12, height: box.height + 6 })) bg.setAttribute(k, String(v))
-            }
+            if (box?.width && bg) setAttrs(bg, { x: box.x - 6, y: box.y - 3, width: box.width + 12, height: box.height + 6 })
         })
     }
 
     private arrowLabel(arrow: Drawing, middle: Point, editable: boolean): SVGGElement {
         const [dx, dy] = arrow.labelOffset ?? [0, 0]
         const g = svg('g', { class: 'pvt-drawing-label', 'data-drawing': arrow.domID, transform: `translate(${middle.x + dx},${middle.y + dy})` })
-        const text = svg('text', { 'text-anchor': 'middle' })
+        const count = arrow.text.split('\n').length
+        const text = textLines(svg('text', { 'text-anchor': 'middle' }), arrow.text, 0, `${(-(count - 1) / 2) * 1.25 + 0.35}em`, '1.25em')
         text.style.fontSize = `${arrow.textSize}px`
         text.style.fill = arrow.color
-        const lines = arrow.text.split('\n')
-        lines.forEach((line, i) => {
-            const span = svg('tspan', { x: 0, dy: i === 0 ? `${(-(lines.length - 1) / 2) * 1.25 + 0.35}em` : '1.25em' })
-            span.textContent = line
-            text.append(span)
-        })
         g.append(svg('rect', { rx: 4 }), text)
         if (editable) {
             this.drag(g, () => {
@@ -586,14 +573,13 @@ export class DrawingDrawer {
                     move: (dx, dy) => {
                         drawing.width = Math.round(Math.max(MIN_SIZE, least.width, from.width + dx))
                         drawing.height = Math.round(Math.max(MIN_SIZE, least.height, from.height + dy))
-                        drawing.textSize = Math.round(Math.min(120, Math.max(8, from.textSize * drawing.height / from.height)))
+                        drawing.textSize = scaledText(from.textSize, from.height, drawing.height)
                         this.render()
                     },
                     end: () => {
                         // Made bigger, it takes in what it now covers.
-                        const manager = this.graph.drawingManager
-                        manager.capture(drawing)
-                        manager.editDrawings([...new Set([drawing, ...manager.place({ drawing })])])
+                        this.graph.drawingManager.capture(drawing)
+                        this.graph.drawingManager.settle(drawing)
                     },
                 }
             })
@@ -617,8 +603,7 @@ export class DrawingDrawer {
                 end: event => {
                     drawing[key] = this.endAt(this.toGraph(event), drawing.id)
                     this.showTargets([])
-                    const manager = this.graph.drawingManager
-                    manager.editDrawings([...new Set([drawing, ...manager.place({ drawing })])])
+                    this.graph.drawingManager.settle(drawing)
                 },
             }))
             return handle
@@ -638,9 +623,9 @@ export class DrawingDrawer {
         const boxes = [
             ...manager.contentsOf(section).flatMap(d => d.getBox() ?? []),
             ...manager.nodesIn(section).map(node => this.nodeBox(node)),
-            ...manager.notesIn(section).map(note => ({ x: note.x, y: note.y, width: note.width, height: note.height })),
+            ...manager.notesIn(section),
         ]
-        const within = (box: { x: number, y: number, width: number, height: number }) => box.x >= section.x && box.y >= section.y
+        const within = (box: Box) => box.x >= section.x && box.y >= section.y
             && box.x + box.width <= section.x + section.width && box.y + box.height <= section.y + section.height
         return boxes.filter(within).reduce((least, box) => ({
             width: Math.max(least.width, box.x + box.width - section.x + pad),
@@ -731,7 +716,7 @@ export class DrawingDrawer {
                     this.showTargets([])
                     this.setCursor(null)
                     // Dropped, it goes in the section it lands in; what it carries stays its own.
-                    manager.editDrawings([...new Set([...carried, ...manager.place({ drawing })])])
+                    manager.settle(drawing, carried)
                 },
             }
         })
@@ -767,22 +752,21 @@ export class DrawingDrawer {
             const start = { x: event.clientX, y: event.clientY }
             const gesture = begin()
             let moved = false
-            const move = (e: PointerEvent) => {
+            // On the window: the target is redrawn while it is dragged.
+            const listening = new AbortController()
+            const { signal } = listening
+            window.addEventListener('pointermove', e => {
                 const dx = (e.clientX - start.x) / scale
                 const dy = (e.clientY - start.y) / scale
                 moved ||= Math.abs(dx) + Math.abs(dy) > 0
                 if (moved) gesture.move(dx, dy, e)
-            }
+            }, { signal })
             const up = (e: PointerEvent) => {
-                window.removeEventListener('pointermove', move)
-                window.removeEventListener('pointerup', up)
-                window.removeEventListener('pointercancel', up)
+                listening.abort()
                 if (moved) gesture.end(e)
             }
-            // On the window: the target is redrawn while it is dragged.
-            window.addEventListener('pointermove', move)
-            window.addEventListener('pointerup', up)
-            window.addEventListener('pointercancel', up)
+            window.addEventListener('pointerup', up, { signal })
+            window.addEventListener('pointercancel', up, { signal })
         })
     }
 
@@ -825,7 +809,7 @@ export class DrawingDrawer {
         }
         if (target.type === 'note') {
             const note = this.graph.getNote(target.id)
-            return note?.visible ? { box: { x: note.x, y: note.y, width: note.width, height: note.height } } : null
+            return note?.visible ? { box: note } : null
         }
         const drawing = this.graph.drawingManager.getDrawing(target.id)
         const box = drawing?.visible ? drawing.getBox() : null
@@ -864,16 +848,7 @@ export class DrawingDrawer {
             }
         })
         const [a, b] = points as [Point, Point]
-        if (bends.length) {
-            const route = [a, ...bends, b]
-            return {
-                ends: [a, b],
-                d: arrow.sketchy ? sketchyPath(route, arrow.id) : polylinePath(route),
-                tips: { start: [route[1], route[0]], end: [route[route.length - 2], route[route.length - 1]] },
-                middle: routeMiddle(route),
-            }
-        }
-        if (arrow.route === 'curved') {
+        if (!bends.length && arrow.route === 'curved') {
             const control = curveControl(a, b)
             return {
                 ends: [a, b],
@@ -882,7 +857,7 @@ export class DrawingDrawer {
                 middle: { x: 0.25 * a.x + 0.5 * control.x + 0.25 * b.x, y: 0.25 * a.y + 0.5 * control.y + 0.25 * b.y },
             }
         }
-        const route = arrow.route === 'elbow' ? elbowRoute(a, b, ends[0].target?.box ?? null) : [a, b]
+        const route = bends.length ? [a, ...bends, b] : arrow.route === 'elbow' ? elbowRoute(a, b, ends[0].target?.box ?? null) : [a, b]
         return {
             ends: [a, b],
             d: arrow.sketchy ? sketchyPath(route, arrow.id) : polylinePath(route),
@@ -904,22 +879,15 @@ export class DrawingDrawer {
         }
         const notes = this.graph.noteManager.getVisibleNotes()
         for (let i = notes.length - 1; i >= 0; i--) {
-            const note = notes[i]
-            const box = { x: note.x, y: note.y, width: note.width, height: note.height }
-            if (contains(box, p)) return { note: note.id, at: anchorOnBorder(box, p) }
+            if (contains(notes[i], p)) return { note: notes[i].id, at: anchorOnBorder(notes[i], p) }
         }
         // Shapes and strokes over sections; the last drawn on top; the smallest section first.
-        const drawings = this.graph.drawingManager.getVisibleDrawings().filter(d => d.kind !== 'arrow' && d.id !== exclude)
-        const hit = (d: Drawing) => {
-            const box = d.getBox()
-            return box && contains(box, p, d.kind === 'stroke' ? 6 : 0) ? box : null
+        const manager = this.graph.drawingManager
+        for (const d of manager.getVisibleDrawings().reverse()) {
+            const box = d.kind === 'shape' || d.kind === 'stroke' ? d.getBox() : null
+            if (box && d.id !== exclude && contains(box, p, d.kind === 'stroke' ? 6 : 0)) return { drawing: d.id, at: anchorOnBorder(box, p) }
         }
-        for (const d of [...drawings].reverse()) {
-            const box = d.kind !== 'section' ? hit(d) : null
-            if (box) return { drawing: d.id, at: anchorOnBorder(box, p) }
-        }
-        const sections = drawings.filter(d => d.kind === 'section' && hit(d)).sort((a, b) => a.width * a.height - b.width * b.height)
-        if (sections.length) return { drawing: sections[0].id, at: anchorOnBorder(sections[0].getBox()!, p) }
-        return { x: p.x, y: p.y }
+        const section = manager.sectionAt(p.x, p.y)
+        return section ? { drawing: section.id, at: anchorOnBorder(section, p) } : { x: p.x, y: p.y }
     }
 }

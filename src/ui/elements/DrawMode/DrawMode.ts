@@ -1,6 +1,6 @@
 import { arrowEndTarget, Drawing, type ArrowEnd, type DrawingKind, type DrawingOptions } from '../../../Drawing'
 import { DRAW_MODE, drawingDrawerOf, type DrawingDrawer } from '../../../renderers/svg/DrawingDrawer'
-import { outlinePath, simplify, smoothPath, type Point } from '../../../utils/DrawingGeometry'
+import { outlinePath, scaledText, simplify, smoothPath, type Point } from '../../../utils/DrawingGeometry'
 import { UIComponent } from '../../UIComponent'
 import type { UIManager } from '../../UIManager'
 import { cursor, drawArrow, drawMode, drawPen, drawSection, drawShape, drawText } from '../../icons'
@@ -80,41 +80,33 @@ export class DrawMode extends UIComponent {
     protected onGraphReady(): void {
         const drawer = this.drawer
         if (!drawer) return
-        // A node dragged over a section shows it; dropped there, it stays: pinned, as the
-        // pin action does, and the section lights up to say it went in.
-        const sectionUnder = (node: { x?: number, y?: number }) => this.uiManager.graph.drawingManager.sectionAt(node.x ?? 0, node.y ?? 0)
-        this.trackInteraction('dragging', (_event, node) => {
-            const section = sectionUnder(node)
-            drawer.showTargets(section ? [{ drawing: section.id }] : [])
-        })
-        this.trackInteraction('dragended', (_event, node) => {
+        // A node or a note dragged over a section shows it; dropped there, it goes in and
+        // the section lights up. A node is pinned there, as the pin action does.
+        const manager = this.uiManager.graph.drawingManager
+        const nodeSection = (node: { x?: number, y?: number }) => manager.sectionAt(node.x ?? 0, node.y ?? 0)
+        const noteSection = (note: { x: number, y: number, width: number, height: number }) => manager.sectionAt(note.x + note.width / 2, note.y + note.height / 2)
+        const over = (section?: { id: string }) => drawer.showTargets(section ? [{ drawing: section.id }] : [])
+        const dropped = (section?: Parameters<DrawingDrawer['welcome']>[0]) => {
             drawer.showTargets([])
-            const manager = this.uiManager.graph.drawingManager
-            const changed = manager.place({ node })
-            if (changed.length) manager.editDrawings(changed)
-            const section = sectionUnder(node)
-            if (!section) return
-            node.freeze()
-            drawer.welcome(section)
+            if (section) drawer.welcome(section)
+        }
+        this.trackInteraction('dragging', (_event, node) => over(nodeSection(node)))
+        this.trackInteraction('dragended', (_event, node) => {
+            manager.drop({ node })
+            const section = nodeSection(node)
+            if (section) node.freeze()
+            dropped(section)
         })
-        // A note dragged over a section shows it too, and lighting it up on the drop.
-        const sectionHolding = (note: { x: number, y: number, width: number, height: number }) =>
-            this.uiManager.graph.drawingManager.sectionAt(note.x + note.width / 2, note.y + note.height / 2)
         let noteDragged = false
         this.trackInteraction('noteDragging', (_event, note) => {
             noteDragged = true
-            const section = sectionHolding(note)
-            drawer.showTargets(section ? [{ drawing: section.id }] : [])
+            over(noteSection(note))
         })
         this.trackInteraction('notePointerUp', (_event, note) => {
             if (!noteDragged) return
             noteDragged = false
-            drawer.showTargets([])
-            const manager = this.uiManager.graph.drawingManager
-            const changed = manager.place({ note })
-            if (changed.length) manager.editDrawings(changed)
-            const section = sectionHolding(note)
-            if (section) drawer.welcome(section)
+            manager.drop({ note })
+            dropped(noteSection(note))
         })
         this.track(drawer.subscribe({
             selectionChange: () => {
@@ -163,14 +155,10 @@ export class DrawMode extends UIComponent {
 
     private enter(): void {
         const keys = this.uiManager.keyManager
-        const arm = (tool: DrawTool) => () => this.store.armTool(DRAW_MODE, tool)
+        const tools: Array<[string, DrawTool]> = [['a', 'arrow'], ['p', 'pen'], ['s', 'section'], ['r', 'shape'], ['t', 'text']]
         this.modeKeys = [
             keys.register({ key: 'Escape', shadows: true, description: 'Draw: cancel, then go back to Select', callback: () => this.escape() }),
-            keys.register({ key: 'a', shadows: true, description: 'Draw: arrow', callback: arm('arrow') }),
-            keys.register({ key: 'p', shadows: true, description: 'Draw: pen', callback: arm('pen') }),
-            keys.register({ key: 's', shadows: true, description: 'Draw: section', callback: arm('section') }),
-            keys.register({ key: 'r', shadows: true, description: 'Draw: shape', callback: arm('shape') }),
-            keys.register({ key: 't', shadows: true, description: 'Draw: text', callback: arm('text') }),
+            ...tools.map(([key, tool]) => keys.register({ key, shadows: true, description: `Draw: ${tool}`, callback: () => this.store.armTool(DRAW_MODE, tool) })),
         ]
         this.reflectTool()
         this.panel?.refresh()
@@ -251,17 +239,16 @@ export class DrawMode extends UIComponent {
     private follow(onMove: (p: Point, e: PointerEvent) => void, onUp: (p: Point, e: PointerEvent) => void): void {
         const drawer = this.drawer
         if (!drawer) return
-        const move = (e: PointerEvent) => onMove(drawer.toGraph(e), e)
+        const listening = new AbortController()
+        const { signal } = listening
+        window.addEventListener('pointermove', e => onMove(drawer.toGraph(e), e), { signal })
         const up = (e: PointerEvent) => {
-            window.removeEventListener('pointermove', move)
-            window.removeEventListener('pointerup', up)
-            window.removeEventListener('pointercancel', up)
+            listening.abort()
             drawer.setPreview(null)
             onUp(drawer.toGraph(e), e)
         }
-        window.addEventListener('pointermove', move)
-        window.addEventListener('pointerup', up)
-        window.addEventListener('pointercancel', up)
+        window.addEventListener('pointerup', up, { signal })
+        window.addEventListener('pointercancel', up, { signal })
     }
 
     private style(): DrawStyle {
@@ -335,24 +322,22 @@ export class DrawMode extends UIComponent {
         this.reflectTool()
         const style = { ...new Drawing({ kind: 'arrow', ...this.style() }) }
         drawer.showTargets([from, from])
-        const move = (e: PointerEvent) => {
+        const preview = new AbortController()
+        window.addEventListener('pointermove', e => {
             const q = drawer.toGraph(e)
             drawer.setPreview(`M${p.x},${p.y}L${q.x},${q.y}`, style)
             drawer.showTargets([from, drawer.endAt(q)])
-        }
-        window.addEventListener('pointermove', move)
-        const up = (e: PointerEvent) => {
-            window.removeEventListener('pointerup', up)
+        }, { signal: preview.signal })
+        window.addEventListener('pointerup', e => {
             // Pressed on one thing and released on another: done. A click waits for the second.
             if (this.pendingArrow && Math.hypot(e.clientX - event.clientX, e.clientY - event.clientY) > CLICK * 2) {
                 this.finishArrow(drawer.endAt(drawer.toGraph(e)))
             }
-        }
-        window.addEventListener('pointerup', up)
-        this.stopArrowPreview = () => window.removeEventListener('pointermove', move)
+        }, { once: true })
+        this.stopArrowPreview = () => preview.abort()
     }
 
-    private stopArrowPreview: () => void = () => {}
+    private stopArrowPreview = () => {}
 
     private finishArrow(to: ArrowEnd): void {
         const pending = this.pendingArrow
@@ -388,14 +373,4 @@ function textBox(at: Point, drawn: { x: number, y: number, width: number, height
     const height = Math.round(size * LINE)
     const width = Math.round(size * 10)
     return { x: at.x - width / 2, y: at.y - height / 2, width, height, textSize: size }
-}
-
-/** A text size within what the panel offers. */
-function clampText(size: number): number {
-    return Math.round(Math.min(120, Math.max(8, size)))
-}
-
-/** A text size grown or shrunk with its box's height, from the size it has at `from`. */
-function scaledText(size: number, from: number, to: number): number {
-    return clampText(size * to / (from || 1))
 }
