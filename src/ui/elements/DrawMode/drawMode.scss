@@ -238,6 +238,11 @@
     cursor: text;
 }
 
+// The pen draws where its tip is: the hotspot sits on the nib, bottom left.
+.pvt-canvas[data-draw-tool='pen'] svg {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 21l1.2-4.6L16.6 4a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L7.6 19.8z' fill='%231e293b' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M3 21l1.2-4.6 3.4 3.4z' fill='white'/%3E%3C/svg%3E") 3 21, crosshair;
+}
+
 
 
 // The picture: a block of its own under the style, the picture large enough to read.
