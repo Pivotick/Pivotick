@@ -229,3 +229,22 @@
 .pvt-canvas[data-draw-tool='text'] svg {
     cursor: text;
 }
+
+.pvt-draw-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--pvt-text-color-4);
+
+    input {
+        width: 58px;
+        padding: 3px 6px;
+        border: 1px solid var(--pvt-chrome-border);
+        border-radius: 6px;
+        background: var(--pvt-bg-color-0);
+        color: var(--pvt-text-color-6);
+        font-family: inherit;
+        font-size: 12px;
+    }
+}
