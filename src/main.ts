@@ -427,7 +427,7 @@ const data = {
         { id: 'seat', kind: 'stroke', points: [[2325, 548], [2395, 548]], color: '#1e293b', lineWidth: 7 },
         { id: 'handlebar', kind: 'stroke', points: [[2560, 560], [2575, 515], [2615, 510]], color: '#1e293b', lineWidth: 5 },
         // The rider: a picture for a head, then the body, the arms and the legs.
-        { id: 'rider-head', kind: 'shape', shape: 'ellipse', image: '/demo-rider.png', x: 2300, y: 330, width: 120, height: 120, color: '#1e293b', fill: '#ffffff', lineWidth: 3 },
+        { id: 'rider-head', kind: 'shape', shape: 'ellipse', image: '/demo-rider.png', imageFit: 'fill', x: 2300, y: 330, width: 120, height: 120, color: '#1e293b', fill: '#ffffff', lineWidth: 3 },
         { id: 'rider-body', kind: 'stroke', points: [[2360, 450], [2365, 545]], color: '#1e293b', lineWidth: 5 },
         { id: 'rider-arms', kind: 'stroke', points: [[2362, 480], [2480, 505], [2612, 512]], color: '#1e293b', lineWidth: 4 },
         { id: 'rider-leg-front', kind: 'stroke', points: [[2365, 545], [2460, 610], [2422, 718]], color: '#1e293b', lineWidth: 4 },

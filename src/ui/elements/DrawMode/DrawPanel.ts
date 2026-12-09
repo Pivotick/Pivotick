@@ -42,6 +42,8 @@ const HEAD_ICONS: Record<ArrowHeads, string> = {
     both: lineIcon('M3 8H21M16 4 21 8 16 12M8 4 3 8 8 12'),
     none: lineIcon('M3 8H21'),
 }
+const FIT_ICON = lineIcon('M5 2h14v12H5zM9 6h6v4H9z', 'stroke-linejoin="round"')
+const FILL_ICON = '<svg viewBox="0 0 24 16" aria-hidden="true"><path d="M5 2h14v12H5z" fill="currentColor" fill-opacity="0.45" stroke="currentColor"/></svg>'
 const DASHED_ICON = lineIcon('M3 8H21', 'stroke-dasharray="4 3"')
 const SKETCHY_ICON = lineIcon('M3 10C7 5 9 12 13 7S19 5 21 8')
 
@@ -231,7 +233,18 @@ export class DrawPanel {
                 drawing.imageScale = value / 100
                 this.uiManager.graph.drawingManager.editDrawing(drawing)
             })
-            row.append(size, remove)
+            // Fit shows the whole picture; fill covers the whole shape, cut to its outline.
+            const fit = this.group((['fit', 'fill'] as const).map(mode => ({
+                id: mode,
+                title: this.t(`draw.panel.image.${mode}`),
+                icon: mode === 'fit' ? FIT_ICON : FILL_ICON,
+                pressed: drawing.imageFit === mode,
+            })), mode => {
+                drawing.imageFit = mode as 'fit' | 'fill'
+                this.uiManager.graph.drawingManager.editDrawing(drawing)
+                this.refresh()
+            })
+            row.append(fit, ...(drawing.imageFit === 'fit' ? [size] : []), remove)
         }
         return row
     }
