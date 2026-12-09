@@ -262,10 +262,11 @@ export class DrawMode extends UIComponent {
         return this.panel?.getStyle() ?? {}
     }
 
-    /** Add a drawing with the panel's style and select it. The tool stays armed for the next one; Escape puts it down. */
+    /** Add a drawing with the panel's style, select it, and go back to Select: one drawing per pick of a tool. */
     private create(options: DrawingOptions): void {
         const drawing = this.uiManager.graph.addDrawing(new Drawing({ ...this.style(), ...options }))
         if (!drawing) return
+        this.store.armTool(DRAW_MODE, 'pointer')
         this.drawer?.select(drawing)
         // A text is written straight away; a shape's text and a section's title wait for a
         // double-click, or for the title to be asked for in the panel.
