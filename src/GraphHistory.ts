@@ -57,10 +57,14 @@ function sameIds(a: DrawingState[], b: DrawingState[]): boolean {
     return a.length === b.length && a.every((state, i) => state.id === b[i].id)
 }
 
-/** Whether a change touched the drawing's text and nothing else: a keystroke. */
+/**
+ * Whether a change touched the drawing's text and nothing else: a keystroke — and the
+ * box it pushed out, which grows as the text is written.
+ */
 function textOnly(state: DrawingState): boolean {
     if (!state.before || !state.after) return false
-    return JSON.stringify({ ...state.before, text: '' }) === JSON.stringify({ ...state.after, text: '' })
+    const rest = (options: object) => JSON.stringify({ ...options, text: '', width: 0, height: 0 })
+    return rest(state.before) === rest(state.after)
 }
 
 /**
