@@ -1,0 +1,139 @@
+// The Draw rail mode's panel (DrawPanel.ts). The rows reuse the flyouts' controls:
+// section labels, segmented groups, switches and colour swatches.
+
+.pvt-draw-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 4px 8px;
+}
+
+.pvt-draw-hint {
+    margin: 2px 5px 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--pvt-text-color-4);
+}
+
+.pvt-draw-heading {
+    padding: 4px 5px 6px;
+}
+
+.pvt-draw-panel .pvt-viewflyout-swatch-label {
+    margin: 6px 5px 4px;
+}
+
+.pvt-draw-panel .pvt-flyout-btn-group {
+    margin: 0 2px 4px;
+}
+
+.pvt-draw-text,
+.pvt-draw-image {
+    margin: 0 2px 6px;
+    padding: 6px 8px;
+    border: 1px solid var(--pvt-chrome-border);
+    border-radius: 7px;
+    background-color: var(--pvt-bg-color-0);
+    color: var(--pvt-text-color-6);
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+
+    &:focus {
+        outline: 2px solid var(--pvt-theme-primary);
+        outline-offset: -1px;
+    }
+}
+
+.pvt-draw-shapes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+    margin: 0 2px 4px;
+}
+
+.pvt-draw-shape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--pvt-bg-color-2);
+    color: var(--pvt-text-color-5);
+    cursor: pointer;
+
+    svg {
+        width: 24px;
+        height: 18px;
+        overflow: visible;
+    }
+
+    path {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+    }
+
+    &:hover {
+        background: var(--pvt-bg-color-4);
+    }
+
+    &[aria-pressed='true'] {
+        border-color: var(--pvt-theme-primary);
+        color: var(--pvt-theme-primary);
+    }
+}
+
+// "No fill": a white disc struck through.
+.pvt-draw-swatch-none {
+    background: linear-gradient(135deg, transparent 46%, var(--pvt-text-color-4) 46%, var(--pvt-text-color-4) 54%, transparent 54%), var(--pvt-bg-color-0);
+    background-clip: padding-box;
+}
+
+.pvt-draw-actions {
+    display: flex;
+    gap: 6px;
+    margin: 8px 2px 0;
+}
+
+.pvt-draw-action {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 8px;
+    border: 1px solid var(--pvt-chrome-border);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--pvt-text-color-5);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+
+    svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    &:hover {
+        background: var(--pvt-bg-color-4);
+    }
+}
+
+.pvt-draw-delete:hover {
+    border-color: var(--pvt-theme-danger);
+    color: var(--pvt-theme-danger);
+}
+
+// What the armed tool does to the pointer, over the whole canvas.
+.pvt-canvas[data-draw-tool] svg {
+    cursor: crosshair;
+}
+
+.pvt-canvas[data-draw-tool='text'] svg {
+    cursor: text;
+}

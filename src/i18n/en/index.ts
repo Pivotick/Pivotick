@@ -2,6 +2,7 @@ import type { MessageValue } from '../../interfaces/I18n'
 import { commonMessages } from './common'
 import { contextMenuMessages } from './contextMenu'
 import { coreMessages } from './core'
+import { drawMessages } from './draw'
 import { panelsMessages } from './panels'
 import { pivotMessages } from './pivot'
 import { shellMessages } from './shell'
@@ -22,5 +23,6 @@ export const messagesEn = {
     ...tableMessages,
     ...panelsMessages,
     ...pivotMessages,
+    ...drawMessages,
     ...coreMessages,
 } satisfies Record<string, MessageValue>

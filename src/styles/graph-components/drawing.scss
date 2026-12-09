@@ -123,3 +123,11 @@
 .pvt-drawing-end {
     cursor: crosshair;
 }
+
+.pvt-drawings-preview {
+    pointer-events: none;
+}
+
+.pvt-drawing-preview {
+    opacity: 0.75;
+}
