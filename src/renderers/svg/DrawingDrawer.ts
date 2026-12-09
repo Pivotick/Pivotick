@@ -259,15 +259,21 @@ export class DrawingDrawer {
             outline.style.fill = drawing.fill
             this.lineStyle(outline, drawing)
             g.append(outline)
+            // A picture inside the shape, in the room its text would have had.
+            if (drawing.image) {
+                const room = textBox(drawing.shape, w, h)
+                g.append(svg('image', { href: drawing.image, x: room.x, y: room.y, width: room.width, height: room.height, preserveAspectRatio: 'xMidYMid meet' }))
+            }
         }
         if (!drawing.text) return
         // Under a picture as a caption; inside any other shape, wrapped to its room.
-        const box = drawing.shape === 'image' ? { x: 0, y: h + 4, width: w, height: drawing.textSize * 3 } : textBox(drawing.shape, w, h)
+        const caption = drawing.shape === 'image' || (drawing.shape !== 'text' && !!drawing.image)
+        const box = caption ? { x: 0, y: h + 4, width: w, height: drawing.textSize * 3 } : textBox(drawing.shape, w, h)
         const fo = svg('foreignObject', { x: box.x, y: box.y, width: box.width, height: box.height, class: 'pvt-drawing-text-box' })
         const div = document.createElementNS(XHTML_NS, 'div') as HTMLDivElement
         div.className = 'pvt-drawing-text'
         div.classList.toggle('is-plain', drawing.shape === 'text')
-        div.classList.toggle('is-caption', drawing.shape === 'image')
+        div.classList.toggle('is-caption', caption)
         div.style.fontSize = `${drawing.textSize}px`
         div.style.color = drawing.shape === 'text' ? drawing.color : ''
         div.textContent = drawing.text
