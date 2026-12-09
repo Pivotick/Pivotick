@@ -615,7 +615,8 @@ export class DrawingDrawer {
 
     /**
      * How far right and down a section's contents reach from its corner, with a margin:
-     * the size it cannot be made smaller than. Nothing for a shape, or an empty section.
+     * the size it cannot be made smaller than. Only what lies wholly inside counts: a
+     * smaller section half out does not hold it open. Nothing for a shape, or an empty section.
      */
     private contentsExtent(section: Drawing): { width: number, height: number } {
         const manager = this.graph.drawingManager
@@ -626,7 +627,9 @@ export class DrawingDrawer {
             ...manager.nodesIn(section).map(node => this.nodeBox(node)),
             ...manager.notesIn(section).map(note => ({ x: note.x, y: note.y, width: note.width, height: note.height })),
         ]
-        return boxes.reduce((least, box) => ({
+        const within = (box: { x: number, y: number, width: number, height: number }) => box.x >= section.x && box.y >= section.y
+            && box.x + box.width <= section.x + section.width && box.y + box.height <= section.y + section.height
+        return boxes.filter(within).reduce((least, box) => ({
             width: Math.max(least.width, box.x + box.width - section.x + pad),
             height: Math.max(least.height, box.y + box.height - section.y + pad),
         }), { width: 0, height: 0 })
