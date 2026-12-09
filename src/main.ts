@@ -14,6 +14,9 @@ import type { SimulationOptions } from './interfaces/SimulationOptions'
  * Example of creating a graph instance and adding nodes/edges.
  * This is just a simple demo usage; your users will build on this.
  */
+/** A smiling face, inline so the demo needs no image file. */
+const RIDER_FACE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fcd34d"/><circle cx="35" cy="42" r="6" fill="#1e293b"/><circle cx="65" cy="42" r="6" fill="#1e293b"/><path d="M30 62q20 18 40 0" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/></svg>')
+
 export function createSampleGraph(): Pivotick {
     const container = document.getElementById('app')!
 
@@ -427,7 +430,7 @@ const data = {
         { id: 'seat', kind: 'stroke', points: [[2325, 548], [2395, 548]], color: '#1e293b', lineWidth: 7 },
         { id: 'handlebar', kind: 'stroke', points: [[2560, 560], [2575, 515], [2615, 510]], color: '#1e293b', lineWidth: 5 },
         // The rider: a picture for a head, then the body, the arms and the legs.
-        { id: 'rider-head', kind: 'shape', shape: 'ellipse', image: '/demo-rider.png', imageFit: 'fill', x: 2300, y: 330, width: 120, height: 120, color: '#1e293b', fill: '#ffffff', lineWidth: 3 },
+        { id: 'rider-head', kind: 'shape', shape: 'ellipse', image: RIDER_FACE, imageFit: 'fill', x: 2300, y: 330, width: 120, height: 120, color: '#1e293b', fill: '#ffffff', lineWidth: 3 },
         { id: 'rider-body', kind: 'stroke', points: [[2360, 450], [2365, 545]], color: '#1e293b', lineWidth: 5 },
         { id: 'rider-arms', kind: 'stroke', points: [[2362, 480], [2480, 505], [2612, 512]], color: '#1e293b', lineWidth: 4 },
         { id: 'rider-leg-front', kind: 'stroke', points: [[2365, 545], [2460, 610], [2422, 718]], color: '#1e293b', lineWidth: 4 },
