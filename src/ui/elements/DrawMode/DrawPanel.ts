@@ -67,7 +67,11 @@ export class DrawPanel {
     /** The drawing the fields were last built for. */
     private shown: Drawing | null = null
 
-    constructor(uiManager: UIManager, selected: () => Drawing | null) {
+    /** Open a drawing's text on the canvas, to write in it. */
+    private readonly write: (drawing: Drawing) => void
+
+    constructor(uiManager: UIManager, selected: () => Drawing | null, write: (drawing: Drawing) => void) {
+        this.write = write
         this.uiManager = uiManager
         this.selected = selected
         this.root = document.createElement('div')
@@ -130,7 +134,11 @@ export class DrawPanel {
             kind === 'section' ? this.row(this.t('draw.panel.title'), true, this.group([
                 { id: 'on', title: this.t('draw.panel.title.on'), icon: TITLE_ICON, pressed: value('titled') ?? true },
                 { id: 'off', title: this.t('draw.panel.title.off'), icon: FRAME_ICON, pressed: !(value('titled') ?? true) },
-            ], id => set('titled', id === 'on'))) : null,
+            ], id => {
+                set('titled', id === 'on')
+                // Asking for a title on a section is asking to write it.
+                if (id === 'on' && drawing) this.write(drawing)
+            })) : null,
             drawing && drawing.kind !== 'stroke' && !(drawing.kind === 'section' && !drawing.titled) ? this.textField(drawing) : null,
             this.row(this.t('draw.panel.colour'), true, this.swatches(COLOURS, value('color'), c => set('color', c))),
             this.row(this.t('draw.panel.fill'), filled, this.swatches(FILLS, value('fill'), c => set('fill', c), true)),
