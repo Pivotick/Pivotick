@@ -181,6 +181,22 @@ async function liveLabels(page: Page): Promise<number> {
 }
 
 /** The view's pan and zoom, as the zoom layer's matrix. */
+/**
+ * `property` of the first `selector` match as the exported file draws it on its own: in a
+ * blank frame, out of reach of the page's stylesheets.
+ */
+async function drawnAlone(page: Page, markup: string, selector: string, property: string): Promise<string> {
+    return page.evaluate(({ markup, selector, property }) => {
+        const frame = document.createElement('iframe')
+        document.body.appendChild(frame)
+        const doc = frame.contentDocument!
+        doc.body.innerHTML = markup
+        const value = frame.contentWindow!.getComputedStyle(doc.querySelector(selector)!).getPropertyValue(property)
+        frame.remove()
+        return value
+    }, { markup, selector, property })
+}
+
 async function view(page: Page): Promise<{ k: number, x: number, y: number }> {
     return page.locator('.zoom-layer').first().evaluate((layer) => {
         const matrix = (layer as SVGGElement).transform.baseVal.consolidate()!.matrix
@@ -250,6 +266,16 @@ test.describe('image export: options', () => {
         expect(report.links).toBe(0)
         expect(report.chrome).toBe(0)
         expect(report.classless).toBe(true)
+    })
+
+    test('a stylesheet that sets a property back to its default carries over', async ({ page }) => {
+        // A page taking the borders off: the renderer's own attribute still asks for one.
+        await page.addStyleTag({ content: '.pvt-node .node { stroke: none; }' })
+        await loadScene(page, 'nodeShapes')
+        const live = await page.locator('.pvt-node .node').first().evaluate(node => getComputedStyle(node).stroke)
+
+        expect(live).toBe('none')
+        expect(await drawnAlone(page, await harness(page, 'exportSvg') as string, '.pvt-node .node', 'stroke')).toBe('none')
     })
 
     test('the whole graph is framed even where the view does not reach', async ({ page }) => {

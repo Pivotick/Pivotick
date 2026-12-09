@@ -150,6 +150,18 @@ function declarations(
     return out
 }
 
+/**
+ * Remove the presentation attributes (`fill`, `stroke`, `marker-end`…) of the properties the
+ * style now holds. A value the style leaves out is the default, and a leftover attribute
+ * would draw instead of it: a stylesheet's `stroke: none` coming out as the renderer's stroke.
+ */
+function dropStyledAttributes(copy: Element, computed: ComputedValues): void {
+    for (const name of copy.getAttributeNames()) {
+        if (!computed.get(name) || SVG_GEOMETRY.has(name) || name === 'transform') continue
+        copy.removeAttribute(name)
+    }
+}
+
 /** What {@link inlineStyles} produced besides the styled clone itself. */
 export interface InlinedStyles {
     /** CSS rules the clone needs and cannot carry inline: the `::before` / `::after` content. */
@@ -178,6 +190,7 @@ export function inlineStyles(source: Element, clone: Element, skip: (element: El
         const style = declarations(live, computed, defaults.of(live), inherited)
         if (style.length) copy.setAttribute('style', style.join(';'))
         else copy.removeAttribute('style')
+        if (copy.namespaceURI === SVG_NS) dropStyledAttributes(copy, computed)
 
         for (const family of (computed.get('font-family') ?? '').split(',')) {
             const name = family.trim().replace(/^["']|["']$/g, '')
