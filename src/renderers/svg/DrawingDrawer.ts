@@ -65,6 +65,7 @@ export class DrawingDrawer {
     private readonly graph: Graph
     private readonly nodeDrawer: NodeDrawer
     private readonly back: SVGGElement
+    private readonly over: SVGGElement
     private readonly front: SVGGElement
     /** What a Draw tool shows while its gesture is under way: a stroke, a box, an arrow. */
     private readonly preview: SVGGElement
@@ -81,10 +82,12 @@ export class DrawingDrawer {
         this.graph = graph
         this.nodeDrawer = nodeDrawer
         this.back = svg('g', { class: 'pvt-drawings' })
+        this.over = svg('g', { class: 'pvt-drawings pvt-drawings-over' })
         this.front = svg('g', { class: 'pvt-drawings-front' })
         this.preview = svg('g', { class: 'pvt-drawings-preview' })
         this.targets = svg('g', { class: 'pvt-drawings-targets' })
         zoomLayer.prepend(this.back)
+        zoomLayer.insertBefore(this.over, frontBefore)
         zoomLayer.insertBefore(this.front, frontBefore)
         zoomLayer.insertBefore(this.preview, frontBefore)
         zoomLayer.insertBefore(this.targets, frontBefore)
@@ -339,7 +342,10 @@ export class DrawingDrawer {
         // Sections first, the furthest back; then shapes and strokes in drawing order; arrows on top of them.
         const order = (d: Drawing) => d.kind === 'section' ? 0 : d.kind === 'arrow' ? 2 : 1
         const sorted = [...drawings].sort((a, b) => order(a) - order(b))
-        this.back.replaceChildren(...sorted.map(d => this.drawBody(d, editable)).filter((g): g is SVGGElement => g !== null))
+        // Behind the graph, or over it when brought all the way to the front.
+        const bodies = (over: boolean) => sorted.filter(d => d.overGraph === over).map(d => this.drawBody(d, editable)).filter((g): g is SVGGElement => g !== null)
+        this.back.replaceChildren(...bodies(false))
+        this.over.replaceChildren(...bodies(true))
         drawings.forEach(d => d.clearDirty())
         this.editor?.follow()
         this.renderFront(editable)
@@ -353,7 +359,7 @@ export class DrawingDrawer {
             const arrows = this.graph.drawingManager.getVisibleDrawings().filter(d => d.kind === 'arrow' && d.isAttached())
             if (!arrows.length) return
             for (const arrow of arrows) {
-                const g = this.back.querySelector<SVGGElement>(`g[data-drawing="${arrow.domID}"]`)
+                const g = (arrow.overGraph ? this.over : this.back).querySelector<SVGGElement>(`g[data-drawing="${arrow.domID}"]`)
                 if (g) this.paintArrow(g, arrow, this.editable())
             }
             this.renderFront(this.editable())
@@ -363,6 +369,7 @@ export class DrawingDrawer {
     public destroy(): void {
         cancelAnimationFrame(this.frame)
         this.back.remove()
+        this.over.remove()
         this.front.remove()
         this.preview.remove()
         this.targets.remove()

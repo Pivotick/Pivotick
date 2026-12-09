@@ -125,6 +125,8 @@ export interface DrawingOptions {
     titled?: boolean
     /** From 0 to 1. @default 1 */
     opacity?: number
+    /** Drawn over the graph's nodes and edges rather than behind them. @default false */
+    overGraph?: boolean
     /**
      * `section`: what it holds, and carries when moved. Taken from what lies inside it
      * when it is drawn or resized, and kept up as things are dropped in or taken out:
@@ -193,6 +195,7 @@ export class Drawing {
     public dashed: boolean
     public titled: boolean
     public opacity: number
+    public overGraph: boolean
     /** `section`: what it holds. Unset until the section is added. */
     public holds?: DrawingHolds
     /** Hidden by the filter: a view state, not part of the drawing. */
@@ -231,6 +234,7 @@ export class Drawing {
         this.dashed = options.dashed ?? false
         this.titled = options.titled ?? true
         this.opacity = options.opacity ?? 1
+        this.overGraph = options.overGraph ?? false
         this.holds = options.holds && copyHolds(options.holds)
     }
 
@@ -304,6 +308,7 @@ export class Drawing {
         if (this.dashed) json.dashed = true
         if (this.kind === 'section' && !this.titled) json.titled = false
         if (this.opacity !== 1) json.opacity = this.opacity
+        if (this.overGraph) json.overGraph = true
         if (this.kind === 'section' && this.holds) json.holds = copyHolds(this.holds)
         return json
     }

@@ -39,8 +39,11 @@ export type HistoryPayload =
     | { kind: 'group', before: ManualGroupRecord[], after: ManualGroupRecord[] }
     /** Drawings before and after: `null` where one did not exist. */
     | { kind: 'drawing', states: DrawingState[] }
-    /** The drawings' order, by id, before and after: which is drawn over which. */
-    | { kind: 'drawingOrder', before: string[], after: string[] }
+    /**
+     * The drawings' order, by id, before and after: which is drawn over which; and the
+     * ids of those drawn over the graph, before and after.
+     */
+    | { kind: 'drawingOrder', before: string[], after: string[], overBefore: string[], overAfter: string[] }
 
 /** One drawing on either side of a change. @private */
 export interface DrawingState {
@@ -93,8 +96,8 @@ export interface HistoryWorld {
     setManualGroups(records: ManualGroupRecord[]): void
     /** Put these drawings back as given; `null` takes one away. Not seen by a preview. */
     setDrawings(states: Array<[string, DrawingOptions | null]>): void
-    /** Put the drawings back in this order. Not seen by a preview. */
-    setDrawingOrder(ids: string[]): void
+    /** Put the drawings back in this order, those named in `over` over the graph. Not seen by a preview. */
+    setDrawingOrder(ids: string[], over: string[]): void
 }
 
 /** Take one entry back. Sealed entries never reach here. */
@@ -130,7 +133,7 @@ export function reverse(payload: HistoryPayload, world: HistoryWorld): void {
             world.setDrawings(payload.states.map(state => [state.id, state.before]))
             return
         case 'drawingOrder':
-            world.setDrawingOrder(payload.before)
+            world.setDrawingOrder(payload.before, payload.overBefore)
     }
 }
 
@@ -177,7 +180,7 @@ export function reapply(payload: HistoryPayload, world: HistoryWorld): void {
             world.setDrawings(payload.states.map(state => [state.id, state.after]))
             return
         case 'drawingOrder':
-            world.setDrawingOrder(payload.after)
+            world.setDrawingOrder(payload.after, payload.overAfter)
     }
 }
 
@@ -325,8 +328,8 @@ export class LiveWorld implements HistoryWorld {
         this.graph.drawingManager.restore(states)
     }
 
-    setDrawingOrder(ids: string[]): void {
-        this.graph.drawingManager.setOrder(ids)
+    setDrawingOrder(ids: string[], over: string[]): void {
+        this.graph.drawingManager.setOrder(ids, over)
     }
 }
 
