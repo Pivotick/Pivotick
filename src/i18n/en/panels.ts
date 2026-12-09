@@ -155,6 +155,8 @@ export const panelsMessages = {
     'viewFlyout.fit': 'Fit on expand/collapse',
     'viewFlyout.fit.title': 'Zoom and re-center to fit the graph when clusters or groups are expanded or collapsed.',
     'viewFlyout.orphans': 'Hide unconnected',
+    'viewFlyout.drawings': 'Show drawings',
+    'viewFlyout.drawings.title': 'Show the sections, arrows, shapes and strokes drawn on the graph.',
     'viewFlyout.orphans.title': 'Hide nodes that have no visible relation left. Unlike hiding a relationship layer, this moves the graph.',
     'viewFlyout.orphans.note.title': { one: '{count} unconnected node hidden', other: '{count} unconnected nodes hidden' },
 

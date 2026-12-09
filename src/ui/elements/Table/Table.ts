@@ -6,7 +6,6 @@ import { TableGrid, type TableScope } from './TableGrid'
 import { TableGraphFilter, sameIdSet } from './TableGraphFilter'
 import { downloadText, toCsv, toJson } from './TableExport'
 import { funnel, funnelClear, sliderTune } from '../../icons'
-import { drawingDrawerOf } from '../../../renderers/svg/DrawingDrawer'
 import './table.scss'
 
 /** The dock-tab id the table claims. Stable, so it can be activated by name. */
@@ -125,7 +124,7 @@ export class Table extends UIComponent {
         // caused — and rebuilding per event is both visibly janky and a good way to lose
         // the scroll position.
         const queue = () => this.queueRebuild()
-        for (const event of ['dataBatchChanged', 'nodeAdd', 'nodeRemove', 'nodeChange', 'edgeAdd', 'edgeRemove', 'edgeChange', 'drawingAdd', 'drawingRemove', 'drawingChange'] as const) {
+        for (const event of ['dataBatchChanged', 'nodeAdd', 'nodeRemove', 'nodeChange', 'edgeAdd', 'edgeRemove', 'edgeChange'] as const) {
             graph.on(event, queue)
             this.track(() => graph.off(event, queue))
         }
@@ -159,10 +158,6 @@ export class Table extends UIComponent {
                 this.track(() => interaction.off(event, syncSelection))
             }
         }
-
-        // A drawing is selected on the canvas, not through the interaction layer.
-        const drawer = drawingDrawerOf(this.uiManager.graph)
-        if (drawer) this.track(drawer.subscribe({ selectionChange: () => this.grid?.syncSelection() }))
 
         // Filters announce themselves; a cluster opening or closing does not, and it moves
         // the Visibility column for every edge that crossed its boundary. `onChange` is the
@@ -198,10 +193,7 @@ export class Table extends UIComponent {
 
     /** The inner tabs on offer. A single one renders no strip — nothing to switch. */
     private tabsOffered(): TableTab[] {
-        const draw = this.uiManager.isFeatureEnabled('draw')
-        const tabs = this.options.tabs ?? (draw ? ['nodes', 'edges', 'drawings'] : ['nodes', 'edges'])
-        // Without the feature there are no drawings to list, whatever the host asked for.
-        return draw ? tabs : tabs.filter((tab) => tab !== 'drawings')
+        return this.options.tabs ?? ['nodes', 'edges']
     }
 
     /**
@@ -289,7 +281,7 @@ export class Table extends UIComponent {
             button.type = 'button'
             button.className = 'pvt-dock-view'
             button.dataset.tab = tab
-            button.textContent = this.i18n.t(`table.view.${tab}`)
+            button.textContent = this.i18n.t(tab === 'edges' ? 'table.view.edges' : 'table.view.nodes')
             button.classList.toggle('active', tab === this.tab)
             button.setAttribute('aria-pressed', String(tab === this.tab))
             // Direct, not tracked: rebuilt on every activation, so a tracked disposer
@@ -335,13 +327,6 @@ export class Table extends UIComponent {
         this.summary.className = 'pvt-table-summary'
         items.push(this.summary)
 
-        // One drawing is selected at a time, and no filter hides one from the graph here.
-        if (this.tab === 'drawings') {
-            this.applyButton = undefined
-            items.push(...this.exportButtons(), this.buildPickerButton())
-            return items
-        }
-
         const selectAll = document.createElement('button')
         selectAll.type = 'button'
         selectAll.className = 'pvt-table-selectall'
@@ -363,12 +348,7 @@ export class Table extends UIComponent {
             items.push(this.applyButton)
         }
 
-        items.push(...this.exportButtons(), this.buildPickerButton())
-        return items
-    }
-
-    private exportButtons(): HTMLButtonElement[] {
-        return this.exportFormats().map((format) => {
+        for (const format of this.exportFormats()) {
             const button = document.createElement('button')
             button.type = 'button'
             button.className = 'pvt-table-export'
@@ -376,11 +356,9 @@ export class Table extends UIComponent {
             button.textContent = format.toUpperCase()
             button.title = this.i18n.t('table.export.title', { format: format.toUpperCase() })
             button.addEventListener('click', () => this.exportAs(format))
-            return button
-        })
-    }
+            items.push(button)
+        }
 
-    private buildPickerButton(): HTMLButtonElement {
         this.pickerButton = document.createElement('button')
         this.pickerButton.type = 'button'
         this.pickerButton.className = 'pvt-table-columns-button'
@@ -388,7 +366,9 @@ export class Table extends UIComponent {
         this.pickerButton.appendChild(textSpan(this.i18n.t('table.columns')))
         this.pickerButton.title = this.i18n.t('table.columns.title')
         this.pickerButton.addEventListener('click', () => this.togglePicker())
-        return this.pickerButton
+        items.push(this.pickerButton)
+
+        return items
     }
 
     /* ---------- scope ---------- */

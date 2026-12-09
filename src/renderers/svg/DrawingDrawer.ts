@@ -159,25 +159,10 @@ export class DrawingDrawer {
         else root?.removeAttribute('data-draw-cursor')
     }
 
-    /** Select a drawing and bring it to the middle of the view: a table row, a search result. */
-    public focus(drawing: Drawing): void {
-        this.select(drawing)
-        const box = drawing.getBox() ?? this.arrowBox(drawing)
-        if (box) this.graph.renderer.setViewport({ x: box.x + box.width / 2, y: box.y + box.height / 2, animate: true })
-    }
-
     /** Ask for the drawing's text to be edited, as a double-click on it does. */
     public edit(drawing: Drawing): void {
         this.select(drawing)
         this.listeners.forEach(l => l.edit?.(drawing))
-    }
-
-    /** The box an arrow spans between its two ends. */
-    private arrowBox(arrow: Drawing): Box | null {
-        const geometry = this.arrowGeometry(arrow)
-        if (!geometry) return null
-        const [a, b] = geometry.ends
-        return { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y) }
     }
 
     /** Redraw everything: after the drawings changed. */
