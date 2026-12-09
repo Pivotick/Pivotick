@@ -14,7 +14,7 @@ import type { UIFeature } from '../../UIManager'
 import { createInspectModal } from '../modals/InspectNodeModal/InspectNodeModal'
 import { openImageLightbox } from '../modals/ImageLightboxModal/ImageLightboxModal'
 import { Note } from '../../../Note'
-import { Drawing } from '../../../Drawing'
+import { Drawing, arrowEndTarget } from '../../../Drawing'
 import { drawingDrawerOf } from '../../../renderers/svg/DrawingDrawer'
 import { pickNode } from '../../components/NodePickers'
 import { nodeNameGetter } from '../../../utils/GraphGetters'
@@ -1064,7 +1064,18 @@ export class ContextMenu extends UIComponent {
         const graph = this.uiManager.graph
         const drawer = drawingDrawerOf(graph)
         const single = drawings.length === 1 ? drawings[0] : undefined
+        // An arrow's attached ends, each to let go of by name.
+        const detach: MenuActionItemOptions[] = single?.kind !== 'arrow' ? [] : (['from', 'to'] as const).flatMap(key => {
+            const target = arrowEndTarget(single[key])
+            if (!target) return []
+            const name = target.type === 'node'
+                ? nodeNameGetter(graph.getMutableNode(target.id)!, this.uiManager.getOptions().mainHeader, i18n)
+                : target.type === 'note' ? i18n.t('contextMenu.drawing.aNote')
+                    : graph.getDrawing(target.id)?.text.split('\n')[0] || i18n.t('contextMenu.drawing.aDrawing')
+            return [{ text: i18n.t('contextMenu.drawing.detach', { name }), svgIcon: graphEdgeIcon(18), onclick: () => drawer?.detach(single, key) }]
+        })
         const entries: MenuActionItemOptions[] = [
+            ...detach,
             {
                 text: i18n.t('contextMenu.drawing.edit'),
                 svgIcon: edit,

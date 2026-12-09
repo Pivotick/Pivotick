@@ -196,6 +196,15 @@ export class DrawingDrawer {
         else root?.removeAttribute('data-draw-cursor')
     }
 
+    /** Let go of what an arrow end is attached to: it stays where it is, as a free point. */
+    public detach(arrow: Drawing, key: 'from' | 'to'): void {
+        const geometry = this.arrowGeometry(arrow)
+        if (!geometry) return
+        const p = geometry.ends[key === 'from' ? 0 : 1]
+        arrow[key] = { x: Math.round(p.x), y: Math.round(p.y) }
+        this.graph.drawingManager.editDrawing(arrow)
+    }
+
     /** Ask for the drawing's text to be edited, as a double-click on it does. */
     public edit(drawing: Drawing): void {
         this.select(drawing)
@@ -428,10 +437,12 @@ export class DrawingDrawer {
             })
             this.drag(handle, () => {
                 const from = { width: drawing.width, height: drawing.height }
+                // A section cannot shrink past what it holds: read once, as the drag starts.
+                const least = this.contentsExtent(drawing)
                 return {
                     move: (dx, dy) => {
-                        drawing.width = Math.round(Math.max(MIN_SIZE, from.width + dx))
-                        drawing.height = Math.round(Math.max(MIN_SIZE, from.height + dy))
+                        drawing.width = Math.round(Math.max(MIN_SIZE, least.width, from.width + dx))
+                        drawing.height = Math.round(Math.max(MIN_SIZE, least.height, from.height + dy))
                         this.render()
                     },
                     end: () => this.graph.drawingManager.editDrawing(drawing),
@@ -463,6 +474,24 @@ export class DrawingDrawer {
             return handle
         })
         return [...ends, ...this.bendHandles(drawing, geometry.ends, scale)]
+    }
+
+    /**
+     * How far right and down a section's contents reach from its corner, with a margin:
+     * the size it cannot be made smaller than. Nothing for a shape, or an empty section.
+     */
+    private contentsExtent(section: Drawing): { width: number, height: number } {
+        const manager = this.graph.drawingManager
+        if (section.kind !== 'section') return { width: 0, height: 0 }
+        const pad = 12
+        const boxes = [
+            ...manager.contentsOf(section).flatMap(d => d.getBox() ?? []),
+            ...manager.nodesIn(section).map(node => this.nodeBox(node)),
+        ]
+        return boxes.reduce((least, box) => ({
+            width: Math.max(least.width, box.x + box.width - section.x + pad),
+            height: Math.max(least.height, box.y + box.height - section.y + pad),
+        }), { width: 0, height: 0 })
     }
 
     /**
