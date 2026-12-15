@@ -70,6 +70,27 @@ test.describe('the menu over a selection', () => {
         await menuEntry(page, 'Select Neighbors').click()
         await expect.poll(() => selectedIds(page)).toEqual(expected)
     })
+
+    test('Select Neighbors on one node selects a node linked both ways once', async ({ page }) => {
+        await loadFixture(page, 'basic', FULL)
+        // a → b already exists; b → a makes b both a target and a source of a.
+        await page.evaluate(() => { window.__pivotick.graph!.addEdge({ id: 'b-a', from: 'b', to: 'a' }) })
+
+        await nodeEl(page, 'a').click({ button: 'right' })
+        await menuEntry(page, 'Select Neighbors').click()
+        await expect.poll(() => selectedIds(page)).toEqual(['b', 'e', 'hub'])
+        await expect(page.locator('.pvt-mainheader-nodeinfo-name')).toHaveText('3 nodes selected')
+    })
+
+    test('a node handed to selectElements twice is selected once', async ({ page }) => {
+        await loadFixture(page, 'basic', FULL)
+        await page.evaluate(() => {
+            const graph = window.__pivotick.graph!
+            const [b, e] = [graph.getMutableNode('b')!, graph.getMutableNode('e')!]
+            graph.selectElements([b, e, b])
+        })
+        expect(await selectedIds(page)).toEqual(['b', 'e'])
+    })
 })
 
 test.describe('the Delete key', () => {

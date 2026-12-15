@@ -17,6 +17,16 @@ function subjectOf(drawn: Edge): Edge {
     return drawn.representedEdges?.length === 1 ? drawn.representedEdges[0] : drawn
 }
 
+/** Each node once, where it first appears: a selection is a set. */
+function uniqueNodes<TElement>(selection: NodeSelection<TElement>[]): NodeSelection<TElement>[] {
+    const seen = new Set<string>()
+    return selection.filter(({ node }) => {
+        if (seen.has(node.id)) return false
+        seen.add(node.id)
+        return true
+    })
+}
+
 export class GraphInteractions<TElement = unknown> {
 
     private graph: Graph
@@ -617,6 +627,7 @@ export class GraphInteractions<TElement = unknown> {
     }
 
     public selectNodes(selection: NodeSelection<TElement>[]): void {
+        selection = uniqueNodes(selection)
         if (selection.length === 1) {
             return this.selectNode(selection[0].element, selection[0].node)
         }
@@ -631,6 +642,7 @@ export class GraphInteractions<TElement = unknown> {
     }
 
     public addNodesToSelection(addSelection: NodeSelection<TElement>[]): void {
+        addSelection = uniqueNodes(addSelection)
         if (addSelection.length == 0) return
 
         if (this.selectedNodes.length === 0 && addSelection.length === 1) {

@@ -110,16 +110,7 @@ const defaultMenuNode = (i18n: I18n) => ({
             svgIcon: selectNeighbor,
             variant: 'outline-primary',
             onclick(this: ContextMenu, _evt: PointerEvent, node: Node) {
-                const neighbors = [
-                    ...node.getConnectedNodes(),
-                    ...node.getConnectingNodes()
-                ].map((node) => {
-                    return {
-                        node: node,
-                        element: node.getGraphElement()
-                    }
-                })
-                this.uiManager.graph.renderer.getGraphInteraction().selectNodes(neighbors)
+                selectNeighbours(this.uiManager, [node])
             },
         },
         {
