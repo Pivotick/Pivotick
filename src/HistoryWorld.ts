@@ -1,3 +1,4 @@
+import type { DrawingOptions } from './Drawing'
 import type { Edge } from './Edge'
 import { rawEdgeKey } from './Edge'
 import type { Graph } from './Graph'
@@ -36,6 +37,20 @@ export type HistoryPayload =
     }
     /** The hand-made groups before and after a group, ungroup or rename. */
     | { kind: 'group', before: ManualGroupRecord[], after: ManualGroupRecord[] }
+    /** Drawings before and after: `null` where one did not exist. */
+    | { kind: 'drawing', states: DrawingState[] }
+    /**
+     * The drawings' order, by id, before and after: which is drawn over which; and the
+     * ids of those drawn over the graph, before and after.
+     */
+    | { kind: 'drawingOrder', before: string[], after: string[], overBefore: string[], overAfter: string[] }
+
+/** One drawing on either side of a change. @private */
+export interface DrawingState {
+    id: string
+    before: DrawingOptions | null
+    after: DrawingOptions | null
+}
 
 /**
  * The graph state a reversal reads and writes.
@@ -79,6 +94,10 @@ export interface HistoryWorld {
     show(ids: string[]): void
     /** Put the hand-made groups back to this list. View state: no data changes. */
     setManualGroups(records: ManualGroupRecord[]): void
+    /** Put these drawings back as given; `null` takes one away. Not seen by a preview. */
+    setDrawings(states: Array<[string, DrawingOptions | null]>): void
+    /** Put the drawings back in this order, those named in `over` over the graph. Not seen by a preview. */
+    setDrawingOrder(ids: string[], over: string[]): void
 }
 
 /** Take one entry back. Sealed entries never reach here. */
@@ -109,6 +128,12 @@ export function reverse(payload: HistoryPayload, world: HistoryWorld): void {
             return
         case 'group':
             world.setManualGroups(payload.before)
+            return
+        case 'drawing':
+            world.setDrawings(payload.states.map(state => [state.id, state.before]))
+            return
+        case 'drawingOrder':
+            world.setDrawingOrder(payload.before, payload.overBefore)
     }
 }
 
@@ -150,6 +175,12 @@ export function reapply(payload: HistoryPayload, world: HistoryWorld): void {
             return
         case 'group':
             world.setManualGroups(payload.after)
+            return
+        case 'drawing':
+            world.setDrawings(payload.states.map(state => [state.id, state.after]))
+            return
+        case 'drawingOrder':
+            world.setDrawingOrder(payload.after, payload.overAfter)
     }
 }
 
@@ -291,6 +322,14 @@ export class LiveWorld implements HistoryWorld {
 
     setManualGroups(records: ManualGroupRecord[]): void {
         this.graph.simplify.restoreManualGroups(records)
+    }
+
+    setDrawings(states: Array<[string, DrawingOptions | null]>): void {
+        this.graph.drawingManager.restore(states)
+    }
+
+    setDrawingOrder(ids: string[], over: string[]): void {
+        this.graph.drawingManager.setOrder(ids, over)
     }
 }
 
@@ -487,6 +526,8 @@ export class ScratchWorld implements HistoryWorld {
 
     /** Groups change no presence, visibility or vouching: nothing for the effect to count. */
     setManualGroups(): void {}
+    setDrawings(): void {}
+    setDrawingOrder(): void {}
 
     private hasNode(id: string): boolean {
         return this.nodePresent.get(id) ?? Boolean(this.graph.getMutableNode(id))

@@ -258,6 +258,8 @@ export class PhysicsFlyout extends Flyout {
                 // `changeLayout` builds a fresh TreeLayout from what it is handed, so the
                 // spacing and the root have to travel with the orientation or every tile
                 // click would reset both to the defaults the user just moved away from.
+                // A layout asked for places every node, the ones a section held included.
+                this.uiManager.graph.drawingManager.releaseNodes()
                 if (choice.id === 'force') this.sim.changeLayout('force')
                 else this.sim.changeLayout('tree', { layout: { ...TREE_ORIENTATIONS[choice.id], ...this.spacingOptions(), ...this.rootOptions() } })
                 this.highlightLayout(choice.id)
@@ -434,6 +436,7 @@ export class PhysicsFlyout extends Flyout {
             const button = this.presetButtons.get(name)
             if (!button) continue
             this.listen(button, 'click', () => {
+                this.uiManager.graph.drawingManager.releaseNodes()
                 if (name === 'auto') this.sim.enableAutoPhysics()
                 else this.sim.applyPhysicsPreset(name)
                 this.refreshSliders(this.sim.getPhysicsKnobs())

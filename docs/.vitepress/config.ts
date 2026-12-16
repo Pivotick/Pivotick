@@ -49,6 +49,7 @@ const sharedTheme: DefaultTheme.Config = {
               { text: 'Filters', link: '/ui-filter' },
               { text: 'Legend', link: '/ui-legend' },
               { text: 'Data table', link: '/ui-table' },
+              { text: 'Drawing', link: '/ui-draw' },
               { text: 'Styling UI', link: '/ui-styling' },
             ]
           },

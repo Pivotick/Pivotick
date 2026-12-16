@@ -13,8 +13,8 @@ import { pickNode } from '../../ui/components/NodePickers'
 import { nodeNameGetter } from '../../utils/GraphGetters'
 import { applyNodeReferenceColor } from '../../utils/NoteReferenceStyle'
 import { createButton } from '../../ui/components/Button'
-import { createNodePreview } from '../../utils/NodePreview'
-import { Typeahead, type TypeaheadItem } from '../../ui/components/Typeahead'
+import type { Typeahead } from '../../ui/components/Typeahead'
+import { nodeReferenceTypeahead } from '../../plugins/noteContentRenderers/markdown/nodeReferenceTypeahead'
 
 d3Select.prototype.transition = d3Transition
 
@@ -501,50 +501,10 @@ export class NoteDrawer {
         })
     }
 
-    /**
-     * Wire `[[…]]` node-name autocomplete onto a note's editor textarea. Typing `[[` opens a
-     * caret-anchored list of graph nodes filtered by the text after it (by display name or id);
-     * choosing one inserts the node's name and the closing `]]`, which the markdown renderer then
-     * resolves to a live node reference (see nodeReferenceExtension / markdownResolvers).
-     *
-     * The typeahead swallows its own navigation keys while open, so ↑/↓/Enter/Esc drive the list
-     * rather than the note editor (Esc closes the list instead of cancelling the edit).
-     */
+    /** `[[…]]` node-name autocomplete on a note's editor, once. */
     private attachNodeReferenceTypeahead(textarea: HTMLTextAreaElement): void {
         if (this.noteReferenceTypeaheads.has(textarea)) return
-
-        const typeahead = new Typeahead(textarea, {
-            trigger: '[[',
-            closing: ']]',
-            maxResults: 8,
-            source: (query: string): TypeaheadItem[] => {
-                const needle = query.trim().toLowerCase()
-                const mainHeader = this.graph.UIManager.getOptions().mainHeader
-                const matches: TypeaheadItem[] = []
-
-                for (const node of this.graph.getMutableNodes()) {
-                    const label = nodeNameGetter(node, mainHeader, this.graph.i18n).trim()
-                    // Nodes without a real title fall back to their id, which `[[…]]` also resolves by.
-                    const name = label && label !== this.graph.i18n.t('headerMap.nameFallback') ? label : node.id
-                    if (needle && !name.toLowerCase().includes(needle) && !node.id.toLowerCase().includes(needle)) {
-                        continue
-                    }
-                    matches.push({ value: name, label: name, data: node })
-                    if (matches.length >= 20) break
-                }
-
-                return matches
-            },
-            renderItem: (item: TypeaheadItem): HTMLElement => {
-                const node = item.data as Node
-                const preview = createHtmlElement('div', { class: 'pvt-typeahead__node-preview' })
-                preview.appendChild(createNodePreview(node, { size: 22 }))
-                const name = createHtmlElement('div', { class: 'pvt-typeahead__node-name' }, [item.label])
-                return createHtmlElement('div', { class: 'pvt-typeahead__node' }, [preview, name])
-            },
-        })
-
-        this.noteReferenceTypeaheads.set(textarea, typeahead)
+        this.noteReferenceTypeaheads.set(textarea, nodeReferenceTypeahead(textarea, this.graph))
     }
 
     private makeDraggable(noteSelection: Selection<SVGGElement, Note, null, undefined>, note: Note): void {
@@ -605,6 +565,8 @@ export class NoteDrawer {
 
                     // Only the note moved: re-anchor its connector, not every node/edge.
                     this.graphSvgRenderer.updateNoteEdgePositions()
+                    // The note says it changed only once dropped: an arrow attached to it follows now.
+                    this.graphSvgRenderer.drawingDrawer?.tick()
                 }
 
                 const onMouseUp = () => {

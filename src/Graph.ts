@@ -16,6 +16,8 @@ import type { EdgeFullStyle, GraphRendererOptions } from './interfaces/RendererO
 import { GraphEditingManager } from './editing/GraphEditingManager'
 import { NoteManager } from './NoteManager'
 import { Note, type NoteOptions } from './Note'
+import { DrawingManager } from './DrawingManager'
+import { Drawing, type DrawingOptions } from './Drawing'
 import type { PivotickPlugin } from './interfaces/Plugin'
 import { PivotManager } from './PivotManager'
 import { minimap } from './plugins/minimap'
@@ -30,6 +32,8 @@ export class Graph {
     /** @private */
     public UIManager: UIManager
     public noteManager: NoteManager
+    /** The sections, arrows, shapes and strokes drawn on the canvas, while `UI.draw` is on. */
+    public drawingManager: DrawingManager
     public notifier: Notifier
     public renderer: GraphRenderer
     public simulation: Simulation
@@ -94,6 +98,7 @@ export class Graph {
             ready: [],
             nodeAdd: [], nodeRemove: [], nodeChange: [], edgeAdd: [], edgeRemove: [], edgeChange: [],
             noteAdd: [], noteRemove: [], noteChange: [],
+            drawingAdd: [], drawingRemove: [], drawingChange: [],
             dataBatchChanged: [], legendToggle: [],
         }
 
@@ -156,6 +161,7 @@ export class Graph {
         container.appendChild(appContainer)
 
         this.noteManager = new NoteManager(this)
+        this.drawingManager = new DrawingManager(this)
         // Before everything that records into it: the query engine's hides, the editing
         // manager's deletes and creations, and every pivot ingest are all entries.
         this.history = new GraphHistory(this)
@@ -208,7 +214,7 @@ export class Graph {
 
         if (data) {
             const normalisedData = Graph.normalizeGraphData(data)
-            this._setData(normalisedData?.nodes, normalisedData?.edges, normalisedData?.notes)
+            this._setData(normalisedData?.nodes, normalisedData?.edges, normalisedData?.notes, normalisedData?.drawings)
             // Before the layout and the first paint: a node the filters mean to hide must
             // never reach the canvas, and must not be in the graph the opening fit frames.
             this.queryEngine.applyInitialVisibility()
@@ -319,10 +325,13 @@ export class Graph {
         const normalisedNotes: Note[] = (data.notes ?? []).map((n) => Graph.normalizeNote(n))
             .filter((n): n is Note => n !== null)
 
+        const normalisedDrawings: Drawing[] = (data.drawings ?? []).map((d) => d instanceof Drawing ? d : new Drawing(d))
+
         return {
             nodes: normalizedNodes,
             edges: normalizedEdges,
             notes: normalisedNotes,
+            drawings: normalisedDrawings,
         }
     }
 
@@ -433,6 +442,15 @@ export class Graph {
     }
     public noteRemove(note: Note): void {
         this.emit('noteRemove', note)
+    }
+    public drawingAdd(drawing: Drawing): void {
+        this.emit('drawingAdd', drawing)
+    }
+    public drawingChange(drawing: Drawing): void {
+        this.emit('drawingChange', drawing)
+    }
+    public drawingRemove(drawing: Drawing): void {
+        this.emit('drawingRemove', drawing)
     }
 
     /**
@@ -687,6 +705,15 @@ export class Graph {
                     case 'note:remove':
                         this.noteRemove(c.note)
                         break
+                    case 'drawing:add':
+                        this.drawingAdd(c.drawing)
+                        break
+                    case 'drawing:change':
+                        this.drawingChange(c.drawing)
+                        break
+                    case 'drawing:remove':
+                        this.drawingRemove(c.drawing)
+                        break
 
                     default:
                         break
@@ -857,12 +884,13 @@ export class Graph {
      * @param nodes Array of nodes to set. Defaults to an empty array.
      * @param edges Array of edges to set. Defaults to an empty array.
      */
-    setData(nodes: Array<Node> = [], edges: Array<Edge> = [], notes: Array<Note> = []): void {
+    setData(nodes: Array<Node> = [], edges: Array<Edge> = [], notes: Array<Note> = [], drawings: Array<Drawing | DrawingOptions> = []): void {
         this.nodes.clear()
         this.edges.clear()
         this.noteManager.clear()
-        const normalisedData = Graph.normalizeGraphData({ nodes: nodes, edges: edges, notes: notes})
-        this._setData(normalisedData?.nodes, normalisedData?.edges, normalisedData?.notes)
+        this.drawingManager.clear()
+        const normalisedData = Graph.normalizeGraphData({ nodes: nodes, edges: edges, notes: notes, drawings: drawings })
+        this._setData(normalisedData?.nodes, normalisedData?.edges, normalisedData?.notes, normalisedData?.drawings)
         this.onChange()
         this.startAndRender()
     }
@@ -870,7 +898,7 @@ export class Graph {
     /** 
      * @private
      */
-    private _setData(nodes: Array<Node>, edges: Array<Edge>, notes: Array<Note>): void {
+    private _setData(nodes: Array<Node>, edges: Array<Edge>, notes: Array<Note>, drawings: Array<Drawing>): void {
         const changes: GraphDataChange[] = []
         nodes.forEach(node => {
             this.nodes.set(node.id, node)
@@ -898,6 +926,9 @@ export class Graph {
 
         notes.forEach(note => {
             this.noteManager.addNote(note, true)
+        })
+        drawings.forEach(drawing => {
+            this.drawingManager.addDrawing(drawing, true)
         })
     }
 
@@ -1255,6 +1286,36 @@ export class Graph {
 
     getNotes(): Note[] {
         return this.noteManager.getNotes()
+    }
+
+    /** Every drawing, in drawing order: the last is on top. */
+    getDrawings(): Drawing[] {
+        return this.drawingManager.getDrawings()
+    }
+
+    getDrawing(id: string): Drawing | undefined {
+        return this.drawingManager.getDrawing(id)
+    }
+
+    /**
+     * Adds a drawing to the canvas: a section, an arrow, a shape or a stroke. Takes the
+     * same options as `data.drawings` (what {@link Drawing.toJSON} returns), or a
+     * `Drawing`. Emits `drawingAdd`.
+     *
+     * @throws Error if a drawing with the same `id` already exists.
+     * @returns the drawing, or `undefined` while `UI.draw.enabled` is not on.
+     */
+    addDrawing(d: DrawingOptions | Drawing): Drawing | undefined {
+        const drawing = d instanceof Drawing ? d : new Drawing(d)
+        if (this.drawingManager.hasDrawing(drawing.id)) {
+            throw new Error(`Drawing with id ${drawing.id} already exists.`)
+        }
+        return this.drawingManager.addDrawing(drawing) ? drawing : undefined
+    }
+
+    /** Removes a drawing, and the arrows attached to it. Emits `drawingRemove` for each. */
+    removeDrawing(drawing: Drawing | string): void {
+        this.drawingManager.removeDrawing(drawing)
     }
 
     getNote(id: string): Note | undefined {
