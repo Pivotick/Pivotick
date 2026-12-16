@@ -278,6 +278,17 @@ export class DrawingDrawer {
     }
 
     /**
+     * Where an end fixed at `at` is. On a shape, kept on the outline that way: the shape
+     * may have changed since, and its box's side is not always its own.
+     */
+    private fixedPoint({ box, drawing }: { box: Box, drawing?: Drawing }, at: ArrowAnchor): Point {
+        const p = { x: box.x + at[0] * box.width, y: box.y + at[1] * box.height }
+        if (drawing?.kind !== 'shape' || drawing.shape === 'text') return p
+        const c = center(box)
+        return shapeBorder(drawing.shape, box, { x: c.x + (p.x - c.x) * 100, y: c.y + (p.y - c.y) * 100 })
+    }
+
+    /**
      * Where an arrow end can be fixed on a target: on its outline, the middle and the
      * quarters of each side of a box, eight points round a node, none on a pen stroke.
      */
@@ -360,7 +371,7 @@ export class DrawingDrawer {
         // Lines are broken only where the writer breaks them. Text that runs past its room
         // pushes the box out, right and down, never in; an arrow's label just grows.
         field.wrap = 'off'
-        const fit = () => {
+        const fit = (grow = true) => {
             if (!area) return
             field.style.height = '0'
             const height = field.scrollHeight
@@ -372,7 +383,7 @@ export class DrawingDrawer {
                 ? { width: drawing.width - 28, height: drawing.height - 24 }
                 : area
             const over = { x: Math.max(0, width - room.width), y: Math.max(0, height - room.height) }
-            if (drawing.isBox() && (over.x || over.y)) {
+            if (grow && drawing.isBox() && (over.x || over.y)) {
                 drawing.width = Math.ceil(drawing.width + over.x)
                 drawing.height = Math.ceil(drawing.height + over.y)
                 area = this.textArea(drawing) ?? area
@@ -387,6 +398,7 @@ export class DrawingDrawer {
         field.addEventListener('input', () => {
             drawing.text = field.value
             fit()
+            this.fitText(drawing)
             this.graph.drawingManager.editDrawing(drawing)
         })
         field.addEventListener('keydown', event => {
@@ -418,7 +430,13 @@ export class DrawingDrawer {
         this.editor = { drawing, close, follow }
         this.editLayer.replaceChildren(fo)
         this.render()
-        fit()
+        // A text that already wraps in its box goes on wrapping there, as it is drawn: the
+        // box was given its width. Opening it changes nothing; only writing can.
+        if (drawing.kind === 'shape' && field.scrollWidth > area.width + 1) {
+            field.wrap = 'soft'
+            field.classList.add('is-wrapped')
+        }
+        fit(false)
         // The caret at the end of the text, ready to go on writing.
         field.focus({ preventScroll: true })
         field.setSelectionRange(field.value.length, field.value.length)
@@ -620,6 +638,11 @@ export class DrawingDrawer {
         // Under a picture as a caption; inside any other shape, wrapped to its room.
         const caption = drawing.shape !== 'text' && !!drawing.image
         const box = caption ? { x: 0, y: h + 4, width: w, height: drawing.textSize * 3 } : textBox(drawing.shape, w, h)
+        g.append(this.textBlock(drawing, box, caption))
+    }
+
+    /** A shape's text, laid in `box`. */
+    private textBlock(drawing: Drawing, box: Box, caption: boolean): SVGForeignObjectElement {
         const fo = svg('foreignObject', { x: box.x, y: box.y, width: box.width, height: box.height, class: 'pvt-drawing-text-box' })
         const div = document.createElementNS(XHTML_NS, 'div') as HTMLDivElement
         div.className = 'pvt-drawing-text'
@@ -630,7 +653,20 @@ export class DrawingDrawer {
         // One block inside, so the box centres the whole text however many paragraphs it has.
         div.append(this.markdownBox('pvt-drawing-text-body', drawing.text, drawing.textSize))
         fo.append(div)
-        g.append(fo)
+        return fo
+    }
+
+    /**
+     * Make a text's box tall enough for what it says, at its width: its text keeps its
+     * size, so the box is what gives. Any other shape keeps its size, its text showing past it.
+     */
+    public fitText(drawing: Drawing): void {
+        if (drawing.kind !== 'shape' || drawing.shape !== 'text' || !drawing.text) return
+        const fo = this.textBlock(drawing, { x: 0, y: 0, width: drawing.width, height: drawing.height }, false)
+        this.editLayer.append(fo)
+        const needed = fo.querySelector<HTMLElement>('.pvt-drawing-text-body')?.offsetHeight ?? 0
+        fo.remove()
+        drawing.height = Math.max(drawing.height, Math.ceil(needed))
     }
 
     /** The shape's picture, scaled by `imageScale` about the middle of its room. */
@@ -763,6 +799,7 @@ export class DrawingDrawer {
                     move: (dx, dy) => {
                         drawing.width = Math.round(Math.max(MIN_SIZE, least.width, from.width + dx))
                         drawing.height = Math.round(Math.max(MIN_SIZE, least.height, from.height + dy))
+                        this.fitText(drawing)
                         this.render()
                     },
                     end: () => {
@@ -1100,7 +1137,7 @@ export class DrawingDrawer {
         // Free points, anchored ends and drawings first; then nodes aim at them.
         const points: Array<Point | null> = ends.map(({ end, target }, i) => {
             if (!target) return { x: (end as Point).x, y: (end as Point).y }
-            if ('at' in end && end.at) return { x: target.box.x + end.at[0] * target.box.width, y: target.box.y + end.at[1] * target.box.height }
+            if ('at' in end && end.at) return this.fixedPoint(target, end.at)
             if (target.drawing?.kind === 'shape') return shapeBorder(target.drawing.shape, target.box, aim(i))
             if (target.drawing?.kind === 'section') return facingBorder(target.box, aim(i))
             return null
@@ -1143,7 +1180,7 @@ export class DrawingDrawer {
      * is attached to square on and goes straight out a little before it turns; between,
      * the arrow takes the turns it was given by sliding its legs, or its own.
      */
-    private elbowGeometry(arrow: Drawing, ends: Array<{ end: ArrowEnd, target: { box: Box, node?: Node } | null }>, bends: Point[], aim: (i: number) => Point): ArrowGeometry {
+    private elbowGeometry(arrow: Drawing, ends: Array<{ end: ArrowEnd, target: { box: Box, node?: Node, drawing?: Drawing } | null }>, bends: Point[], aim: (i: number) => Point): ArrowGeometry {
         const [a, b] = ends.map(({ end, target }, i): ElbowEnd => {
             const toward = aim(i)
             if (!target) {
@@ -1155,7 +1192,7 @@ export class DrawingDrawer {
             }
             const { box } = target
             if ('at' in end && end.at) {
-                const point = { x: box.x + end.at[0] * box.width, y: box.y + end.at[1] * box.height }
+                const point = this.fixedPoint(target, end.at)
                 return { point, out: borderOut(box, point), lead: LEAD }
             }
             return { ...squareExit(box, toward, !!target.node), lead: LEAD }
@@ -1182,7 +1219,9 @@ export class DrawingDrawer {
         // Near one of its connection points, the end is fixed there; anywhere else on
         // the target it floats, facing the other end.
         const target = this.targetBox(end)
-        const reach = ANCHOR_SNAP / this.zoomScale()
+        // Inside a target that is small on screen, the points must leave room to float.
+        const inside = target && contains(target.box, p)
+        const reach = Math.min(ANCHOR_SNAP / this.zoomScale(), inside ? Math.min(target.box.width, target.box.height) / 4 : Infinity)
         const near = target && this.anchors(target)
             .map(anchor => ({ ...anchor, distance: Math.hypot(anchor.point.x - p.x, anchor.point.y - p.y) }))
             .filter(anchor => anchor.distance <= reach)
@@ -1192,8 +1231,16 @@ export class DrawingDrawer {
 
     /** The topmost node, note or drawing at `p`, but `exclude`: an end on it, floating. */
     private targetAt(p: Point, exclude?: string): ArrowEnd | null {
-        // A connection point lies on the outline, so a target is found a little out from it too.
-        const margin = ANCHOR_SNAP / this.zoomScale()
+        // What is right under the pointer first; then, as a connection point lies on the
+        // outline, what it is just beside. A section is behind both.
+        const end = this.elementAt(p, 0, exclude) ?? this.elementAt(p, ANCHOR_SNAP / this.zoomScale(), exclude)
+        if (end) return end
+        const section = this.graph.drawingManager.sectionAt(p.x, p.y)
+        return section ? { drawing: section.id } : null
+    }
+
+    /** The topmost node, note, shape or stroke within `margin` of `p`. */
+    private elementAt(p: Point, margin: number, exclude?: string): ArrowEnd | null {
         const nodes = this.graph.getCanvasNodes()
         for (let i = nodes.length - 1; i >= 0; i--) {
             if (contains(this.nodeBox(nodes[i]), p, margin)) return { node: nodes[i].id }
@@ -1203,13 +1250,11 @@ export class DrawingDrawer {
             if (contains(notes[i], p, margin)) return { note: notes[i].id }
         }
         // Shapes and strokes over sections; the last drawn on top; the smallest section first.
-        const manager = this.graph.drawingManager
-        for (const d of manager.getVisibleDrawings().reverse()) {
+        for (const d of this.graph.drawingManager.getVisibleDrawings().reverse()) {
             const box = d.kind === 'shape' || d.kind === 'stroke' ? d.getBox() : null
             if (box && d.id !== exclude && contains(box, p, margin)) return { drawing: d.id }
         }
-        const section = manager.sectionAt(p.x, p.y)
-        return section ? { drawing: section.id } : null
+        return null
     }
 
 }

@@ -2,7 +2,7 @@ import {
     Drawing, type ArrowHeads, type ArrowHeadShape, type ArrowRoute, type DrawingAlign, type DrawingFillStyle, type DrawingFont,
     type DrawingKind, type DrawingLineStyle, type DrawingShape, type DrawingVerticalAlign,
 } from '../../../Drawing'
-import { DRAW_MODE, FONT_FAMILIES } from '../../../renderers/svg/DrawingDrawer'
+import { DRAW_MODE, drawingDrawerOf, FONT_FAMILIES } from '../../../renderers/svg/DrawingDrawer'
 import type { MessageKey } from '../../../interfaces/I18n'
 import { outlinePath, TEXT_SIZE } from '../../../utils/DrawingGeometry'
 import type { UIManager } from '../../UIManager'
@@ -179,7 +179,10 @@ export class DrawPanel {
         }
         const set = <K extends keyof DrawStyle>(key: K, v: DrawStyle[K]) => {
             if (targets.length) {
-                for (const target of targets) (target as unknown as DrawStyle)[key] = v
+                for (const target of targets) {
+                    (target as unknown as DrawStyle)[key] = v
+                    if (key === 'textSize' || key === 'font') drawingDrawerOf(this.uiManager.graph)?.fitText(target)
+                }
                 this.uiManager.graph.drawingManager.editDrawings(targets)
             } else {
                 this.next[key] = v

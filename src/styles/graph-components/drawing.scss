@@ -39,6 +39,8 @@
 }
 
 .pvt-drawing-text-box {
+    // A text longer than its shape shows past it rather than being cut.
+    overflow: visible;
     pointer-events: none;
 }
 
@@ -51,7 +53,6 @@
     text-align: center;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    overflow: hidden;
     line-height: 1.25;
     color: var(--pvt-text-color-6);
     font-family: inherit;
@@ -305,5 +306,10 @@ svg[data-draw-cursor='move'] * {
     // A text's field lies exactly over the text it writes, so nothing jumps when it closes.
     &.is-plain {
         padding: 0;
+    }
+
+    &.is-wrapped {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
     }
 }
