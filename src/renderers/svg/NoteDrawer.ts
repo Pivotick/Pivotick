@@ -605,6 +605,8 @@ export class NoteDrawer {
 
                     // Only the note moved: re-anchor its connector, not every node/edge.
                     this.graphSvgRenderer.updateNoteEdgePositions()
+                    // The note says it changed only once dropped: an arrow attached to it follows now.
+                    this.graphSvgRenderer.drawingDrawer?.tick()
                 }
 
                 const onMouseUp = () => {

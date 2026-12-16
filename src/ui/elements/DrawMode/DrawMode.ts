@@ -30,6 +30,8 @@ export class DrawMode extends UIComponent {
     /** Keys bound while the mode is active, or while a drawing is selected. */
     private modeKeys: Array<() => void> = []
     private selectionKeys: Array<() => void> = []
+    /** The tool reflected last, so taking up a new one is told from a repaint. */
+    private shownTool: DrawTool = 'pointer'
 
     constructor(uiManager: UIManager) {
         super(uiManager)
@@ -184,6 +186,13 @@ export class DrawMode extends UIComponent {
         else canvas?.setAttribute('data-draw-tool', tool)
         // A target outlined for the Arrow tool means nothing to another.
         if (tool !== 'arrow') this.drawer?.showTargets([])
+        // Taking up a drawing tool starts something new: what was selected lets go, so
+        // the panel styles the next drawing rather than the last one picked.
+        if (tool !== this.shownTool && tool !== 'pointer') {
+            this.drawer?.select(null)
+            this.uiManager.graph.renderer?.getGraphInteraction()?.unselectAll()
+        }
+        this.shownTool = tool
         this.panel?.setHint(this.hint())
     }
 

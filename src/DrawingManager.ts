@@ -137,6 +137,23 @@ export class DrawingManager {
         return this.holdings(section).drawings
     }
 
+    /**
+     * Let go of every node a section holds, unpinned for the layout to place: physics
+     * asked for lays the whole graph out again, and a node left pinned in a section would
+     * hold it out of shape. The sections keep their drawings and notes. Not an act to
+     * undo: it goes with the layout, which is not in the history either.
+     */
+    public releaseNodes(): void {
+        for (const section of this.getDrawings()) {
+            if (section.kind !== 'section' || !section.holds?.nodes.length) continue
+            section.holds.nodes.forEach(id => this.graph.getMutableNode(id)?.unfreeze())
+            section.holds = { ...section.holds, nodes: [] }
+            this.committed.set(section.id, section.toJSON())
+            section.markDirty()
+            this.graph.drawingChange(section)
+        }
+    }
+
     /** The nodes a section holds, its smaller sections' included: moved with it, and pinned there. */
     public nodesIn(section: Drawing): Node[] {
         return this.holdings(section).nodes

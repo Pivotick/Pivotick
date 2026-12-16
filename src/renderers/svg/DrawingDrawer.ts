@@ -6,7 +6,7 @@ import { layerOf } from '../../DrawingManager'
 import { createSvgElement as svg } from '../../utils/ElementCreation'
 import {
     anchorOnBorder, arrowHeads, boxBorder, center, contains, curveControl, curvePath, elbowRoute, facingBorder,
-    outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, smoothPath, textBox,
+    orthogonalRoute, outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, smoothPath, squareExit, textBox,
     type Box, type Point,
 } from '../../utils/DrawingGeometry'
 
@@ -550,16 +550,15 @@ export class DrawingDrawer {
     /** The selected drawing's handles: a box's corner, an arrow's two ends. */
     private handles(drawing: Drawing): SVGElement[] {
         const scale = this.zoomScale()
+        // A pen stroke is framed, as a box is, so its reach shows: it has no handle to drag.
+        if (drawing.kind === 'stroke') {
+            const box = drawing.getBox()
+            return box ? [this.selectionFrame(box, scale)] : []
+        }
         if (drawing.isBox()) {
             const size = HANDLE / scale
             // The box itself, outlined: a text or a picture has no frame of its own.
-            const pad = 4 / scale
-            const frame = svg('rect', {
-                class: 'pvt-drawing-selection',
-                x: drawing.x - pad, y: drawing.y - pad, width: drawing.width + pad * 2, height: drawing.height + pad * 2, rx: 4 / scale,
-            })
-            frame.style.strokeWidth = `${1.5 / scale}px`
-            frame.style.strokeDasharray = `${5 / scale} ${3 / scale}`
+            const frame = this.selectionFrame(drawing, scale)
             const handle = svg('rect', {
                 class: 'pvt-drawing-handle pvt-drawing-resize',
                 x: drawing.x + drawing.width - size / 2, y: drawing.y + drawing.height - size / 2, width: size, height: size, rx: size / 4,
@@ -609,6 +608,18 @@ export class DrawingDrawer {
             return handle
         })
         return [...ends, ...this.bendHandles(drawing, geometry.ends, scale)]
+    }
+
+    /** A dashed outline round a selected drawing's box, a little out from it. */
+    private selectionFrame(box: Box, scale: number): SVGRectElement {
+        const pad = 4 / scale
+        const frame = svg('rect', {
+            class: 'pvt-drawing-selection',
+            x: box.x - pad, y: box.y - pad, width: box.width + pad * 2, height: box.height + pad * 2, rx: 4 / scale,
+        })
+        frame.style.strokeWidth = `${1.5 / scale}px`
+        frame.style.strokeDasharray = `${5 / scale} ${3 / scale}`
+        return frame
     }
 
     /**
@@ -825,6 +836,7 @@ export class DrawingDrawer {
         // An end aims at its nearest bend, if any, rather than at the other end.
         const reference = ends.map(({ end, target }) => target ? center(target.box) : end as Point)
         const aim = (i: number) => bends.length ? bends[i === 0 ? 0 : bends.length - 1] : reference[1 - i]
+        if (arrow.route === 'elbow' && bends.length) return this.squareGeometry(arrow, ends, bends, aim)
         // Free points, anchored ends and drawings first; then nodes aim at them.
         const points: Array<Point | null> = ends.map(({ end, target }, i) => {
             if (!target) return { x: (end as Point).x, y: (end as Point).y }
@@ -858,6 +870,34 @@ export class DrawingDrawer {
             }
         }
         const route = bends.length ? [a, ...bends, b] : arrow.route === 'elbow' ? elbowRoute(a, b, ends[0].target?.box ?? null) : [a, b]
+        return {
+            ends: [a, b],
+            d: arrow.sketchy ? sketchyPath(route, arrow.id) : polylinePath(route),
+            tips: { start: [route[1], route[0]], end: [route[route.length - 2], route[route.length - 1]] },
+            middle: routeMiddle(route),
+        }
+    }
+
+    /**
+     * An elbow arrow with bends: square all the way, every leg level or upright, as in
+     * draw.io. Each end leaves its target square on toward its nearest bend.
+     */
+    private squareGeometry(arrow: Drawing, ends: Array<{ end: ArrowEnd, target: { box: Box, node?: Node } | null }>, bends: Point[], aim: (i: number) => Point): ArrowGeometry {
+        const exits = ends.map(({ end, target }, i) => {
+            const toward = aim(i)
+            if (!target) {
+                const p = end as Point
+                return { point: { x: p.x, y: p.y }, vertical: Math.abs(toward.y - p.y) > Math.abs(toward.x - p.x) }
+            }
+            const { box } = target
+            if ('at' in end && end.at) {
+                const point = { x: box.x + end.at[0] * box.width, y: box.y + end.at[1] * box.height }
+                return { point, vertical: Math.abs(point.y - box.y) < 1 || Math.abs(point.y - box.y - box.height) < 1 }
+            }
+            return squareExit(box, toward, !!target.node)
+        })
+        const route = orthogonalRoute([exits[0].point, ...bends, exits[1].point], exits[0].vertical, exits[1].vertical)
+        const [a, b] = [route[0], route[route.length - 1]]
         return {
             ends: [a, b],
             d: arrow.sketchy ? sketchyPath(route, arrow.id) : polylinePath(route),

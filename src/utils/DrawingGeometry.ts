@@ -209,6 +209,47 @@ export function elbowRoute(a: Point, b: Point, boxA: Box | null): Point[] {
     return [a, { x, y: a.y }, { x, y: b.y }, b]
 }
 
+/**
+ * A route of horizontal and vertical legs only, through every point given, as draw.io
+ * draws a connector. Between two points that do not line up it turns once. The first
+ * leg leaves along `startVertical`, the last comes in along `endVertical`, and each leg
+ * between turns square off the one before.
+ */
+export function orthogonalRoute(points: Point[], startVertical: boolean, endVertical: boolean): Point[] {
+    const route = [points[0]]
+    let vertical = startVertical
+    for (let i = 1; i < points.length; i++) {
+        const p = route[route.length - 1]
+        const q = points[i]
+        if (Math.abs(p.x - q.x) < 1 || Math.abs(p.y - q.y) < 1) {
+            route.push(q)
+            vertical = Math.abs(p.y - q.y) < 1
+            continue
+        }
+        // The way in is fixed for the last leg; the first of the two turns off it.
+        const first = i === points.length - 1 ? !endVertical : vertical
+        route.push(first ? { x: p.x, y: q.y } : { x: q.x, y: p.y }, q)
+        vertical = first
+    }
+    return route
+}
+
+/**
+ * Where a square route leaves a box toward `aim`, and whether it leaves up or down:
+ * straight across when the aim is level with a side, from the middle of the side it
+ * faces otherwise. `round` keeps to the middles, where a round node's rim is.
+ */
+export function squareExit(box: Box, aim: Point, round: boolean): { point: Point, vertical: boolean } {
+    const c = center(box)
+    const level = (lo: number, size: number, v: number) => !round && v >= lo && v <= lo + size
+    if (level(box.x, box.width, aim.x)) return { point: { x: aim.x, y: aim.y < c.y ? box.y : box.y + box.height }, vertical: true }
+    if (level(box.y, box.height, aim.y)) return { point: { x: aim.x < c.x ? box.x : box.x + box.width, y: aim.y }, vertical: false }
+    const vertical = Math.abs(aim.y - c.y) / box.height > Math.abs(aim.x - c.x) / box.width
+    return vertical
+        ? { point: { x: c.x, y: aim.y < c.y ? box.y : box.y + box.height }, vertical }
+        : { point: { x: aim.x < c.x ? box.x : box.x + box.width, y: c.y }, vertical }
+}
+
 /** The control point of a curved arrow: bowing to the left of its way, by a fifth of its length. */
 export function curveControl(a: Point, b: Point): Point {
     return { x: (a.x + b.x) / 2 - (b.y - a.y) * 0.2, y: (a.y + b.y) / 2 + (b.x - a.x) * 0.2 }
