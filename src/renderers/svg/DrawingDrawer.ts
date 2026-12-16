@@ -832,6 +832,12 @@ export class DrawingDrawer {
             let moved: [number, number] = [0, 0]
             return {
                 move: (dx, dy) => {
+                    // A section on the move shows what it carries as selected with it, so it
+                    // is plain what goes where: its drawings here, its nodes in the graph.
+                    if (moved[0] === 0 && moved[1] === 0 && carried.length > moving.length) {
+                        this.selectMany(carried)
+                        if (nodes.length) this.graph.renderer.getGraphInteraction()?.selectNodes(nodes.map(node => ({ node, element: node.getGraphElement() })))
+                    }
                     // In whole graph units, so the drawing's data stays readable.
                     const step: [number, number] = [Math.round(dx), Math.round(dy)]
                     carried.forEach(d => d.translate(step[0] - moved[0], step[1] - moved[1]))

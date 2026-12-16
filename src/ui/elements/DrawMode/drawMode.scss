@@ -48,6 +48,10 @@
     display: flex;
     flex-direction: column;
     gap: 7px;
+
+    &[hidden] {
+        display: none;
+    }
     padding-top: 8px;
     border-top: 1px solid var(--pvt-chrome-border);
 }

@@ -197,6 +197,8 @@ export class DrawPanel {
         const headed = all(r => r.kind === 'arrow' || r.kind === 'stroke')
         const arrows = all(r => r.kind === 'arrow')
 
+        // Nothing selected and no tool to make one: no style to show.
+        this.body.hidden = !roles.length
         this.body.replaceChildren(...[
             this.header(targets),
             // A section's title can be switched off; its text is kept for when it comes back.
