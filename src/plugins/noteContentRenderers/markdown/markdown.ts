@@ -31,9 +31,10 @@ const NOTE_POLICY: Config = {
 /**
  * Render and sanitize the passed markdown text
  * @param text The markdown text to be renderer
+ * @param breaks Keep every line break the writer typed, as a drawing's text does
  */
-export function renderMarkdown(text: string): string {
-    const rawHtml = marked.parse(text) as string
+export function renderMarkdown(text: string, breaks = false): string {
+    const rawHtml = marked.parse(text, { breaks }) as string
     const safeHtml = DOMPurify.sanitize(rawHtml, NOTE_POLICY)
     return safeHtml
 }

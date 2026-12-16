@@ -4,6 +4,8 @@ import { arrowEndTarget, type ArrowEnd, type Drawing } from '../../Drawing'
 import type { NodeDrawer } from './NodeDrawer'
 import { layerOf } from '../../DrawingManager'
 import { createSvgElement as svg } from '../../utils/ElementCreation'
+import { NoteContentRenderer } from '../../plugins/noteContentRenderers/NoteContentRenderer'
+import { nodeReferenceTypeahead } from '../../plugins/noteContentRenderers/markdown/nodeReferenceTypeahead'
 import {
     anchorOnBorder, arrowHeads, boxBorder, center, contains, curveControl, curvePath, elbowRoute, facingBorder,
     orthogonalRoute, outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, smoothPath, squareExit, textBox,
@@ -46,16 +48,6 @@ function setAttrs<E extends Element>(el: E, attrs: Record<string, string | numbe
     return el
 }
 
-/** `text` as one `tspan` per line, `leading` apart, each starting at `x`. */
-function textLines(el: SVGTextElement, text: string, x: number, first: string | number, leading: string | number): SVGTextElement {
-    text.split('\n').forEach((line, i) => {
-        const span = svg('tspan', { x, dy: i === 0 ? first : leading })
-        span.textContent = line
-        el.append(span)
-    })
-    return el
-}
-
 /** How a drawing's line is painted: its colour, width and dashes. */
 function lineStyle(el: SVGElement, { color, lineWidth, dashed }: { color: string, lineWidth: number, dashed?: boolean }): void {
     el.style.stroke = color
@@ -89,12 +81,15 @@ export class DrawingDrawer {
     private readonly editLayer: SVGGElement
     private editor: { drawing: Drawing, close: () => void, follow: () => void } | null = null
     private selectedIds: string[] = []
+    /** A drawing's text is Markdown, rendered as a note's content is, `[[node]]` references included. */
+    private readonly markdown: NoteContentRenderer
     private listeners: DrawingDrawerListener[] = []
     private frame = 0
 
     public constructor(graph: Graph, nodeDrawer: NodeDrawer, zoomLayer: SVGGElement, frontBefore: SVGGElement) {
         this.graph = graph
         this.nodeDrawer = nodeDrawer
+        this.markdown = new NoteContentRenderer(graph)
         this.back = svg('g', { class: 'pvt-drawings' })
         this.over = svg('g', { class: 'pvt-drawings pvt-drawings-over' })
         this.front = svg('g', { class: 'pvt-drawings-front' })
@@ -256,6 +251,8 @@ export class DrawingDrawer {
         field.classList.toggle('is-plain', plain)
         field.setAttribute('aria-label', this.graph.i18n.t('draw.panel.text'))
         fo.append(field)
+        // `[[` offers the graph's nodes, as in a note. Made first, so its keys are seen first.
+        const typeahead = nodeReferenceTypeahead(field, this.graph)
         // Lines are broken only where the writer breaks them. Text that runs past its room
         // pushes the box out, right and down, never in; an arrow's label just grows.
         field.wrap = 'off'
@@ -289,6 +286,8 @@ export class DrawingDrawer {
             this.graph.drawingManager.editDrawing(drawing)
         })
         field.addEventListener('keydown', event => {
+            // A key the open reference list took is not the editor's.
+            if (event.defaultPrevented) return
             if (event.key === 'Escape' || (event.key === 'Enter' && (event.ctrlKey || event.metaKey))) {
                 event.preventDefault()
                 close()
@@ -297,6 +296,7 @@ export class DrawingDrawer {
         const close = () => {
             if (this.editor?.drawing !== drawing) return
             this.editor = null
+            typeahead.destroy()
             // Focus back to the graph, or its shortcuts — Ctrl+Z first — stop answering.
             const refocus = document.activeElement === field || document.activeElement === document.body
             fo.remove()
@@ -417,16 +417,24 @@ export class DrawingDrawer {
         lineStyle(frame, drawing)
         g.append(frame)
         if (!drawing.titled || !drawing.text || this.writing(drawing)) return
-        // The title keeps its line breaks, and the rule goes under its last line.
+        // The title is Markdown, ruled off under its last line.
         const pad = 20
-        const leading = drawing.textSize * 1.25
-        const title = textLines(svg('text', { class: 'pvt-drawing-section-title', x: pad, y: pad + drawing.textSize * 0.85 }), drawing.text, pad, 0, leading)
-        title.style.fontSize = `${drawing.textSize}px`
-        title.style.fill = drawing.color
-        const rule = pad + drawing.textSize + 8 + (drawing.text.split('\n').length - 1) * leading
-        const underline = svg('line', { class: 'pvt-drawing-section-underline', x1: pad, x2: Math.max(pad, drawing.width - pad), y1: rule, y2: rule })
-        underline.style.stroke = drawing.color
-        g.append(title, underline)
+        const fo = svg('foreignObject', { class: 'pvt-drawing-text-box', x: pad, y: pad - 6, width: Math.max(0, drawing.width - pad * 2), height: Math.max(0, drawing.height - pad) })
+        const title = this.markdownBox('pvt-drawing-section-title', drawing.text, drawing.textSize)
+        title.style.color = drawing.color
+        title.style.borderBottomColor = drawing.color
+        fo.append(title)
+        g.append(fo)
+    }
+
+    /** A box of rendered Markdown, in a drawing's text size. */
+    private markdownBox(className: string, text: string, size: number): HTMLDivElement {
+        const box = document.createElementNS(XHTML_NS, 'div') as HTMLDivElement
+        box.className = `${className} pvt-markdown`
+        box.style.fontSize = `${size}px`
+        // A drawing's lines break where they were typed, as on the canvas while it is written.
+        this.markdown.renderText(text, box, true)
+        return box
     }
 
     private paintShape(g: SVGGElement, drawing: Drawing): void {
@@ -460,9 +468,9 @@ export class DrawingDrawer {
         div.className = 'pvt-drawing-text'
         div.classList.toggle('is-plain', drawing.shape === 'text')
         div.classList.toggle('is-caption', caption)
-        div.style.fontSize = `${drawing.textSize}px`
         div.style.color = drawing.shape === 'text' ? drawing.color : ''
-        div.textContent = drawing.text
+        // One block inside, so the box centres the whole text however many paragraphs it has.
+        div.append(this.markdownBox('pvt-drawing-text-body', drawing.text, drawing.textSize))
         fo.append(div)
         g.append(fo)
     }
@@ -521,22 +529,22 @@ export class DrawingDrawer {
         const selected = editable ? this.getSelected() : null
         if (selected && !this.writing(selected)) children.push(...this.handles(selected))
         this.front.replaceChildren(...children)
-        // A label's background is sized from its text, once the text is in the document.
-        this.front.querySelectorAll<SVGGElement>('.pvt-drawing-label').forEach(label => {
-            const box = label.querySelector('text')?.getBBox()
-            const bg = label.querySelector('rect')
-            if (box?.width && bg) setAttrs(bg, { x: box.x - 6, y: box.y - 3, width: box.width + 12, height: box.height + 6 })
-        })
     }
 
     private arrowLabel(arrow: Drawing, middle: Point, editable: boolean): SVGGElement {
         const [dx, dy] = arrow.labelOffset ?? [0, 0]
         const g = svg('g', { class: 'pvt-drawing-label', 'data-drawing': arrow.domID, transform: `translate(${middle.x + dx},${middle.y + dy})` })
-        const count = arrow.text.split('\n').length
-        const text = textLines(svg('text', { 'text-anchor': 'middle' }), arrow.text, 0, `${(-(count - 1) / 2) * 1.25 + 0.35}em`, '1.25em')
-        text.style.fontSize = `${arrow.textSize}px`
-        text.style.fill = arrow.color
-        g.append(svg('rect', { rx: 4 }), text)
+        // Room enough around the middle; the label itself is centred in it and sized to its text.
+        const width = 480
+        const height = arrow.textSize * 1.4 * (arrow.text.split('\n').length + 2) + 12
+        const fo = svg('foreignObject', { x: -width / 2, y: -height / 2, width, height })
+        const label = this.markdownBox('pvt-drawing-label-body', arrow.text, arrow.textSize)
+        label.style.color = arrow.color
+        const frame = document.createElementNS(XHTML_NS, 'div') as HTMLDivElement
+        frame.className = 'pvt-drawing-label-frame'
+        frame.append(label)
+        fo.append(frame)
+        g.append(fo)
         if (editable) {
             this.drag(g, () => {
                 this.select(arrow)
@@ -772,6 +780,12 @@ export class DrawingDrawer {
         for (const type of ['mousedown', 'touchstart', 'click', 'dblclick']) target.addEventListener(type, e => e.stopPropagation())
         target.addEventListener('pointerdown', (event: PointerEvent) => {
             if (event.button !== 0 || this.toolArmed()) return
+            // A node reference in the text is a link, not a handle: its click selects the
+            // node. Picking the drawing would redraw it under the pointer and lose the click.
+            if ((event.target as Element).closest('.pvt-node-reference.resolved')) {
+                event.stopPropagation()
+                return
+            }
             event.stopPropagation()
             event.preventDefault()
             const scale = this.zoomScale()
