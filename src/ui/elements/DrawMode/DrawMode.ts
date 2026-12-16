@@ -115,6 +115,7 @@ export class DrawMode extends UIComponent {
         this.track(drawer.subscribe({
             selectionChange: () => {
                 this.panel?.refresh()
+                if (this.tool() !== 'arrow' && !this.arrowSelected()) drawer.showTargets([])
                 this.bindSelectionKeys(drawer.getSelection().length > 0)
             },
             // Text is written on the canvas; the Draw mode comes up for the rest of the style.
@@ -131,11 +132,16 @@ export class DrawMode extends UIComponent {
         this.listen(surface, 'pointerdown', event => {
             if ((event as PointerEvent).button === 0) drawer.select(null)
         })
-        // With the Arrow tool, what a press would start from is outlined before the press.
+        // With the Arrow tool, what a press would start from is outlined before the press,
+        // its connection points with it. With an arrow selected, what its ends could be
+        // fixed to shows the same way as the pointer passes over it.
         this.listen(surface, 'pointermove', event => {
             const pointer = event as PointerEvent
-            if (this.store.getMode() !== DRAW_MODE || this.tool() !== 'arrow' || this.pendingArrow || pointer.buttons) return
-            drawer.showTargets([drawer.endAt(drawer.toGraph(pointer))])
+            if (this.store.getMode() !== DRAW_MODE || this.pendingArrow || pointer.buttons) return
+            const drawing = this.tool() === 'arrow' || this.arrowSelected()
+            if (!drawing) return
+            const end = drawer.endAt(drawer.toGraph(pointer), drawer.getSelected()?.id)
+            drawer.showTargets([end], this.tool() === 'arrow')
         })
         this.listen(surface, 'pointerleave', () => {
             if (!this.pendingArrow) drawer.showTargets([])
@@ -277,6 +283,11 @@ export class DrawMode extends UIComponent {
         // A text is written straight away; a shape's text and a section's title wait for a
         // double-click, or for the title to be asked for in the panel.
         if (drawing.kind === 'shape' && drawing.shape === 'text') this.drawer?.edit(drawing)
+    }
+
+    /** Whether the one drawing selected is an arrow, whose ends can be moved. */
+    private arrowSelected(): boolean {
+        return this.drawer?.getSelected()?.kind === 'arrow'
     }
 
     private drawStroke(event: PointerEvent): void {

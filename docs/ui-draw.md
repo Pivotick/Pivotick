@@ -25,7 +25,9 @@ selected, it changes what they share on all of them at once.
 - **Sections** hold what is inside them when drawn or resized: nodes, notes, shapes and
   smaller sections move with the section. Drop something in to add it; right-click
   **Take in everything inside** to gather what lies under it.
-- **Arrows** join nodes, notes or drawings and follow them. Drag the dot in the middle of a
+- **Arrows** join nodes, notes or drawings and follow them. Over a target, its connection
+  points show: drop an end on one to fix it there, anywhere else on the target to let it
+  float and face the other end. Drag the dot in the middle of a
   segment to add a bend. An **elbow** arrow keeps to level and upright legs, as in
   draw.io: drag the grip in the middle of a leg to slide it across, and double-click a
   grip for the automatic route again. Their heads can be open, filled, a dot, a diamond or a bar, and

@@ -1,13 +1,13 @@
 import type { Graph } from '../../Graph'
 import type { Node } from '../../Node'
-import { arrowEndTarget, type ArrowEnd, type Drawing, type DrawingAlign, type DrawingFont, type DrawingLineStyle, type DrawingVerticalAlign } from '../../Drawing'
+import { arrowEndTarget, type ArrowAnchor, type ArrowEnd, type Drawing, type DrawingAlign, type DrawingFont, type DrawingLineStyle, type DrawingVerticalAlign } from '../../Drawing'
 import type { NodeDrawer } from './NodeDrawer'
 import { layerOf } from '../../DrawingManager'
 import { createSvgElement as svg } from '../../utils/ElementCreation'
 import { NoteContentRenderer } from '../../plugins/noteContentRenderers/NoteContentRenderer'
 import { nodeReferenceTypeahead } from '../../plugins/noteContentRenderers/markdown/nodeReferenceTypeahead'
 import {
-    anchorOnBorder, arrowHeads, borderOut, boxBorder, center, contains, curveControl, curvePath, elbowLine, elbowPoints, facingBorder, isSolidHead,
+    arrowHeads, borderOut, boxBorder, center, contains, curveControl, curvePath, elbowLine, elbowPoints, facingBorder, isSolidHead,
     outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, slideLeg, smoothPath, squareExit, strokeTips, textBox,
     type Box, type ElbowEnd, type Point,
 } from '../../utils/DrawingGeometry'
@@ -21,6 +21,8 @@ export const DRAW_MODE = 'draw'
 
 /** How far an elbow arrow goes straight out of what it is attached to before it turns, in graph units. */
 const LEAD = 18
+/** How near, in screen pixels, an arrow end comes to a connection point before it takes it. */
+const ANCHOR_SNAP = 12
 /** How near, in screen pixels, a slid leg comes into line with its neighbours before it snaps there. */
 const SNAP = 8
 
@@ -127,6 +129,8 @@ export class DrawingDrawer {
     private readonly editLayer: SVGGElement
     private editor: { drawing: Drawing, close: () => void, follow: () => void } | null = null
     private selectedIds: string[] = []
+    /** What {@link showTargets} last drew, so the same is not drawn again. */
+    private shownTargets = ''
     /** A drawing's text is Markdown, rendered as a note's content is, `[[node]]` references included. */
     private readonly markdown: NoteContentRenderer
     private listeners: DrawingDrawerListener[] = []
@@ -228,21 +232,65 @@ export class DrawingDrawer {
      * released; free points are left out. The canvas cursor says whether the pointer is
      * over something to attach to. `[]` clears both.
      */
-    public showTargets(ends: Array<ArrowEnd | null | undefined>): void {
+    public showTargets(ends: Array<ArrowEnd | null | undefined>, cursor = true): void {
         const scale = this.zoomScale()
+        // The pointer moves far more often than what it is over changes: draw only a change.
+        const shown = JSON.stringify([ends, scale, cursor])
+        if (shown === this.shownTargets) return
+        this.shownTargets = shown
         const pad = 5 / scale
-        const rings = ends.flatMap(end => {
+        const marks = ends.flatMap(end => {
             const target = end ? this.targetBox(end) : null
-            if (!target) return []
+            if (!end || !target) return []
             const { x, y, width, height } = target.box
-            return [svg(target.node ? 'ellipse' : 'rect', target.node
+            // An end on a connection point lights it; one anywhere else on the target
+            // floats, and the whole outline says so.
+            const at = 'at' in end ? end.at : undefined
+            const ring = svg(target.node ? 'ellipse' : 'rect', target.node
                 ? { class: 'pvt-drawing-target', cx: x + width / 2, cy: y + height / 2, rx: width / 2 + pad, ry: height / 2 + pad }
-                : { class: 'pvt-drawing-target', x: x - pad, y: y - pad, width: width + pad * 2, height: height + pad * 2, rx: 6 / scale })]
+                : { class: 'pvt-drawing-target', x: x - pad, y: y - pad, width: width + pad * 2, height: height + pad * 2, rx: 6 / scale })
+            ring.style.strokeWidth = `${2 / scale}px`
+            ring.classList.toggle('is-floating', !at)
+            const points = this.anchors(target).map(anchor => {
+                const taken = !!at && Math.abs(at[0] - anchor.at[0]) < 0.002 && Math.abs(at[1] - anchor.at[1]) < 0.002
+                const dot = svg('circle', { class: 'pvt-drawing-anchor', cx: anchor.point.x, cy: anchor.point.y, r: (taken ? 6 : 4) / scale })
+                dot.classList.toggle('is-taken', taken)
+                dot.style.strokeWidth = `${1.5 / scale}px`
+                return dot
+            })
+            return [ring, ...points]
         })
-        rings.forEach(ring => ring.style.strokeWidth = `${2 / scale}px`)
-        this.targets.replaceChildren(...rings)
+        this.targets.replaceChildren(...marks)
+        if (!cursor) return
         const last = ends[ends.length - 1]
         this.setCursor(ends.length ? (last && arrowEndTarget(last) ? 'attach' : null) : null)
+    }
+
+    /**
+     * Where an arrow end can be fixed on a target: on its outline, the middle and the
+     * quarters of each side of a box, eight points round a node.
+     */
+    private anchors(target: { box: Box, node?: Node, drawing?: Drawing }): Array<{ at: ArrowAnchor, point: Point }> {
+        const { box, node, drawing } = target
+        const c = center(box)
+        const places: Array<[number, number]> = node
+            ? [[0.5, 0], [1, 0], [1, 0.5], [1, 1], [0.5, 1], [0, 1], [0, 0.5], [0, 0]]
+            : [[0.25, 0], [0.5, 0], [0.75, 0], [1, 0.25], [1, 0.5], [1, 0.75], [0.75, 1], [0.5, 1], [0.25, 1], [0, 0.75], [0, 0.5], [0, 0.25]]
+        return places.map(([u, v]) => {
+            const onBox = { x: box.x + u * box.width, y: box.y + v * box.height }
+            let point = onBox
+            if (node) {
+                // On the node's own rim, the way of that point of its box.
+                const length = Math.hypot(onBox.x - c.x, onBox.y - c.y) || 1
+                const [ux, uy] = [(onBox.x - c.x) / length, (onBox.y - c.y) / length]
+                const reach = this.nodeDrawer.borderReach(node, ux, uy, 0)
+                point = { x: c.x + ux * reach, y: c.y + uy * reach }
+            } else if (drawing?.kind === 'shape' && drawing.shape !== 'text') {
+                point = shapeBorder(drawing.shape, box, onBox)
+            }
+            const fraction = (n: number) => Math.round(n * 1000) / 1000
+            return { at: [fraction((point.x - box.x) / (box.width || 1)), fraction((point.y - box.y) / (box.height || 1))], point }
+        })
     }
 
     /** The section lighting up for a moment: something went in. */
@@ -1117,22 +1165,39 @@ export class DrawingDrawer {
      * `exclude` is the arrow being drawn, which must not attach to itself.
      */
     public endAt(p: Point, exclude?: string): ArrowEnd {
+        const end = this.targetAt(p, exclude)
+        if (!end) return { x: p.x, y: p.y }
+        // Near one of its connection points, the end is fixed there; anywhere else on
+        // the target it floats, facing the other end.
+        const target = this.targetBox(end)
+        const reach = ANCHOR_SNAP / this.zoomScale()
+        const near = target && this.anchors(target)
+            .map(anchor => ({ ...anchor, distance: Math.hypot(anchor.point.x - p.x, anchor.point.y - p.y) }))
+            .filter(anchor => anchor.distance <= reach)
+            .sort((a, b) => a.distance - b.distance)[0]
+        return near ? { ...end, at: near.at } : end
+    }
+
+    /** The topmost node, note or drawing at `p`, but `exclude`: an end on it, floating. */
+    private targetAt(p: Point, exclude?: string): ArrowEnd | null {
+        // A connection point lies on the outline, so a target is found a little out from it too.
+        const margin = ANCHOR_SNAP / this.zoomScale()
         const nodes = this.graph.getCanvasNodes()
         for (let i = nodes.length - 1; i >= 0; i--) {
-            const box = this.nodeBox(nodes[i])
-            if (contains(box, p)) return { node: nodes[i].id }
+            if (contains(this.nodeBox(nodes[i]), p, margin)) return { node: nodes[i].id }
         }
         const notes = this.graph.noteManager.getVisibleNotes()
         for (let i = notes.length - 1; i >= 0; i--) {
-            if (contains(notes[i], p)) return { note: notes[i].id, at: anchorOnBorder(notes[i], p) }
+            if (contains(notes[i], p, margin)) return { note: notes[i].id }
         }
         // Shapes and strokes over sections; the last drawn on top; the smallest section first.
         const manager = this.graph.drawingManager
         for (const d of manager.getVisibleDrawings().reverse()) {
             const box = d.kind === 'shape' || d.kind === 'stroke' ? d.getBox() : null
-            if (box && d.id !== exclude && contains(box, p, d.kind === 'stroke' ? 6 : 0)) return { drawing: d.id, at: anchorOnBorder(box, p) }
+            if (box && d.id !== exclude && contains(box, p, margin)) return { drawing: d.id }
         }
         const section = manager.sectionAt(p.x, p.y)
-        return section ? { drawing: section.id, at: anchorOnBorder(section, p) } : { x: p.x, y: p.y }
+        return section ? { drawing: section.id } : null
     }
+
 }

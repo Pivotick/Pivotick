@@ -187,35 +187,60 @@ export function facingBorder(box: Box, target: Point): Point {
 }
 
 /**
- * Where the line from a shape's centre to `target` meets its outline: on the ellipse of
- * the round shapes, on the rhombus of a diamond, on the box otherwise.
+ * The corners of a shape whose outline is all straight lines — a triangle, a star — in a
+ * `w` × `h` box: read off its outline. `null` for a shape with a curve in it.
+ */
+function polygon(shape: DrawingShape, w: number, h: number): Point[] | null {
+    // Only the first figure: a sticky note's fold is drawn as a second one.
+    const d = outlinePath(shape, w, h).split(/(?=M)/)[0]
+    if (!d || /[^MLHVZ\d.,\s-]/i.test(d)) return null
+    const points: Point[] = []
+    let at: Point = { x: 0, y: 0 }
+    for (const [, command, args] of d.matchAll(/([MLHVZ])([^MLHVZ]*)/g)) {
+        const n = args.split(/[\s,]+/).filter(Boolean).map(Number)
+        if (command === 'H') at = { x: n[0], y: at.y }
+        else if (command === 'V') at = { x: at.x, y: n[0] }
+        else if (command === 'M' || command === 'L') at = { x: n[0], y: n[1] }
+        else continue
+        points.push(at)
+    }
+    return points.length > 2 ? points : null
+}
+
+/**
+ * Where the line from a shape's centre to `target` meets its outline: exactly on a shape of
+ * straight sides, on the ellipse of the round shapes, on the box otherwise. A target inside
+ * the outline is its own point.
  */
 export function shapeBorder(shape: DrawingShape, box: Box, target: Point): Point {
     const c = center(box)
     const dx = target.x - c.x
     const dy = target.y - c.y
     if (!dx && !dy) return c
-    const rx = box.width / 2
-    const ry = box.height / 2
+    const corners = polygon(shape, box.width, box.height)
     let t: number
-    if (shape === 'ellipse' || shape === 'cloud' || shape === 'star') t = 1 / Math.hypot(dx / rx, dy / ry)
-    else if (shape === 'diamond') t = 1 / (Math.abs(dx) / rx + Math.abs(dy) / ry)
-    else return boxBorder(box, target)
-    // Stars and clouds: a little inside the ellipse, where their outline mostly is.
-    if (shape === 'star') t *= 0.75
-    else if (shape === 'cloud') t *= 0.95
+    if (corners) {
+        // The farthest crossing of the ray with the sides: a star's centre sees one.
+        t = 0
+        corners.forEach((p, i) => {
+            const q = corners[(i + 1) % corners.length]
+            const [ax, ay] = [box.x + p.x - c.x, box.y + p.y - c.y]
+            const [ex, ey] = [q.x - p.x, q.y - p.y]
+            const denom = dx * ey - dy * ex
+            if (Math.abs(denom) < 1e-9) return
+            const along = (ax * ey - ay * ex) / denom
+            const on = (ax * dy - ay * dx) / denom
+            if (along > 0 && on >= -1e-6 && on <= 1 + 1e-6) t = Math.max(t, along)
+        })
+        if (!t) return boxBorder(box, target)
+    } else if (shape === 'ellipse' || shape === 'cloud') {
+        t = 1 / Math.hypot(dx / (box.width / 2), dy / (box.height / 2))
+        // A cloud's outline lies a little inside the ellipse, where its bumps mostly are.
+        if (shape === 'cloud') t *= 0.95
+    } else {
+        return boxBorder(box, target)
+    }
     return { x: c.x + dx * Math.min(t, 1), y: c.y + dy * Math.min(t, 1) }
-}
-
-/** The point's place on the box, as fractions, moved onto the nearest side. */
-export function anchorOnBorder(box: Box, p: Point): [number, number] {
-    const clamp = (n: number) => Math.min(1, Math.max(0, Number.isFinite(n) ? n : 0.5))
-    const u = clamp((p.x - box.x) / box.width)
-    const v = clamp((p.y - box.y) / box.height)
-    const distances = [u * box.width, (1 - u) * box.width, v * box.height, (1 - v) * box.height]
-    const side = distances.indexOf(Math.min(...distances))
-    const at: [number, number] = side === 0 ? [0, v] : side === 1 ? [1, v] : side === 2 ? [u, 0] : [u, 1]
-    return [Math.round(at[0] * 1000) / 1000, Math.round(at[1] * 1000) / 1000]
 }
 
 /**

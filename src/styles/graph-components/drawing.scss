@@ -183,6 +183,22 @@
     stroke-dasharray: 5 3;
     pointer-events: none;
     animation: pvt-drawing-target-in 0.12s ease-out;
+
+    // An end fixed on a point: the point says where, the outline only what.
+    &:not(.is-floating) {
+        fill: transparent;
+    }
+}
+
+// Where an arrow end can be fixed; the one it would take, filled.
+.pvt-drawing-anchor {
+    fill: var(--pvt-bg-color-0);
+    stroke: var(--pvt-theme-primary);
+    pointer-events: none;
+
+    &.is-taken {
+        fill: var(--pvt-theme-primary);
+    }
 }
 
 @keyframes pvt-drawing-target-in {
