@@ -1036,6 +1036,7 @@ export const messagesDe: Messages = {
     "draw.shape.octagon": "Achteck",
     "draw.shape.document": "Dokument",
     "draw.shape.note": "Haftnotiz",
+    "draw.elbow.leg.title": "Ziehen, um dieses Segment zu verschieben · Doppelklick für den automatischen Verlauf",
     "draw.kind.section": "Abschnitt",
     "draw.kind.arrow": "Pfeil",
     "draw.kind.shape": "Form",

@@ -26,7 +26,9 @@ selected, it changes what they share on all of them at once.
   smaller sections move with the section. Drop something in to add it; right-click
   **Take in everything inside** to gather what lies under it.
 - **Arrows** join nodes, notes or drawings and follow them. Drag the dot in the middle of a
-  segment to add a bend. Their heads can be open, filled, a dot, a diamond or a bar, and
+  segment to add a bend. An **elbow** arrow keeps to level and upright legs, as in
+  draw.io: drag the grip in the middle of a leg to slide it across, and double-click a
+  grip for the automatic route again. Their heads can be open, filled, a dot, a diamond or a bar, and
   dashes can run along them to show a flow. A pen stroke can carry heads too.
 - **Shapes** come in sixteen outlines and can hold a picture, fitted or filling the shape.
 - **Text** is written straight on the canvas: double-click a drawing to edit it. It is

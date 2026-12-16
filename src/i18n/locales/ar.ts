@@ -1296,6 +1296,7 @@ export const messagesAr: Messages = {
     "draw.shape.octagon": "ثماني",
     "draw.shape.document": "مستند",
     "draw.shape.note": "ملاحظة لاصقة",
+    "draw.elbow.leg.title": "اسحب لتحريك هذا المقطع · انقر مرتين للمسار التلقائي",
     "draw.kind.section": "قسم",
     "draw.kind.arrow": "سهم",
     "draw.kind.shape": "شكل",

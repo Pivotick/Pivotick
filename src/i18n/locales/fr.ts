@@ -1036,6 +1036,7 @@ export const messagesFr: Messages = {
     "draw.shape.octagon": "Octogone",
     "draw.shape.document": "Document",
     "draw.shape.note": "Post-it",
+    "draw.elbow.leg.title": "Glisser pour déplacer ce segment · double-clic pour le tracé automatique",
     "draw.kind.section": "Section",
     "draw.kind.arrow": "Flèche",
     "draw.kind.shape": "Forme",

@@ -971,6 +971,7 @@ export const messagesZh: Messages = {
     "draw.shape.octagon": "八边形",
     "draw.shape.document": "文档",
     "draw.shape.note": "便签",
+    "draw.elbow.leg.title": "拖动以移动此段 · 双击恢复自动路线",
     "draw.kind.section": "分区",
     "draw.kind.arrow": "箭头",
     "draw.kind.shape": "形状",

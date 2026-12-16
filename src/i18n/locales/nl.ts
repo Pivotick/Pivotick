@@ -1036,6 +1036,7 @@ export const messagesNl: Messages = {
     "draw.shape.octagon": "Achthoek",
     "draw.shape.document": "Document",
     "draw.shape.note": "Plakbriefje",
+    "draw.elbow.leg.title": "Sleep om dit segment te verschuiven · dubbelklik voor de automatische route",
     "draw.kind.section": "Sectie",
     "draw.kind.arrow": "Pijl",
     "draw.kind.shape": "Vorm",

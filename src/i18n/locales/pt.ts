@@ -1036,6 +1036,7 @@ export const messagesPt: Messages = {
     "draw.shape.octagon": "Octógono",
     "draw.shape.document": "Documento",
     "draw.shape.note": "Nota adesiva",
+    "draw.elbow.leg.title": "Arraste para mover este segmento · clique duplo para o traçado automático",
     "draw.kind.section": "Secção",
     "draw.kind.arrow": "Seta",
     "draw.kind.shape": "Forma",

@@ -971,6 +971,7 @@ export const messagesJa: Messages = {
     "draw.shape.octagon": "八角形",
     "draw.shape.document": "書類",
     "draw.shape.note": "付箋",
+    "draw.elbow.leg.title": "ドラッグでこの区間を移動 · ダブルクリックで自動ルート",
     "draw.kind.section": "セクション",
     "draw.kind.arrow": "矢印",
     "draw.kind.shape": "図形",

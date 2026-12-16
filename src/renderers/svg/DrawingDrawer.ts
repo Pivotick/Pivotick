@@ -7,9 +7,9 @@ import { createSvgElement as svg } from '../../utils/ElementCreation'
 import { NoteContentRenderer } from '../../plugins/noteContentRenderers/NoteContentRenderer'
 import { nodeReferenceTypeahead } from '../../plugins/noteContentRenderers/markdown/nodeReferenceTypeahead'
 import {
-    anchorOnBorder, arrowHeads, boxBorder, center, contains, curveControl, curvePath, elbowRoute, facingBorder, isSolidHead,
-    orthogonalRoute, outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, smoothPath, squareExit, strokeTips, textBox,
-    type Box, type Point,
+    anchorOnBorder, arrowHeads, borderOut, boxBorder, center, contains, curveControl, curvePath, elbowLine, elbowPoints, facingBorder, isSolidHead,
+    outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, slideLeg, smoothPath, squareExit, strokeTips, textBox,
+    type Box, type ElbowEnd, type Point,
 } from '../../utils/DrawingGeometry'
 
 const XHTML_NS = 'http://www.w3.org/1999/xhtml'
@@ -18,6 +18,11 @@ const HANDLE = 12
 const MIN_SIZE = 24
 /** The rail mode drawings are made in. */
 export const DRAW_MODE = 'draw'
+
+/** How far an elbow arrow goes straight out of what it is attached to before it turns, in graph units. */
+const LEAD = 18
+/** How near, in screen pixels, a slid leg comes into line with its neighbours before it snaps there. */
+const SNAP = 8
 
 /** A stroke of this many points or fewer is drawn as straight lines, not smoothed. */
 const STRAIGHT_STROKE = 4
@@ -34,6 +39,8 @@ interface ArrowGeometry {
     /** The last segment at each end, for the heads: [from, tip]. */
     tips: { start: [Point, Point], end: [Point, Point] }
     middle: Point
+    /** An elbow arrow's every point, its lead-outs kept: what its legs are slid by. */
+    legs?: Point[]
 }
 
 /** What the drawer tells the Draw mode: a pick, and an edit the user asked for. */
@@ -730,7 +737,7 @@ export class DrawingDrawer {
             }))
             return handle
         })
-        return [...ends, ...this.bendHandles(drawing, geometry.ends, scale)]
+        return [...ends, ...(geometry.legs ? this.legHandles(drawing, geometry.legs, scale) : this.bendHandles(drawing, geometry.ends, scale))]
     }
 
     /** A dashed outline round a selected drawing's box, a little out from it. */
@@ -808,6 +815,55 @@ export class DrawingDrawer {
                 this.graph.drawingManager.editDrawing(arrow)
             },
         }
+    }
+
+    /**
+     * An elbow arrow's grips: one in the middle of each leg between its lead-outs. A grip
+     * slides its leg across — a level leg up and down, an upright one left and right —
+     * and the turns follow; a double-click gives the arrow back its own route.
+     */
+    private legHandles(arrow: Drawing, points: Point[], scale: number): SVGElement[] {
+        const title = this.graph.i18n.t('draw.elbow.leg.title')
+        const grips: SVGElement[] = []
+        for (let k = 1; k < points.length - 2; k++) {
+            const [p, q] = [points[k], points[k + 1]]
+            const length = Math.hypot(q.x - p.x, q.y - p.y)
+            // A leg too short to take hold of at this zoom gets no grip.
+            if (length * scale < 16) continue
+            const flat = Math.abs(p.y - q.y) < 1
+            const [long, short] = [14 / scale, 6 / scale]
+            const grip = svg('rect', {
+                class: `pvt-drawing-handle pvt-drawing-leg ${flat ? 'is-level' : 'is-upright'}`,
+                x: (p.x + q.x) / 2 - (flat ? long : short) / 2, y: (p.y + q.y) / 2 - (flat ? short : long) / 2,
+                width: flat ? long : short, height: flat ? short : long, rx: short / 2,
+            })
+            const tip = svg('title', {})
+            tip.textContent = title
+            grip.append(tip)
+            this.drag(grip, () => {
+                const from = points.map(point => ({ ...point }))
+                const start = flat ? p.y : p.x
+                // What the leg snaps to: where it would line up with the legs either side.
+                const lines = [from[k - 1], from[k + 2]].filter(Boolean).map(point => flat ? point.y : point.x)
+                return {
+                    move: (dx, dy) => {
+                        let to = start + (flat ? dy : dx)
+                        const near = lines.find(line => Math.abs(line - to) * scale < SNAP)
+                        if (near !== undefined) to = near
+                        arrow.bends = slideLeg(from, k, to).map(({ x, y }) => [x, y])
+                        this.render()
+                    },
+                    end: () => this.graph.drawingManager.editDrawing(arrow),
+                }
+            })
+            grip.addEventListener('dblclick', event => {
+                event.stopPropagation()
+                arrow.bends = []
+                this.graph.drawingManager.editDrawing(arrow)
+            })
+            grips.push(grip)
+        }
+        return grips
     }
 
     /* ---------- gestures ---------- */
@@ -980,7 +1036,7 @@ export class DrawingDrawer {
         // An end aims at its nearest bend, if any, rather than at the other end.
         const reference = ends.map(({ end, target }) => target ? center(target.box) : end as Point)
         const aim = (i: number) => bends.length ? bends[i === 0 ? 0 : bends.length - 1] : reference[1 - i]
-        if (arrow.route === 'elbow' && bends.length) return this.squareGeometry(arrow, ends, bends, aim)
+        if (arrow.route === 'elbow') return this.elbowGeometry(arrow, ends, bends, aim)
         // Free points, anchored ends and drawings first; then nodes aim at them.
         const points: Array<Point | null> = ends.map(({ end, target }, i) => {
             if (!target) return { x: (end as Point).x, y: (end as Point).y }
@@ -1013,7 +1069,7 @@ export class DrawingDrawer {
                 middle: { x: 0.25 * a.x + 0.5 * control.x + 0.25 * b.x, y: 0.25 * a.y + 0.5 * control.y + 0.25 * b.y },
             }
         }
-        const route = bends.length ? [a, ...bends, b] : arrow.route === 'elbow' ? elbowRoute(a, b, ends[0].target?.box ?? null) : [a, b]
+        const route = [a, ...bends, b]
         return {
             ends: [a, b],
             d: arrow.sketchy ? sketchyPath(route, arrow.id) : polylinePath(route),
@@ -1023,30 +1079,35 @@ export class DrawingDrawer {
     }
 
     /**
-     * An elbow arrow with bends: square all the way, every leg level or upright, as in
-     * draw.io. Each end leaves its target square on toward its nearest bend.
+     * An elbow arrow: level and upright legs only, as in draw.io. Each end leaves what it
+     * is attached to square on and goes straight out a little before it turns; between,
+     * the arrow takes the turns it was given by sliding its legs, or its own.
      */
-    private squareGeometry(arrow: Drawing, ends: Array<{ end: ArrowEnd, target: { box: Box, node?: Node } | null }>, bends: Point[], aim: (i: number) => Point): ArrowGeometry {
-        const exits = ends.map(({ end, target }, i) => {
+    private elbowGeometry(arrow: Drawing, ends: Array<{ end: ArrowEnd, target: { box: Box, node?: Node } | null }>, bends: Point[], aim: (i: number) => Point): ArrowGeometry {
+        const [a, b] = ends.map(({ end, target }, i): ElbowEnd => {
             const toward = aim(i)
             if (!target) {
+                // A free end leaves along the way the arrow mostly goes.
                 const p = end as Point
-                return { point: { x: p.x, y: p.y }, vertical: Math.abs(toward.y - p.y) > Math.abs(toward.x - p.x) }
+                const [dx, dy] = [toward.x - p.x, toward.y - p.y]
+                const out = Math.abs(dx) >= Math.abs(dy) ? { x: Math.sign(dx) || 1, y: 0 } : { x: 0, y: Math.sign(dy) || 1 }
+                return { point: { x: p.x, y: p.y }, out, lead: 0 }
             }
             const { box } = target
             if ('at' in end && end.at) {
                 const point = { x: box.x + end.at[0] * box.width, y: box.y + end.at[1] * box.height }
-                return { point, vertical: Math.abs(point.y - box.y) < 1 || Math.abs(point.y - box.y - box.height) < 1 }
+                return { point, out: borderOut(box, point), lead: LEAD }
             }
-            return squareExit(box, toward, !!target.node)
+            return { ...squareExit(box, toward, !!target.node), lead: LEAD }
         })
-        const route = orthogonalRoute([exits[0].point, ...bends, exits[1].point], exits[0].vertical, exits[1].vertical)
-        const [a, b] = [route[0], route[route.length - 1]]
+        const legs = elbowPoints(a, b, bends)
+        const route = elbowLine(legs)
         return {
-            ends: [a, b],
+            ends: [route[0], route[route.length - 1]],
             d: arrow.sketchy ? sketchyPath(route, arrow.id) : polylinePath(route),
             tips: { start: [route[1], route[0]], end: [route[route.length - 2], route[route.length - 1]] },
             middle: routeMiddle(route),
+            legs,
         }
     }
 

@@ -4460,26 +4460,31 @@ msgid "Sticky note"
 msgstr "付箋"
 
 #: src/i18n/en/draw.ts:101
+msgctxt "draw.elbow.leg.title"
+msgid "Drag to slide this leg · double-click for the automatic route"
+msgstr "ドラッグでこの区間を移動 · ダブルクリックで自動ルート"
+
+#: src/i18n/en/draw.ts:102
 msgctxt "draw.kind.section"
 msgid "Section"
 msgstr "セクション"
 
-#: src/i18n/en/draw.ts:102
+#: src/i18n/en/draw.ts:103
 msgctxt "draw.kind.arrow"
 msgid "Arrow"
 msgstr "矢印"
 
-#: src/i18n/en/draw.ts:103
+#: src/i18n/en/draw.ts:104
 msgctxt "draw.kind.shape"
 msgid "Shape"
 msgstr "図形"
 
-#: src/i18n/en/draw.ts:104
+#: src/i18n/en/draw.ts:105
 msgctxt "draw.kind.stroke"
 msgid "Drawing"
 msgstr "手描き"
 
-#: src/i18n/en/draw.ts:105
+#: src/i18n/en/draw.ts:106
 msgctxt "draw.kind.text"
 msgid "Text"
 msgstr "テキスト"

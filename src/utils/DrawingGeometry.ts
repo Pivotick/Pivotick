@@ -218,59 +218,157 @@ export function anchorOnBorder(box: Box, p: Point): [number, number] {
     return [Math.round(at[0] * 1000) / 1000, Math.round(at[1] * 1000) / 1000]
 }
 
-/** A right-angled route: it leaves vertically from a top or bottom side, sideways otherwise. */
-export function elbowRoute(a: Point, b: Point, boxA: Box | null): Point[] {
-    if (Math.abs(a.x - b.x) < 1 || Math.abs(a.y - b.y) < 1) return [a, b]
-    const vertical = boxA
-        ? Math.abs(a.y - boxA.y) < 1 || Math.abs(a.y - (boxA.y + boxA.height)) < 1
-        : Math.abs(b.y - a.y) > Math.abs(b.x - a.x)
-    if (vertical) {
-        const y = (a.y + b.y) / 2
-        return [a, { x: a.x, y }, { x: b.x, y }, b]
-    }
-    const x = (a.x + b.x) / 2
-    return [a, { x, y: a.y }, { x, y: b.y }, b]
+/**
+ * One end of an elbow arrow: where it leaves what it is attached to, the way it leaves
+ * (a unit step: `{ x: 1, y: 0 }` is to the right), and how far it goes straight on before
+ * it may turn.
+ */
+export interface ElbowEnd {
+    point: Point
+    out: Point
+    lead: number
+}
+
+const level = (p: Point, q: Point) => Math.abs(p.y - q.y) < 1
+const upright = (p: Point, q: Point) => Math.abs(p.x - q.x) < 1
+
+/**
+ * Where a square route leaves a box toward `aim`: from the middle of the side that faces
+ * it, or straight across from a side the aim is level with. `round` keeps to the
+ * middles, where a round node's rim is.
+ */
+export function squareExit(box: Box, aim: Point, round: boolean): { point: Point, out: Point } {
+    const c = center(box)
+    const within = (lo: number, size: number, v: number) => !round && v >= lo && v <= lo + size
+    const up = aim.y < c.y
+    const left = aim.x < c.x
+    if (within(box.x, box.width, aim.x)) return { point: { x: aim.x, y: up ? box.y : box.y + box.height }, out: { x: 0, y: up ? -1 : 1 } }
+    if (within(box.y, box.height, aim.y)) return { point: { x: left ? box.x : box.x + box.width, y: aim.y }, out: { x: left ? -1 : 1, y: 0 } }
+    const vertical = Math.abs(aim.y - c.y) / box.height > Math.abs(aim.x - c.x) / box.width
+    return vertical
+        ? { point: { x: c.x, y: up ? box.y : box.y + box.height }, out: { x: 0, y: up ? -1 : 1 } }
+        : { point: { x: left ? box.x : box.x + box.width, y: c.y }, out: { x: left ? -1 : 1, y: 0 } }
+}
+
+/** The way out of a box from a point on its border: square off the side it is on. */
+export function borderOut(box: Box, p: Point): Point {
+    const distances = [p.x - box.x, box.x + box.width - p.x, p.y - box.y, box.y + box.height - p.y].map(Math.abs)
+    const side = distances.indexOf(Math.min(...distances))
+    return [{ x: -1, y: 0 }, { x: 1, y: 0 }, { x: 0, y: -1 }, { x: 0, y: 1 }][side]
 }
 
 /**
- * A route of horizontal and vertical legs only, through every point given, as draw.io
- * draws a connector. Between two points that do not line up it turns once. The first
- * leg leaves along `startVertical`, the last comes in along `endVertical`, and each leg
- * between turns square off the one before.
+ * A route of level and upright legs only, through every point given, as draw.io draws
+ * a connector. Between two points that do not line up it turns once: the first leg goes
+ * on the way the route was going, the last comes in along `endVertical`.
  */
-export function orthogonalRoute(points: Point[], startVertical: boolean, endVertical: boolean): Point[] {
+function orthogonalRoute(points: Point[], startVertical: boolean, endVertical: boolean): Point[] {
     const route = [points[0]]
     let vertical = startVertical
     for (let i = 1; i < points.length; i++) {
         const p = route[route.length - 1]
         const q = points[i]
-        if (Math.abs(p.x - q.x) < 1 || Math.abs(p.y - q.y) < 1) {
+        if (upright(p, q) || level(p, q)) {
             route.push(q)
-            vertical = Math.abs(p.y - q.y) < 1
+            // On top of the last point, the way goes on as it was.
+            if (!(upright(p, q) && level(p, q))) vertical = upright(p, q)
             continue
         }
-        // The way in is fixed for the last leg; the first of the two turns off it.
         const first = i === points.length - 1 ? !endVertical : vertical
         route.push(first ? { x: p.x, y: q.y } : { x: q.x, y: p.y }, q)
-        vertical = first
+        vertical = !first
     }
     return route
 }
 
+/** The turns an elbow arrow takes on its own, between its two lead-outs. */
+function autoTurns(a: Point, outA: Point, b: Point, outB: Point): Point[] {
+    const flatA = outA.y === 0
+    const flatB = outB.y === 0
+    if (flatA && flatB) {
+        // Ahead: across halfway; behind: round by halfway down.
+        if ((b.x - a.x) * outA.x > 0) {
+            const x = (a.x + b.x) / 2
+            return [{ x, y: a.y }, { x, y: b.y }]
+        }
+        const y = (a.y + b.y) / 2
+        return [{ x: a.x, y }, { x: b.x, y }]
+    }
+    if (!flatA && !flatB) {
+        if ((b.y - a.y) * outA.y > 0) {
+            const y = (a.y + b.y) / 2
+            return [{ x: a.x, y }, { x: b.x, y }]
+        }
+        const x = (a.x + b.x) / 2
+        return [{ x, y: a.y }, { x, y: b.y }]
+    }
+    // One turn, on the corner both ends go toward if there is one.
+    const corner = flatA ? { x: b.x, y: a.y } : { x: a.x, y: b.y }
+    const ahead = (from: Point, out: Point, to: Point) => (to.x - from.x) * out.x + (to.y - from.y) * out.y >= 0
+    return ahead(a, outA, corner) && ahead(b, outB, corner) ? [corner] : [flatA ? { x: a.x, y: b.y } : { x: b.x, y: a.y }]
+}
+
+/** The points without repeats, nor points in the middle of a straight run — except those `kept`. */
+function tidy(points: Point[], kept: (i: number) => boolean = () => false): Point[] {
+    const out: Point[] = []
+    const keep: boolean[] = []
+    points.forEach((p, i) => {
+        const last = out[out.length - 1]
+        // A kept point stays even on top of another: a lead-out of no length still counts.
+        if (last && !kept(i) && Math.abs(last.x - p.x) < 0.5 && Math.abs(last.y - p.y) < 0.5) return
+        out.push(p)
+        keep.push(kept(i))
+    })
+    for (let i = out.length - 2; i > 0; i--) {
+        const [p, q, r] = [out[i - 1], out[i], out[i + 1]]
+        if (!keep[i] && ((level(p, q) && level(q, r)) || (upright(p, q) && upright(q, r)))) {
+            out.splice(i, 1)
+            keep.splice(i, 1)
+        }
+    }
+    return out
+}
+
 /**
- * Where a square route leaves a box toward `aim`, and whether it leaves up or down:
- * straight across when the aim is level with a side, from the middle of the side it
- * faces otherwise. `round` keeps to the middles, where a round node's rim is.
+ * Every point of an elbow arrow: its start, the end of its lead-out, its `turns` — or,
+ * with none, those it takes on its own — the start of the other lead-out, and its end.
+ * Each lead-out is kept, so its two points are always the second and the next-to-last.
  */
-export function squareExit(box: Box, aim: Point, round: boolean): { point: Point, vertical: boolean } {
-    const c = center(box)
-    const level = (lo: number, size: number, v: number) => !round && v >= lo && v <= lo + size
-    if (level(box.x, box.width, aim.x)) return { point: { x: aim.x, y: aim.y < c.y ? box.y : box.y + box.height }, vertical: true }
-    if (level(box.y, box.height, aim.y)) return { point: { x: aim.x < c.x ? box.x : box.x + box.width, y: aim.y }, vertical: false }
-    const vertical = Math.abs(aim.y - c.y) / box.height > Math.abs(aim.x - c.x) / box.width
-    return vertical
-        ? { point: { x: c.x, y: aim.y < c.y ? box.y : box.y + box.height }, vertical }
-        : { point: { x: aim.x < c.x ? box.x : box.x + box.width, y: c.y }, vertical }
+export function elbowPoints(a: ElbowEnd, b: ElbowEnd, turns: Point[]): Point[] {
+    const leadA = { x: a.point.x + a.out.x * a.lead, y: a.point.y + a.out.y * a.lead }
+    const leadB = { x: b.point.x + b.out.x * b.lead, y: b.point.y + b.out.y * b.lead }
+    const inner = turns.length ? turns : autoTurns(leadA, a.out, leadB, b.out)
+    const route = orthogonalRoute([leadA, ...inner, leadB], a.out.y !== 0, b.out.y !== 0)
+    const all = [a.point, ...route, b.point]
+    const last = all.length - 1
+    return tidy(all, i => i <= 1 || i >= last - 1)
+}
+
+/** An elbow arrow's points as one path to draw: no point in the middle of a straight run. */
+export function elbowLine(points: Point[]): Point[] {
+    return tidy(points)
+}
+
+/**
+ * The turns of an elbow arrow once its leg `k` — from `points[k]` to `points[k + 1]` —
+ * is slid across to `to`: a y for a level leg, an x for an upright one. The lead-outs
+ * stay where they are: a leg sliding off one gets a new turn to join it.
+ */
+export function slideLeg(points: Point[], k: number, to: number): Point[] {
+    const flat = level(points[k], points[k + 1])
+    const slid = (p: Point): Point => flat ? { x: p.x, y: to } : { x: to, y: p.y }
+    const leads = points.slice(1, -1)
+    const j = k - 1
+    const out: Point[] = []
+    leads.forEach((p, i) => {
+        if (i !== j && i !== j + 1) return void out.push(p)
+        if (i === 0) out.push(p, slid(p))
+        else if (i === leads.length - 1) out.push(slid(p), p)
+        else out.push(slid(p))
+    })
+    // Back through the route's own tidying, so a leg slid into line with its neighbour
+    // takes its turns away.
+    return tidy(out, i => i === 0 || i === out.length - 1).slice(1, -1).map(p => ({ x: Math.round(p.x), y: Math.round(p.y) }))
 }
 
 /** The control point of a curved arrow: bowing to the left of its way, by a fifth of its length. */

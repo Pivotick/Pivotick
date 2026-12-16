@@ -98,6 +98,7 @@ export const drawMessages = {
     'draw.shape.octagon': 'Octagon',
     'draw.shape.document': 'Document',
     'draw.shape.note': 'Sticky note',
+    'draw.elbow.leg.title': 'Drag to slide this leg · double-click for the automatic route',
     'draw.kind.section': 'Section',
     'draw.kind.arrow': 'Arrow',
     'draw.kind.shape': 'Shape',

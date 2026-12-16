@@ -4460,26 +4460,31 @@ msgid "Sticky note"
 msgstr "便签"
 
 #: src/i18n/en/draw.ts:101
+msgctxt "draw.elbow.leg.title"
+msgid "Drag to slide this leg · double-click for the automatic route"
+msgstr "拖动以移动此段 · 双击恢复自动路线"
+
+#: src/i18n/en/draw.ts:102
 msgctxt "draw.kind.section"
 msgid "Section"
 msgstr "分区"
 
-#: src/i18n/en/draw.ts:102
+#: src/i18n/en/draw.ts:103
 msgctxt "draw.kind.arrow"
 msgid "Arrow"
 msgstr "箭头"
 
-#: src/i18n/en/draw.ts:103
+#: src/i18n/en/draw.ts:104
 msgctxt "draw.kind.shape"
 msgid "Shape"
 msgstr "形状"
 
-#: src/i18n/en/draw.ts:104
+#: src/i18n/en/draw.ts:105
 msgctxt "draw.kind.stroke"
 msgid "Drawing"
 msgstr "手绘"
 
-#: src/i18n/en/draw.ts:105
+#: src/i18n/en/draw.ts:106
 msgctxt "draw.kind.text"
 msgid "Text"
 msgstr "文本"
