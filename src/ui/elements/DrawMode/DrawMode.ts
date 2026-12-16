@@ -47,7 +47,7 @@ export class DrawMode extends UIComponent {
     }
 
     protected onAfterMount(): void {
-        this.panel = new DrawPanel(this.uiManager, () => this.drawer?.getSelected() ?? null, drawing => this.drawer?.edit(drawing))
+        this.panel = new DrawPanel(this.uiManager, () => this.drawer?.getSelection() ?? [], drawing => this.drawer?.edit(drawing))
         const panel = this.panel
         const tool = (id: DrawTool, icon: string): { id: string, label: string, icon: string, kind: 'default', run: () => void } => ({
             id, icon, kind: 'default', label: this.i18n.t(`draw.tool.${id}`), run: () => this.cancelArrow(),
@@ -306,7 +306,7 @@ export class DrawMode extends UIComponent {
         const drawer = this.drawer
         if (!drawer) return
         const points: Point[] = [drawer.toGraph(event)]
-        const style = { color: 'var(--pvt-theme-primary)', lineWidth: 1.5, dashed: true }
+        const style = { color: 'var(--pvt-theme-primary)', lineWidth: 1.5, lineStyle: 'dashed' as const }
         this.follow(p => {
             points.push(p)
             drawer.setPreview(`M${points.map(q => `${q.x},${q.y}`).join('L')}Z`, style)

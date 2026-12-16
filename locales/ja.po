@@ -4130,186 +4130,356 @@ msgid "Text"
 msgstr "文字"
 
 #: src/i18n/en/draw.ts:35
-msgctxt "draw.panel.dashed"
-msgid "Dashed"
-msgstr "破線"
+msgctxt "draw.panel.lineStyle.solid"
+msgid "Solid line"
+msgstr "実線"
 
 #: src/i18n/en/draw.ts:36
-msgctxt "draw.panel.sketchy.title"
-msgid "A slightly irregular line with an open head, never mistaken for an edge."
-msgstr "少し不規則な線と開いた矢じり。エッジと見間違えません。"
+msgctxt "draw.panel.lineStyle.dashed"
+msgid "Dashed line"
+msgstr "破線"
 
 #: src/i18n/en/draw.ts:37
+msgctxt "draw.panel.lineStyle.dotted"
+msgid "Dotted line"
+msgstr "点線"
+
+#: src/i18n/en/draw.ts:38
+msgctxt "draw.panel.sketchy.title"
+msgid "Hand-drawn: a slightly irregular line, never mistaken for an edge"
+msgstr "手描き：少し不規則な線で、エッジと見間違えません"
+
+#: src/i18n/en/draw.ts:39
+msgctxt "draw.panel.fillStyle.solid"
+msgid "Even fill"
+msgstr "ベタ塗り"
+
+#: src/i18n/en/draw.ts:40
+msgctxt "draw.panel.fillStyle.hatched"
+msgid "Hatched fill"
+msgstr "斜線"
+
+#: src/i18n/en/draw.ts:41
+msgctxt "draw.panel.fillStyle.dotted"
+msgid "Dotted fill"
+msgstr "ドット"
+
+#: src/i18n/en/draw.ts:42
+msgctxt "draw.panel.heads"
+msgid "Heads"
+msgstr "矢じり"
+
+#: src/i18n/en/draw.ts:43
+msgctxt "draw.panel.headShape.open"
+msgid "Open head"
+msgstr "開いた矢じり"
+
+#: src/i18n/en/draw.ts:44
+msgctxt "draw.panel.headShape.filled"
+msgid "Filled head"
+msgstr "塗りつぶした矢じり"
+
+#: src/i18n/en/draw.ts:45
+msgctxt "draw.panel.headShape.circle"
+msgid "Dot"
+msgstr "点"
+
+#: src/i18n/en/draw.ts:46
+msgctxt "draw.panel.headShape.diamond"
+msgid "Diamond"
+msgstr "ひし形"
+
+#: src/i18n/en/draw.ts:47
+msgctxt "draw.panel.headShape.bar"
+msgid "Bar"
+msgstr "バー"
+
+#: src/i18n/en/draw.ts:48
+msgctxt "draw.panel.effects"
+msgid "Effects"
+msgstr "効果"
+
+#: src/i18n/en/draw.ts:49
+msgctxt "draw.panel.shadow"
+msgid "Shadow"
+msgstr "影"
+
+#: src/i18n/en/draw.ts:50
+msgctxt "draw.panel.animated"
+msgid "Flow: dashes running along the arrow"
+msgstr "フロー：矢印に沿って破線が流れます"
+
+#: src/i18n/en/draw.ts:51
+msgctxt "draw.panel.font"
+msgid "Font"
+msgstr "フォント"
+
+#: src/i18n/en/draw.ts:52
+msgctxt "draw.panel.font.sans"
+msgid "Sans serif"
+msgstr "ゴシック体"
+
+#: src/i18n/en/draw.ts:53
+msgctxt "draw.panel.font.serif"
+msgid "Serif"
+msgstr "明朝体"
+
+#: src/i18n/en/draw.ts:54
+msgctxt "draw.panel.font.mono"
+msgid "Monospace"
+msgstr "等幅"
+
+#: src/i18n/en/draw.ts:55
+msgctxt "draw.panel.font.hand"
+msgid "Handwriting"
+msgstr "手書き風"
+
+#: src/i18n/en/draw.ts:56
+msgctxt "draw.panel.align"
+msgid "Align"
+msgstr "配置"
+
+#: src/i18n/en/draw.ts:57
+msgctxt "draw.panel.align.left"
+msgid "Left"
+msgstr "左"
+
+#: src/i18n/en/draw.ts:58
+msgctxt "draw.panel.align.center"
+msgid "Centre"
+msgstr "中央"
+
+#: src/i18n/en/draw.ts:59
+msgctxt "draw.panel.align.right"
+msgid "Right"
+msgstr "右"
+
+#: src/i18n/en/draw.ts:60
+msgctxt "draw.panel.align.top"
+msgid "Top"
+msgstr "上"
+
+#: src/i18n/en/draw.ts:61
+msgctxt "draw.panel.align.middle"
+msgid "Middle"
+msgstr "中央揃え"
+
+#: src/i18n/en/draw.ts:62
+msgctxt "draw.panel.align.bottom"
+msgid "Bottom"
+msgstr "下"
+
+#: src/i18n/en/draw.ts:63
+msgctxt "draw.panel.textColour"
+msgid "Text colour"
+msgstr "文字の色"
+
+#: src/i18n/en/draw.ts:64
+msgctxt "draw.panel.textColour.auto"
+msgid "Automatic"
+msgstr "自動"
+
+#: src/i18n/en/draw.ts:65
 msgctxt "draw.panel.route.straight"
 msgid "Straight"
 msgstr "直線"
 
-#: src/i18n/en/draw.ts:38
+#: src/i18n/en/draw.ts:66
 msgctxt "draw.panel.route.curved"
 msgid "Curved"
 msgstr "曲線"
 
-#: src/i18n/en/draw.ts:39
+#: src/i18n/en/draw.ts:67
 msgctxt "draw.panel.route.elbow"
 msgid "Elbow"
 msgstr "カギ型"
 
-#: src/i18n/en/draw.ts:40
+#: src/i18n/en/draw.ts:68
 msgctxt "draw.panel.heads.end"
 msgid "End"
 msgstr "終点"
 
-#: src/i18n/en/draw.ts:41
+#: src/i18n/en/draw.ts:69
 msgctxt "draw.panel.heads.start"
 msgid "Start"
 msgstr "始点"
 
-#: src/i18n/en/draw.ts:42
+#: src/i18n/en/draw.ts:70
 msgctxt "draw.panel.heads.both"
 msgid "Both"
 msgstr "両方"
 
-#: src/i18n/en/draw.ts:43
+#: src/i18n/en/draw.ts:71
 msgctxt "draw.panel.heads.none"
 msgid "None"
 msgstr "なし"
 
-#: src/i18n/en/draw.ts:44
+#: src/i18n/en/draw.ts:72
 msgctxt "draw.panel.shape"
 msgid "Shape"
 msgstr "図形"
 
-#: src/i18n/en/draw.ts:45
+#: src/i18n/en/draw.ts:73
 msgctxt "draw.panel.image"
 msgid "Picture"
 msgstr "画像"
 
-#: src/i18n/en/draw.ts:46
+#: src/i18n/en/draw.ts:74
 msgctxt "draw.panel.image.pick"
 msgid "Choose a picture…"
 msgstr "画像を選択…"
 
-#: src/i18n/en/draw.ts:47
+#: src/i18n/en/draw.ts:75
 msgctxt "draw.panel.image.change"
 msgid "Change the picture"
 msgstr "画像を変更"
 
-#: src/i18n/en/draw.ts:48
+#: src/i18n/en/draw.ts:76
 msgctxt "draw.panel.image.remove"
 msgid "Remove the picture"
 msgstr "画像を削除"
 
-#: src/i18n/en/draw.ts:49
+#: src/i18n/en/draw.ts:77
 msgctxt "draw.panel.image.size"
 msgid "How much of the shape the picture fills"
 msgstr "画像が図形を占める割合"
 
-#: src/i18n/en/draw.ts:50
+#: src/i18n/en/draw.ts:78
 msgctxt "draw.panel.image.fit"
 msgid "Show the whole picture inside the shape"
 msgstr "画像全体を図形内に表示"
 
-#: src/i18n/en/draw.ts:51
+#: src/i18n/en/draw.ts:79
 msgctxt "draw.panel.image.fill"
 msgid "Fill the whole shape with the picture"
 msgstr "画像で図形全体を埋める"
 
-#: src/i18n/en/draw.ts:52
+#: src/i18n/en/draw.ts:80
 msgctxt "draw.panel.delete"
 msgid "Delete"
 msgstr "削除"
 
-#: src/i18n/en/draw.ts:53
+#: src/i18n/en/draw.ts:81
 msgctxt "draw.order.forward"
 msgid "Bring forward"
 msgstr "前面へ"
 
-#: src/i18n/en/draw.ts:54
+#: src/i18n/en/draw.ts:82
 msgctxt "draw.order.backward"
 msgid "Send backward"
 msgstr "背面へ"
 
-#: src/i18n/en/draw.ts:55
+#: src/i18n/en/draw.ts:83
 msgctxt "draw.order.front"
 msgid "Bring to front"
 msgstr "最前面へ"
 
-#: src/i18n/en/draw.ts:56
+#: src/i18n/en/draw.ts:84
 msgctxt "draw.order.back"
 msgid "Send to back"
 msgstr "最背面へ"
 
-#: src/i18n/en/draw.ts:57
+#: src/i18n/en/draw.ts:85
 msgctxt "draw.shape.rect"
 msgid "Rectangle"
 msgstr "長方形"
 
-#: src/i18n/en/draw.ts:58
+#: src/i18n/en/draw.ts:86
 msgctxt "draw.shape.rounded"
 msgid "Rounded"
 msgstr "角丸"
 
-#: src/i18n/en/draw.ts:59
+#: src/i18n/en/draw.ts:87
 msgctxt "draw.shape.ellipse"
 msgid "Ellipse"
 msgstr "楕円"
 
-#: src/i18n/en/draw.ts:60
+#: src/i18n/en/draw.ts:88
 msgctxt "draw.shape.diamond"
 msgid "Diamond"
 msgstr "ひし形"
 
-#: src/i18n/en/draw.ts:61
+#: src/i18n/en/draw.ts:89
 msgctxt "draw.shape.triangle"
 msgid "Triangle"
 msgstr "三角形"
 
-#: src/i18n/en/draw.ts:62
+#: src/i18n/en/draw.ts:90
 msgctxt "draw.shape.hexagon"
 msgid "Hexagon"
 msgstr "六角形"
 
-#: src/i18n/en/draw.ts:63
+#: src/i18n/en/draw.ts:91
 msgctxt "draw.shape.star"
 msgid "Star"
 msgstr "星"
 
-#: src/i18n/en/draw.ts:64
+#: src/i18n/en/draw.ts:92
 msgctxt "draw.shape.cloud"
 msgid "Cloud"
 msgstr "雲"
 
-#: src/i18n/en/draw.ts:65
+#: src/i18n/en/draw.ts:93
 msgctxt "draw.shape.cylinder"
 msgid "Cylinder"
 msgstr "円柱"
 
-#: src/i18n/en/draw.ts:66
+#: src/i18n/en/draw.ts:94
 msgctxt "draw.shape.callout"
 msgid "Callout"
 msgstr "吹き出し"
 
-#: src/i18n/en/draw.ts:67
+#: src/i18n/en/draw.ts:95
+msgctxt "draw.shape.parallelogram"
+msgid "Parallelogram"
+msgstr "平行四辺形"
+
+#: src/i18n/en/draw.ts:96
+msgctxt "draw.shape.trapezoid"
+msgid "Trapezoid"
+msgstr "台形"
+
+#: src/i18n/en/draw.ts:97
+msgctxt "draw.shape.pentagon"
+msgid "Pentagon"
+msgstr "五角形"
+
+#: src/i18n/en/draw.ts:98
+msgctxt "draw.shape.octagon"
+msgid "Octagon"
+msgstr "八角形"
+
+#: src/i18n/en/draw.ts:99
+msgctxt "draw.shape.document"
+msgid "Document"
+msgstr "書類"
+
+#: src/i18n/en/draw.ts:100
+msgctxt "draw.shape.note"
+msgid "Sticky note"
+msgstr "付箋"
+
+#: src/i18n/en/draw.ts:101
 msgctxt "draw.kind.section"
 msgid "Section"
 msgstr "セクション"
 
-#: src/i18n/en/draw.ts:68
+#: src/i18n/en/draw.ts:102
 msgctxt "draw.kind.arrow"
 msgid "Arrow"
 msgstr "矢印"
 
-#: src/i18n/en/draw.ts:69
+#: src/i18n/en/draw.ts:103
 msgctxt "draw.kind.shape"
 msgid "Shape"
 msgstr "図形"
 
-#: src/i18n/en/draw.ts:70
+#: src/i18n/en/draw.ts:104
 msgctxt "draw.kind.stroke"
 msgid "Drawing"
 msgstr "手描き"
 
-#: src/i18n/en/draw.ts:71
+#: src/i18n/en/draw.ts:105
 msgctxt "draw.kind.text"
 msgid "Text"
 msgstr "テキスト"

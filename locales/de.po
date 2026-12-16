@@ -4195,186 +4195,356 @@ msgid "Text"
 msgstr "Text"
 
 #: src/i18n/en/draw.ts:35
-msgctxt "draw.panel.dashed"
-msgid "Dashed"
-msgstr "Gestrichelt"
+msgctxt "draw.panel.lineStyle.solid"
+msgid "Solid line"
+msgstr "Durchgezogene Linie"
 
 #: src/i18n/en/draw.ts:36
-msgctxt "draw.panel.sketchy.title"
-msgid "A slightly irregular line with an open head, never mistaken for an edge."
-msgstr "Eine leicht unregelmäßige Linie mit offener Spitze, nie mit einer Kante zu verwechseln."
+msgctxt "draw.panel.lineStyle.dashed"
+msgid "Dashed line"
+msgstr "Gestrichelte Linie"
 
 #: src/i18n/en/draw.ts:37
+msgctxt "draw.panel.lineStyle.dotted"
+msgid "Dotted line"
+msgstr "Gepunktete Linie"
+
+#: src/i18n/en/draw.ts:38
+msgctxt "draw.panel.sketchy.title"
+msgid "Hand-drawn: a slightly irregular line, never mistaken for an edge"
+msgstr "Handgezeichnet: eine leicht unregelmäßige Linie, nie mit einer Kante zu verwechseln"
+
+#: src/i18n/en/draw.ts:39
+msgctxt "draw.panel.fillStyle.solid"
+msgid "Even fill"
+msgstr "Gleichmäßige Füllung"
+
+#: src/i18n/en/draw.ts:40
+msgctxt "draw.panel.fillStyle.hatched"
+msgid "Hatched fill"
+msgstr "Schraffur"
+
+#: src/i18n/en/draw.ts:41
+msgctxt "draw.panel.fillStyle.dotted"
+msgid "Dotted fill"
+msgstr "Gepunktete Füllung"
+
+#: src/i18n/en/draw.ts:42
+msgctxt "draw.panel.heads"
+msgid "Heads"
+msgstr "Spitzen"
+
+#: src/i18n/en/draw.ts:43
+msgctxt "draw.panel.headShape.open"
+msgid "Open head"
+msgstr "Offene Spitze"
+
+#: src/i18n/en/draw.ts:44
+msgctxt "draw.panel.headShape.filled"
+msgid "Filled head"
+msgstr "Gefüllte Spitze"
+
+#: src/i18n/en/draw.ts:45
+msgctxt "draw.panel.headShape.circle"
+msgid "Dot"
+msgstr "Punkt"
+
+#: src/i18n/en/draw.ts:46
+msgctxt "draw.panel.headShape.diamond"
+msgid "Diamond"
+msgstr "Raute"
+
+#: src/i18n/en/draw.ts:47
+msgctxt "draw.panel.headShape.bar"
+msgid "Bar"
+msgstr "Balken"
+
+#: src/i18n/en/draw.ts:48
+msgctxt "draw.panel.effects"
+msgid "Effects"
+msgstr "Effekte"
+
+#: src/i18n/en/draw.ts:49
+msgctxt "draw.panel.shadow"
+msgid "Shadow"
+msgstr "Schatten"
+
+#: src/i18n/en/draw.ts:50
+msgctxt "draw.panel.animated"
+msgid "Flow: dashes running along the arrow"
+msgstr "Fluss: Striche laufen entlang des Pfeils"
+
+#: src/i18n/en/draw.ts:51
+msgctxt "draw.panel.font"
+msgid "Font"
+msgstr "Schrift"
+
+#: src/i18n/en/draw.ts:52
+msgctxt "draw.panel.font.sans"
+msgid "Sans serif"
+msgstr "Serifenlos"
+
+#: src/i18n/en/draw.ts:53
+msgctxt "draw.panel.font.serif"
+msgid "Serif"
+msgstr "Serif"
+
+#: src/i18n/en/draw.ts:54
+msgctxt "draw.panel.font.mono"
+msgid "Monospace"
+msgstr "Monospace"
+
+#: src/i18n/en/draw.ts:55
+msgctxt "draw.panel.font.hand"
+msgid "Handwriting"
+msgstr "Handschrift"
+
+#: src/i18n/en/draw.ts:56
+msgctxt "draw.panel.align"
+msgid "Align"
+msgstr "Ausrichtung"
+
+#: src/i18n/en/draw.ts:57
+msgctxt "draw.panel.align.left"
+msgid "Left"
+msgstr "Links"
+
+#: src/i18n/en/draw.ts:58
+msgctxt "draw.panel.align.center"
+msgid "Centre"
+msgstr "Mitte"
+
+#: src/i18n/en/draw.ts:59
+msgctxt "draw.panel.align.right"
+msgid "Right"
+msgstr "Rechts"
+
+#: src/i18n/en/draw.ts:60
+msgctxt "draw.panel.align.top"
+msgid "Top"
+msgstr "Oben"
+
+#: src/i18n/en/draw.ts:61
+msgctxt "draw.panel.align.middle"
+msgid "Middle"
+msgstr "Mittig"
+
+#: src/i18n/en/draw.ts:62
+msgctxt "draw.panel.align.bottom"
+msgid "Bottom"
+msgstr "Unten"
+
+#: src/i18n/en/draw.ts:63
+msgctxt "draw.panel.textColour"
+msgid "Text colour"
+msgstr "Textfarbe"
+
+#: src/i18n/en/draw.ts:64
+msgctxt "draw.panel.textColour.auto"
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: src/i18n/en/draw.ts:65
 msgctxt "draw.panel.route.straight"
 msgid "Straight"
 msgstr "Gerade"
 
-#: src/i18n/en/draw.ts:38
+#: src/i18n/en/draw.ts:66
 msgctxt "draw.panel.route.curved"
 msgid "Curved"
 msgstr "Gebogen"
 
-#: src/i18n/en/draw.ts:39
+#: src/i18n/en/draw.ts:67
 msgctxt "draw.panel.route.elbow"
 msgid "Elbow"
 msgstr "Gewinkelt"
 
-#: src/i18n/en/draw.ts:40
+#: src/i18n/en/draw.ts:68
 msgctxt "draw.panel.heads.end"
 msgid "End"
 msgstr "Ende"
 
-#: src/i18n/en/draw.ts:41
+#: src/i18n/en/draw.ts:69
 msgctxt "draw.panel.heads.start"
 msgid "Start"
 msgstr "Anfang"
 
-#: src/i18n/en/draw.ts:42
+#: src/i18n/en/draw.ts:70
 msgctxt "draw.panel.heads.both"
 msgid "Both"
 msgstr "Beide"
 
-#: src/i18n/en/draw.ts:43
+#: src/i18n/en/draw.ts:71
 msgctxt "draw.panel.heads.none"
 msgid "None"
 msgstr "Keine"
 
-#: src/i18n/en/draw.ts:44
+#: src/i18n/en/draw.ts:72
 msgctxt "draw.panel.shape"
 msgid "Shape"
 msgstr "Form"
 
-#: src/i18n/en/draw.ts:45
+#: src/i18n/en/draw.ts:73
 msgctxt "draw.panel.image"
 msgid "Picture"
 msgstr "Bild"
 
-#: src/i18n/en/draw.ts:46
+#: src/i18n/en/draw.ts:74
 msgctxt "draw.panel.image.pick"
 msgid "Choose a picture…"
 msgstr "Bild auswählen…"
 
-#: src/i18n/en/draw.ts:47
+#: src/i18n/en/draw.ts:75
 msgctxt "draw.panel.image.change"
 msgid "Change the picture"
 msgstr "Bild ändern"
 
-#: src/i18n/en/draw.ts:48
+#: src/i18n/en/draw.ts:76
 msgctxt "draw.panel.image.remove"
 msgid "Remove the picture"
 msgstr "Bild entfernen"
 
-#: src/i18n/en/draw.ts:49
+#: src/i18n/en/draw.ts:77
 msgctxt "draw.panel.image.size"
 msgid "How much of the shape the picture fills"
 msgstr "Wie viel der Form das Bild ausfüllt"
 
-#: src/i18n/en/draw.ts:50
+#: src/i18n/en/draw.ts:78
 msgctxt "draw.panel.image.fit"
 msgid "Show the whole picture inside the shape"
 msgstr "Das ganze Bild in der Form zeigen"
 
-#: src/i18n/en/draw.ts:51
+#: src/i18n/en/draw.ts:79
 msgctxt "draw.panel.image.fill"
 msgid "Fill the whole shape with the picture"
 msgstr "Die ganze Form mit dem Bild füllen"
 
-#: src/i18n/en/draw.ts:52
+#: src/i18n/en/draw.ts:80
 msgctxt "draw.panel.delete"
 msgid "Delete"
 msgstr "Löschen"
 
-#: src/i18n/en/draw.ts:53
+#: src/i18n/en/draw.ts:81
 msgctxt "draw.order.forward"
 msgid "Bring forward"
 msgstr "Eine Ebene nach vorne"
 
-#: src/i18n/en/draw.ts:54
+#: src/i18n/en/draw.ts:82
 msgctxt "draw.order.backward"
 msgid "Send backward"
 msgstr "Eine Ebene nach hinten"
 
-#: src/i18n/en/draw.ts:55
+#: src/i18n/en/draw.ts:83
 msgctxt "draw.order.front"
 msgid "Bring to front"
 msgstr "In den Vordergrund"
 
-#: src/i18n/en/draw.ts:56
+#: src/i18n/en/draw.ts:84
 msgctxt "draw.order.back"
 msgid "Send to back"
 msgstr "In den Hintergrund"
 
-#: src/i18n/en/draw.ts:57
+#: src/i18n/en/draw.ts:85
 msgctxt "draw.shape.rect"
 msgid "Rectangle"
 msgstr "Rechteck"
 
-#: src/i18n/en/draw.ts:58
+#: src/i18n/en/draw.ts:86
 msgctxt "draw.shape.rounded"
 msgid "Rounded"
 msgstr "Abgerundet"
 
-#: src/i18n/en/draw.ts:59
+#: src/i18n/en/draw.ts:87
 msgctxt "draw.shape.ellipse"
 msgid "Ellipse"
 msgstr "Ellipse"
 
-#: src/i18n/en/draw.ts:60
+#: src/i18n/en/draw.ts:88
 msgctxt "draw.shape.diamond"
 msgid "Diamond"
 msgstr "Raute"
 
-#: src/i18n/en/draw.ts:61
+#: src/i18n/en/draw.ts:89
 msgctxt "draw.shape.triangle"
 msgid "Triangle"
 msgstr "Dreieck"
 
-#: src/i18n/en/draw.ts:62
+#: src/i18n/en/draw.ts:90
 msgctxt "draw.shape.hexagon"
 msgid "Hexagon"
 msgstr "Sechseck"
 
-#: src/i18n/en/draw.ts:63
+#: src/i18n/en/draw.ts:91
 msgctxt "draw.shape.star"
 msgid "Star"
 msgstr "Stern"
 
-#: src/i18n/en/draw.ts:64
+#: src/i18n/en/draw.ts:92
 msgctxt "draw.shape.cloud"
 msgid "Cloud"
 msgstr "Wolke"
 
-#: src/i18n/en/draw.ts:65
+#: src/i18n/en/draw.ts:93
 msgctxt "draw.shape.cylinder"
 msgid "Cylinder"
 msgstr "Zylinder"
 
-#: src/i18n/en/draw.ts:66
+#: src/i18n/en/draw.ts:94
 msgctxt "draw.shape.callout"
 msgid "Callout"
 msgstr "Sprechblase"
 
-#: src/i18n/en/draw.ts:67
+#: src/i18n/en/draw.ts:95
+msgctxt "draw.shape.parallelogram"
+msgid "Parallelogram"
+msgstr "Parallelogramm"
+
+#: src/i18n/en/draw.ts:96
+msgctxt "draw.shape.trapezoid"
+msgid "Trapezoid"
+msgstr "Trapez"
+
+#: src/i18n/en/draw.ts:97
+msgctxt "draw.shape.pentagon"
+msgid "Pentagon"
+msgstr "Fünfeck"
+
+#: src/i18n/en/draw.ts:98
+msgctxt "draw.shape.octagon"
+msgid "Octagon"
+msgstr "Achteck"
+
+#: src/i18n/en/draw.ts:99
+msgctxt "draw.shape.document"
+msgid "Document"
+msgstr "Dokument"
+
+#: src/i18n/en/draw.ts:100
+msgctxt "draw.shape.note"
+msgid "Sticky note"
+msgstr "Haftnotiz"
+
+#: src/i18n/en/draw.ts:101
 msgctxt "draw.kind.section"
 msgid "Section"
 msgstr "Abschnitt"
 
-#: src/i18n/en/draw.ts:68
+#: src/i18n/en/draw.ts:102
 msgctxt "draw.kind.arrow"
 msgid "Arrow"
 msgstr "Pfeil"
 
-#: src/i18n/en/draw.ts:69
+#: src/i18n/en/draw.ts:103
 msgctxt "draw.kind.shape"
 msgid "Shape"
 msgstr "Form"
 
-#: src/i18n/en/draw.ts:70
+#: src/i18n/en/draw.ts:104
 msgctxt "draw.kind.stroke"
 msgid "Drawing"
 msgstr "Zeichnung"
 
-#: src/i18n/en/draw.ts:71
+#: src/i18n/en/draw.ts:105
 msgctxt "draw.kind.text"
 msgid "Text"
 msgstr "Text"

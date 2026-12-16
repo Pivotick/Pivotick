@@ -1,14 +1,14 @@
 import type { Graph } from '../../Graph'
 import type { Node } from '../../Node'
-import { arrowEndTarget, type ArrowEnd, type Drawing } from '../../Drawing'
+import { arrowEndTarget, type ArrowEnd, type Drawing, type DrawingAlign, type DrawingFont, type DrawingLineStyle, type DrawingVerticalAlign } from '../../Drawing'
 import type { NodeDrawer } from './NodeDrawer'
 import { layerOf } from '../../DrawingManager'
 import { createSvgElement as svg } from '../../utils/ElementCreation'
 import { NoteContentRenderer } from '../../plugins/noteContentRenderers/NoteContentRenderer'
 import { nodeReferenceTypeahead } from '../../plugins/noteContentRenderers/markdown/nodeReferenceTypeahead'
 import {
-    anchorOnBorder, arrowHeads, boxBorder, center, contains, curveControl, curvePath, elbowRoute, facingBorder,
-    orthogonalRoute, outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, smoothPath, squareExit, textBox,
+    anchorOnBorder, arrowHeads, boxBorder, center, contains, curveControl, curvePath, elbowRoute, facingBorder, isSolidHead,
+    orthogonalRoute, outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, smoothPath, squareExit, strokeTips, textBox,
     type Box, type Point,
 } from '../../utils/DrawingGeometry'
 
@@ -48,11 +48,50 @@ function setAttrs<E extends Element>(el: E, attrs: Record<string, string | numbe
     return el
 }
 
+/** The faces a drawing's text is set in; `sans` is the graph's own. */
+export const FONT_FAMILIES: Record<DrawingFont, string> = {
+    sans: '',
+    serif: 'Georgia, "Times New Roman", serif',
+    mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+    hand: '"Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive',
+}
+
+const JUSTIFY: Record<DrawingAlign, string> = { left: 'flex-start', center: 'center', right: 'flex-end' }
+const ALIGN_ITEMS: Record<DrawingVerticalAlign, string> = { top: 'flex-start', middle: 'center', bottom: 'flex-end' }
+
+/** A soft shadow, under what asks for one. */
+const SHADOW = 'drop-shadow(0 3px 6px rgba(15, 23, 42, 0.28))'
+
+/** The dash and the gap of a line drawn `style`, `width` thick; none for a solid one. */
+function dashes(style: DrawingLineStyle, width: number): [number, number] | null {
+    if (style === 'dashed') return [width * 3, width * 2.5]
+    // A dash too short to see, its round caps making the dot.
+    if (style === 'dotted') return [0.1, width * 2.2]
+    return null
+}
+
 /** How a drawing's line is painted: its colour, width and dashes. */
-function lineStyle(el: SVGElement, { color, lineWidth, dashed }: { color: string, lineWidth: number, dashed?: boolean }): void {
+function lineStyle(el: SVGElement, { color, lineWidth, lineStyle: style = 'solid' }: { color: string, lineWidth: number, lineStyle?: DrawingLineStyle }): void {
     el.style.stroke = color
     el.style.strokeWidth = `${lineWidth}px`
-    if (dashed) el.style.strokeDasharray = `${lineWidth * 3} ${lineWidth * 2.5}`
+    const dash = dashes(style, lineWidth)
+    if (dash) el.style.strokeDasharray = dash.join(' ')
+    if (style === 'dotted') el.style.strokeLinecap = 'round'
+}
+
+/**
+ * The colour a drawing's text takes: its own, else the theme's in a shape — the shape is
+ * filled, its line colour may not read on it — and its line's colour anywhere else.
+ */
+function textColour(drawing: Drawing): string {
+    return drawing.textColor ?? (drawing.kind === 'shape' && drawing.shape !== 'text' ? '' : drawing.color)
+}
+
+/** Set a drawing's text as it asks: its face, its alignment, its colour. */
+function textStyle(el: HTMLElement, drawing: Drawing, colour = textColour(drawing)): void {
+    el.style.fontFamily = FONT_FAMILIES[drawing.font]
+    el.style.textAlign = drawing.align
+    el.style.color = colour
 }
 
 /**
@@ -165,7 +204,7 @@ export class DrawingDrawer {
      * Show what a gesture would draw — a path in graph units, styled like a drawing — or
      * nothing with `null`.
      */
-    public setPreview(d: string | null, style?: { color: string, lineWidth: number, dashed?: boolean }, at?: Point): void {
+    public setPreview(d: string | null, style?: { color: string, lineWidth: number, lineStyle?: DrawingLineStyle }, at?: Point): void {
         if (d === null) {
             this.preview.replaceChildren()
             return
@@ -244,11 +283,8 @@ export class DrawingDrawer {
         field.className = 'pvt-drawing-editor-field'
         field.value = drawing.text
         field.style.fontSize = `${drawing.textSize}px`
-        field.style.color = drawing.kind === 'shape' && drawing.shape !== 'text' && !drawing.image ? '' : drawing.color
-        // A section's title and a text read left to right from the top; a shape's text sits centred.
-        const plain = drawing.kind === 'shape' && drawing.shape === 'text'
-        field.style.textAlign = drawing.kind === 'section' || plain ? 'left' : 'center'
-        field.classList.toggle('is-plain', plain)
+        textStyle(field, drawing)
+        field.classList.toggle('is-plain', drawing.kind === 'shape' && drawing.shape === 'text')
         field.setAttribute('aria-label', this.graph.i18n.t('draw.panel.text'))
         fo.append(field)
         // `[[` offers the graph's nodes, as in a note. Made first, so its keys are seen first.
@@ -398,6 +434,7 @@ export class DrawingDrawer {
         const g = svg('g', { class: `pvt-drawing pvt-drawing-${drawing.kind}`, 'data-drawing': drawing.domID })
         g.classList.toggle('is-selected', this.selectedIds.includes(drawing.id))
         if (drawing.opacity !== 1) g.style.opacity = String(drawing.opacity)
+        if (drawing.shadow) g.style.filter = SHADOW
         if (drawing.kind === 'arrow') {
             if (!this.paintArrow(g, drawing, editable)) return null
         } else if (drawing.kind === 'stroke') {
@@ -413,18 +450,65 @@ export class DrawingDrawer {
 
     private paintSection(g: SVGGElement, drawing: Drawing): void {
         const frame = svg('rect', { class: 'pvt-drawing-section-frame', width: drawing.width, height: drawing.height, rx: 16 })
-        frame.style.fill = drawing.fill
-        lineStyle(frame, drawing)
-        g.append(frame)
+        this.paintOutline(g, frame, drawing)
         if (!drawing.titled || !drawing.text || this.writing(drawing)) return
         // The title is Markdown, ruled off under its last line.
         const pad = 20
         const fo = svg('foreignObject', { class: 'pvt-drawing-text-box', x: pad, y: pad - 6, width: Math.max(0, drawing.width - pad * 2), height: Math.max(0, drawing.height - pad) })
         const title = this.markdownBox('pvt-drawing-section-title', drawing.text, drawing.textSize)
-        title.style.color = drawing.color
+        textStyle(title, drawing)
         title.style.borderBottomColor = drawing.color
         fo.append(title)
         g.append(fo)
+    }
+
+    /**
+     * A box's outline into `g`: its line, its fill laid as `fillStyle` says, and roughened
+     * by hand when the drawing is sketchy. What the outline needs to be painted — a fill
+     * pattern, a filter — goes in with it, so the drawing carries it into an export.
+     */
+    private paintOutline(g: SVGGElement, outline: SVGElement, drawing: Drawing): void {
+        lineStyle(outline, drawing)
+        outline.style.fill = drawing.fillStyle === 'solid' ? drawing.fill : `url(#${this.fillPattern(g, drawing)})`
+        if (drawing.sketchy) outline.style.filter = `url(#${this.roughness(g, drawing)})`
+        g.append(outline)
+    }
+
+    /** Lines or dots in the line's colour, over the fill: the pattern's id. */
+    private fillPattern(g: SVGGElement, drawing: Drawing): string {
+        const id = `${drawing.domID}-fill`
+        const tile = 10
+        const hatched = drawing.fillStyle === 'hatched'
+        const pattern = svg('pattern', { id, patternUnits: 'userSpaceOnUse', width: tile, height: tile, ...(hatched ? { patternTransform: 'rotate(45)' } : {}) })
+        if (drawing.fill !== 'none') {
+            const ground = svg('rect', { width: tile, height: tile })
+            ground.style.fill = drawing.fill
+            pattern.append(ground)
+        }
+        const mark = hatched
+            ? svg('line', { x1: tile / 2, y1: 0, x2: tile / 2, y2: tile })
+            : svg('circle', { cx: tile / 2, cy: tile / 2, r: 1.4 })
+        mark.style.stroke = hatched ? drawing.color : 'none'
+        mark.style.strokeWidth = '1.5px'
+        mark.style.fill = hatched ? 'none' : drawing.color
+        mark.style.opacity = '0.5'
+        pattern.append(mark)
+        g.append(pattern)
+        return id
+    }
+
+    /** A filter that wobbles a line as a hand would: the filter's id. Seeded by the drawing, so it keeps its wobble. */
+    private roughness(g: SVGGElement, drawing: Drawing): string {
+        const id = `${drawing.domID}-rough`
+        let seed = 0
+        for (const c of drawing.id) seed = (seed * 31 + c.charCodeAt(0)) % 1000
+        const filter = svg('filter', { id, x: '-5%', y: '-5%', width: '110%', height: '110%' })
+        filter.append(
+            svg('feTurbulence', { type: 'fractalNoise', baseFrequency: 0.035, numOctaves: 2, seed }),
+            svg('feDisplacementMap', { in: 'SourceGraphic', scale: 3 + drawing.lineWidth, xChannelSelector: 'R', yChannelSelector: 'G' }),
+        )
+        g.append(filter)
+        return id
     }
 
     /** A box of rendered Markdown, in a drawing's text size. */
@@ -441,11 +525,15 @@ export class DrawingDrawer {
         const { width: w, height: h } = drawing
         // The whole box takes the pointer, even where the outline is thin or absent.
         g.append(svg('rect', { class: 'pvt-drawing-hit', width: w, height: h }))
+        if (drawing.shape === 'text' && drawing.fill !== 'none') {
+            // A text can sit on a ground of its own, to stand out from what is under it.
+            const ground = svg('rect', { class: 'pvt-drawing-ground', width: w, height: h, rx: 4 })
+            ground.style.fill = drawing.fill
+            g.append(ground)
+        }
         if (drawing.shape !== 'text') {
             const outline = svg('path', { class: 'pvt-drawing-outline', d: outlinePath(drawing.shape, w, h) })
-            outline.style.fill = drawing.fill
-            lineStyle(outline, drawing)
-            g.append(outline)
+            this.paintOutline(g, outline, drawing)
             if (drawing.image && drawing.imageFit === 'fill') {
                 // The whole shape covered, cut to its outline, and the outline drawn again over it.
                 const clip = svg('clipPath', { id: `${drawing.domID}-clip` })
@@ -453,6 +541,7 @@ export class DrawingDrawer {
                 const picture = svg('image', { href: drawing.image, width: w, height: h, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#${drawing.domID}-clip)` })
                 const rim = outline.cloneNode() as SVGPathElement
                 rim.style.fill = 'none'
+                rim.style.filter = outline.style.filter
                 g.append(clip, picture, rim)
             } else if (drawing.image) {
                 // A picture inside the shape, in the room its text would have had.
@@ -466,9 +555,10 @@ export class DrawingDrawer {
         const fo = svg('foreignObject', { x: box.x, y: box.y, width: box.width, height: box.height, class: 'pvt-drawing-text-box' })
         const div = document.createElementNS(XHTML_NS, 'div') as HTMLDivElement
         div.className = 'pvt-drawing-text'
-        div.classList.toggle('is-plain', drawing.shape === 'text')
-        div.classList.toggle('is-caption', caption)
-        div.style.color = drawing.shape === 'text' ? drawing.color : ''
+        textStyle(div, drawing)
+        div.style.justifyContent = JUSTIFY[drawing.align]
+        // A caption hangs from the picture's foot.
+        div.style.alignItems = ALIGN_ITEMS[caption ? 'top' : drawing.valign]
         // One block inside, so the box centres the whole text however many paragraphs it has.
         div.append(this.markdownBox('pvt-drawing-text-body', drawing.text, drawing.textSize))
         fo.append(div)
@@ -493,6 +583,19 @@ export class DrawingDrawer {
         const line = svg('path', { class: 'pvt-drawing-line', d })
         lineStyle(line, drawing)
         g.append(svg('path', { class: 'pvt-drawing-line-hit', d }), line)
+        if (drawing.heads !== 'none' && drawing.points.length > 1) {
+            const tips = strokeTips(drawing.points, 6 + drawing.lineWidth * 3)
+            g.append(this.heads(drawing, tips.start, tips.end))
+        }
+    }
+
+    /** The heads of an arrow or a stroke, at its two tips. */
+    private heads(drawing: Drawing, start: [Point, Point], end: [Point, Point]): SVGPathElement {
+        const heads = svg('path', { class: 'pvt-drawing-heads', d: arrowHeads(drawing.heads, start, end, 8 + drawing.lineWidth * 2.5, drawing.headShape) })
+        heads.style.stroke = drawing.color
+        heads.style.strokeWidth = `${drawing.lineWidth}px`
+        heads.style.fill = isSolidHead(drawing.headShape) ? drawing.color : 'none'
+        return heads
     }
 
     /** Draw an arrow into `g`. `false` when an end is gone. */
@@ -504,14 +607,14 @@ export class DrawingDrawer {
         }
         const line = svg('path', { class: 'pvt-drawing-line', d: geometry.d })
         lineStyle(line, drawing)
-        line.classList.toggle('is-sketchy', drawing.sketchy)
-        const heads = svg('path', {
-            class: 'pvt-drawing-heads',
-            d: arrowHeads(drawing.heads, geometry.tips.start, geometry.tips.end, 8 + drawing.lineWidth * 2.5, drawing.sketchy),
-        })
-        heads.style.stroke = drawing.color
-        heads.style.strokeWidth = `${drawing.lineWidth}px`
-        heads.style.fill = drawing.sketchy ? 'none' : drawing.color
+        if (drawing.animated) {
+            // Dashes run from start to end, a whole dash and gap each turn; a solid line is dashed for it.
+            const [dash, gap] = dashes(drawing.lineStyle, drawing.lineWidth) ?? [drawing.lineWidth * 4, drawing.lineWidth * 3]
+            line.style.strokeDasharray = `${dash} ${gap}`
+            line.style.setProperty('--pvt-flow-period', `${dash + gap}px`)
+            line.classList.add('is-flowing')
+        }
+        const heads = this.heads(drawing, geometry.tips.start, geometry.tips.end)
         g.replaceChildren(...(editable ? [svg('path', { class: 'pvt-drawing-line-hit', d: geometry.d })] : []), line, heads)
         return true
     }
@@ -539,7 +642,7 @@ export class DrawingDrawer {
         const height = arrow.textSize * 1.4 * (arrow.text.split('\n').length + 2) + 12
         const fo = svg('foreignObject', { x: -width / 2, y: -height / 2, width, height })
         const label = this.markdownBox('pvt-drawing-label-body', arrow.text, arrow.textSize)
-        label.style.color = arrow.color
+        textStyle(label, arrow)
         const frame = document.createElementNS(XHTML_NS, 'div') as HTMLDivElement
         frame.className = 'pvt-drawing-label-frame'
         frame.append(label)
@@ -565,10 +668,15 @@ export class DrawingDrawer {
     /** The selected drawing's handles: a box's corner, an arrow's two ends. */
     private handles(drawing: Drawing): SVGElement[] {
         const scale = this.zoomScale()
-        // A pen stroke is framed, as a box is, so its reach shows: it has no handle to drag.
+        // A pen stroke is framed, as a box is, so its reach shows; a line is thin to aim at,
+        // so once selected the whole frame takes it, to move it.
         if (drawing.kind === 'stroke') {
             const box = drawing.getBox()
-            return box ? [this.selectionFrame(box, scale)] : []
+            if (!box) return []
+            const frame = this.selectionFrame(box, scale)
+            frame.classList.add('is-grip')
+            this.bindBody(frame, drawing)
+            return [frame]
         }
         if (drawing.isBox()) {
             const size = HANDLE / scale
@@ -704,7 +812,7 @@ export class DrawingDrawer {
 
     /* ---------- gestures ---------- */
 
-    private bindBody(g: SVGGElement, drawing: Drawing): void {
+    private bindBody(g: SVGElement, drawing: Drawing): void {
         this.drag(g, event => {
             // Shift adds it to the selection or takes it out, and moves nothing.
             if (event.shiftKey) {

@@ -15,8 +15,10 @@ const options = {
 ```
 
 The **Draw** button then appears in the mode rail. Pick a tool, drag on the canvas, and the
-tool goes back to **Select** once the drawing is made. The panel sets the colour, fill, line,
-opacity and text size of the selected drawing.
+tool goes back to **Select** once the drawing is made. The panel styles the selected
+drawing: colour, fill (even, hatched or dotted), line width and style, a hand-drawn look,
+opacity, shadow, and its text's size, font, alignment and colour. With several drawings
+selected, it changes what they share on all of them at once.
 
 ## What you can do
 
@@ -24,12 +26,16 @@ opacity and text size of the selected drawing.
   smaller sections move with the section. Drop something in to add it; right-click
   **Take in everything inside** to gather what lies under it.
 - **Arrows** join nodes, notes or drawings and follow them. Drag the dot in the middle of a
-  segment to add a bend.
-- **Shapes** come in ten outlines and can hold a picture, fitted or filling the shape.
-- **Text** is written straight on the canvas: double-click a drawing to edit it.
+  segment to add a bend. Their heads can be open, filled, a dot, a diamond or a bar, and
+  dashes can run along them to show a flow. A pen stroke can carry heads too.
+- **Shapes** come in sixteen outlines and can hold a picture, fitted or filling the shape.
+- **Text** is written straight on the canvas: double-click a drawing to edit it. It is
+  Markdown, as in a note: type `[[` to reference a node, and click the reference to
+  select it.
 - Right-click a drawing to duplicate, delete or detach it, or to change which one is in
   front. **Bring to front** puts it above the nodes.
-- The Pivotick lasso selects drawings too, and every change can be undone.
+- **Shift**+click adds a drawing to the selection; the small arrow on **Select** opens a
+  lasso for drawings. Every change can be undone.
 - **View → Show drawings** hides them all.
 
 ## In data

@@ -1,4 +1,4 @@
-import type { ArrowHeads, DrawingShape } from '../Drawing'
+import type { ArrowHeads, ArrowHeadShape, DrawingShape } from '../Drawing'
 
 /**
  * The geometry of what is drawn on the canvas: shape outlines, the room their text has,
@@ -64,6 +64,28 @@ export function outlinePath(shape: DrawingShape, w: number, h: number): string {
             return `M${xy(k, 0)}H${round(w - k)}Q${xy(w, 0)} ${xy(w, k)}V${round(b - k)}Q${xy(w, b)} ${xy(w - k, b)}`
                 + `H${round(w * 0.38)}L${xy(w * 0.2, h)}L${xy(w * 0.24, b)}H${round(k)}Q${xy(0, b)} ${xy(0, b - k)}V${round(k)}Q${xy(0, 0)} ${xy(k, 0)}Z`
         }
+        case 'parallelogram': {
+            const k = Math.min(w * 0.2, h * 0.6)
+            return `M${xy(k, 0)}H${round(w)}L${xy(w - k, h)}H0Z`
+        }
+        case 'trapezoid': {
+            const k = Math.min(w * 0.2, h * 0.6)
+            return `M${xy(k, 0)}H${round(w - k)}L${xy(w, h)}H0Z`
+        }
+        case 'pentagon':
+            return `M${xy(w / 2, 0)}L${xy(w, h * 0.38)}L${xy(w * 0.81, h)}L${xy(w * 0.19, h)}L${xy(0, h * 0.38)}Z`
+        case 'octagon': {
+            const k = Math.min(w, h) * 0.29
+            return `M${xy(k, 0)}H${round(w - k)}L${xy(w, k)}V${round(h - k)}L${xy(w - k, h)}H${round(k)}L${xy(0, h - k)}V${round(k)}Z`
+        }
+        case 'document':
+            // A page whose foot waves, down then up.
+            return `M0,0H${round(w)}V${round(h * 0.86)}Q${xy(w * 0.75, h * 0.72)} ${xy(w / 2, h * 0.86)}T${xy(0, h * 0.86)}Z`
+        case 'note': {
+            // A sticky note, its top-right corner folded down.
+            const f = Math.min(w, h) * 0.2
+            return `M0,0H${round(w - f)}L${xy(w, f)}V${round(h)}H0Z M${xy(w - f, 0)}V${round(f)}H${round(w)}`
+        }
         case 'text':
             return ''
         case 'rounded':
@@ -78,11 +100,12 @@ export function outlinePath(shape: DrawingShape, w: number, h: number): string {
 export function textBox(shape: DrawingShape, w: number, h: number): Box {
     const insets: Partial<Record<DrawingShape, [number, number]>> = {
         diamond: [0.22, 0.22], triangle: [0.25, 0.42], star: [0.3, 0.38], ellipse: [0.13, 0.13],
-        cloud: [0.18, 0.2], hexagon: [0.18, 0.06], text: [0, 0],
+        cloud: [0.18, 0.2], hexagon: [0.18, 0.06], parallelogram: [0.2, 0.08], trapezoid: [0.2, 0.08],
+        pentagon: [0.2, 0.12], octagon: [0.1, 0.1], text: [0, 0],
     }
     const inset = insets[shape] ?? [0.04, 0.06]
-    const top = shape === 'triangle' ? h * 0.42 : shape === 'cylinder' ? Math.min(h * 0.3, 44) : h * inset[1]
-    const bottom = shape === 'callout' ? h * 0.24 : shape === 'triangle' ? h * 0.04 : h * inset[1]
+    const top = shape === 'triangle' ? h * 0.42 : shape === 'cylinder' ? Math.min(h * 0.3, 44) : shape === 'pentagon' ? h * 0.3 : h * inset[1]
+    const bottom = shape === 'callout' ? h * 0.24 : shape === 'triangle' ? h * 0.04 : shape === 'document' ? h * 0.2 : h * inset[1]
     return { x: w * inset[0], y: top, width: Math.max(1, w * (1 - 2 * inset[0])), height: Math.max(1, h - top - bottom) }
 }
 
@@ -294,24 +317,62 @@ export function sketchyPath(route: Point[], seed: string): string {
     return d
 }
 
+/** Whether a head of this shape is filled with the line's colour, or only stroked. */
+export function isSolidHead(shape: ArrowHeadShape): boolean {
+    return shape === 'filled' || shape === 'circle' || shape === 'diamond'
+}
+
 /**
- * An arrow's heads at the tips of its line, `from` → `tip` giving the direction. Sketchy,
- * a head is two open strokes; plain, a filled triangle.
+ * The heads at the tips of a line, `from` → `tip` giving the direction, each `size` long
+ * and drawn as `shape` says.
  */
-export function arrowHeads(heads: ArrowHeads, start: [Point, Point], end: [Point, Point], size: number, sketchy: boolean): string {
+export function arrowHeads(heads: ArrowHeads, start: [Point, Point], end: [Point, Point], size: number, shape: ArrowHeadShape): string {
     const head = ([from, tip]: [Point, Point]) => {
         const angle = Math.atan2(tip.y - from.y, tip.x - from.x)
-        const spread = sketchy ? 0.5 : 0.42
-        const left = { x: tip.x - size * Math.cos(angle - spread), y: tip.y - size * Math.sin(angle - spread) }
-        const right = { x: tip.x - size * Math.cos(angle + spread), y: tip.y - size * Math.sin(angle + spread) }
-        return sketchy
-            ? `M${xy(left.x, left.y)}L${xy(tip.x, tip.y)}L${xy(right.x, right.y)}`
-            : `M${xy(left.x, left.y)}L${xy(tip.x, tip.y)}L${xy(right.x, right.y)}Z`
+        // Back along the line from the tip, and across it.
+        const at = (back: number, side: number) => xy(
+            tip.x - back * Math.cos(angle) - side * Math.sin(angle),
+            tip.y - back * Math.sin(angle) + side * Math.cos(angle),
+        )
+        switch (shape) {
+            case 'circle': {
+                // A dot that touches the target with its edge.
+                const r = size * 0.38
+                return `M${at(0, 0)}A${round(r)},${round(r)} 0 1 1 ${at(2 * r, 0)}A${round(r)},${round(r)} 0 1 1 ${at(0, 0)}Z`
+            }
+            case 'diamond':
+                return `M${at(0, 0)}L${at(size * 0.6, size * 0.36)}L${at(size * 1.2, 0)}L${at(size * 0.6, -size * 0.36)}Z`
+            case 'bar':
+                return `M${at(0, size * 0.5)}L${at(0, -size * 0.5)}`
+            case 'filled': {
+                const [back, side] = [Math.cos(0.42) * size, Math.sin(0.42) * size]
+                return `M${at(back, side)}L${at(0, 0)}L${at(back, -side)}Z`
+            }
+            case 'open':
+            default: {
+                const [back, side] = [Math.cos(0.5) * size, Math.sin(0.5) * size]
+                return `M${at(back, side)}L${at(0, 0)}L${at(back, -side)}`
+            }
+        }
     }
     let d = ''
     if (heads === 'end' || heads === 'both') d += head(end)
     if (heads === 'start' || heads === 'both') d += head(start)
     return d
+}
+
+/**
+ * The tips of a hand-drawn line, each as [from, tip] for its head. `from` is the first point
+ * `reach` away from the tip, so a head follows the line's way and not its last jitter.
+ */
+export function strokeTips(points: Array<[number, number]>, reach: number): { start: [Point, Point], end: [Point, Point] } {
+    const point = ([x, y]: [number, number]): Point => ({ x, y })
+    const away = (ordered: Array<[number, number]>): [Point, Point] => {
+        const tip = ordered[0]
+        const from = ordered.find(([x, y]) => Math.hypot(x - tip[0], y - tip[1]) >= reach) ?? ordered[ordered.length - 1]
+        return [point(from), point(tip)]
+    }
+    return { start: away(points), end: away([...points].reverse()) }
 }
 
 /** A straight route as an SVG path. */

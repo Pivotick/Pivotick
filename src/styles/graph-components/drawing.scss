@@ -61,16 +61,6 @@
         max-width: 100%;
     }
 
-    // A text reads from its top-left corner, as it was typed.
-    &.is-plain {
-        align-items: flex-start;
-        justify-content: flex-start;
-        text-align: left;
-    }
-
-    &.is-caption {
-        align-items: flex-start;
-    }
 }
 
 .pvt-drawing-line {
@@ -82,6 +72,22 @@
 .pvt-drawing-heads {
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+// Dashes running along an arrow, start to end: a flow.
+.pvt-drawing-line.is-flowing {
+    animation: pvt-drawing-flow 0.8s linear infinite;
+}
+
+@keyframes pvt-drawing-flow {
+    from { stroke-dashoffset: var(--pvt-flow-period); }
+    to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pvt-drawing-line.is-flowing {
+        animation: none;
+    }
 }
 
 // A wide, invisible twin of a thin line, so it can be clicked without aiming.
@@ -205,6 +211,13 @@ svg[data-draw-cursor='move'] * {
     fill: none;
     stroke: var(--pvt-theme-primary);
     pointer-events: none;
+}
+
+// A selected stroke's frame is its grip: anywhere inside moves it.
+.pvt-drawing-selection.is-grip {
+    fill: transparent;
+    pointer-events: all;
+    cursor: move;
 }
 
 // A node dropped into a section: the section lights up for a moment.
