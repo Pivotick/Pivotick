@@ -8,7 +8,7 @@ import { NoteContentRenderer } from '../../plugins/noteContentRenderers/NoteCont
 import { nodeReferenceTypeahead } from '../../plugins/noteContentRenderers/markdown/nodeReferenceTypeahead'
 import {
     arrowHeads, borderOut, boxBorder, center, contains, curveControl, curvePath, elbowLine, elbowPoints, facingBorder, isSolidHead,
-    outlinePath, polylinePath, routeMiddle, scaledText, shapeBorder, sketchyPath, slideLeg, smoothPath, squareExit, strokeTips, textBox,
+    outlinePath, polylinePath, routeMiddle, shapeBorder, sketchyPath, slideLeg, smoothPath, squareExit, strokeTips, textBox,
     type Box, type ElbowEnd, type Point,
 } from '../../utils/DrawingGeometry'
 
@@ -228,6 +228,17 @@ export class DrawingDrawer {
     }
 
     /**
+     * Show the arrow a gesture would make, as it would be drawn: its route, where its ends
+     * would meet what they attach to, its heads.
+     */
+    public previewArrow(arrow: Drawing): void {
+        const geometry = this.arrowGeometry(arrow)
+        if (!geometry) return this.setPreview(null)
+        this.setPreview(geometry.d, arrow)
+        this.preview.append(this.heads(arrow, geometry.tips.start, geometry.tips.end))
+    }
+
+    /**
      * Outline what these arrow ends attach to, so it shows before the pointer is
      * released; free points are left out. The canvas cursor says whether the pointer is
      * over something to attach to. `[]` clears both.
@@ -268,10 +279,12 @@ export class DrawingDrawer {
 
     /**
      * Where an arrow end can be fixed on a target: on its outline, the middle and the
-     * quarters of each side of a box, eight points round a node.
+     * quarters of each side of a box, eight points round a node, none on a pen stroke.
      */
     private anchors(target: { box: Box, node?: Node, drawing?: Drawing }): Array<{ at: ArrowAnchor, point: Point }> {
         const { box, node, drawing } = target
+        // A hand-drawn line's box is mostly empty: an arrow only floats onto it.
+        if (drawing?.kind === 'stroke') return []
         const c = center(box)
         const places: Array<[number, number]> = node
             ? [[0.5, 0], [1, 0], [1, 0.5], [1, 1], [0.5, 1], [0, 1], [0, 0.5], [0, 0]]
@@ -742,15 +755,14 @@ export class DrawingDrawer {
                 x: drawing.x + drawing.width - size / 2, y: drawing.y + drawing.height - size / 2, width: size, height: size, rx: size / 4,
             })
             this.drag(handle, () => {
-                const from = { width: drawing.width, height: drawing.height, textSize: drawing.textSize }
+                const from = { width: drawing.width, height: drawing.height }
                 // A section cannot shrink past what it holds: read once, as the drag starts.
                 const least = this.contentsExtent(drawing)
-                // Its text grows and shrinks with its height, whatever the box.
+                // Only the box changes: its text keeps the size the panel gave it.
                 return {
                     move: (dx, dy) => {
                         drawing.width = Math.round(Math.max(MIN_SIZE, least.width, from.width + dx))
                         drawing.height = Math.round(Math.max(MIN_SIZE, least.height, from.height + dy))
-                        drawing.textSize = scaledText(from.textSize, from.height, drawing.height)
                         this.render()
                     },
                     end: () => {

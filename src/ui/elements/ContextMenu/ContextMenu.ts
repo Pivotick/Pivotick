@@ -1096,16 +1096,7 @@ export class ContextMenu extends UIComponent {
                 text: i18n.t('contextMenu.drawing.duplicate', { count: drawings.length }),
                 dividerBefore: true,
                 svgIcon: addCircle,
-                onclick: () => {
-                    // Beside the originals; an arrow's free ends move, its attached ones stay put.
-                    const copies = drawings.map(drawing => {
-                        // A copied section takes in what lies under it where it lands, not what the original holds.
-                        const copy = new Drawing({ ...drawing.toJSON(), id: undefined, holds: undefined })
-                        copy.translate(24, 24)
-                        return graph.addDrawing(copy)
-                    }).filter((copy): copy is Drawing => !!copy)
-                    drawer?.selectMany(copies)
-                },
+                onclick: () => drawer?.selectMany(graph.drawingManager.duplicate(drawings)),
             },
             {
                 text: i18n.t('contextMenu.drawing.delete', { count: drawings.length }),

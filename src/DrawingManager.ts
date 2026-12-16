@@ -3,6 +3,7 @@ import type { Node } from './Node'
 import type { Note } from './Note'
 import { Drawing, arrowEndTarget, type DrawingOptions } from './Drawing'
 import { contains } from './utils/DrawingGeometry'
+import { randomUUID } from './utils/utils'
 
 /**
  * The graph's drawings: sections, arrows, shapes and strokes. Every change made after
@@ -37,6 +38,53 @@ export class DrawingManager {
      * @returns whether the drawing was registered.
      */
     public addDrawing(drawing: Drawing, noEmit = false): boolean {
+        if (noEmit) return this.register(drawing)
+        return this.addDrawings([drawing]).length > 0
+    }
+
+    /**
+     * Register drawings and draw them, as one act to undo.
+     *
+     * @returns the drawings registered.
+     */
+    public addDrawings(drawings: Drawing[]): Drawing[] {
+        const added = drawings.filter(drawing => this.register(drawing))
+        if (!added.length) return added
+        this.graph.history.recordDrawing('draw', added.map(drawing => ({ id: drawing.id, before: null, after: drawing.toJSON() })))
+        added.forEach(drawing => this.graph.drawingAdd(drawing))
+        this.graph.onChange()
+        return added
+    }
+
+    /**
+     * Copies of drawings, `offset` away, added as one act. An arrow between two drawings
+     * copied together joins their copies; an end on anything else stays where it was.
+     * A copied section holds the copies of the drawings it held, not the originals it
+     * lands over.
+     */
+    public duplicate(drawings: Drawing[], offset: [number, number] = [24, 24]): Drawing[] {
+        const ids = new Map(drawings.map(drawing => [drawing.id, randomUUID()]))
+        const copies = drawings.map(drawing => {
+            const json = drawing.toJSON()
+            for (const key of ['from', 'to'] as const) {
+                const end = json[key]
+                if (end && 'drawing' in end && ids.has(end.drawing)) json[key] = { ...end, drawing: ids.get(end.drawing)! }
+            }
+            const holds = drawing.holds && {
+                drawings: drawing.holds.drawings.flatMap(id => ids.get(id) ?? []),
+                nodes: [],
+                notes: [],
+            }
+            const copy = new Drawing({ ...json, id: ids.get(drawing.id), holds })
+            copy.translate(...offset)
+            return copy
+        })
+        // Sections first, so a copy is already held when it comes in.
+        return this.addDrawings(copies.sort((a, b) => Number(b.kind === 'section') - Number(a.kind === 'section')))
+    }
+
+    /** Take a drawing in: refused while drawing is off. */
+    private register(drawing: Drawing): boolean {
         if (!this.graph.UIManager?.isFeatureEnabled('draw')) {
             if (!DrawingManager.warnedDisabled) {
                 DrawingManager.warnedDisabled = true
@@ -46,16 +94,12 @@ export class DrawingManager {
         }
         drawing.visible = this.shown
         this.drawings.set(drawing.id, drawing)
-        // A new section takes in what lies inside it; anything else goes in the section it lands in.
+        // A new section takes in what lies inside it; anything else goes in the section it
+        // lands in, unless a section already holds it, as a copied section holds its copies.
+        const held = [...this.drawings.values()].some(section => section.holds?.drawings.includes(drawing.id))
         if (drawing.kind === 'section' && !drawing.holds) this.capture(drawing)
-        else if (drawing.kind !== 'section') this.place({ drawing }).forEach(section => this.committed.set(section.id, section.toJSON()))
+        else if (drawing.kind !== 'section' && !held) this.place({ drawing }).forEach(section => this.committed.set(section.id, section.toJSON()))
         this.committed.set(drawing.id, drawing.toJSON())
-        // Loading data is not an act to undo; everything else is.
-        if (!noEmit) {
-            this.graph.history.recordDrawing('draw', [{ id: drawing.id, before: null, after: drawing.toJSON() }])
-            this.graph.drawingAdd(drawing)
-            this.graph.onChange()
-        }
         return true
     }
 

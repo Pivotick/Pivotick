@@ -1,6 +1,6 @@
 import { arrowEndTarget, Drawing, type ArrowEnd, type DrawingKind, type DrawingOptions } from '../../../Drawing'
 import { DRAW_MODE, drawingDrawerOf, type DrawingDrawer } from '../../../renderers/svg/DrawingDrawer'
-import { outlinePath, scaledText, simplify, smoothPath, type Point } from '../../../utils/DrawingGeometry'
+import { outlinePath, simplify, smoothPath, type Point } from '../../../utils/DrawingGeometry'
 import { UIComponent } from '../../UIComponent'
 import type { UIManager } from '../../UIManager'
 import { cursor, drawArrow, drawMode, drawPen, drawSection, drawShape, drawText, lassoTool } from '../../icons'
@@ -343,10 +343,10 @@ export class DrawMode extends UIComponent {
         }, (p, e) => {
             const dragged = Math.hypot(e.clientX - event.clientX, e.clientY - event.clientY) > CLICK
             if (tool === 'text') return this.create({ kind, shape, fill: 'none', ...textBox(start, dragged ? box(p) : null, defaults.textSize) })
-            // A click places the kind's own size, centred on the click. A box drawn by hand
-            // takes a text size in keeping with its height, as a resize would give it.
+            // A click places the kind's own size, centred on the click. The text keeps the
+            // size the panel says, however big the box is drawn.
             const b = dragged ? box(p) : { x: start.x - defaults.width / 2, y: start.y - defaults.height / 2, width: defaults.width, height: defaults.height }
-            this.create({ kind, shape, ...b, textSize: scaledText(defaults.textSize, defaults.height, b.height) })
+            this.create({ kind, shape, ...b })
         })
     }
 
@@ -362,13 +362,16 @@ export class DrawMode extends UIComponent {
         const from = drawer.endAt(p)
         this.pendingArrow = { from, start: p }
         this.reflectTool()
-        const style = { ...new Drawing({ kind: 'arrow', ...this.style() }) }
         drawer.showTargets([from, from])
         const preview = new AbortController()
         window.addEventListener('pointermove', e => {
-            const q = drawer.toGraph(e)
-            drawer.setPreview(`M${p.x},${p.y}L${q.x},${q.y}`, style)
-            drawer.showTargets([from, drawer.endAt(q)])
+            // The arrow as it will be made: its route, and its end where it would land.
+            const to = drawer.endAt(drawer.toGraph(e))
+            const target = arrowEndTarget(to)
+            const start = arrowEndTarget(from)
+            const same = target && start && target.type === start.type && target.id === start.id
+            drawer.previewArrow(new Drawing({ kind: 'arrow', ...this.style(), from, to: same ? drawer.toGraph(e) : to }))
+            drawer.showTargets([from, to])
         }, { signal: preview.signal })
         window.addEventListener('pointerup', e => {
             // Pressed on one thing and released on another: done. A click waits for the second.
