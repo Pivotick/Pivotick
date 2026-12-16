@@ -135,6 +135,8 @@ export class DrawingDrawer {
     private readonly markdown: NoteContentRenderer
     private listeners: DrawingDrawerListener[] = []
     private frame = 0
+    /** The zoom the handles were last sized for. */
+    private handleScale = 0
 
     public constructor(graph: Graph, nodeDrawer: NodeDrawer, zoomLayer: SVGGElement, frontBefore: SVGGElement) {
         this.graph = graph
@@ -725,7 +727,18 @@ export class DrawingDrawer {
 
     /* ---------- the front: labels and handles ---------- */
 
+    /**
+     * The view zoomed or panned: what is sized in screen pixels, the selection's handles,
+     * keeps its size. What an end could attach to is outlined again as the pointer moves.
+     */
+    public zoomed(): void {
+        if (!this.getSelected() || this.zoomScale() === this.handleScale) return
+        this.showTargets([], false)
+        this.renderFront(this.editable())
+    }
+
     private renderFront(editable: boolean): void {
+        this.handleScale = this.zoomScale()
         const children: SVGElement[] = []
         for (const arrow of this.graph.drawingManager.getVisibleDrawings()) {
             if (arrow.kind !== 'arrow' || !arrow.text || this.writing(arrow)) continue

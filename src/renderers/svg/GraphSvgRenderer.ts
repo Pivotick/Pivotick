@@ -266,6 +266,7 @@ export class GraphSvgRenderer extends GraphRenderer {
                 // Fires on pan as well as on scale, and is meant to: panning is what brings a
                 // node with a stale tier, or a label it has outgrown, into view.
                 this.onZoom()
+                this.drawingDrawer?.zoomed()
                 this.graphInteraction.canvasZoom(event)
             })
 

@@ -269,7 +269,16 @@ export class GraphExport {
         // theme's font and colours itself rather than relying on the page around the canvas.
         const layer = zoomLayer.cloneNode(true) as SVGGElement
         const offCanvas = options.area === 'viewport' ? this.offCanvas(svg, zoomLayer) : () => false
-        const styled = inlineStyles(zoomLayer, layer, element => element.matches(NOT_THE_GRAPH) || offCanvas(element))
+        // A selected drawing's glow is the tools' feedback too. The styles are read live and
+        // at once, so it is put out for the reading and nothing shows.
+        const glowing = [...zoomLayer.querySelectorAll('.pvt-drawing.is-selected')]
+        glowing.forEach(drawing => drawing.classList.remove('is-selected'))
+        let styled: ReturnType<typeof inlineStyles>
+        try {
+            styled = inlineStyles(zoomLayer, layer, element => element.matches(NOT_THE_GRAPH) || offCanvas(element))
+        } finally {
+            glowing.forEach(drawing => drawing.classList.add('is-selected'))
+        }
         // The view's pan and zoom are what the viewBox now says.
         layer.removeAttribute('transform')
 
