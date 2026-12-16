@@ -17,18 +17,26 @@ msgid_plural "{count} edges"
 msgstr[0] "{count} Kante"
 msgstr[1] "{count} Kanten"
 
-#: src/i18n/en/common.ts:9
+#. Preserve placeholders: {count}
+#: src/i18n/en/common.ts:7
+msgctxt "count.drawings"
+msgid "{count} drawing"
+msgid_plural "{count} drawings"
+msgstr[0] "{count} Zeichnung"
+msgstr[1] "{count} Zeichnungen"
+
+#: src/i18n/en/common.ts:10
 msgctxt "note.defaultContent"
 msgid "This is not a note."
 msgstr "Dies ist keine Notiz."
 
 #. Preserve placeholders: {key}
-#: src/i18n/en/common.ts:12
+#: src/i18n/en/common.ts:13
 msgctxt "keys.ctrlCombo"
 msgid "Ctrl+{key}"
 msgstr "Strg+{key}"
 
-#: src/i18n/en/common.ts:13
+#: src/i18n/en/common.ts:14
 msgctxt "keys.escape"
 msgid "esc"
 msgstr "Esc"
@@ -591,260 +599,266 @@ msgctxt "toolPanel.lasso"
 msgid "Lasso"
 msgstr "Lasso"
 
+#. Preserve placeholders: {tool}
 #: src/i18n/en/shell.ts:134
+msgctxt "toolPanel.variants.title"
+msgid "More ways to use {tool}"
+msgstr "Weitere Varianten von {tool}"
+
+#: src/i18n/en/shell.ts:135
 msgctxt "toolPanel.pathSelect"
 msgid "Path select"
 msgstr "Pfadauswahl"
 
-#: src/i18n/en/shell.ts:135
+#: src/i18n/en/shell.ts:136
 msgctxt "toolPanel.invertSelection"
 msgid "Invert selection"
 msgstr "Auswahl umkehren"
 
-#: src/i18n/en/shell.ts:136
+#: src/i18n/en/shell.ts:137
 msgctxt "toolPanel.addNode"
 msgid "Add node"
 msgstr "Knoten hinzufügen"
 
-#: src/i18n/en/shell.ts:137
+#: src/i18n/en/shell.ts:138
 msgctxt "toolPanel.addEdge"
 msgid "Add edge"
 msgstr "Kante hinzufügen"
 
-#: src/i18n/en/shell.ts:138
+#: src/i18n/en/shell.ts:139
 msgctxt "toolPanel.addNote"
 msgid "Add note"
 msgstr "Notiz hinzufügen"
 
-#: src/i18n/en/shell.ts:139
+#: src/i18n/en/shell.ts:140
 msgctxt "toolPanel.editNode"
 msgid "Edit node"
 msgstr "Knoten bearbeiten"
 
-#: src/i18n/en/shell.ts:140
+#: src/i18n/en/shell.ts:141
 msgctxt "toolPanel.soon"
 msgid "SOON"
 msgstr "BALD"
 
 #. Preserve placeholders: {tool}
-#: src/i18n/en/shell.ts:141
+#: src/i18n/en/shell.ts:142
 msgctxt "toolPanel.soon.title"
 msgid "{tool} — coming soon"
 msgstr "{tool} — bald verfügbar"
 
-#: src/i18n/en/shell.ts:142
+#: src/i18n/en/shell.ts:143
 msgctxt "toolPanel.resize.aria"
 msgid "Resize the tool panel"
 msgstr "Werkzeugleiste skalieren"
 
-#: src/i18n/en/shell.ts:145
+#: src/i18n/en/shell.ts:146
 msgctxt "topBar.search"
 msgid "Search"
 msgstr "Suchen"
 
-#: src/i18n/en/shell.ts:146
+#: src/i18n/en/shell.ts:147
 msgctxt "topBar.search.aria"
 msgid "Search for a node"
 msgstr "Nach einem Knoten suchen"
 
-#: src/i18n/en/shell.ts:147
+#: src/i18n/en/shell.ts:148
 msgctxt "topBar.filter"
 msgid "Filter Graph"
 msgstr "Graph filtern"
 
-#: src/i18n/en/shell.ts:148
+#: src/i18n/en/shell.ts:149
 msgctxt "topBar.filter.aria"
 msgid "Filter the graph"
 msgstr "Den Graphen filtern"
 
-#: src/i18n/en/shell.ts:149
+#: src/i18n/en/shell.ts:150
 msgctxt "topBar.filter.panelTitle"
 msgid "Graph Filters"
 msgstr "Graphfilter"
 
-#: src/i18n/en/shell.ts:150
+#: src/i18n/en/shell.ts:151
 msgctxt "topBar.notes"
 msgid "Notes"
 msgstr "Notizen"
 
-#: src/i18n/en/shell.ts:151
+#: src/i18n/en/shell.ts:152
 msgctxt "topBar.undo"
 msgid "Undo"
 msgstr "Rückgängig"
 
 #. Preserve placeholders: {shortcut}
-#: src/i18n/en/shell.ts:152
+#: src/i18n/en/shell.ts:153
 msgctxt "topBar.undo.title"
 msgid "Undo ({shortcut})"
 msgstr "Rückgängig ({shortcut})"
 
 #. Preserve placeholders: {entry}, {shortcut}
-#: src/i18n/en/shell.ts:153
+#: src/i18n/en/shell.ts:154
 msgctxt "topBar.undo.titleNamed"
 msgid "Undo — {entry} ({shortcut})"
 msgstr "Rückgängig — {entry} ({shortcut})"
 
 #. Preserve placeholders: {entry}
-#: src/i18n/en/shell.ts:154
+#: src/i18n/en/shell.ts:155
 msgctxt "topBar.undo.ariaNamed"
 msgid "Undo {entry}"
 msgstr "{entry} rückgängig machen"
 
-#: src/i18n/en/shell.ts:155
+#: src/i18n/en/shell.ts:156
 msgctxt "topBar.redo"
 msgid "Redo"
 msgstr "Wiederholen"
 
 #. Preserve placeholders: {shortcut}
-#: src/i18n/en/shell.ts:156
+#: src/i18n/en/shell.ts:157
 msgctxt "topBar.redo.title"
 msgid "Redo ({shortcut})"
 msgstr "Wiederholen ({shortcut})"
 
 #. Preserve placeholders: {entry}, {shortcut}
-#: src/i18n/en/shell.ts:157
+#: src/i18n/en/shell.ts:158
 msgctxt "topBar.redo.titleNamed"
 msgid "Redo — {entry} ({shortcut})"
 msgstr "Wiederholen — {entry} ({shortcut})"
 
 #. Preserve placeholders: {entry}
-#: src/i18n/en/shell.ts:158
+#: src/i18n/en/shell.ts:159
 msgctxt "topBar.redo.ariaNamed"
 msgid "Redo {entry}"
 msgstr "{entry} wiederholen"
 
-#: src/i18n/en/shell.ts:159
+#: src/i18n/en/shell.ts:160
 msgctxt "topBar.undoHistory.aria"
 msgid "Undo history"
 msgstr "Rückgängig-Verlauf"
 
-#: src/i18n/en/shell.ts:160
+#: src/i18n/en/shell.ts:161
 msgctxt "topBar.redoHistory.aria"
 msgid "Redo history"
 msgstr "Wiederholungsverlauf"
 
 #. Preserve placeholders: {action}
-#: src/i18n/en/shell.ts:161
+#: src/i18n/en/shell.ts:162
 msgctxt "topBar.action.more.aria"
 msgid "More: {action}"
 msgstr "Mehr: {action}"
 
-#: src/i18n/en/shell.ts:162
+#: src/i18n/en/shell.ts:163
 msgctxt "topBar.promptSubmit"
 msgid "OK"
 msgstr "OK"
 
-#: src/i18n/en/shell.ts:163
+#: src/i18n/en/shell.ts:164
 msgctxt "topBar.export"
 msgid "Export"
 msgstr "Exportieren"
 
-#: src/i18n/en/shell.ts:164
+#: src/i18n/en/shell.ts:165
 msgctxt "topBar.export.png"
 msgid "PNG image"
 msgstr "PNG-Bild"
 
-#: src/i18n/en/shell.ts:165
+#: src/i18n/en/shell.ts:166
 msgctxt "topBar.export.png.title"
 msgid "For documents and slides."
 msgstr "Für Dokumente und Folien."
 
-#: src/i18n/en/shell.ts:166
+#: src/i18n/en/shell.ts:167
 msgctxt "topBar.export.jpeg"
 msgid "JPEG image"
 msgstr "JPEG-Bild"
 
-#: src/i18n/en/shell.ts:167
+#: src/i18n/en/shell.ts:168
 msgctxt "topBar.export.svg"
 msgid "SVG vector file"
 msgstr "SVG-Vektordatei"
 
-#: src/i18n/en/shell.ts:168
+#: src/i18n/en/shell.ts:169
 msgctxt "topBar.export.svg.title"
 msgid "Sharp at any size, and editable."
 msgstr "In jeder Größe scharf und bearbeitbar."
 
-#: src/i18n/en/shell.ts:169
+#: src/i18n/en/shell.ts:170
 msgctxt "topBar.export.copy"
 msgid "Copy image"
 msgstr "Bild kopieren"
 
-#: src/i18n/en/shell.ts:170
+#: src/i18n/en/shell.ts:171
 msgctxt "topBar.export.copy.title"
 msgid "Put a PNG on the clipboard, to paste into a document or a chat."
 msgstr "Ein PNG in die Zwischenablage legen, zum Einfügen in ein Dokument oder einen Chat."
 
-#: src/i18n/en/shell.ts:171
+#: src/i18n/en/shell.ts:172
 msgctxt "topBar.export.json"
 msgid "JSON data"
 msgstr "JSON-Daten"
 
-#: src/i18n/en/shell.ts:172
+#: src/i18n/en/shell.ts:173
 msgctxt "topBar.export.json.title"
 msgid "Every node, edge, note and drawing, to load back into a graph."
 msgstr "Alle Knoten, Kanten, Notizen und Zeichnungen, zum erneuten Laden in einen Graphen."
 
-#: src/i18n/en/shell.ts:173
+#: src/i18n/en/shell.ts:174
 msgctxt "topBar.export.graph"
 msgid "Whole graph"
 msgstr "Ganzer Graph"
 
-#: src/i18n/en/shell.ts:174
+#: src/i18n/en/shell.ts:175
 msgctxt "topBar.export.viewport"
 msgid "Visible area only"
 msgstr "Nur sichtbarer Bereich"
 
-#: src/i18n/en/shell.ts:175
+#: src/i18n/en/shell.ts:176
 msgctxt "topBar.export.title"
 msgid "Download a PNG of the whole graph. The arrow offers the other formats."
 msgstr "Ein PNG des ganzen Graphen herunterladen. Der Pfeil bietet die anderen Formate."
 
-#: src/i18n/en/shell.ts:176
+#: src/i18n/en/shell.ts:177
 msgctxt "topBar.export.jpeg.title"
 msgid "A smaller file, always on a background."
 msgstr "Eine kleinere Datei, immer mit Hintergrund."
 
-#: src/i18n/en/shell.ts:177
+#: src/i18n/en/shell.ts:178
 msgctxt "topBar.export.graph.title"
 msgid "Everything drawn."
 msgstr "Alles Gezeichnete."
 
-#: src/i18n/en/shell.ts:178
+#: src/i18n/en/shell.ts:179
 msgctxt "topBar.export.viewport.title"
 msgid "Exactly what the canvas shows now."
 msgstr "Genau das, was die Zeichenfläche jetzt zeigt."
 
-#: src/i18n/en/shell.ts:179
+#: src/i18n/en/shell.ts:180
 msgctxt "topBar.export.noBackground"
 msgid "No background"
 msgstr "Ohne Hintergrund"
 
-#: src/i18n/en/shell.ts:180
+#: src/i18n/en/shell.ts:181
 msgctxt "topBar.export.noBackground.title"
 msgid "Nothing behind the graph; a JPEG keeps a white one. Applies to every export from this menu."
 msgstr "Nichts hinter dem Graphen; ein JPEG behält einen weißen. Gilt für jeden Export aus diesem Menü."
 
-#: src/i18n/en/shell.ts:181
+#: src/i18n/en/shell.ts:182
 msgctxt "topBar.export.copied"
 msgid "Image copied to the clipboard"
 msgstr "Bild in die Zwischenablage kopiert"
 
-#: src/i18n/en/shell.ts:182
+#: src/i18n/en/shell.ts:183
 msgctxt "topBar.export.copyFailed"
 msgid "This browser did not allow copying the image."
 msgstr "Dieser Browser hat das Kopieren des Bildes nicht erlaubt."
 
-#: src/i18n/en/shell.ts:183
+#: src/i18n/en/shell.ts:184
 msgctxt "topBar.export.failed"
 msgid "The export failed"
 msgstr "Der Export ist fehlgeschlagen"
 
-#: src/i18n/en/shell.ts:184
+#: src/i18n/en/shell.ts:185
 msgctxt "topBar.export.blocked"
 msgid "Download blocked"
 msgstr "Download blockiert"
 
-#: src/i18n/en/shell.ts:185
+#: src/i18n/en/shell.ts:186
 msgctxt "topBar.export.blocked.message"
 msgid "This page does not allow downloads."
 msgstr "Diese Seite erlaubt keine Downloads."
@@ -4065,292 +4079,302 @@ msgid "Text"
 msgstr "Text"
 
 #: src/i18n/en/draw.ts:12
+msgctxt "draw.tool.lasso"
+msgid "Lasso"
+msgstr "Lasso"
+
+#: src/i18n/en/draw.ts:13
+msgctxt "draw.hint.lasso"
+msgid "Circle drawings to select them · Shift adds"
+msgstr "Zeichnungen umkreisen, um sie auszuwählen · Umschalt fügt hinzu"
+
+#: src/i18n/en/draw.ts:14
 msgctxt "draw.hint.pointer"
 msgid "Click to select · double-click to write"
 msgstr "Klicken zum Auswählen · Doppelklick zum Schreiben"
 
-#: src/i18n/en/draw.ts:13
+#: src/i18n/en/draw.ts:15
 msgctxt "draw.hint.arrow"
 msgid "Drag from one thing to another"
 msgstr "Von einem Element zum anderen ziehen"
 
-#: src/i18n/en/draw.ts:14
+#: src/i18n/en/draw.ts:16
 msgctxt "draw.hint.arrow.pending"
 msgid "Click where it ends · Esc cancels"
 msgstr "Dort klicken, wo er endet · Esc bricht ab"
 
-#: src/i18n/en/draw.ts:15
+#: src/i18n/en/draw.ts:17
 msgctxt "draw.hint.pen"
 msgid "Drag to draw by hand"
 msgstr "Ziehen, um freihand zu zeichnen"
 
-#: src/i18n/en/draw.ts:16
+#: src/i18n/en/draw.ts:18
 msgctxt "draw.hint.box"
 msgid "Drag to draw, or click to place"
 msgstr "Ziehen zum Zeichnen oder klicken zum Platzieren"
 
-#: src/i18n/en/draw.ts:17
+#: src/i18n/en/draw.ts:19
 msgctxt "draw.panel.selected"
 msgid "Selected"
 msgstr "Ausgewählt"
 
-#: src/i18n/en/draw.ts:18
+#: src/i18n/en/draw.ts:20
 msgctxt "draw.panel.next"
 msgid "Next drawing"
 msgstr "Nächste Zeichnung"
 
-#: src/i18n/en/draw.ts:19
+#: src/i18n/en/draw.ts:21
 msgctxt "draw.panel.text"
 msgid "Text"
 msgstr "Text"
 
-#: src/i18n/en/draw.ts:20
+#: src/i18n/en/draw.ts:22
 msgctxt "draw.panel.title"
 msgid "Title"
 msgstr "Titel"
 
-#: src/i18n/en/draw.ts:21
+#: src/i18n/en/draw.ts:23
 msgctxt "draw.panel.title.on"
 msgid "Show the section’s title"
 msgstr "Titel des Abschnitts anzeigen"
 
-#: src/i18n/en/draw.ts:22
+#: src/i18n/en/draw.ts:24
 msgctxt "draw.panel.title.off"
 msgid "A bare frame, without a title"
 msgstr "Ein einfacher Rahmen ohne Titel"
 
-#: src/i18n/en/draw.ts:23
+#: src/i18n/en/draw.ts:25
 msgctxt "draw.panel.text.placeholder"
 msgid "Write here…"
 msgstr "Hier schreiben…"
 
-#: src/i18n/en/draw.ts:24
+#: src/i18n/en/draw.ts:26
 msgctxt "draw.panel.arrow"
 msgid "Arrow"
 msgstr "Pfeil"
 
 #. Preserve placeholders: {width}
-#: src/i18n/en/draw.ts:25
+#: src/i18n/en/draw.ts:27
 msgctxt "draw.panel.width.title"
 msgid "{width} px line"
 msgstr "{width}-px-Linie"
 
-#: src/i18n/en/draw.ts:26
+#: src/i18n/en/draw.ts:28
 msgctxt "draw.panel.colour"
 msgid "Colour"
 msgstr "Farbe"
 
-#: src/i18n/en/draw.ts:27
+#: src/i18n/en/draw.ts:29
 msgctxt "draw.panel.fill"
 msgid "Fill"
 msgstr "Füllung"
 
-#: src/i18n/en/draw.ts:28
+#: src/i18n/en/draw.ts:30
 msgctxt "draw.panel.fill.none"
 msgid "No fill"
 msgstr "Keine Füllung"
 
-#: src/i18n/en/draw.ts:29
+#: src/i18n/en/draw.ts:31
 msgctxt "draw.panel.opacity"
 msgid "Opacity"
 msgstr "Deckkraft"
 
-#: src/i18n/en/draw.ts:30
+#: src/i18n/en/draw.ts:32
 msgctxt "draw.panel.opacity.title"
 msgid "How opaque the drawing is: 100 % hides what is under it"
 msgstr "Wie deckend die Zeichnung ist: 100 % verdeckt, was darunter liegt"
 
-#: src/i18n/en/draw.ts:31
+#: src/i18n/en/draw.ts:33
 msgctxt "draw.panel.width"
 msgid "Line"
 msgstr "Linie"
 
-#: src/i18n/en/draw.ts:32
+#: src/i18n/en/draw.ts:34
 msgctxt "draw.panel.textSize"
 msgid "Text"
 msgstr "Text"
 
-#: src/i18n/en/draw.ts:33
+#: src/i18n/en/draw.ts:35
 msgctxt "draw.panel.dashed"
 msgid "Dashed"
 msgstr "Gestrichelt"
 
-#: src/i18n/en/draw.ts:34
+#: src/i18n/en/draw.ts:36
 msgctxt "draw.panel.sketchy.title"
 msgid "A slightly irregular line with an open head, never mistaken for an edge."
 msgstr "Eine leicht unregelmäßige Linie mit offener Spitze, nie mit einer Kante zu verwechseln."
 
-#: src/i18n/en/draw.ts:35
+#: src/i18n/en/draw.ts:37
 msgctxt "draw.panel.route.straight"
 msgid "Straight"
 msgstr "Gerade"
 
-#: src/i18n/en/draw.ts:36
+#: src/i18n/en/draw.ts:38
 msgctxt "draw.panel.route.curved"
 msgid "Curved"
 msgstr "Gebogen"
 
-#: src/i18n/en/draw.ts:37
+#: src/i18n/en/draw.ts:39
 msgctxt "draw.panel.route.elbow"
 msgid "Elbow"
 msgstr "Gewinkelt"
 
-#: src/i18n/en/draw.ts:38
+#: src/i18n/en/draw.ts:40
 msgctxt "draw.panel.heads.end"
 msgid "End"
 msgstr "Ende"
 
-#: src/i18n/en/draw.ts:39
+#: src/i18n/en/draw.ts:41
 msgctxt "draw.panel.heads.start"
 msgid "Start"
 msgstr "Anfang"
 
-#: src/i18n/en/draw.ts:40
+#: src/i18n/en/draw.ts:42
 msgctxt "draw.panel.heads.both"
 msgid "Both"
 msgstr "Beide"
 
-#: src/i18n/en/draw.ts:41
+#: src/i18n/en/draw.ts:43
 msgctxt "draw.panel.heads.none"
 msgid "None"
 msgstr "Keine"
 
-#: src/i18n/en/draw.ts:42
+#: src/i18n/en/draw.ts:44
 msgctxt "draw.panel.shape"
 msgid "Shape"
 msgstr "Form"
 
-#: src/i18n/en/draw.ts:43
+#: src/i18n/en/draw.ts:45
 msgctxt "draw.panel.image"
 msgid "Picture"
 msgstr "Bild"
 
-#: src/i18n/en/draw.ts:44
+#: src/i18n/en/draw.ts:46
 msgctxt "draw.panel.image.pick"
 msgid "Choose a picture…"
 msgstr "Bild auswählen…"
 
-#: src/i18n/en/draw.ts:45
+#: src/i18n/en/draw.ts:47
 msgctxt "draw.panel.image.change"
 msgid "Change the picture"
 msgstr "Bild ändern"
 
-#: src/i18n/en/draw.ts:46
+#: src/i18n/en/draw.ts:48
 msgctxt "draw.panel.image.remove"
 msgid "Remove the picture"
 msgstr "Bild entfernen"
 
-#: src/i18n/en/draw.ts:47
+#: src/i18n/en/draw.ts:49
 msgctxt "draw.panel.image.size"
 msgid "How much of the shape the picture fills"
 msgstr "Wie viel der Form das Bild ausfüllt"
 
-#: src/i18n/en/draw.ts:48
+#: src/i18n/en/draw.ts:50
 msgctxt "draw.panel.image.fit"
 msgid "Show the whole picture inside the shape"
 msgstr "Das ganze Bild in der Form zeigen"
 
-#: src/i18n/en/draw.ts:49
+#: src/i18n/en/draw.ts:51
 msgctxt "draw.panel.image.fill"
 msgid "Fill the whole shape with the picture"
 msgstr "Die ganze Form mit dem Bild füllen"
 
-#: src/i18n/en/draw.ts:50
+#: src/i18n/en/draw.ts:52
 msgctxt "draw.panel.delete"
 msgid "Delete"
 msgstr "Löschen"
 
-#: src/i18n/en/draw.ts:51
+#: src/i18n/en/draw.ts:53
 msgctxt "draw.order.forward"
 msgid "Bring forward"
 msgstr "Eine Ebene nach vorne"
 
-#: src/i18n/en/draw.ts:52
+#: src/i18n/en/draw.ts:54
 msgctxt "draw.order.backward"
 msgid "Send backward"
 msgstr "Eine Ebene nach hinten"
 
-#: src/i18n/en/draw.ts:53
+#: src/i18n/en/draw.ts:55
 msgctxt "draw.order.front"
 msgid "Bring to front"
 msgstr "In den Vordergrund"
 
-#: src/i18n/en/draw.ts:54
+#: src/i18n/en/draw.ts:56
 msgctxt "draw.order.back"
 msgid "Send to back"
 msgstr "In den Hintergrund"
 
-#: src/i18n/en/draw.ts:55
+#: src/i18n/en/draw.ts:57
 msgctxt "draw.shape.rect"
 msgid "Rectangle"
 msgstr "Rechteck"
 
-#: src/i18n/en/draw.ts:56
+#: src/i18n/en/draw.ts:58
 msgctxt "draw.shape.rounded"
 msgid "Rounded"
 msgstr "Abgerundet"
 
-#: src/i18n/en/draw.ts:57
+#: src/i18n/en/draw.ts:59
 msgctxt "draw.shape.ellipse"
 msgid "Ellipse"
 msgstr "Ellipse"
 
-#: src/i18n/en/draw.ts:58
+#: src/i18n/en/draw.ts:60
 msgctxt "draw.shape.diamond"
 msgid "Diamond"
 msgstr "Raute"
 
-#: src/i18n/en/draw.ts:59
+#: src/i18n/en/draw.ts:61
 msgctxt "draw.shape.triangle"
 msgid "Triangle"
 msgstr "Dreieck"
 
-#: src/i18n/en/draw.ts:60
+#: src/i18n/en/draw.ts:62
 msgctxt "draw.shape.hexagon"
 msgid "Hexagon"
 msgstr "Sechseck"
 
-#: src/i18n/en/draw.ts:61
+#: src/i18n/en/draw.ts:63
 msgctxt "draw.shape.star"
 msgid "Star"
 msgstr "Stern"
 
-#: src/i18n/en/draw.ts:62
+#: src/i18n/en/draw.ts:64
 msgctxt "draw.shape.cloud"
 msgid "Cloud"
 msgstr "Wolke"
 
-#: src/i18n/en/draw.ts:63
+#: src/i18n/en/draw.ts:65
 msgctxt "draw.shape.cylinder"
 msgid "Cylinder"
 msgstr "Zylinder"
 
-#: src/i18n/en/draw.ts:64
+#: src/i18n/en/draw.ts:66
 msgctxt "draw.shape.callout"
 msgid "Callout"
 msgstr "Sprechblase"
 
-#: src/i18n/en/draw.ts:65
+#: src/i18n/en/draw.ts:67
 msgctxt "draw.kind.section"
 msgid "Section"
 msgstr "Abschnitt"
 
-#: src/i18n/en/draw.ts:66
+#: src/i18n/en/draw.ts:68
 msgctxt "draw.kind.arrow"
 msgid "Arrow"
 msgstr "Pfeil"
 
-#: src/i18n/en/draw.ts:67
+#: src/i18n/en/draw.ts:69
 msgctxt "draw.kind.shape"
 msgid "Shape"
 msgstr "Form"
 
-#: src/i18n/en/draw.ts:68
+#: src/i18n/en/draw.ts:70
 msgctxt "draw.kind.stroke"
 msgid "Drawing"
 msgstr "Zeichnung"
 
-#: src/i18n/en/draw.ts:69
+#: src/i18n/en/draw.ts:71
 msgctxt "draw.kind.text"
 msgid "Text"
 msgstr "Text"

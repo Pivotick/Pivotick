@@ -11,6 +11,10 @@ export const messagesDe: Messages = {
         "one": "{count} Kante",
         "other": "{count} Kanten"
     },
+    "count.drawings": {
+        "one": "{count} Zeichnung",
+        "other": "{count} Zeichnungen"
+    },
     "note.defaultContent": "Dies ist keine Notiz.",
     "keys.ctrlCombo": "Strg+{key}",
     "keys.escape": "Esc",
@@ -158,6 +162,7 @@ export const messagesDe: Messages = {
     "toolPanel.create": "Erstellen",
     "toolPanel.pointer": "Zeiger",
     "toolPanel.lasso": "Lasso",
+    "toolPanel.variants.title": "Weitere Varianten von {tool}",
     "toolPanel.pathSelect": "Pfadauswahl",
     "toolPanel.invertSelection": "Auswahl umkehren",
     "toolPanel.addNode": "Knoten hinzufügen",
@@ -942,6 +947,8 @@ export const messagesDe: Messages = {
     "draw.tool.section": "Abschnitt",
     "draw.tool.shape": "Form",
     "draw.tool.text": "Text",
+    "draw.tool.lasso": "Lasso",
+    "draw.hint.lasso": "Zeichnungen umkreisen, um sie auszuwählen · Umschalt fügt hinzu",
     "draw.hint.pointer": "Klicken zum Auswählen · Doppelklick zum Schreiben",
     "draw.hint.arrow": "Von einem Element zum anderen ziehen",
     "draw.hint.arrow.pending": "Dort klicken, wo er endet · Esc bricht ab",

@@ -11,6 +11,10 @@ export const messagesFr: Messages = {
         "one": "{count} arête",
         "other": "{count} arêtes"
     },
+    "count.drawings": {
+        "one": "{count} dessin",
+        "other": "{count} dessins"
+    },
     "note.defaultContent": "Ceci n’est pas une note.",
     "keys.ctrlCombo": "Ctrl+{key}",
     "keys.escape": "Échap",
@@ -158,6 +162,7 @@ export const messagesFr: Messages = {
     "toolPanel.create": "Créer",
     "toolPanel.pointer": "Pointeur",
     "toolPanel.lasso": "Lasso",
+    "toolPanel.variants.title": "Autres façons d’utiliser {tool}",
     "toolPanel.pathSelect": "Sélection par chemin",
     "toolPanel.invertSelection": "Inverser la sélection",
     "toolPanel.addNode": "Ajouter un nœud",
@@ -942,6 +947,8 @@ export const messagesFr: Messages = {
     "draw.tool.section": "Section",
     "draw.tool.shape": "Forme",
     "draw.tool.text": "Texte",
+    "draw.tool.lasso": "Lasso",
+    "draw.hint.lasso": "Entourez des dessins pour les sélectionner · Maj ajoute",
     "draw.hint.pointer": "Clic pour sélectionner · double-clic pour écrire",
     "draw.hint.arrow": "Glisser d'un élément à un autre",
     "draw.hint.arrow.pending": "Cliquer là où elle finit · Échap annule",

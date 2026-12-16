@@ -3,12 +3,13 @@ import { DRAW_MODE, drawingDrawerOf, type DrawingDrawer } from '../../../rendere
 import { outlinePath, scaledText, simplify, smoothPath, type Point } from '../../../utils/DrawingGeometry'
 import { UIComponent } from '../../UIComponent'
 import type { UIManager } from '../../UIManager'
-import { cursor, drawArrow, drawMode, drawPen, drawSection, drawShape, drawText } from '../../icons'
+import { cursor, drawArrow, drawMode, drawPen, drawSection, drawShape, drawText, lassoTool } from '../../icons'
+import { isPointInsidePolygon } from '../../../utils/GeometryHelper'
 import { DrawPanel, type DrawStyle } from './DrawPanel'
 import './drawMode.scss'
 
 /** The tools of the mode. `pointer` selects and moves; the others each make one kind of drawing. */
-export type DrawTool = 'pointer' | 'arrow' | 'pen' | 'section' | 'shape' | 'text'
+export type DrawTool = 'pointer' | 'lasso' | 'arrow' | 'pen' | 'section' | 'shape' | 'text'
 
 /** Below this many screen pixels a press is a click, not a drag. */
 const CLICK = 6
@@ -63,7 +64,8 @@ export class DrawMode extends UIComponent {
             fixedFace: true,
             defaultTool: 'pointer',
             tools: [
-                tool('pointer', cursor),
+                // The lasso shares Select's row, behind its arrow: it picks drawings only.
+                { ...tool('pointer', cursor), variants: [tool('lasso', lassoTool)] },
                 tool('arrow', drawArrow),
                 tool('pen', drawPen),
                 tool('section', drawSection),
@@ -188,7 +190,7 @@ export class DrawMode extends UIComponent {
         if (tool !== 'arrow') this.drawer?.showTargets([])
         // Taking up a drawing tool starts something new: what was selected lets go, so
         // the panel styles the next drawing rather than the last one picked.
-        if (tool !== this.shownTool && tool !== 'pointer') {
+        if (tool !== this.shownTool && tool !== 'pointer' && tool !== 'lasso') {
             this.drawer?.select(null)
             this.uiManager.graph.renderer?.getGraphInteraction()?.unselectAll()
         }
@@ -200,6 +202,7 @@ export class DrawMode extends UIComponent {
         const tool = this.tool()
         if (tool === 'arrow') return this.i18n.t(this.pendingArrow ? 'draw.hint.arrow.pending' : 'draw.hint.arrow')
         if (tool === 'pen') return this.i18n.t('draw.hint.pen')
+        if (tool === 'lasso') return this.i18n.t('draw.hint.lasso')
         if (tool === 'pointer') return this.i18n.t('draw.hint.pointer')
         return this.i18n.t('draw.hint.box')
     }
@@ -207,7 +210,7 @@ export class DrawMode extends UIComponent {
     /** Esc cancels a pending arrow first, then unselects, then puts the tool down. */
     private escape(): void {
         if (this.pendingArrow) return this.cancelArrow()
-        if (this.drawer?.getSelected()) return this.drawer.select(null)
+        if (this.drawer?.getSelection().length) return this.drawer.select(null)
         if (this.tool() !== 'pointer') this.store.armTool(DRAW_MODE, 'pointer')
     }
 
@@ -239,7 +242,8 @@ export class DrawMode extends UIComponent {
         // Stop the zoom, a node drag and the lasso; `preventDefault` also cancels the mouse events that follow.
         event.stopPropagation()
         event.preventDefault()
-        if (tool === 'pen') this.drawStroke(event)
+        if (tool === 'lasso') this.lasso(event)
+        else if (tool === 'pen') this.drawStroke(event)
         else if (tool === 'arrow') this.drawArrow(event)
         else this.drawBox(tool, event)
     }
@@ -291,6 +295,24 @@ export class DrawMode extends UIComponent {
             // Simplified to the pixel, at the zoom it was drawn at.
             const simple = simplify(points, scale / 80)
             if (simple.length >= 2) this.create({ kind: 'stroke', points: simple })
+        })
+    }
+
+    /**
+     * The Draw mode's own lasso: what it circles, by the middle of each drawing, is
+     * selected — drawings only, the graph's selection left as it is. With Shift it adds.
+     */
+    private lasso(event: PointerEvent): void {
+        const drawer = this.drawer
+        if (!drawer) return
+        const points: Point[] = [drawer.toGraph(event)]
+        const style = { color: 'var(--pvt-theme-primary)', lineWidth: 1.5, dashed: true }
+        this.follow(p => {
+            points.push(p)
+            drawer.setPreview(`M${points.map(q => `${q.x},${q.y}`).join('L')}Z`, style)
+        }, (_p, e) => {
+            if (points.length < 3) return drawer.select(null)
+            drawer.selectWhere(p => isPointInsidePolygon(p.x, p.y, points), e.shiftKey || event.shiftKey)
         })
     }
 

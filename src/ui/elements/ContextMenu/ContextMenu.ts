@@ -3,7 +3,7 @@ import type { Node } from '../../../Node'
 import { knownTotal } from '../../../PivotManager'
 import type { PivotMenuChoice } from '../../../interfaces/Pivot'
 import { createActionList, createHtmlElement, createQuickActionList } from '../../../utils/ElementCreation'
-import { addCircle, dataTable, drawBack, drawSection, drawBackward, drawForward, drawFront, edit, expand, focusElement, fullscreen, graphEdgeIcon, groupNodes, hide, inspect, pin, selectNeighbor, sparkles, stickyNote, trash, ungroupNodes, unpin } from '../../icons'
+import { addCircle, dataTable, drawArrow, drawBack, drawMode, drawPen, drawSection, drawShape, drawText, drawBackward, drawForward, drawFront, edit, expand, focusElement, fullscreen, graphEdgeIcon, groupNodes, hide, inspect, pin, selectNeighbor, sparkles, stickyNote, trash, ungroupNodes, unpin } from '../../icons'
 import type { UIElement, UIManager } from '../../UIManager'
 import { UIComponent } from '../../UIComponent'
 import type { I18n } from '../../../i18n/I18n'
@@ -1126,9 +1126,38 @@ export class ContextMenu extends UIComponent {
         topbar.innerHTML = ''
         mainMenu.innerHTML = ''
         this.element = null
+        topbar.appendChild(this.drawingsTitle(drawings))
         mainMenu.appendChild(createActionList<ContextMenu>(this, entries, null, this.rowWiring(0)))
         this.setPosition(event)
         this.show()
+    }
+
+    /**
+     * The drawings menu's heading, where a node's menu has its quick actions: what was
+     * right-clicked — its kind and the start of its text — or how many are selected.
+     */
+    private drawingsTitle(drawings: Drawing[]): HTMLElement {
+        const i18n = this.i18n
+        const single = drawings.length === 1 ? drawings[0] : undefined
+        const text = single?.kind === 'shape' && single.shape === 'text'
+        const kind = single ? (text ? 'text' : single.kind) : null
+        const title = document.createElement('div')
+        title.className = 'pvt-contextmenu-title'
+        const icon = document.createElement('span')
+        icon.className = 'pvt-contextmenu-title-icon'
+        icon.innerHTML = kind ? { section: drawSection, arrow: drawArrow, shape: drawShape, stroke: drawPen, text: drawText }[kind] : drawMode
+        const name = document.createElement('span')
+        name.className = 'pvt-contextmenu-title-name'
+        name.textContent = kind ? i18n.t(`draw.kind.${kind}`) : i18n.t('count.drawings', { count: drawings.length })
+        title.append(icon, name)
+        const words = single?.text.split('\n')[0].trim()
+        if (words) {
+            const detail = document.createElement('span')
+            detail.className = 'pvt-contextmenu-title-detail'
+            detail.textContent = words
+            title.append(detail)
+        }
+        return title
     }
 
     private createCanvasMenu(): void {

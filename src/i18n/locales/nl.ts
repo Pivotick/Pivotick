@@ -11,6 +11,10 @@ export const messagesNl: Messages = {
         "one": "{count} verbinding",
         "other": "{count} verbindingen"
     },
+    "count.drawings": {
+        "one": "{count} tekening",
+        "other": "{count} tekeningen"
+    },
     "note.defaultContent": "Dit is geen notitie.",
     "keys.ctrlCombo": "Ctrl+{key}",
     "keys.escape": "esc",
@@ -158,6 +162,7 @@ export const messagesNl: Messages = {
     "toolPanel.create": "Maken",
     "toolPanel.pointer": "Aanwijzer",
     "toolPanel.lasso": "Lasso",
+    "toolPanel.variants.title": "Andere manieren om {tool} te gebruiken",
     "toolPanel.pathSelect": "Pad selecteren",
     "toolPanel.invertSelection": "Selectie omkeren",
     "toolPanel.addNode": "Knoop toevoegen",
@@ -942,6 +947,8 @@ export const messagesNl: Messages = {
     "draw.tool.section": "Sectie",
     "draw.tool.shape": "Vorm",
     "draw.tool.text": "Tekst",
+    "draw.tool.lasso": "Lasso",
+    "draw.hint.lasso": "Omcirkel tekeningen om ze te selecteren · Shift voegt toe",
     "draw.hint.pointer": "Klik om te selecteren · dubbelklik om te schrijven",
     "draw.hint.arrow": "Sleep van het ene element naar het andere",
     "draw.hint.arrow.pending": "Klik waar hij eindigt · Esc annuleert",

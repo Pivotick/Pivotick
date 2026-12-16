@@ -11,6 +11,10 @@ export const messagesEs: Messages = {
         "one": "{count} arista",
         "other": "{count} aristas"
     },
+    "count.drawings": {
+        "one": "{count} dibujo",
+        "other": "{count} dibujos"
+    },
     "note.defaultContent": "Esto no es una nota.",
     "keys.ctrlCombo": "Ctrl+{key}",
     "keys.escape": "Esc",
@@ -158,6 +162,7 @@ export const messagesEs: Messages = {
     "toolPanel.create": "Crear",
     "toolPanel.pointer": "Puntero",
     "toolPanel.lasso": "Lazo",
+    "toolPanel.variants.title": "Otras formas de usar {tool}",
     "toolPanel.pathSelect": "Selección de ruta",
     "toolPanel.invertSelection": "Invertir selección",
     "toolPanel.addNode": "Añadir nodo",
@@ -942,6 +947,8 @@ export const messagesEs: Messages = {
     "draw.tool.section": "Sección",
     "draw.tool.shape": "Forma",
     "draw.tool.text": "Texto",
+    "draw.tool.lasso": "Lazo",
+    "draw.hint.lasso": "Rodea dibujos para seleccionarlos · Mayús añade",
     "draw.hint.pointer": "Clic para seleccionar · doble clic para escribir",
     "draw.hint.arrow": "Arrastra de un elemento a otro",
     "draw.hint.arrow.pending": "Haz clic donde termina · Esc cancela",

@@ -9,6 +9,8 @@ export const drawMessages = {
     'draw.tool.section': 'Section',
     'draw.tool.shape': 'Shape',
     'draw.tool.text': 'Text',
+    'draw.tool.lasso': 'Lasso',
+    'draw.hint.lasso': 'Circle drawings to select them · Shift adds',
     'draw.hint.pointer': 'Click to select · double-click to write',
     'draw.hint.arrow': 'Drag from one thing to another',
     'draw.hint.arrow.pending': 'Click where it ends · Esc cancels',

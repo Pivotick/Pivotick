@@ -11,6 +11,10 @@ export const messagesPt: Messages = {
         "one": "{count} aresta",
         "other": "{count} arestas"
     },
+    "count.drawings": {
+        "one": "{count} desenho",
+        "other": "{count} desenhos"
+    },
     "note.defaultContent": "Isto não é uma nota.",
     "keys.ctrlCombo": "Ctrl+{key}",
     "keys.escape": "Esc",
@@ -158,6 +162,7 @@ export const messagesPt: Messages = {
     "toolPanel.create": "Criar",
     "toolPanel.pointer": "Ponteiro",
     "toolPanel.lasso": "Laço",
+    "toolPanel.variants.title": "Outras formas de usar {tool}",
     "toolPanel.pathSelect": "Seleção por caminho",
     "toolPanel.invertSelection": "Inverter seleção",
     "toolPanel.addNode": "Adicionar nó",
@@ -942,6 +947,8 @@ export const messagesPt: Messages = {
     "draw.tool.section": "Secção",
     "draw.tool.shape": "Forma",
     "draw.tool.text": "Texto",
+    "draw.tool.lasso": "Laço",
+    "draw.hint.lasso": "Circunde desenhos para selecioná-los · Shift adiciona",
     "draw.hint.pointer": "Clique para selecionar · duplo clique para escrever",
     "draw.hint.arrow": "Arraste de um elemento para outro",
     "draw.hint.arrow.pending": "Clique onde termina · Esc cancela",

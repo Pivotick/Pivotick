@@ -9,6 +9,9 @@ export const messagesJa: Messages = {
     "count.edges": {
         "other": "{count} 本のエッジ"
     },
+    "count.drawings": {
+        "other": "{count} 個の図形"
+    },
     "note.defaultContent": "これはメモではありません。",
     "keys.ctrlCombo": "Ctrl+{key}",
     "keys.escape": "Esc",
@@ -141,6 +144,7 @@ export const messagesJa: Messages = {
     "toolPanel.create": "作成",
     "toolPanel.pointer": "ポインター",
     "toolPanel.lasso": "投げ縄",
+    "toolPanel.variants.title": "{tool} のその他の使い方",
     "toolPanel.pathSelect": "パス選択",
     "toolPanel.invertSelection": "選択を反転",
     "toolPanel.addNode": "ノードを追加",
@@ -878,6 +882,8 @@ export const messagesJa: Messages = {
     "draw.tool.section": "セクション",
     "draw.tool.shape": "図形",
     "draw.tool.text": "テキスト",
+    "draw.tool.lasso": "投げ縄",
+    "draw.hint.lasso": "図形を囲んで選択 · Shift で追加",
     "draw.hint.pointer": "クリックで選択 · ダブルクリックで入力",
     "draw.hint.arrow": "ある要素から別の要素へドラッグ",
     "draw.hint.arrow.pending": "終点をクリック · Esc でキャンセル",

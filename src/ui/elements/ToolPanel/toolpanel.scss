@@ -184,3 +184,78 @@ $rail-gutter: var(--pvt-rail-gutter, 84px);
         background-color: var(--pvt-chrome-border);
     }
 }
+
+// A row with variants: a small arrow in its corner lists them.
+.pvt-toolpanel-tool {
+    position: relative;
+}
+
+.pvt-toolpanel-variants {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    color: var(--pvt-text-color-4);
+
+    svg {
+        width: 10px;
+        height: 10px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    &:hover {
+        background-color: var(--pvt-chrome-border);
+        color: var(--pvt-text-color-6);
+    }
+}
+
+.pvt-toolpanel-panel {
+    position: relative;
+}
+
+.pvt-toolpanel-variant-menu {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+    padding: 4px;
+    border: 1px solid var(--pvt-chrome-border);
+    border-radius: 9px;
+    background-color: var(--pvt-chrome-bg);
+    box-shadow: var(--pvt-chrome-shadow);
+}
+
+.pvt-toolpanel-variant {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 32px;
+    padding: 0 9px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--pvt-text-color-5);
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--pvt-chrome-border);
+        color: var(--pvt-text-color-6);
+    }
+
+    &[aria-checked='true'] {
+        color: var(--pvt-theme-primary);
+    }
+}

@@ -145,18 +145,25 @@ export class DrawingDrawer {
         this.listeners.forEach(l => l.selectionChange?.(selected))
     }
 
+    /** Add a drawing to the selection, or take it out if it is in: a Shift+click. */
+    public toggleSelected(drawing: Drawing): void {
+        const selection = this.getSelection()
+        this.selectMany(selection.includes(drawing) ? selection.filter(d => d !== drawing) : [...selection, drawing])
+    }
+
     /**
-     * Select the drawings a selection gesture caught — the lasso, the selection box —
-     * by where each one's middle lies, as nodes are caught by their centre.
+     * Select the drawings the Draw lasso caught, by where each one's middle lies, as
+     * nodes are caught by their centre. `add` keeps what was already selected.
      */
-    public selectWhere(inside: (p: Point) => boolean): void {
+    public selectWhere(inside: (p: Point) => boolean, add = false): void {
         if (!this.editable()) return
-        this.selectMany(this.graph.drawingManager.getVisibleDrawings().filter(drawing => {
+        const kept = add ? this.getSelection() : []
+        this.selectMany([...new Set([...kept, ...this.graph.drawingManager.getVisibleDrawings().filter(drawing => {
             const box = drawing.getBox()
             if (box) return inside(center(box))
             const geometry = this.arrowGeometry(drawing)
             return !!geometry && inside({ x: (geometry.ends[0].x + geometry.ends[1].x) / 2, y: (geometry.ends[0].y + geometry.ends[1].y) / 2 })
-        }))
+        })])])
     }
 
     /**
@@ -690,15 +697,22 @@ export class DrawingDrawer {
     /* ---------- gestures ---------- */
 
     private bindBody(g: SVGGElement, drawing: Drawing): void {
-        this.drag(g, () => {
-            this.select(drawing)
+        this.drag(g, event => {
+            // Shift adds it to the selection or takes it out, and moves nothing.
+            if (event.shiftKey) {
+                this.toggleSelected(drawing)
+                return null
+            }
+            // Dragged from inside a selection, the whole selection moves.
+            const moving = this.selectedIds.includes(drawing.id) ? this.getSelection() : [drawing]
+            if (moving.length === 1) this.select(drawing)
             const manager = this.graph.drawingManager
             // A section carries what lies inside it, read once as the drag starts.
-            const carried = [drawing, ...manager.contentsOf(drawing)]
+            const carried = [...new Set(moving.flatMap(d => [d, ...manager.contentsOf(d)]))]
             // And the nodes standing in it, pinned so the layout leaves them there.
-            const nodes = manager.nodesIn(drawing)
+            const nodes = [...new Set(moving.flatMap(d => manager.nodesIn(d)))]
             nodes.forEach(node => node.freeze())
-            const notes = manager.notesIn(drawing)
+            const notes = [...new Set(moving.flatMap(d => manager.notesIn(d)))]
             let moved: [number, number] = [0, 0]
             return {
                 move: (dx, dy) => {
@@ -719,7 +733,7 @@ export class DrawingDrawer {
                     // The section a drawing would drop into. What a section carries just moves
                     // with it, and passing over things does not take them in: outlining it
                     // all would read as a selection.
-                    const section = drawing.kind === 'section' ? undefined : manager.landingSection(drawing)
+                    const section = drawing.kind === 'section' || moving.length > 1 ? undefined : manager.landingSection(drawing)
                     this.showTargets(section ? [{ drawing: section.id }] : [])
                     this.setCursor('move')
                 },
@@ -727,7 +741,8 @@ export class DrawingDrawer {
                     this.showTargets([])
                     this.setCursor(null)
                     // Dropped, it goes in the section it lands in; what it carries stays its own.
-                    manager.settle(drawing, carried)
+                    if (moving.length > 1) manager.editDrawings(carried)
+                    else manager.settle(drawing, carried)
                 },
             }
         })
@@ -752,7 +767,7 @@ export class DrawingDrawer {
      * A pointer drag in graph units. `begin` runs on the press; `move` and `end` only once
      * the pointer has moved, so a click stays a click.
      */
-    private drag(target: SVGElement, begin: () => { move: (dx: number, dy: number, event: PointerEvent) => void, end: (event: PointerEvent) => void }): void {
+    private drag(target: SVGElement, begin: (event: PointerEvent) => { move: (dx: number, dy: number, event: PointerEvent) => void, end: (event: PointerEvent) => void } | null): void {
         // Keep the zoom, the lasso and the canvas click from seeing a gesture on a drawing.
         for (const type of ['mousedown', 'touchstart', 'click', 'dblclick']) target.addEventListener(type, e => e.stopPropagation())
         target.addEventListener('pointerdown', (event: PointerEvent) => {
@@ -761,7 +776,8 @@ export class DrawingDrawer {
             event.preventDefault()
             const scale = this.zoomScale()
             const start = { x: event.clientX, y: event.clientY }
-            const gesture = begin()
+            const gesture = begin(event)
+            if (!gesture) return
             let moved = false
             // On the window: the target is redrawn while it is dragged.
             const listening = new AbortController()

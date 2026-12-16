@@ -131,6 +131,7 @@ export const shellMessages = {
     'toolPanel.create': 'Create',
     'toolPanel.pointer': 'Pointer',
     'toolPanel.lasso': 'Lasso',
+    'toolPanel.variants.title': 'More ways to use {tool}',
     'toolPanel.pathSelect': 'Path select',
     'toolPanel.invertSelection': 'Invert selection',
     'toolPanel.addNode': 'Add node',

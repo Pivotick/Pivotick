@@ -19,6 +19,14 @@ export const messagesAr: Messages = {
         "many": "{count} حافة",
         "other": "{count} حافة"
     },
+    "count.drawings": {
+        "zero": "{count} رسم",
+        "one": "{count} رسم",
+        "two": "{count} رسمان",
+        "few": "{count} رسومات",
+        "many": "{count} رسمًا",
+        "other": "{count} رسم"
+    },
     "note.defaultContent": "هذه ليست ملاحظة.",
     "keys.ctrlCombo": "Ctrl+{key}",
     "keys.escape": "Esc",
@@ -226,6 +234,7 @@ export const messagesAr: Messages = {
     "toolPanel.create": "إنشاء",
     "toolPanel.pointer": "المؤشر",
     "toolPanel.lasso": "التحديد الحر",
+    "toolPanel.variants.title": "طرق أخرى لاستخدام {tool}",
     "toolPanel.pathSelect": "تحديد المسار",
     "toolPanel.invertSelection": "عكس التحديد",
     "toolPanel.addNode": "إضافة عقدة",
@@ -1198,6 +1207,8 @@ export const messagesAr: Messages = {
     "draw.tool.section": "قسم",
     "draw.tool.shape": "شكل",
     "draw.tool.text": "نص",
+    "draw.tool.lasso": "لاسو",
+    "draw.hint.lasso": "أحط بالرسومات لتحديدها · Shift يضيف",
     "draw.hint.pointer": "انقر للتحديد · انقر مرتين للكتابة",
     "draw.hint.arrow": "اسحب من عنصر إلى آخر",
     "draw.hint.arrow.pending": "انقر حيث ينتهي · Esc للإلغاء",

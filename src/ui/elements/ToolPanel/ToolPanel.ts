@@ -24,6 +24,8 @@ interface ToolSpec {
     run?: (armed: boolean) => void
     /** Optional predicate: when it returns false the tool is rendered disabled. Re-checked on selection changes. */
     enabled?: () => boolean
+    /** Tools sharing this row, listed by its arrow. */
+    variants?: ToolSpec[]
 }
 
 /** Keyboard shortcut shown in each mode's panel header. */
@@ -63,6 +65,10 @@ export class ToolPanel extends UIComponent {
     private prevMode: RailMode | null = null
     /** Which pointer-mode's tool-set is currently rendered (avoids needless rebuilds). */
     private renderedMode: RailMode | null = null
+    /** The variant last picked on a row, by the row's tool id: a click arms it again. */
+    private readonly pickedVariants = new Map<string, ToolSpec>()
+    /** The open variants list, and how to close it. */
+    private variantMenu?: { element: HTMLElement, close: () => void }
     /** Select mode's lasso. One-shot: the selection it makes disarms it back to Pointer. */
     private readonly lasso = new LassoArm(this.uiManager, () => this.disarmLasso())
 
@@ -136,6 +142,7 @@ export class ToolPanel extends UIComponent {
 
     protected onDestroy() {
         (this.panel?.closest('.pvt-layout') as HTMLElement | null)?.style.removeProperty('--pvt-toolpanel-height')
+        this.variantMenu?.close()
         this.applyWidth(undefined)
         this.disarmLasso()
         this.panel?.remove()
@@ -250,6 +257,7 @@ export class ToolPanel extends UIComponent {
         if (!this.panel) return
         this.renderedMode = mode
         this.panel.dataset.mode = mode
+        this.variantMenu?.close()
         const specs = this.specsFor(mode)
         const registered = this.registered(mode)
         const title = registered?.label ?? this.i18n.t(mode === 'select' ? 'toolPanel.select' : 'toolPanel.create')
@@ -271,13 +279,19 @@ export class ToolPanel extends UIComponent {
             row.dataset.kind = spec.kind
             // Toggle tools (lasso / add-edge) expose their armed state to AT; reflectArmed keeps it in sync.
             if (spec.kind === 'toggle') row.setAttribute('aria-pressed', 'false')
+            // A row with variants shows the one last picked.
+            const shown = spec.variants?.length ? this.pickedVariants.get(spec.id) ?? spec : spec
             const icon = document.createElement('span')
             icon.className = 'pvt-toolpanel-icon'
-            icon.innerHTML = spec.icon
+            icon.innerHTML = shown.icon
             const label = document.createElement('span')
             label.className = 'pvt-toolpanel-tool-label'
-            label.textContent = spec.label
+            label.textContent = shown.label
             row.append(icon, label)
+            if (spec.variants?.length) {
+                row.dataset.variants = [spec, ...spec.variants].map(variant => variant.id).join(' ')
+                row.append(this.variantsButton(mode, spec, row))
+            }
             if (spec.kind === 'soon') {
                 row.disabled = true
                 row.classList.add('pvt-toolpanel-soon')
@@ -287,7 +301,7 @@ export class ToolPanel extends UIComponent {
                 badge.textContent = this.i18n.t('toolPanel.soon')
                 row.appendChild(badge)
             } else {
-                row.addEventListener('click', () => this.onToolClick(mode, spec))
+                row.addEventListener('click', () => this.onToolClick(mode, spec.variants?.length ? this.pickedVariants.get(spec.id) ?? spec : spec))
             }
             this.panel.appendChild(row)
         }
@@ -443,11 +457,63 @@ export class ToolPanel extends UIComponent {
         return this.uiManager.modeStore.getDefaultTool(mode)
     }
 
-    /** Highlight the armed tool row. */
+    /**
+     * The small arrow on a row with variants: it lists the row's tool and its variants,
+     * and the one picked is armed and takes the row's place.
+     */
+    private variantsButton(mode: RailMode, spec: ToolSpec, row: HTMLElement): HTMLElement {
+        const button = document.createElement('span')
+        button.className = 'pvt-toolpanel-variants'
+        button.setAttribute('role', 'button')
+        button.setAttribute('aria-haspopup', 'menu')
+        button.title = this.i18n.t('toolPanel.variants.title', { tool: spec.label })
+        button.innerHTML = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3"/></svg>'
+        button.addEventListener('click', event => {
+            // The row's own click would arm it; this one only opens the list.
+            event.stopPropagation()
+            if (this.variantMenu) return this.variantMenu.close()
+            const menu = document.createElement('div')
+            menu.className = 'pvt-toolpanel-variant-menu'
+            menu.setAttribute('role', 'menu')
+            const armed = this.uiManager.modeStore.getArmedTool(mode)
+            for (const variant of [spec, ...(spec.variants ?? [])]) {
+                const item = document.createElement('button')
+                item.type = 'button'
+                item.className = 'pvt-toolpanel-variant'
+                item.setAttribute('role', 'menuitemradio')
+                item.setAttribute('aria-checked', String(variant.id === armed))
+                item.innerHTML = `<span class="pvt-toolpanel-icon">${variant.icon}</span>`
+                item.append(variant.label)
+                item.addEventListener('click', clicked => {
+                    clicked.stopPropagation()
+                    this.pickedVariants.set(spec.id, variant)
+                    close()
+                    this.onToolClick(mode, variant)
+                    this.render(mode)
+                    this.reflectArmed(this.uiManager.modeStore.getArmedTool(mode))
+                })
+                menu.append(item)
+            }
+            const outside = (e: Event) => { if (!menu.contains(e.target as Node)) close() }
+            const close = () => {
+                menu.remove()
+                document.removeEventListener('pointerdown', outside, true)
+                this.variantMenu = undefined
+            }
+            document.addEventListener('pointerdown', outside, true)
+            menu.style.top = `${row.offsetTop + row.offsetHeight + 2}px`
+            menu.style.left = `${row.offsetLeft}px`
+            this.panel?.append(menu)
+            this.variantMenu = { element: menu, close }
+        })
+        return button
+    }
+
+    /** Highlight the armed tool row: a row with variants is lit by any of them. */
     private reflectArmed(armed: string | null) {
         if (!this.panel) return
         for (const row of this.panel.querySelectorAll<HTMLElement>('.pvt-toolpanel-tool')) {
-            const active = row.dataset.tool === armed
+            const active = row.dataset.tool === armed || (!!armed && !!row.dataset.variants?.split(' ').includes(armed))
             row.classList.toggle('active', active)
             if (row.dataset.kind === 'toggle') row.setAttribute('aria-pressed', String(active))
         }

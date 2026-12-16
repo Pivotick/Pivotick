@@ -9,6 +9,9 @@ export const messagesZh: Messages = {
     "count.edges": {
         "other": "{count} 条边"
     },
+    "count.drawings": {
+        "other": "{count} 个绘图"
+    },
     "note.defaultContent": "这不是一条备注。",
     "keys.ctrlCombo": "Ctrl+{key}",
     "keys.escape": "Esc",
@@ -141,6 +144,7 @@ export const messagesZh: Messages = {
     "toolPanel.create": "创建",
     "toolPanel.pointer": "指针",
     "toolPanel.lasso": "套索",
+    "toolPanel.variants.title": "{tool} 的其他用法",
     "toolPanel.pathSelect": "路径选择",
     "toolPanel.invertSelection": "反选",
     "toolPanel.addNode": "添加节点",
@@ -878,6 +882,8 @@ export const messagesZh: Messages = {
     "draw.tool.section": "分区",
     "draw.tool.shape": "形状",
     "draw.tool.text": "文本",
+    "draw.tool.lasso": "套索",
+    "draw.hint.lasso": "圈住绘图以选中 · Shift 追加",
     "draw.hint.pointer": "单击选择 · 双击输入文字",
     "draw.hint.arrow": "从一个元素拖到另一个元素",
     "draw.hint.arrow.pending": "单击终点 · Esc 取消",

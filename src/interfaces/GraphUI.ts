@@ -439,6 +439,12 @@ export interface RailTool {
     run?: (armed: boolean) => void
     /** When it returns false the row is disabled. Re-checked on every selection change. */
     enabled?: () => boolean
+    /**
+     * Other tools that share this one's row, as a select tool and its lasso do. The row
+     * carries a small arrow that lists them; the one picked takes the row's icon and
+     * label, and a click on the row arms it again. Each is armed by its own `id`.
+     */
+    variants?: RailTool[]
 }
 
 /**
