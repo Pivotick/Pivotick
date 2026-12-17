@@ -63,6 +63,19 @@ export function normalizeAngle(angle: number): number {
     return angle
 }
 
+/** How far a lone curved edge bows from the straight line, as a fraction of its length: an arc of radius = length. */
+export const ARC_BEND = 1 - Math.sqrt(3) / 2
+
+/**
+ * The circular arc that bows away from a chord by `bend` × its length. A positive bend goes to
+ * the left of the direction of travel, a negative one to the right. Up to half the chord, a
+ * semicircle.
+ */
+export function arcForBend(chord: number, bend: number): { radius: number, sweepFlag: boolean } {
+    const sagitta = Math.abs(bend)
+    return { radius: chord * (0.25 + sagitta * sagitta) / (2 * sagitta), sweepFlag: bend > 0 }
+}
+
 /**
  * Recover ellipse center and angles from SVG arc parameters.
  * Based on SVG implementation notes: https://www.w3.org/TR/SVG/implnote.html#ArcImplementationNotes
@@ -136,7 +149,8 @@ export function getArcCenter(params: ArcParams): ArcCenterResult {
     }
 
     startAngle = normalizeAngle(startAngle)
-    deltaAngle = normalizeAngle(deltaAngle)
+    // Counter-clockwise arcs keep their negative angle: wrapped, it would describe the rest of the circle.
+    if (sweepFlag) deltaAngle = normalizeAngle(deltaAngle)
 
     return {
         cx,
@@ -527,7 +541,7 @@ export function linkArcPathParser(d: string): ArcParams | null {
         ry: parseFloat(parts[3]),
         xAxisRotation: 0,
         largeArcFlag: false,
-        sweepFlag: true,
+        sweepFlag: parts[6] === '1',
     }
     return arcParams
 }

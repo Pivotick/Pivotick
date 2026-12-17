@@ -667,6 +667,8 @@ export interface PartialEdgeFullStyle {
  * - 'straight': The edge will go in a straight line from A to B
  * - 'curved': The edge will always be curved from A to B
  * - 'bidirectional': The edge will be curved only if there is a birectional relation between A and B. So, from A to B and B to A
+ *
+ * Several edges from A to B each get a curve of their own, whichever of these they ask for.
  * @default 'bidirectional'
  */
 export type CurveStyle = 'straight' | 'curved' | 'bidirectional'

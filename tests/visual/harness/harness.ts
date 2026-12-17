@@ -2794,7 +2794,7 @@ class Harness implements HarnessApi {
             const isSelfLoop = edge.from === edge.to
             const kind: AnchorProbe['kind'] = isSelfLoop
                 ? 'selfLoop'
-                : edge.getStyle()?.edge?.curveStyle === 'curved' ? 'curved' : 'straight'
+                : d.includes('A') ? 'curved' : 'straight'
 
             for (const end of ['from', 'to'] as const) {
                 const node = end === 'from' ? edge.from : edge.to

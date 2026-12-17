@@ -39,9 +39,13 @@ export function edgeDescriptionGetter(edge: Edge, mainHeader: MainHeader, i18n: 
     return typeof text === 'string' ? text : i18n.t('headerMap.descriptionFallback')
 }
 
+/** The text drawn on an edge. A bundle's says how many edges it stands for, after the label they share. */
 export function edgeLabelGetter(edge: Edge): string {
     const text = edge.getData()?.label
-    return typeof text === 'string' ? text : ''
+    const label = typeof text === 'string' ? text : ''
+    if (!edge.isBundle) return label
+    const count = `×${edge.representedEdges?.length ?? 0}`
+    return label ? `${label} ${count}` : count
 }
 
 /**

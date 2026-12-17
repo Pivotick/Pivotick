@@ -45,6 +45,8 @@ export class Legend extends UIComponent {
     private panel?: HTMLDivElement
     /** The live sections, in render order, keyed by section id. */
     private views = new Map<string, LegendSectionView>()
+    /** The ones with something to list, so on screen. */
+    private rendered: LegendSectionView[] = []
     private rebuildFrame: number | null = null
     /** Set for the length of a rebuild, so a filter it writes isn't read back mid-flight. */
     private rebuilding = false
@@ -142,6 +144,9 @@ export class Legend extends UIComponent {
         const onFilterChange = (filters: GraphFilters) => this.syncFromFilters(filters)
         graph.queryEngine.on('filterChange', onFilterChange)
         this.track(() => graph.queryEngine.off('filterChange', onFilterChange))
+
+        // Closing a cluster or grouping nodes folds edges without touching the data.
+        this.track(graph.onVisibleChange(() => this.explainFolded()))
 
         // The renderer (whose styles the swatches are sampled from) and the declared
         // facets are both wired *after* the UIManager is constructed, so the first
@@ -288,6 +293,8 @@ export class Legend extends UIComponent {
                 this.panel.appendChild(view.render())
             }
             this.panel.classList.toggle('pvt-legend-stacked', rendered.length > 1)
+            this.rendered = rendered
+            this.explainFolded()
             this.warnOnTitleCollision(rendered)
         } finally {
             this.rebuilding = false
@@ -328,12 +335,19 @@ export class Legend extends UIComponent {
         this.views = next
     }
 
+    /** Key the dotted line in the first edge section, while the canvas draws one. */
+    private explainFolded() {
+        const section = this.rendered.find(view => view.scope === 'edge')
+        section?.setExplainsFolded(this.uiManager.graph.getDrawnEdges().some(edge => edge.isSynthetic))
+    }
+
     /** Empty the legend without tearing the component down (`setLegend(undefined)`). */
     private clear() {
         // A legend that goes away must not leave nodes hidden behind it — including
         // when its sections were driving adopted facets.
         for (const view of this.views.values()) view.dispose()
         this.views.clear()
+        this.rendered = []
         if (!this.panel) return
         this.panel.innerHTML = ''
         this.panel.classList.remove('pvt-legend-stacked')
@@ -362,5 +376,7 @@ export class Legend extends UIComponent {
         // rebuild writes are its own echo.
         if (this.rebuilding) return
         for (const view of this.views.values()) view.syncFromFilters(filters)
+        // Switching a layer off can take the last folded line with it, or bring one back.
+        this.explainFolded()
     }
 }

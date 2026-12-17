@@ -2394,495 +2394,505 @@ msgctxt "legend.entry.hide.title"
 msgid "Hide {category} (alt-click to show only this one)"
 msgstr "Ocultar {category} (Alt-clic para mostrar solo esta)"
 
-#: src/i18n/en/panels.ts:62
+#: src/i18n/en/panels.ts:63
+msgctxt "legend.folded"
+msgid "Edges inside a closed node"
+msgstr "Aristas dentro de un nodo contraído"
+
+#: src/i18n/en/panels.ts:64
+msgctxt "legend.folded.title"
+msgid "A dotted line stands for edges that end inside a closed node"
+msgstr "Una línea de puntos representa aristas que terminan dentro de un nodo contraído"
+
+#: src/i18n/en/panels.ts:65
 msgctxt "legend.entry.lastShown.title"
 msgid "The last shown category can't be hidden while the legend drives the filter panel's facet."
 msgstr "No se puede ocultar la última categoría visible mientras la leyenda controle la faceta del panel de filtros."
 
-#: src/i18n/en/panels.ts:65
+#: src/i18n/en/panels.ts:68
 msgctxt "physicsFlyout.title"
 msgid "Physics"
 msgstr "Física"
 
-#: src/i18n/en/panels.ts:66
+#: src/i18n/en/panels.ts:69
 msgctxt "physicsFlyout.section"
 msgid "LAYOUT & SIMULATION"
 msgstr "DISTRIBUCIÓN Y SIMULACIÓN"
 
-#: src/i18n/en/panels.ts:67
+#: src/i18n/en/panels.ts:70
 msgctxt "physicsFlyout.layout.force"
 msgid "Force"
 msgstr "Fuerzas"
 
-#: src/i18n/en/panels.ts:68
+#: src/i18n/en/panels.ts:71
 msgctxt "physicsFlyout.layout.force.title"
 msgid "Force — positions nodes freely using the physics simulation."
 msgstr "Fuerzas — coloca los nodos libremente mediante la simulación física."
 
-#: src/i18n/en/panels.ts:69
+#: src/i18n/en/panels.ts:72
 msgctxt "physicsFlyout.layout.treeV"
 msgid "Vertical"
 msgstr "Vertical"
 
-#: src/i18n/en/panels.ts:70
+#: src/i18n/en/panels.ts:73
 msgctxt "physicsFlyout.layout.treeV.title"
 msgid "Tree — hierarchical layout flowing from top to bottom."
 msgstr "Árbol — distribución jerárquica de arriba abajo."
 
-#: src/i18n/en/panels.ts:71
+#: src/i18n/en/panels.ts:74
 msgctxt "physicsFlyout.layout.treeH"
 msgid "Horizontal"
 msgstr "Horizontal"
 
-#: src/i18n/en/panels.ts:72
+#: src/i18n/en/panels.ts:75
 msgctxt "physicsFlyout.layout.treeH.title"
 msgid "Tree — hierarchical layout flowing from left to right."
 msgstr "Árbol — distribución jerárquica de izquierda a derecha."
 
-#: src/i18n/en/panels.ts:73
+#: src/i18n/en/panels.ts:76
 msgctxt "physicsFlyout.layout.treeR"
 msgid "Radial"
 msgstr "Radial"
 
-#: src/i18n/en/panels.ts:74
+#: src/i18n/en/panels.ts:77
 msgctxt "physicsFlyout.layout.treeR.title"
 msgid "Tree — hierarchical layout radiating out from a central root."
 msgstr "Árbol — distribución jerárquica desde una raíz central."
 
-#: src/i18n/en/panels.ts:75
+#: src/i18n/en/panels.ts:78
 msgctxt "physicsFlyout.root"
 msgid "Root"
 msgstr "Raíz"
 
-#: src/i18n/en/panels.ts:76
+#: src/i18n/en/panels.ts:79
 msgctxt "physicsFlyout.root.selected"
 msgid "Selected node"
 msgstr "Nodo seleccionado"
 
-#: src/i18n/en/panels.ts:77
+#: src/i18n/en/panels.ts:80
 msgctxt "physicsFlyout.root.selected.description"
 msgid "Hangs the tree from the node you have selected, following edges either way round."
 msgstr "Usa el nodo seleccionado como raíz y recorre las aristas en ambas direcciones."
 
-#: src/i18n/en/panels.ts:78
+#: src/i18n/en/panels.ts:81
 msgctxt "physicsFlyout.root.firstSource"
 msgid "First source"
 msgstr "Primer origen"
 
-#: src/i18n/en/panels.ts:79
+#: src/i18n/en/panels.ts:82
 msgctxt "physicsFlyout.root.firstSource.description"
 msgid "The first node nothing points at."
 msgstr "El primer nodo al que no apunta nada."
 
-#: src/i18n/en/panels.ts:80
+#: src/i18n/en/panels.ts:83
 msgctxt "physicsFlyout.root.widestReach"
 msgid "Widest reach"
 msgstr "Mayor alcance"
 
-#: src/i18n/en/panels.ts:81
+#: src/i18n/en/panels.ts:84
 msgctxt "physicsFlyout.root.widestReach.description"
 msgid "Reaches the most other nodes."
 msgstr "Alcanza la mayor cantidad de otros nodos."
 
-#: src/i18n/en/panels.ts:82
+#: src/i18n/en/panels.ts:85
 msgctxt "physicsFlyout.root.shallowest"
 msgid "Shallowest"
 msgstr "Menor profundidad"
 
-#: src/i18n/en/panels.ts:83
+#: src/i18n/en/panels.ts:86
 msgctxt "physicsFlyout.root.shallowest.description"
 msgid "Makes the tree as shallow as it can be."
 msgstr "Hace que el árbol tenga la menor profundidad posible."
 
-#: src/i18n/en/panels.ts:84
+#: src/i18n/en/panels.ts:87
 msgctxt "physicsFlyout.root.selectFirst"
 msgid "Select a node first."
 msgstr "Selecciona primero un nodo."
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/panels.ts:85
+#: src/i18n/en/panels.ts:88
 msgctxt "physicsFlyout.root.pinned.title"
 msgid "The tree is hung from \"{node}\". Pick again to change it."
 msgstr "El árbol parte de «{node}». Vuelve a elegir para cambiarlo."
 
 #. Preserve placeholders: {description}, {label}
-#: src/i18n/en/panels.ts:86
+#: src/i18n/en/panels.ts:89
 msgctxt "physicsFlyout.root.finder.title"
 msgid "{label}: {description}"
 msgstr "{label}: {description}"
 
-#: src/i18n/en/panels.ts:87
+#: src/i18n/en/panels.ts:90
 msgctxt "physicsFlyout.spacing"
 msgid "Spacing"
 msgstr "Espaciado"
 
-#: src/i18n/en/panels.ts:88
+#: src/i18n/en/panels.ts:91
 msgctxt "physicsFlyout.spacing.auto"
 msgid "Auto"
 msgstr "Automático"
 
-#: src/i18n/en/panels.ts:89
+#: src/i18n/en/panels.ts:92
 msgctxt "physicsFlyout.spacing.auto.title"
 msgid "Let the tree work out its own distances from the size of the nodes and the shape of the tree — and keep working them out as the graph changes."
 msgstr "Calcula las distancias según el tamaño de los nodos y la forma del árbol, y las ajusta cuando cambia el grafo."
 
-#: src/i18n/en/panels.ts:90
+#: src/i18n/en/panels.ts:93
 msgctxt "physicsFlyout.spacing.level"
 msgid "Level distance"
 msgstr "Distancia entre niveles"
 
-#: src/i18n/en/panels.ts:91
+#: src/i18n/en/panels.ts:94
 msgctxt "physicsFlyout.spacing.level.title"
 msgid "How far apart consecutive levels of the tree sit — the gap between rings, in the radial layout."
 msgstr "Distancia entre niveles consecutivos del árbol, o entre anillos en la distribución radial."
 
-#: src/i18n/en/panels.ts:92
+#: src/i18n/en/panels.ts:95
 msgctxt "physicsFlyout.spacing.sibling"
 msgid "Sibling distance"
 msgstr "Distancia entre hermanos"
 
-#: src/i18n/en/panels.ts:93
+#: src/i18n/en/panels.ts:96
 msgctxt "physicsFlyout.spacing.sibling.title"
 msgid "How far apart nodes on the same level sit. The radial layout spreads a level over the whole circle, so it ignores this one."
 msgstr "Distancia entre nodos del mismo nivel. La distribución radial la ignora porque reparte el nivel por todo el círculo."
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:94
+#: src/i18n/en/panels.ts:97
 msgctxt "physicsFlyout.spacing.value"
 msgid "{count}×"
 msgstr "{count}×"
 
-#: src/i18n/en/panels.ts:95
+#: src/i18n/en/panels.ts:98
 msgctxt "physicsFlyout.simulation"
 msgid "Simulation"
 msgstr "Simulación"
 
-#: src/i18n/en/panels.ts:96
+#: src/i18n/en/panels.ts:99
 msgctxt "physicsFlyout.pause.title"
 msgid "Pause physics"
 msgstr "Pausar física"
 
-#: src/i18n/en/panels.ts:97
+#: src/i18n/en/panels.ts:100
 msgctxt "physicsFlyout.resume.title"
 msgid "Resume physics"
 msgstr "Reanudar física"
 
-#: src/i18n/en/panels.ts:98
+#: src/i18n/en/panels.ts:101
 msgctxt "physicsFlyout.preset.auto"
 msgid "Auto"
 msgstr "Automático"
 
-#: src/i18n/en/panels.ts:99
+#: src/i18n/en/panels.ts:102
 msgctxt "physicsFlyout.preset.auto.title"
 msgid "Let the layout tune itself from the number of nodes, their size and the canvas — and keep tuning as the graph changes."
 msgstr "Ajusta la distribución según la cantidad y el tamaño de los nodos y el lienzo, y sigue ajustándola cuando cambia el grafo."
 
-#: src/i18n/en/panels.ts:100
+#: src/i18n/en/panels.ts:103
 msgctxt "physicsFlyout.preset.tight"
 msgid "Tight"
 msgstr "Compacta"
 
-#: src/i18n/en/panels.ts:101
+#: src/i18n/en/panels.ts:104
 msgctxt "physicsFlyout.preset.tight.title"
 msgid "Compact layout with nodes packed closely together."
 msgstr "Distribución compacta con nodos muy juntos."
 
-#: src/i18n/en/panels.ts:102
+#: src/i18n/en/panels.ts:105
 msgctxt "physicsFlyout.preset.loose"
 msgid "Loose"
 msgstr "Amplia"
 
-#: src/i18n/en/panels.ts:103
+#: src/i18n/en/panels.ts:106
 msgctxt "physicsFlyout.preset.loose.title"
 msgid "Spacious layout with nodes spread further apart."
 msgstr "Distribución amplia con nodos más separados."
 
-#: src/i18n/en/panels.ts:104
+#: src/i18n/en/panels.ts:107
 msgctxt "physicsFlyout.knob.repulsion"
 msgid "Repulsion"
 msgstr "Repulsión"
 
-#: src/i18n/en/panels.ts:105
+#: src/i18n/en/panels.ts:108
 msgctxt "physicsFlyout.knob.repulsion.title"
 msgid "How strongly nodes push each other apart. Higher values spread the graph out."
 msgstr "Fuerza con la que se repelen los nodos. Los valores altos expanden el grafo."
 
-#: src/i18n/en/panels.ts:106
+#: src/i18n/en/panels.ts:109
 msgctxt "physicsFlyout.knob.linkDistance"
 msgid "Link distance"
 msgstr "Distancia de enlace"
 
-#: src/i18n/en/panels.ts:107
+#: src/i18n/en/panels.ts:110
 msgctxt "physicsFlyout.knob.linkDistance.title"
 msgid "The resting length of edges, in pixels. Higher values place connected nodes further apart."
 msgstr "Longitud de reposo de las aristas en píxeles. Los valores altos separan más los nodos conectados."
 
-#: src/i18n/en/panels.ts:108
+#: src/i18n/en/panels.ts:111
 msgctxt "physicsFlyout.knob.collisionRadius"
 msgid "Collision radius"
 msgstr "Radio de colisión"
 
-#: src/i18n/en/panels.ts:109
+#: src/i18n/en/panels.ts:112
 msgctxt "physicsFlyout.knob.collisionRadius.title"
 msgid "The clear space kept around each node to prevent overlap. Higher values keep nodes further apart."
 msgstr "Espacio libre alrededor de cada nodo para evitar solapamientos. Los valores altos separan más los nodos."
 
-#: src/i18n/en/panels.ts:110
+#: src/i18n/en/panels.ts:113
 msgctxt "physicsFlyout.knob.friction"
 msgid "Friction"
 msgstr "Fricción"
 
-#: src/i18n/en/panels.ts:111
+#: src/i18n/en/panels.ts:114
 msgctxt "physicsFlyout.knob.friction.title"
 msgid "How quickly node motion is damped. Higher values calm the layout and settle it faster."
 msgstr "Rapidez con la que se amortigua el movimiento. Los valores altos estabilizan antes la distribución."
 
-#: src/i18n/en/panels.ts:112
+#: src/i18n/en/panels.ts:115
 msgctxt "physicsFlyout.knob.centering"
 msgid "Centering"
 msgstr "Centrado"
 
-#: src/i18n/en/panels.ts:113
+#: src/i18n/en/panels.ts:116
 msgctxt "physicsFlyout.knob.centering.title"
 msgid "How strongly the graph is pulled toward the middle of the canvas. Higher values keep disconnected parts in frame."
 msgstr "Fuerza que atrae el grafo al centro del lienzo. Los valores altos mantienen a la vista las partes desconectadas."
 
-#: src/i18n/en/panels.ts:114
+#: src/i18n/en/panels.ts:117
 msgctxt "physicsFlyout.knob.settleTime"
 msgid "Settle time"
 msgstr "Tiempo de estabilización"
 
-#: src/i18n/en/panels.ts:115
+#: src/i18n/en/panels.ts:118
 msgctxt "physicsFlyout.knob.settleTime.title"
 msgid "How long the layout is given to settle, in seconds. Higher values let large graphs unfold further before they stop."
 msgstr "Tiempo en segundos para estabilizar la distribución. Los valores altos permiten que los grafos grandes se desplieguen más antes de detenerse."
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:116
+#: src/i18n/en/panels.ts:119
 msgctxt "physicsFlyout.knob.seconds"
 msgid "{count}s"
 msgstr "{count} s"
 
-#: src/i18n/en/panels.ts:119
+#: src/i18n/en/panels.ts:122
 msgctxt "viewFlyout.title"
 msgid "View"
 msgstr "Vista"
 
-#: src/i18n/en/panels.ts:120
+#: src/i18n/en/panels.ts:123
 msgctxt "viewFlyout.section"
 msgid "GRID & CANVAS"
 msgstr "CUADRÍCULA Y LIENZO"
 
-#: src/i18n/en/panels.ts:121
+#: src/i18n/en/panels.ts:124
 msgctxt "viewFlyout.background"
 msgid "Background"
 msgstr "Fondo"
 
-#: src/i18n/en/panels.ts:122
+#: src/i18n/en/panels.ts:125
 msgctxt "viewFlyout.background.grid"
 msgid "Grid"
 msgstr "Cuadrícula"
 
-#: src/i18n/en/panels.ts:123
+#: src/i18n/en/panels.ts:126
 msgctxt "viewFlyout.background.grid.title"
 msgid "Rule the canvas with grid lines."
 msgstr "Dibujar líneas de cuadrícula en el lienzo."
 
-#: src/i18n/en/panels.ts:124
+#: src/i18n/en/panels.ts:127
 msgctxt "viewFlyout.background.dots"
 msgid "Dots"
 msgstr "Puntos"
 
-#: src/i18n/en/panels.ts:125
+#: src/i18n/en/panels.ts:128
 msgctxt "viewFlyout.background.dots.title"
 msgid "Mark the grid with dots instead of lines."
 msgstr "Marcar la cuadrícula con puntos en vez de líneas."
 
-#: src/i18n/en/panels.ts:126
+#: src/i18n/en/panels.ts:129
 msgctxt "viewFlyout.background.none"
 msgid "None"
 msgstr "Ninguno"
 
-#: src/i18n/en/panels.ts:127
+#: src/i18n/en/panels.ts:130
 msgctxt "viewFlyout.background.none.title"
 msgid "Leave the canvas plain."
 msgstr "Dejar el lienzo liso."
 
-#: src/i18n/en/panels.ts:128
+#: src/i18n/en/panels.ts:131
 msgctxt "viewFlyout.background.image"
 msgid "Image"
 msgstr "Imagen"
 
-#: src/i18n/en/panels.ts:129
+#: src/i18n/en/panels.ts:132
 msgctxt "viewFlyout.background.image.title"
 msgid "Paint an image behind the graph."
 msgstr "Mostrar una imagen detrás del grafo."
 
-#: src/i18n/en/panels.ts:130
+#: src/i18n/en/panels.ts:133
 msgctxt "viewFlyout.canvasColour"
 msgid "Canvas colour"
 msgstr "Color del lienzo"
 
-#: src/i18n/en/panels.ts:131
+#: src/i18n/en/panels.ts:134
 msgctxt "viewFlyout.canvasColour.custom.title"
 msgid "Custom canvas colour"
 msgstr "Color personalizado del lienzo"
 
-#: src/i18n/en/panels.ts:132
+#: src/i18n/en/panels.ts:135
 msgctxt "viewFlyout.gridColour"
 msgid "Grid colour"
 msgstr "Color de la cuadrícula"
 
-#: src/i18n/en/panels.ts:133
+#: src/i18n/en/panels.ts:136
 msgctxt "viewFlyout.gridColour.custom.title"
 msgid "Custom grid colour"
 msgstr "Color personalizado de la cuadrícula"
 
-#: src/i18n/en/panels.ts:134
+#: src/i18n/en/panels.ts:137
 msgctxt "viewFlyout.colour.default"
 msgid "Theme default"
 msgstr "Predeterminado del tema"
 
-#: src/i18n/en/panels.ts:135
+#: src/i18n/en/panels.ts:138
 msgctxt "viewFlyout.colour.white"
 msgid "White"
 msgstr "Blanco"
 
-#: src/i18n/en/panels.ts:136
+#: src/i18n/en/panels.ts:139
 msgctxt "viewFlyout.colour.lightGrey"
 msgid "Light grey"
 msgstr "Gris claro"
 
-#: src/i18n/en/panels.ts:137
+#: src/i18n/en/panels.ts:140
 msgctxt "viewFlyout.colour.darkGrey"
 msgid "Dark grey"
 msgstr "Gris oscuro"
 
-#: src/i18n/en/panels.ts:138
+#: src/i18n/en/panels.ts:141
 msgctxt "viewFlyout.colour.black"
 msgid "Black"
 msgstr "Negro"
 
-#: src/i18n/en/panels.ts:139
+#: src/i18n/en/panels.ts:142
 msgctxt "viewFlyout.highlightGrid"
 msgid "Highlight grid"
 msgstr "Resaltar cuadrícula"
 
-#: src/i18n/en/panels.ts:140
+#: src/i18n/en/panels.ts:143
 msgctxt "viewFlyout.highlightGrid.title"
 msgid "Make the background grid lines more visible."
 msgstr "Hacer más visibles las líneas de la cuadrícula."
 
-#: src/i18n/en/panels.ts:141
+#: src/i18n/en/panels.ts:144
 msgctxt "viewFlyout.image.url.placeholder"
 msgid "Image URL..."
 msgstr "URL de la imagen…"
 
-#: src/i18n/en/panels.ts:142
+#: src/i18n/en/panels.ts:145
 msgctxt "viewFlyout.image.browse"
 msgid "Browse"
 msgstr "Examinar"
 
-#: src/i18n/en/panels.ts:143
+#: src/i18n/en/panels.ts:146
 msgctxt "viewFlyout.image.browse.title"
 msgid "Pick an image file from this device."
 msgstr "Elegir un archivo de imagen de este dispositivo."
 
-#: src/i18n/en/panels.ts:144
+#: src/i18n/en/panels.ts:147
 msgctxt "viewFlyout.image.fit.cover"
 msgid "Cover"
 msgstr "Cubrir"
 
-#: src/i18n/en/panels.ts:145
+#: src/i18n/en/panels.ts:148
 msgctxt "viewFlyout.image.fit.cover.title"
 msgid "Scale the image to fill the canvas, cropping whatever overflows."
 msgstr "Escalar la imagen para llenar el lienzo y recortar lo que sobresalga."
 
-#: src/i18n/en/panels.ts:146
+#: src/i18n/en/panels.ts:149
 msgctxt "viewFlyout.image.fit.contain"
 msgid "Contain"
 msgstr "Contener"
 
-#: src/i18n/en/panels.ts:147
+#: src/i18n/en/panels.ts:150
 msgctxt "viewFlyout.image.fit.contain.title"
 msgid "Scale the image until all of it fits on the canvas."
 msgstr "Escalar la imagen hasta que quepa entera en el lienzo."
 
-#: src/i18n/en/panels.ts:148
+#: src/i18n/en/panels.ts:151
 msgctxt "viewFlyout.image.fit.tile"
 msgid "Tile"
 msgstr "Mosaico"
 
-#: src/i18n/en/panels.ts:149
+#: src/i18n/en/panels.ts:152
 msgctxt "viewFlyout.image.fit.tile.title"
 msgid "Keep the image at its own size and repeat it across the canvas."
 msgstr "Mantener la imagen a su tamaño original y repetirla por el lienzo."
 
-#: src/i18n/en/panels.ts:150
+#: src/i18n/en/panels.ts:153
 msgctxt "viewFlyout.image.remove"
 msgid "Remove image"
 msgstr "Eliminar imagen"
 
-#: src/i18n/en/panels.ts:151
+#: src/i18n/en/panels.ts:154
 msgctxt "viewFlyout.snap"
 msgid "Snap to grid"
 msgstr "Ajustar a la cuadrícula"
 
-#: src/i18n/en/panels.ts:152
+#: src/i18n/en/panels.ts:155
 msgctxt "viewFlyout.snap.title"
 msgid "Align nodes to the grid while you drag them."
 msgstr "Alinear los nodos con la cuadrícula al arrastrarlos."
 
-#: src/i18n/en/panels.ts:153
+#: src/i18n/en/panels.ts:156
 msgctxt "viewFlyout.freeze"
 msgid "Freeze on drag"
 msgstr "Fijar al arrastrar"
 
-#: src/i18n/en/panels.ts:154
+#: src/i18n/en/panels.ts:157
 msgctxt "viewFlyout.freeze.title"
 msgid "Keep nodes pinned where you drop them instead of letting physics move them again."
 msgstr "Mantener los nodos fijados donde se sueltan para que la física no los mueva de nuevo."
 
-#: src/i18n/en/panels.ts:155
+#: src/i18n/en/panels.ts:158
 msgctxt "viewFlyout.fit"
 msgid "Fit on expand/collapse"
 msgstr "Ajustar al expandir o contraer"
 
-#: src/i18n/en/panels.ts:156
+#: src/i18n/en/panels.ts:159
 msgctxt "viewFlyout.fit.title"
 msgid "Zoom and re-center to fit the graph when clusters or groups are expanded or collapsed."
 msgstr "Ajustar el zoom y el centro al expandir o contraer clústeres o grupos."
 
-#: src/i18n/en/panels.ts:157
+#: src/i18n/en/panels.ts:160
 msgctxt "viewFlyout.orphans"
 msgid "Hide unconnected"
 msgstr "Ocultar desconectados"
 
-#: src/i18n/en/panels.ts:158
+#: src/i18n/en/panels.ts:161
 msgctxt "viewFlyout.orphans.title"
 msgid "Hide nodes that have no visible relation left. Unlike hiding a relationship layer, this moves the graph."
 msgstr "Ocultar nodos sin relaciones visibles. A diferencia de ocultar una capa de relaciones, esto mueve el grafo."
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:159
+#: src/i18n/en/panels.ts:162
 msgctxt "viewFlyout.orphans.note.title"
 msgid "{count} unconnected node hidden"
 msgid_plural "{count} unconnected nodes hidden"
 msgstr[0] "{count} nodo desconectado oculto"
 msgstr[1] "{count} nodos desconectados ocultos"
 
-#: src/i18n/en/panels.ts:162
+#: src/i18n/en/panels.ts:165
 msgctxt "simplifyFlyout.title"
 msgid "Simplify"
 msgstr "Simplificar"
 
-#: src/i18n/en/panels.ts:163
+#: src/i18n/en/panels.ts:166
 msgctxt "simplifyFlyout.onCanvas"
 msgid "On the canvas"
 msgstr "En el lienzo"
 
 #. Preserve placeholders: {count}, {shown}
-#: src/i18n/en/panels.ts:164
+#: src/i18n/en/panels.ts:167
 msgctxt "simplifyFlyout.shown"
 msgid "{shown} of {count} node"
 msgid_plural "{shown} of {count} nodes"
@@ -2890,7 +2900,7 @@ msgstr[0] "{shown} de {count} nodo"
 msgstr[1] "{shown} de {count} nodos"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:165
+#: src/i18n/en/panels.ts:168
 msgctxt "simplifyFlyout.groups"
 msgid "{count} group"
 msgid_plural "{count} groups"
@@ -2898,59 +2908,59 @@ msgstr[0] "{count} grupo"
 msgstr[1] "{count} grupos"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:166
+#: src/i18n/en/panels.ts:169
 msgctxt "simplifyFlyout.folded"
 msgid "{count} folded"
 msgstr "{count} contraídos"
 
-#: src/i18n/en/panels.ts:167
+#: src/i18n/en/panels.ts:170
 msgctxt "simplifyFlyout.rule.app"
 msgid "app"
 msgstr "aplicación"
 
-#: src/i18n/en/panels.ts:168
+#: src/i18n/en/panels.ts:171
 msgctxt "simplifyFlyout.smaller.aria"
 msgid "Smaller"
 msgstr "Menor"
 
-#: src/i18n/en/panels.ts:169
+#: src/i18n/en/panels.ts:172
 msgctxt "simplifyFlyout.larger.aria"
 msgid "Larger"
 msgstr "Mayor"
 
-#: src/i18n/en/panels.ts:170
+#: src/i18n/en/panels.ts:173
 msgctxt "simplifyFlyout.slider.fine"
 msgid "Fine"
 msgstr "Fino"
 
-#: src/i18n/en/panels.ts:171
+#: src/i18n/en/panels.ts:174
 msgctxt "simplifyFlyout.slider.coarse"
 msgid "Coarse"
 msgstr "Grueso"
 
-#: src/i18n/en/panels.ts:172
+#: src/i18n/en/panels.ts:175
 msgctxt "simplifyFlyout.result.failed"
 msgid "This rule failed"
 msgstr "Esta regla falló"
 
-#: src/i18n/en/panels.ts:173
+#: src/i18n/en/panels.ts:176
 msgctxt "simplifyFlyout.result.grouping"
 msgid "Grouping…"
 msgstr "Agrupando…"
 
-#: src/i18n/en/panels.ts:174
+#: src/i18n/en/panels.ts:177
 msgctxt "simplifyFlyout.result.nothing"
 msgid "Nothing to fold"
 msgstr "Nada que contraer"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:175
+#: src/i18n/en/panels.ts:178
 msgctxt "simplifyFlyout.result.nothingAt"
 msgid "Nothing to fold at {count} or more"
 msgstr "Nada que contraer con {count} o más"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:176
+#: src/i18n/en/panels.ts:179
 msgctxt "simplifyFlyout.result.nothingByDegree"
 msgid "Every node has {count} link or more"
 msgid_plural "Every node has {count} links or more"
@@ -2958,7 +2968,7 @@ msgstr[0] "Cada nodo tiene {count} enlace o más"
 msgstr[1] "Cada nodo tiene {count} enlaces o más"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:177
+#: src/i18n/en/panels.ts:180
 msgctxt "simplifyFlyout.result.nothingByCore"
 msgid "Every node is in the {count}-core"
 msgstr "Cada nodo está en el núcleo de grado {count}"

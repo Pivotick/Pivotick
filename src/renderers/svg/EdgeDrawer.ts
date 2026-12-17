@@ -1,8 +1,9 @@
 import { type Selection, select as d3Select } from 'd3-selection'
 import { Edge } from '../../Edge'
-import { getApproximateArcLengthAndMidpoint, getApproximateCircleArcLengthAndMidpoint, getArcIntersectionWithBox, getArcIntersectionWithCircle, getSegmentLengthAndMidpoint, type ArcParams, type Circle } from '../../utils/GeometryHelper'
+import { ARC_BEND, arcForBend, degToRad, getApproximateArcLengthAndMidpoint, getApproximateCircleArcLengthAndMidpoint, getArcIntersectionWithBox, getArcIntersectionWithCircle, getSegmentLengthAndMidpoint, type ArcParams, type Circle } from '../../utils/GeometryHelper'
 import type { Node, NodeBorderBox } from '../../Node'
 import type { Graph } from '../../Graph'
+import type { Lane } from '../../ClusterProjection'
 import type { GraphSvgRenderer } from './GraphSvgRenderer'
 import { tryResolveBoolean, tryResolveNumber, tryResolveString } from '../../utils/Getters'
 import { edgeLabelGetter, edgeTypeGetter } from '../../utils/GraphGetters'
@@ -70,7 +71,7 @@ export class EdgeDrawer {
     private renderLabel(edgeSelection: Selection<SVGGElement, Edge, null, undefined>, edge: Edge, labelStyle: LabelStyle): void {
         // An edge the library has no text for is not a label the gate has anything to say
         // about, and a state entry for it would put it back in the per-zoom pass.
-        if (!this.renderLabelCB && !edgeLabelGetter(edge)) {
+        if (!this.hasCustomLabel(edge) && !edgeLabelGetter(edge)) {
             this.labelState.delete(edge)
             return
         }
@@ -83,6 +84,11 @@ export class EdgeDrawer {
         }
         this.labelState.set(edge, state)
         this.drawLabelIfWanted(edgeSelection, edge, state)
+    }
+
+    /** Whether `render.renderLabel` draws this label. A bundle's is the count, which only the library knows. */
+    private hasCustomLabel(edge: Edge): boolean {
+        return this.renderLabelCB !== undefined && !edge.isBundle
     }
 
     /**
@@ -106,7 +112,7 @@ export class EdgeDrawer {
         state.counterScaled = wanted.counterScaled
         if (!wanted.showing) return
 
-        if (this.renderLabelCB) {
+        if (this.hasCustomLabel(edge)) {
             this.customLabelRender(edgeSelection, edge)
         } else {
             const text = edgeLabelGetter(edge)
@@ -177,7 +183,7 @@ export class EdgeDrawer {
     public reconcileLabel(element: SVGGElement | null, edge: Edge, visible: GraphBounds | null, batch?: LabelBatch): boolean {
         const state = this.labelState.get(edge)
         if (!element || !state) return false
-        if (visible && !labelInBounds(edge, visible)) return false
+        if (visible && !labelInBounds(edge, this.graph.getLane(edge), visible)) return false
 
         const wanted = this.wantedLabel(edge, state)
         if (wanted.showing === state.showing && wanted.counterScaled === state.counterScaled) return false
@@ -434,7 +440,7 @@ export class EdgeDrawer {
                 const { length: arcLength = 0, midpoint: arcMidpoint = { x: 0, y: 0 } } = arcApprox ?? {}
                 pathTotalLength = arcLength
                 midpoint = arcMidpoint
-            } else if (style.curveStyle === 'straight') {
+            } else if (this.bendOf(edge, style) === 0) {
                 const segmentLengthAndMidpoint = pathEl ? getSegmentLengthAndMidpoint(pathEl) : undefined
                 const { length: segmentLength = 0, midpoint: segmentMidpoint = { x: 0, y: 0 } } = segmentLengthAndMidpoint ?? {}
                 pathTotalLength = segmentLength
@@ -484,23 +490,26 @@ export class EdgeDrawer {
         if (from === to) // self-loop
             return this.linkSelfLoop(edge)
 
-        const connectedNodes = to.getConnectedNodes()
-
         const edgeStyle = this.getEdgeStyle(edge)
-
-        if (edgeStyle.curveStyle === 'straight') {
-            return this.linkStraight(edge)
-        } else if (edgeStyle.curveStyle === 'curved') {
-            return this.linkArc(edge)
-        } else {
-            if (connectedNodes.filter((node: { id: string }) => node.id === from.id).length > 0) {
-                edge.updateStyle({ edge: { curveStyle: 'curved' } })
-                return this.linkArc(edge)
-            }
-            edge.updateStyle({ edge: { curveStyle: 'straight' } })
-            return this.linkStraight(edge)
+        const bend = this.bendOf(edge, edgeStyle)
+        // An open cluster and something inside it: an arc between the centres would miss the rim.
+        if (bend === 0 || from.ancestorChain().includes(to) || to.ancestorChain().includes(from)) {
+            return this.linkStraight(edge, edgeStyle, bend)
         }
+        return this.linkArc(edge, edgeStyle, bend)
+    }
 
+    /**
+     * How far this edge bows from the straight line, as a fraction of its length; 0 is straight.
+     *
+     * Edges going the same way between two nodes fan out whatever their `curveStyle`, since
+     * drawn alike they would hide one another.
+     */
+    private bendOf(edge: Edge, style: EdgeStyle): number {
+        const lane = this.graph.getLane(edge)
+        if (lane.count > 1) return fanBend(lane, edge)
+        if (style.curveStyle === 'straight') return 0
+        return style.curveStyle === 'curved' || lane.opposed ? ARC_BEND : 0
     }
 
     private linkSelfLoop(edge: Edge): string | null {
@@ -517,8 +526,11 @@ export class EdgeDrawer {
         const y = from.y ?? 0
         // The loop sits NE, so size it from the node's reach in that direction.
         const nodeRadius = this.borderReach(from, Math.SQRT1_2, -Math.SQRT1_2)
-        const control_point_radius = nodeRadius + 16 * Math.log(nodeRadius + 1)
-        const spread = Math.max(10, 110 / Math.sqrt(nodeRadius)) // degrees, shrinks with size
+        const loneSpread = Math.max(10, 110 / Math.sqrt(nodeRadius)) // degrees, shrinks with size
+        // Parallel loops nest, each one wider than the last and its tip a fixed step further out.
+        const { index } = this.graph.getLane(edge)
+        const spread = Math.max(loneSpread, Math.min(LOOP_MAX_SPREAD, loneSpread + index * LOOP_SPREAD))
+        const control_point_radius = ((nodeRadius + 16 * Math.log(nodeRadius + 1)) * Math.cos(degToRad(loneSpread)) + index * LOOP_GAP) / Math.cos(degToRad(spread))
 
         const angleMid = 45 // center direction, e.g. NE
         
@@ -550,14 +562,13 @@ export class EdgeDrawer {
         return this.graphSvgRenderer.nodeDrawer.borderReach(node, dirX, dirY, outset)
     }
 
-    private linkStraight(edge: Edge): string | null {
+    /** A straight edge, or with a `bend` an arc between the same two points. */
+    private linkStraight(edge: Edge, edgeStyle: EdgeStyle, bend = 0): string | null {
         const { from, to } = edge
         const isEdgeSelected = this.graphSvgRenderer.getGraphInteraction().getSelectedEdge()?.edge.id === edge.id
 
         if (from.x === undefined || from.y === undefined || to.x === undefined || to.y === undefined)
             return null
-
-        const edgeStyle = this.graphSvgRenderer.edgeDrawer.getEdgeStyle(edge)
 
         const isDirected = this.graph.getOptions().isDirected || edge.directed
         const shouldOffsetEndMarker = isDirected && edgeStyle.markerEnd !== undefined 
@@ -601,17 +612,19 @@ export class EdgeDrawer {
         const endX = isInsideParent ? to.x + toReach * normX : to.x - toReach * normX
         const endY = isInsideParent ? to.y + toReach * normY : to.y - toReach * normY
 
+        if (bend !== 0) {
+            const { radius, sweepFlag } = arcForBend(Math.hypot(endX - startX, endY - startY), bend)
+            return `M${startX},${startY} A${radius},${radius} 0 0,${sweepFlag ? 1 : 0} ${endX},${endY}`
+        }
         return `M ${startX},${startY} L ${endX},${endY}`
     }
 
-    private linkArc(edge: Edge): string | null {
+    private linkArc(edge: Edge, edgeStyle: EdgeStyle, bend: number): string | null {
         const { from, to } = edge
         const isEdgeSelected = this.graphSvgRenderer.getGraphInteraction().getSelectedEdge()?.edge.id === edge.id
 
         if (from.x === undefined || from.y === undefined || to.x === undefined || to.y === undefined)
             return null
-
-        const edgeStyle = this.graphSvgRenderer.edgeDrawer.getEdgeStyle(edge)
 
         const drawOffsetStart = 4 + (edgeStyle.markerStart !== undefined ? 0 : 0) + (isEdgeSelected ? 2 : 0) // Distance from which to start the edge
         const drawOffsetEnd = 4 + (edgeStyle.markerStart !== undefined ? 2 : 0) + (isEdgeSelected ? 2 : 0) // Distance from which to end the edge
@@ -635,6 +648,7 @@ export class EdgeDrawer {
             toBox: to.getBorderBox(drawOffsetEnd),
             drawOffsetStart,
             drawOffsetEnd,
+            bend,
         })
     }
 
@@ -651,6 +665,8 @@ export class EdgeDrawer {
         toBox?: NodeBorderBox
         drawOffsetStart?: number
         drawOffsetEnd?: number
+        /** How far the arc bows, see {@link arcForBend}. */
+        bend?: number
     }): string | null {
 
         const {
@@ -664,9 +680,10 @@ export class EdgeDrawer {
             toBox,
             drawOffsetStart = 4,
             drawOffsetEnd = 8,
+            bend = ARC_BEND,
         } = params
 
-        const r = Math.hypot(toX - fromX, toY - fromY)
+        const { radius: r, sweepFlag } = arcForBend(Math.hypot(toX - fromX, toY - fromY), bend)
 
         const arcParams: ArcParams = {
             from: { x: fromX, y: fromY },
@@ -675,7 +692,7 @@ export class EdgeDrawer {
             ry: r,
             xAxisRotation: 0,
             largeArcFlag: false,
-            sweepFlag: true,
+            sweepFlag,
         }
 
         const circleFrom: Circle = {
@@ -704,7 +721,7 @@ export class EdgeDrawer {
 
             return `
             M${intersectionFrom.x},${intersectionFrom.y}
-            A${r},${r} 0 0,1
+            A${r},${r} 0 0,${sweepFlag ? 1 : 0}
             ${intersectionTo.x},${intersectionTo.y}
         `
         }
@@ -849,15 +866,41 @@ interface EdgeLabelState {
 /** The group a forced label's counter-scale is written on. */
 const COUNTER_SCALE_CLASS = 'pvt-edge-label-fixed'
 
+/** How much further out, and how many degrees wider, each parallel self-loop is than the one inside it. */
+const LOOP_GAP = 46
+const LOOP_SPREAD = 12
+const LOOP_MAX_SPREAD = 62
+/** A guess at a label's drawn size, close enough to keep parallel edges' labels apart. */
+const LABEL_HEIGHT = 22
+const LABEL_CHAR_WIDTH = 7
+
+/**
+ * The bend of one of several parallel edges. They spread evenly around the straight line, or
+ * stack outwards on their own side of it when an edge comes back the other way: the first of
+ * them then curves as it would alone.
+ */
+function fanBend({ index, count, opposed, widestLabel }: Lane, edge: Edge): number {
+    const dx = Math.abs((edge.to.x ?? 0) - (edge.from.x ?? 0))
+    const dy = Math.abs((edge.to.y ?? 0) - (edge.from.y ?? 0))
+    // Labels step across the edge, so they clear one another by their height when it runs
+    // sideways and by their width when it runs up or down. Already a fraction of the length.
+    const labelGap = widestLabel === 0 ? 0 : Math.min(LABEL_HEIGHT / dx, (widestLabel + 1) * LABEL_CHAR_WIDTH / dy)
+    if (opposed) return ARC_BEND + index * Math.min(Math.max(0.17, labelGap), 0.35 / (count - 1))
+    return ((count - 1) / 2 - index) * Math.min(Math.max(2 * ARC_BEND, labelGap), 0.6 / (count - 1))
+}
+
 /**
  * Whether this edge's label is somewhere on screen.
  *
  * The label sits at the edge's midpoint, so that is what is tested — a long edge crossing the
  * view with both ends outside it carries its label outside too.
  */
-function labelInBounds(edge: Edge, bounds: GraphBounds): boolean {
-    const x = ((edge.from.x ?? 0) + (edge.to.x ?? 0)) / 2
-    const y = ((edge.from.y ?? 0) + (edge.to.y ?? 0)) / 2
+function labelInBounds(edge: Edge, lane: Lane, bounds: GraphBounds): boolean {
+    const bend = lane.count > 1 ? fanBend(lane, edge) : 0
+    const dx = (edge.to.x ?? 0) - (edge.from.x ?? 0)
+    const dy = (edge.to.y ?? 0) - (edge.from.y ?? 0)
+    const x = (edge.from.x ?? 0) + dx / 2 + bend * dy
+    const y = (edge.from.y ?? 0) + dy / 2 - bend * dx
     return x >= bounds.x && x <= bounds.x + bounds.width
         && y >= bounds.y && y <= bounds.y + bounds.height
 }

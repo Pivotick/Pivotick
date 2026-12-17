@@ -24,6 +24,29 @@
   above a couple of thousand drawn elements the busy cue goes up first, over a veil that keeps
   clicks and drags off the canvas until the file is made. `UI.busyIndicator: false` turns it off.
 
+### Parallel edges
+
+- **Several edges between the same two nodes are drawn one by one.** They used to fold into one
+  dotted line with no label. Each now has a curve of its own, its label on the middle of it,
+  its kind's style, and can be selected, edited and deleted on its own. The curves spread
+  further when the edges run up or down, so the labels stay apart. Loops on one node nest.
+- **Past four going one way, they share one solid line** labelled with how many there are,
+  such as `×6`.
+- **The sidebar lists the edges behind a line drawn for several**, a closed cluster's included.
+  A row selects its edge, and right-clicking it opens the edge's menu. The line itself no
+  longer offers Edit and Delete, which did nothing there, or shows an id no edge has.
+- **The legend explains a dotted line.** While an edge is folded into a closed cluster or group,
+  the first `scope: 'edge'` section shows a dotted sample, "Edges inside a closed node".
+- **Edges without an id are no longer lost.** A second edge between two nodes took the same
+  default `from-to` id and replaced the first on load, and made `addEdge()` throw. It is now
+  named `from-to-2`, `from-to-3` and so on, with a console warning. A pivot asserting an edge
+  that is already there still vouches for it rather than adding another.
+- **An edge curves away from one coming back only while both are drawn**, folded lines
+  included, and straightens when the other goes. Drawing an edge no longer writes a
+  `curveStyle` into its style.
+- **Two nodes joined by several labelled edges rest far enough apart for the longest label**,
+  as two joined by one already did.
+
 ### Grouped neighbours in the sidebar
 
 - **The neighbours panel's graph groups neighbours that connect the same way.** Past 12

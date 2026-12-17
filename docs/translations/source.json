@@ -1567,14 +1567,38 @@
       "edge-layers.md"
     ]
   },
+  "ece269a36d7605ad9d1d259f": {
+    "source": "Parallel edges",
+    "pages": [
+      "edge-layers.md"
+    ]
+  },
+  "d7879ea9769c7c32c95cc392": {
+    "source": "Edges going the same way between two nodes each get a curve of their own, whatever their\n`curveStyle`, so every relation keeps its label, its kind's style and its own selection.\nWhen edges also come back the other way, each direction stays on its own side.",
+    "pages": [
+      "edge-layers.md"
+    ]
+  },
+  "3dfd7c8901c88c108b241d07": {
+    "source": "Past four going one way, they share one solid line labelled with how many there are, such\nas `×6`. Selecting it lists the edges in the sidebar, and a row there selects one of them.",
+    "pages": [
+      "edge-layers.md"
+    ]
+  },
+  "21179b1a67e99464c32a89d0": {
+    "source": "Give parallel edges an `id`. An edge without one is named `from-to`, so the second between\ntwo nodes becomes `from-to-2`, with a console warning.",
+    "pages": [
+      "edge-layers.md"
+    ]
+  },
   "711d9192cce959ca5389a74b": {
     "source": "Collapsed clusters",
     "pages": [
       "edge-layers.md"
     ]
   },
-  "fe09052b58dbf96f520a142b": {
-    "source": "While a cluster is closed, an edge with an end inside it is drawn to the cluster\ninstead, at any depth. Edges whose ends land on the same two nodes on screen share\none line, a **stand-in**, so one line can speak for several real relations of several\nkinds. Stand-ins are drawing only: `getEdges()` and the table's Edges tab list real\nedges.",
+  "51b776cb62166716d77cf0d9": {
+    "source": "While a cluster is closed, an edge with an end inside it is drawn to the cluster\ninstead, at any depth. It shares one dotted line, a **stand-in**, with every edge whose\nends land on the same two nodes on screen, so one line can speak for several real\nrelations of several kinds. Stand-ins are drawing only: `getEdges()` and the table's\nEdges tab list real edges.",
     "pages": [
       "edge-layers.md"
     ]
@@ -1597,8 +1621,8 @@
       "edge-layers.md"
     ]
   },
-  "6c0e2749d524848822a815d9": {
-    "source": "A stand-in for a single edge looks like that edge, dotted, and clicking it selects the\nedge. A stand-in for several is plain, and selecting it shows how many edges it stands\nfor.",
+  "8b0fe92c691ffdd78c69374a": {
+    "source": "A stand-in for a single edge looks like that edge, dotted, and clicking it selects the\nedge. A stand-in for several is plain, and selecting it lists its edges in the sidebar.\nWhile one is drawn, an edge-scoped legend section shows a dotted sample that says what it\nmeans.",
     "pages": [
       "edge-layers.md"
     ]
@@ -7759,7 +7783,7 @@
     ]
   },
   "daae2f446ae522a9ef31778f": {
-    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/870f4a2273874350210253e62e37885f8fda83ba/src/Edge.ts#L48)",
+    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/64838c38451d66305bba1322bd481e27ead897e6/src/Edge.ts#L48)",
     "pages": [
       "reference/classes/Edge.md",
       "reference/classes/Flyout.md",
@@ -8038,8 +8062,14 @@
       "reference/interfaces/Simplification.md"
     ]
   },
-  "98a2f36e8f52cefb6ff8ef2f": {
-    "source": "True for a stand-in: a line drawn for real edges whose ends are hidden in closed clusters.",
+  "cd2160be13f60364407977df": {
+    "source": "True for a line drawn for real edges that all end on its own two nodes, too many to\ndraw one by one. It is labelled with how many there are.",
+    "pages": [
+      "reference/classes/Edge.md"
+    ]
+  },
+  "87696d1285a02fd73939b6e5": {
+    "source": "True for a line drawn for real edges whose ends are hidden in closed clusters or\ngroups. It is the one drawn dotted.",
     "pages": [
       "reference/classes/Edge.md"
     ]
@@ -8397,8 +8427,8 @@
       "reference/classes/Edge.md"
     ]
   },
-  "620b567b705ecda4e82ffda5": {
-    "source": "For a stand-in: the real edges it speaks for. Edges landing on the same pair of dots\nshare one line, so one stand-in can cover several relations of several kinds; it is\nfiltered out only once every one of them is. Undefined on a real edge.",
+  "b9e9886aaef5b682bbb83a69": {
+    "source": "For a stand-in: the real edges it speaks for. One stand-in can cover several relations\nof several kinds; it is filtered out only once every one of them is. Undefined on a\nreal edge.",
     "pages": [
       "reference/classes/Edge.md"
     ]
@@ -8757,8 +8787,8 @@
       "reference/classes/Pivotick.md"
     ]
   },
-  "bc6b365698ee1674fbfa26a9": {
-    "source": "Both the source (`from`) and target (`to`) nodes must already exist in the graph.\nThrows an error if an edge with the same ID already exists.",
+  "d0c28b24842feea6bb1e55d4": {
+    "source": "Both the source (`from`) and target (`to`) nodes must already exist in the graph.\nThrows an error if an edge with the same ID already exists. An edge without an ID is\nnamed `from-to`, or `from-to-2`, `from-to-3`, … with a warning when that is taken.",
     "pages": [
       "reference/classes/Pivotick.md"
     ]
@@ -17784,6 +17814,12 @@
       "reference/pivotick/namespaces/RendererOptions/type-aliases/CurveStyle.md"
     ]
   },
+  "5bcba4c1067e97249c911df8": {
+    "source": "Several edges from A to B each get a curve of their own, whichever of these they ask for.",
+    "pages": [
+      "reference/pivotick/namespaces/RendererOptions/type-aliases/CurveStyle.md"
+    ]
+  },
   "7fce2b9ce4d4f6e3fdb6accb": {
     "source": "[pivotick](../../../../globals.md) / [RendererOptions](../README.md) / ImageFit",
     "pages": [
@@ -21924,6 +21960,12 @@
       "ui-legend.md"
     ]
   },
+  "5ea5ab7fbb34b9098cd0cb87": {
+    "source": "While an edge is drawn dotted because a closed cluster or group hides one of its ends, the\nfirst such section also shows a dotted sample, *Edges inside a closed node*. It is a key\nonly: it filters nothing and carries no count.",
+    "pages": [
+      "ui-legend.md"
+    ]
+  },
   "faba669ce835c36c3a687966": {
     "source": "Naming the dimension you style by",
     "pages": [
@@ -22469,6 +22511,12 @@
   },
   "6ed59991152185ad7ab7ddb5": {
     "source": "The default behavior is to show all key/value pairs from the node or edge's [`getData()`](/api/html/classes/Node.html#getdata).",
+    "pages": [
+      "ui-sidebar.md"
+    ]
+  },
+  "f7b8059bf1f7aaa1e4194a9e": {
+    "source": "A line drawn for several edges shows what they share, then lists them. Click a row to select that edge, or right-click it for the edge's menu.",
     "pages": [
       "ui-sidebar.md"
     ]

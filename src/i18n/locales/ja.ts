@@ -525,6 +525,8 @@ export const messagesJa: Messages = {
     "legend.collapseAll.title": "このセクションを折りたたむ（Alt キーを押しながらクリックですべて折りたたむ）",
     "legend.entry.show.title": "{category} を表示",
     "legend.entry.hide.title": "{category} を非表示（Alt キーを押しながらクリックでこれのみ表示）",
+    "legend.folded": "閉じたノード内のエッジ",
+    "legend.folded.title": "点線は、閉じたノードの内側に端があるエッジを表します",
     "legend.entry.lastShown.title": "凡例がフィルターパネルのファセットを制御している間は、最後の表示カテゴリを非表示にできません。",
     "physicsFlyout.title": "物理",
     "physicsFlyout.section": "レイアウトとシミュレーション",

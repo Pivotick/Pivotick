@@ -432,16 +432,16 @@ export class Simulation {
             const anchorDistance = (edge as unknown as { __clusterAnchorDistance?: number }).__clusterAnchorDistance
             if (anchorDistance != null) return anchorDistance
 
-            const labelContent = edgeLabelGetter(edge)
-            if (!labelContent || labelContent === '') {
-                return options.d3LinkDistance
-            }
-            const labelGuessedSize = labelContent.length * 10
-            return Math.max(options.d3LinkDistance, labelGuessedSize)
+            return Math.max(options.d3LinkDistance, Simulation.labelRoom(edge))
         })
         if (options.d3LinkStrength) {
             force.strength(options.d3LinkStrength)
         }
+    }
+
+    /** The length an edge's label asks of it, a guess from its text. */
+    private static labelRoom(edge: Edge): number {
+        return edgeLabelGetter(edge).length * 10
     }
 
     private static initSimulationForceCharge(force: d3ForceManyBodyType<Node>, options: SimulationOptions) {
@@ -538,7 +538,7 @@ export class Simulation {
                 links.push(pull.edge)
                 continue
             }
-            links.push(this.clusterLink(source, target, pull.reachesInto))
+            links.push(this.clusterLink(source, target, pull.reachesInto, pull.direct))
         }
         return links
     }
@@ -547,16 +547,17 @@ export class Simulation {
      * A force-only link for a pull that is not one real edge between its own ends. Never
      * rendered, never registered on the nodes: just the `{source, target}` the link force
      * needs, with its distance precomputed. A pull reaching inside an open cluster rests
-     * outside its bubble, so its distance adds that cluster's radius.
+     * outside its bubble, so its distance adds that cluster's radius; one for several edges
+     * leaves room for the widest of their labels.
      * @private
      */
-    private clusterLink(source: Node, target: Node, reachesInto: [boolean, boolean]): Edge {
+    private clusterLink(source: Node, target: Node, reachesInto: [boolean, boolean], direct: Edge[]): Edge {
         const reach = (reachesInto[0] ? source.getCircleRadius() : 0) + (reachesInto[1] ? target.getCircleRadius() : 0)
         return {
             id: `cluster-pull-${source.id}-${target.id}`,
             source,
             target,
-            __clusterAnchorDistance: reach + this.options.d3LinkDistance,
+            __clusterAnchorDistance: reach + Math.max(this.options.d3LinkDistance, ...direct.map(Simulation.labelRoom)),
         } as unknown as Edge
     }
 

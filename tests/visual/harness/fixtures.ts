@@ -968,6 +968,42 @@ export const fixtures = {
         return { nodes: [X, Y, A, P], edges, notes: [] }
     },
 
+    // ── Parallel edges ──────────────────────────────────────────────────────────
+
+    /**
+     * Pairs joined by several edges, one pair per count: `p2`, `p3`, `p4` and `p6` going one
+     * way, `o` one each way, `m` two out and one back, `v` two going straight down, and `s`
+     * with two loops. Every edge is labelled, and its kind is in its data.
+     */
+    parallelEdges(): BuiltFixture {
+        const names = ['related-to', 'acquires', 'drops', 'contacts', 'resolves-to', 'uses']
+        const nodes: Node[] = []
+        const edges: Edge[] = []
+        const join = (from: Node, to: Node, names: string[], tag = '') => names.forEach((label, i) => {
+            edges.push(new Edge(`${from.id}-${to.id}${tag}-${i}`, from, to, { label, kind: label }))
+        })
+        const pair = (id: string, x: number, y: number, dx = 180, dy = 0): [Node, Node] => {
+            const ends: [Node, Node] = [mkNode(`${id}a`, x, y), mkNode(`${id}b`, x + dx, y + dy)]
+            nodes.push(...ends)
+            return ends
+        }
+        join(...pair('p2', -300, -180), names.slice(0, 2))
+        join(...pair('p3', -300, -60), names.slice(0, 3))
+        join(...pair('p4', -300, 80), names.slice(0, 4))
+        join(...pair('p6', -300, 200), names)
+        const [oa, ob] = pair('o', 0, -180)
+        join(oa, ob, ['knows'])
+        join(ob, oa, ['trusts'])
+        const [ma, mb] = pair('m', 0, -40)
+        join(ma, mb, names.slice(0, 2))
+        join(mb, ma, ['trusts'])
+        join(...pair('v', 260, -180, 0, 180), names.slice(0, 2))
+        const s = mkNode('s', 60, 160)
+        nodes.push(s)
+        join(s, s, ['calls', 'retries'])
+        return { nodes, edges, notes: [] }
+    },
+
     // ── Edge layers ─────────────────────────────────────────────────────────────
 
     /**

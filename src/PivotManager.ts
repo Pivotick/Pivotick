@@ -1,4 +1,4 @@
-import { Edge } from './Edge'
+import { Edge, rawEdgeKey } from './Edge'
 import type { Graph } from './Graph'
 import type { RawEdge, RawNode } from './interfaces/GraphOptions'
 import type { ConfirmOptions, IngestContext, IngestDecision } from './interfaces/InterractionCallbacks'
@@ -1007,19 +1007,15 @@ export class PivotManager implements PivotManagerLike {
                 if (consumed.has(key)) continue
                 consumed.add(key)
                 if (!this.graph.getMutableNode(String(raw.from)) || !this.graph.getMutableNode(String(raw.to))) continue
-                let edge: Edge
-                try {
-                    edge = this.graph.addEdge(raw)
-                } catch {
-                    // A duplicate edge is already asserted; vouch for it rather than
-                    // reporting a failure the analyst can do nothing about.
-                    const existing = this.graph.getMutableEdge(key)
-                    if (existing) {
-                        this.vouchExisting(existing, pivotId, runId)
-                        run.vouchedEdgeIds.push(existing.id)
-                    }
+                // A duplicate edge is already asserted; vouch for it rather than
+                // reporting a failure the analyst can do nothing about.
+                const existing = this.graph.getMutableEdge(key)
+                if (existing) {
+                    this.vouchExisting(existing, pivotId, runId)
+                    run.vouchedEdgeIds.push(existing.id)
                     continue
                 }
+                const edge = this.graph.addEdge(raw)
                 edge.vouch(pivotId, runId)
                 run.edgeIds.push(edge.id)
                 run.edges.push(raw)
@@ -1647,9 +1643,9 @@ export class PivotManager implements PivotManagerLike {
         return set.nodes.find(c => c.id === id) ?? set.edges.find(e => e.id === id)
     }
 
-    /** The id `graph.addEdge` would give this raw edge, so both paths agree. */
+    /** The id this raw edge goes by, so a row that comes back is the edge it was before. */
     private edgeKey(raw: RawEdge): string {
-        return raw.id !== undefined ? String(raw.id) : `${raw.from}-${raw.to}`
+        return rawEdgeKey(raw)
     }
 
     /**

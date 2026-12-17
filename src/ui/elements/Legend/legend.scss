@@ -204,7 +204,8 @@
 }
 
 .pvt-legend-collapsed {
-    .pvt-legend-list {
+    .pvt-legend-list,
+    .pvt-legend-folded {
         display: none;
     }
 
@@ -264,6 +265,20 @@
         font-variant-numeric: tabular-nums;
         color: var(--pvt-text-color-4);
     }
+}
+
+// The key for dotted lines: laid out as an entry, set apart from the ones that filter.
+.pvt-legend-folded {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 7px 0;
+    padding: 5px 0 2px;
+    border-top: 1px solid var(--pvt-chrome-border);
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--pvt-text-color-4);
 }
 
 // Interactive rows only: a plain key (`filterable: false`) keeps its cursor.

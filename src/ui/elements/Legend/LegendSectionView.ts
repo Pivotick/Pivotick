@@ -108,6 +108,8 @@ export class LegendSectionView {
 
     private block?: HTMLElement
     private listElement?: HTMLDivElement
+    /** The key for dotted lines, under an edge section's entries. */
+    private foldedKey?: HTMLElement
 
     constructor(uiManager: UIManager, id: string, reservedKey: string) {
         this.uiManager = uiManager
@@ -146,7 +148,7 @@ export class LegendSectionView {
     }
 
     /** Which collection this section keys on, and therefore which facets it drives. */
-    private get scope(): LegendScope {
+    public get scope(): LegendScope {
         return this.config.scope === 'edge' ? 'edge' : 'node'
     }
 
@@ -792,6 +794,27 @@ export class LegendSectionView {
         this.applyCollapsed()
         this.applyEntryStates()
         return block
+    }
+
+    /**
+     * Show or drop the key for dotted lines. It explains a line no entry does, so it is not
+     * one: it has no category to count, filter or highlight.
+     */
+    public setExplainsFolded(explains: boolean) {
+        if (!explains || !this.block) {
+            this.foldedKey?.remove()
+            this.foldedKey = undefined
+            return
+        }
+        if (this.foldedKey?.parentElement === this.block) return
+        this.foldedKey = createHtmlElement('div', {
+            class: 'pvt-legend-folded',
+            title: this.i18n.t('legend.folded.title'),
+        }, [
+            createEdgeSwatch({ dotted: true, strokeWidth: 2 }, 'pvt-legend-swatch-line'),
+            createHtmlElement('span', {}, [this.i18n.t('legend.folded')]),
+        ])
+        this.block.appendChild(this.foldedKey)
     }
 
     /** Told by the {@link Legend} whether alt-clicking the chevron folds every section. */

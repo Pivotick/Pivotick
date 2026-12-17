@@ -65,7 +65,9 @@ const defaultHeaderMapEdgeTitle = (edge: Edge): string => basicStringGetter(edge
 const defaultHeaderMapEdgeSubtitle = (edge: Edge): string => basicStringGetter(edge, 'description')
 
 const defaultPropertiesMapNode = (node: Node): PropertyEntry[] => basicPropertyGetter(node)
-const defaultPropertiesMapEdge = (edge: Edge): PropertyEntry[] => basicPropertyGetter(edge)
+// A stand-in's id is the library's own: no edge of the graph answers to it.
+const defaultPropertiesMapEdge = (edge: Edge): PropertyEntry[] =>
+    edge.representedEdges ? basicPropertyGetter(edge).slice(1) : basicPropertyGetter(edge)
 
 const DEFAULT_HEADERS_MAPS = {
     nodeHeaderMap: {

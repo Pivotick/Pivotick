@@ -566,6 +566,8 @@ export const messagesFr: Messages = {
     "legend.collapseAll.title": "Réduire cette section (Alt-clic pour toutes)",
     "legend.entry.show.title": "Afficher {category}",
     "legend.entry.hide.title": "Masquer {category} (Alt-clic pour n’afficher que celle-ci)",
+    "legend.folded": "Arêtes dans un nœud replié",
+    "legend.folded.title": "Une ligne pointillée représente des arêtes qui aboutissent dans un nœud replié",
     "legend.entry.lastShown.title": "La dernière catégorie visible ne peut pas être masquée tant que la légende pilote la facette du panneau de filtres.",
     "physicsFlyout.title": "Physique",
     "physicsFlyout.section": "DISPOSITION ET SIMULATION",

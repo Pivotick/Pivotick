@@ -566,6 +566,8 @@ export const messagesPt: Messages = {
     "legend.collapseAll.title": "Recolher esta seção (Alt-clique para todas)",
     "legend.entry.show.title": "Mostrar {category}",
     "legend.entry.hide.title": "Ocultar {category} (Alt-clique para mostrar apenas esta)",
+    "legend.folded": "Arestas dentro de um nó recolhido",
+    "legend.folded.title": "Uma linha pontilhada representa arestas que terminam dentro de um nó recolhido",
     "legend.entry.lastShown.title": "A última categoria visível não pode ser ocultada enquanto a legenda controla a faceta do painel de filtros.",
     "physicsFlyout.title": "Física",
     "physicsFlyout.section": "LAYOUT E SIMULAÇÃO",

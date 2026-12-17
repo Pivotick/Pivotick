@@ -525,6 +525,8 @@ export const messagesZh: Messages = {
     "legend.collapseAll.title": "收起此部分（Alt+单击收起全部）",
     "legend.entry.show.title": "显示 {category}",
     "legend.entry.hide.title": "隐藏 {category}（Alt+单击仅显示此类别）",
+    "legend.folded": "折叠节点内的边",
+    "legend.folded.title": "虚点线代表端点位于折叠节点内的边",
     "legend.entry.lastShown.title": "图例控制筛选面板的分面时，不能隐藏最后一个可见类别。",
     "physicsFlyout.title": "物理模拟",
     "physicsFlyout.section": "布局与模拟",

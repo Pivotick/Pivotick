@@ -341,6 +341,9 @@ const groupEntries = (i18n: I18n) => [
     },
 ] as GatedActionItem[]
 
+/** A line drawn for several edges is none of them: each is edited or deleted from its row in the sidebar. */
+const isOneEdge = (edge: Edge): boolean => !edge.representedEdges
+
 const defaultMenuEdge = (i18n: I18n): MenuSection => ({
     topbar: [],
     menu: [
@@ -348,6 +351,7 @@ const defaultMenuEdge = (i18n: I18n): MenuSection => ({
             text: i18n.t('contextMenu.edge.edit'),
             title: i18n.t('contextMenu.edge.edit'),
             requires: 'edgeEditor',
+            visible: isOneEdge,
             svgIcon: edit,
             variant: 'outline-primary',
             onclick(this: ContextMenu, _evt: PointerEvent, edge: Edge) {
@@ -358,6 +362,7 @@ const defaultMenuEdge = (i18n: I18n): MenuSection => ({
             text: i18n.t('contextMenu.edge.delete'),
             title: i18n.t('contextMenu.edge.delete'),
             requires: 'deletion',
+            visible: isOneEdge,
             svgIcon: trash,
             variant: 'outline-danger',
             onclick(this: ContextMenu, _evt: PointerEvent, edge: Edge) {
@@ -916,6 +921,8 @@ export class ContextMenu extends UIComponent {
         if (element instanceof Edge) {
             this.element = element
             this.createEdgeMenu(element)
+            // A line drawn for several edges has no entry of its own, so only a consumer's open it.
+            if (!this.menu.querySelector('.pvt-action-item')) return this.hide()
         } else {
             const selection = selectionAround(this.uiManager, element)
             this.element = selection ?? element

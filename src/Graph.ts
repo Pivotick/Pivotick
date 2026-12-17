@@ -1,5 +1,5 @@
 import { Node, type NodeData } from './Node'
-import { Edge, type EdgeData } from './Edge'
+import { Edge, rawEdgeKey, type EdgeData } from './Edge'
 import { createGraphRenderer } from './renderers/GraphRendererFactory'
 import type { GraphForecast, GraphRenderer, ProgressType } from './GraphRenderer'
 import { Simulation } from './Simulation'
@@ -19,7 +19,7 @@ import { Note, type NoteOptions } from './Note'
 import type { PivotickPlugin } from './interfaces/Plugin'
 import { PivotManager } from './PivotManager'
 import { minimap } from './plugins/minimap'
-import { ClusterProjection, type ClusterPull, type ProjectedLine, type TopVisible } from './ClusterProjection'
+import { ClusterProjection, type ClusterPull, type Lane, type ProjectedLine, type TopVisible } from './ClusterProjection'
 import { Simplification } from './Simplification/Simplification'
 import { GraphExport } from './export/GraphExport'
 import { I18n } from './i18n/I18n'
@@ -313,8 +313,16 @@ export class Graph {
         const baseNodesByID = new Map(normalizedNodes.map(node => [node.id, node]))
         const nodesByID = new Map([...baseNodesByID, ...childrenNodesByID])
 
-        const normalizedEdges: Edge[] = data.edges.map((e) => Graph.normalizeEdge(e, nodesByID))
-            .filter((e): e is Edge => e !== null)
+        // Ids given outright are claimed first, so a default one never takes them.
+        const takenIds = new Set<string>()
+        for (const edge of data.edges) if (edge.id != null) takenIds.add(String(edge.id))
+        const renamed: string[] = []
+        const normalizedEdges: Edge[] = data.edges.map((e) => {
+            const edge = Graph.normalizeEdge(e, nodesByID, takenIds, renamed)
+            if (edge) takenIds.add(edge.id)
+            return edge
+        }).filter((e): e is Edge => e !== null)
+        Graph.warnEdgesRenamed(renamed)
 
         const normalisedNotes: Note[] = (data.notes ?? []).map((n) => Graph.normalizeNote(n))
             .filter((n): n is Note => n !== null)
@@ -365,10 +373,16 @@ export class Graph {
     }
 
     /**
-     * Normalizes an edge.
+     * Normalizes an edge. One without an id is named after its ends, with a suffix
+     * (`a-b-2`, `a-b-3`) when that name is taken, in which case it is added to `renamed`.
      * @private
      */
-    private static normalizeEdge(e: RawEdge | Edge, allNodes: Map<string, Node>): Edge | null {
+    private static normalizeEdge(
+        e: RawEdge | Edge,
+        allNodes: Map<string, Node>,
+        taken: { has(id: string): boolean },
+        renamed: string[],
+    ): Edge | null {
         if (e instanceof Edge) return e
 
         const nodeMap = allNodes
@@ -379,14 +393,28 @@ export class Graph {
         // Skip edges if either node doesn't exist
         if (!fromNode || !toNode) return null
 
+        let id = rawEdgeKey(e)
+        if (e.id == null && taken.has(id)) {
+            let n = 2
+            while (taken.has(`${id}-${n}`)) n++
+            id = `${id}-${n}`
+            renamed.push(id)
+        }
+
         const normEdge = new Edge(
-            e.id?.toString() ?? `${e.from}-${e.to}`,
+            id,
             fromNode,
             toNode,
             e.data,
             e.style
         )
         return normEdge
+    }
+
+    private static warnEdgesRenamed(ids: string[]): void {
+        if (ids.length === 0) return
+        const listed = ids.slice(0, 5).map(id => `'${id}'`).join(', ') + (ids.length > 5 ? ', …' : '')
+        console.warn(`Pivotick: the default 'from-to' id of ${ids.length} edge(s) was already taken, so they were named ${listed}. Give parallel edges an id of their own.`)
     }
 
     private static normalizeNote(n: NoteOptions | Note): Note | null {
@@ -997,14 +1025,16 @@ export class Graph {
      * Adds an edge to the graph.
      * 
      * Both the source (`from`) and target (`to`) nodes must already exist in the graph.
-     * Throws an error if an edge with the same ID already exists.
+     * Throws an error if an edge with the same ID already exists. An edge without an ID is
+     * named `from-to`, or `from-to-2`, `from-to-3`, … with a warning when that is taken.
      * 
      * @param e The edge to add.
      * @throws Error if the edge ID already exists or if either node does not exist.
      * Triggers `onChange` after the edge is successfully added.
      */
     addEdge(e: RawEdge | Edge): Edge {
-        const edge = Graph.normalizeEdge(e, this.nodes)
+        const renamed: string[] = []
+        const edge = Graph.normalizeEdge(e, this.nodes, this.edges, renamed)
 
         if (!edge) {
             throw new Error('Either of the from or to nodes do not exist')
@@ -1017,6 +1047,7 @@ export class Graph {
         if (!from || !to) {
             throw new Error('Both nodes must exist in the graph before adding an edge.')
         }
+        Graph.warnEdgesRenamed(renamed)
         // An Edge instance remembers endpoint *objects*, and the graph may hold other
         // ones under those ids: a node dropped and re-created — a pivot replayed from
         // its raw data on redo — is a new object, and an edge left pointing at the old
@@ -1523,7 +1554,8 @@ export class Graph {
     /**
      * @private
      * The edges the canvas draws: real edges, and stand-ins for the ones whose ends are
-     * folded into closed clusters. Only the root graph draws edges; a nested graph returns none.
+     * folded into closed clusters or that are too many to draw one by one. Only the root graph
+     * draws edges; a nested graph returns none.
      */
     public getDrawnEdges(): Edge[] {
         return this.parentGraph ? [] : this.projection.getDrawnEdges()
@@ -1541,6 +1573,11 @@ export class Graph {
     /** @private The line the canvas draws for this real edge, a stand-in when its ends are folded. */
     public getDrawnLine(edge: Edge): Edge | undefined {
         return this.parentGraph ? undefined : this.projection.getDrawnLine(edge)
+    }
+
+    /** @private Where a drawn edge sits among the ones joining the same two nodes the same way. */
+    public getLane(drawn: Edge): Lane {
+        return this.projection.getLane(drawn)
     }
 
     /** @private The drawn edges ending on any of these nodes. */

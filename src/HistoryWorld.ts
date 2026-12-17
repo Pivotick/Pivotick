@@ -198,10 +198,15 @@ export class LiveWorld implements HistoryWorld {
 
     replayEdges(raws: RawEdge[], source: string, runId: string): void {
         for (const raw of raws) {
+            const existing = this.graph.getMutableEdge(rawEdgeKey(raw))
+            if (existing) {
+                existing.vouch(source, runId)
+                continue
+            }
             try {
                 this.graph.addEdge(raw).vouch(source, runId)
             } catch {
-                this.graph.getMutableEdge(rawEdgeKey(raw))?.vouch(source, runId)
+                // An end of it is gone: there is nothing to attach it to.
             }
         }
     }

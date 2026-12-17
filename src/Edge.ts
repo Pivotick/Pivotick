@@ -68,11 +68,12 @@ export class Edge {
      */
     visibleIgnoringLayer: boolean
     /**
-     * For a stand-in: the real edges it speaks for. Edges landing on the same pair of dots
-     * share one line, so one stand-in can cover several relations of several kinds; it is
-     * filtered out only once every one of them is. Undefined on a real edge.
+     * For a stand-in: the real edges it speaks for. One stand-in can cover several relations
+     * of several kinds; it is filtered out only once every one of them is. Undefined on a
+     * real edge.
      */
     representedEdges?: Edge[]
+    private _bundle = false
     private _original_object?: Edge
 
     private _dirty: boolean
@@ -334,9 +335,20 @@ export class Edge {
         return this._original_object
     }
 
-    /** True for a stand-in: a line drawn for real edges whose ends are hidden in closed clusters. */
+    /**
+     * True for a line drawn for real edges whose ends are hidden in closed clusters or
+     * groups. It is the one drawn dotted.
+     */
     get isSynthetic(): boolean {
-        return this.representedEdges !== undefined
+        return this.representedEdges !== undefined && !this._bundle
+    }
+
+    /**
+     * True for a line drawn for real edges that all end on its own two nodes, too many to
+     * draw one by one. It is labelled with how many there are.
+     */
+    get isBundle(): boolean {
+        return this._bundle
     }
 
     /**
@@ -344,11 +356,12 @@ export class Edge {
      * A stand-in between two dots on the canvas. Not registered on its endpoints: it is
      * drawing only, so it never counts in a node's degree or neighbours.
      */
-    static standIn(id: string, from: Node, to: Node): Edge {
+    static standIn(id: string, from: Node, to: Node, bundle = false): Edge {
         const edge = new Edge(id, from, to)
         from.unregisterEdge(edge)
         to.unregisterEdge(edge)
         edge.representedEdges = []
+        edge._bundle = bundle
         return edge
     }
 
@@ -361,10 +374,11 @@ export class Edge {
      */
     standFor(members: Edge[]): void {
         const only = members.length === 1 ? members[0] : undefined
+        const recounted = this._bundle && this.representedEdges?.length !== members.length
         this.representedEdges = members
         const data = only ? only.data : sharedEntries(members.map(edge => edge.data))
         const style = only ? only.style : sharedEntries(members.map(edge => edge.style))
-        if (Edge.sameEntries(data, this.data) && Edge.sameEntries(style, this.style)) return
+        if (!recounted && Edge.sameEntries(data, this.data) && Edge.sameEntries(style, this.style)) return
         this.data = data
         this.style = style
         this.markDirty()
@@ -441,11 +455,12 @@ export class Edge {
 }
 
 /**
- * The id a raw edge lands under: its own when it declares one, `from-to` otherwise.
- * The rule ingest follows, so anything re-adding a recorded edge finds the same one.
+ * The id a raw edge goes by: its own when it declares one, `from-to` otherwise. Ingest
+ * treats two edges with one key as the same edge, so anything re-adding a recorded edge
+ * finds it; loading data and `addEdge` suffix a `from-to` that is already taken instead.
  *
  * @private
  */
 export function rawEdgeKey(raw: { id?: string | number, from: string | number, to: string | number }): string {
-    return raw.id !== undefined ? String(raw.id) : `${raw.from}-${raw.to}`
+    return raw.id?.toString() ?? `${raw.from}-${raw.to}`
 }

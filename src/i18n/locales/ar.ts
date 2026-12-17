@@ -730,6 +730,8 @@ export const messagesAr: Messages = {
     "legend.collapseAll.title": "طي هذا القسم (Alt مع النقر لكل الأقسام)",
     "legend.entry.show.title": "إظهار {category}",
     "legend.entry.hide.title": "إخفاء {category} (Alt مع النقر لإظهار هذه فقط)",
+    "legend.folded": "حواف داخل عقدة مطوية",
+    "legend.folded.title": "يمثل الخط المنقط حوافًا تنتهي داخل عقدة مطوية",
     "legend.entry.lastShown.title": "لا يمكن إخفاء آخر فئة ظاهرة ما دامت وسيلة الإيضاح تتحكم في سمة لوحة التصفية.",
     "physicsFlyout.title": "الفيزياء",
     "physicsFlyout.section": "التخطيط والمحاكاة",

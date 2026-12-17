@@ -21,8 +21,11 @@ const SVG_NS = 'http://www.w3.org/2000/svg'
  * Descriptive, like the node dot beside it — it reports what the canvas draws and never
  * assigns a style. An edge whose renderer resolves no dash or marker (the canvas
  * renderer resolves neither) therefore gets a plain rule, which is the truthful key.
+ *
+ * `dotted` is the look of a line standing for edges folded into a closed node, which the
+ * stylesheet gives it rather than a style.
  */
-export function createEdgeSwatch(style: Partial<EdgeStyle> | undefined, className = ''): HTMLElement {
+export function createEdgeSwatch(style: Partial<EdgeStyle> & { dotted?: boolean } | undefined, className = ''): HTMLElement {
     const svg = document.createElementNS(SVG_NS, 'svg')
     svg.setAttribute('width', String(SWATCH_WIDTH))
     svg.setAttribute('height', String(SWATCH_HEIGHT))
@@ -42,6 +45,7 @@ export function createEdgeSwatch(style: Partial<EdgeStyle> | undefined, classNam
     line.setAttribute('y2', String(middle))
     line.setAttribute('stroke-width', String(width))
     if (style?.dashed === true) line.setAttribute('stroke-dasharray', '3 2')
+    if (style?.dotted === true) line.setAttribute('stroke-dasharray', '2 2')
     // Through the CSSOM, not an attribute: the colour comes from consumer data, and this
     // way the browser drops a bogus value instead of taking it verbatim.
     line.style.stroke = color

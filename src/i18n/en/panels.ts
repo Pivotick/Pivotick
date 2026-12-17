@@ -59,6 +59,9 @@ export const panelsMessages = {
     'legend.collapseAll.title': 'Collapse this section (alt-click for every section)',
     'legend.entry.show.title': 'Show {category}',
     'legend.entry.hide.title': 'Hide {category} (alt-click to show only this one)',
+    // The key for a dotted line
+    'legend.folded': 'Edges inside a closed node',
+    'legend.folded.title': 'A dotted line stands for edges that end inside a closed node',
     'legend.entry.lastShown.title': 'The last shown category can\'t be hidden while the legend drives the filter panel\'s facet.',
 
     // Physics flyout

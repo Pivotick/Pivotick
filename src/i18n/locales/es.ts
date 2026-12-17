@@ -566,6 +566,8 @@ export const messagesEs: Messages = {
     "legend.collapseAll.title": "Contraer esta sección (Alt-clic para todas)",
     "legend.entry.show.title": "Mostrar {category}",
     "legend.entry.hide.title": "Ocultar {category} (Alt-clic para mostrar solo esta)",
+    "legend.folded": "Aristas dentro de un nodo contraído",
+    "legend.folded.title": "Una línea de puntos representa aristas que terminan dentro de un nodo contraído",
     "legend.entry.lastShown.title": "No se puede ocultar la última categoría visible mientras la leyenda controle la faceta del panel de filtros.",
     "physicsFlyout.title": "Física",
     "physicsFlyout.section": "DISTRIBUCIÓN Y SIMULACIÓN",

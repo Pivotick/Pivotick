@@ -1,5 +1,6 @@
 import { createHtmlElement, createHtmlTemplate, createIcon } from '../../../utils/ElementCreation'
 import { createPropertyList } from './PropertyList'
+import { createEdgeMemberList } from './EdgeMembers'
 import type { Node } from '../../../Node'
 import type { Edge } from '../../../Edge'
 import type { UIManager } from '../../UIManager'
@@ -146,9 +147,12 @@ export class SidebarProperties extends UIComponent {
         this.renderBody(
             edge,
             (ctx) => edgePropertiesGetter(edge, this.uiManager.getOptions().propertiesPanel, ctx),
-            (properties) => createHtmlElement('div', { class: 'pvt-properties-container' }, [
-                createPropertyList(properties, edge, this.i18n),
-            ]) as HTMLDivElement,
+            (properties) => {
+                // A line drawn for several edges holds only what they share, often nothing.
+                const own = edge.representedEdges && properties.length === 0 ? [] : [createPropertyList(properties, edge, this.i18n)]
+                const members = edge.representedEdges ? [createEdgeMemberList(this.uiManager, edge)] : []
+                return createHtmlElement('div', { class: 'pvt-properties-container' }, [...own, ...members]) as HTMLDivElement
+            },
         )
     }
 

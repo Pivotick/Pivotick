@@ -127,6 +127,8 @@ Displays detailed properties of the selected node or edge in the sidebar. Each p
 
 The default behavior is to show all key/value pairs from the node or edge's [`getData()`](/api/html/classes/Node.html#getdata).
 
+A line drawn for several edges shows what they share, then lists them. Click a row to select that edge, or right-click it for the edge's menu.
+
 You can customize which properties are displayed and how they are rendered using mapping functions (`nodePropertiesMap` and `edgePropertiesMap`) or a full custom renderer.
 
 ::: code-group

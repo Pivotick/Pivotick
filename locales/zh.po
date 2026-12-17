@@ -2353,567 +2353,577 @@ msgctxt "legend.entry.hide.title"
 msgid "Hide {category} (alt-click to show only this one)"
 msgstr "隐藏 {category}（Alt+单击仅显示此类别）"
 
-#: src/i18n/en/panels.ts:62
+#: src/i18n/en/panels.ts:63
+msgctxt "legend.folded"
+msgid "Edges inside a closed node"
+msgstr "折叠节点内的边"
+
+#: src/i18n/en/panels.ts:64
+msgctxt "legend.folded.title"
+msgid "A dotted line stands for edges that end inside a closed node"
+msgstr "虚点线代表端点位于折叠节点内的边"
+
+#: src/i18n/en/panels.ts:65
 msgctxt "legend.entry.lastShown.title"
 msgid "The last shown category can't be hidden while the legend drives the filter panel's facet."
 msgstr "图例控制筛选面板的分面时，不能隐藏最后一个可见类别。"
 
-#: src/i18n/en/panels.ts:65
+#: src/i18n/en/panels.ts:68
 msgctxt "physicsFlyout.title"
 msgid "Physics"
 msgstr "物理模拟"
 
-#: src/i18n/en/panels.ts:66
+#: src/i18n/en/panels.ts:69
 msgctxt "physicsFlyout.section"
 msgid "LAYOUT & SIMULATION"
 msgstr "布局与模拟"
 
-#: src/i18n/en/panels.ts:67
+#: src/i18n/en/panels.ts:70
 msgctxt "physicsFlyout.layout.force"
 msgid "Force"
 msgstr "力导向"
 
-#: src/i18n/en/panels.ts:68
+#: src/i18n/en/panels.ts:71
 msgctxt "physicsFlyout.layout.force.title"
 msgid "Force — positions nodes freely using the physics simulation."
 msgstr "力导向 — 通过物理模拟自由定位节点。"
 
-#: src/i18n/en/panels.ts:69
+#: src/i18n/en/panels.ts:72
 msgctxt "physicsFlyout.layout.treeV"
 msgid "Vertical"
 msgstr "垂直"
 
-#: src/i18n/en/panels.ts:70
+#: src/i18n/en/panels.ts:73
 msgctxt "physicsFlyout.layout.treeV.title"
 msgid "Tree — hierarchical layout flowing from top to bottom."
 msgstr "树形 — 从上到下的层级布局。"
 
-#: src/i18n/en/panels.ts:71
+#: src/i18n/en/panels.ts:74
 msgctxt "physicsFlyout.layout.treeH"
 msgid "Horizontal"
 msgstr "水平"
 
-#: src/i18n/en/panels.ts:72
+#: src/i18n/en/panels.ts:75
 msgctxt "physicsFlyout.layout.treeH.title"
 msgid "Tree — hierarchical layout flowing from left to right."
 msgstr "树形 — 从左到右的层级布局。"
 
-#: src/i18n/en/panels.ts:73
+#: src/i18n/en/panels.ts:76
 msgctxt "physicsFlyout.layout.treeR"
 msgid "Radial"
 msgstr "径向"
 
-#: src/i18n/en/panels.ts:74
+#: src/i18n/en/panels.ts:77
 msgctxt "physicsFlyout.layout.treeR.title"
 msgid "Tree — hierarchical layout radiating out from a central root."
 msgstr "树形 — 从中心根节点向外辐射的层级布局。"
 
-#: src/i18n/en/panels.ts:75
+#: src/i18n/en/panels.ts:78
 msgctxt "physicsFlyout.root"
 msgid "Root"
 msgstr "根节点"
 
-#: src/i18n/en/panels.ts:76
+#: src/i18n/en/panels.ts:79
 msgctxt "physicsFlyout.root.selected"
 msgid "Selected node"
 msgstr "所选节点"
 
-#: src/i18n/en/panels.ts:77
+#: src/i18n/en/panels.ts:80
 msgctxt "physicsFlyout.root.selected.description"
 msgid "Hangs the tree from the node you have selected, following edges either way round."
 msgstr "以所选节点为根节点，沿两个方向遍历边。"
 
-#: src/i18n/en/panels.ts:78
+#: src/i18n/en/panels.ts:81
 msgctxt "physicsFlyout.root.firstSource"
 msgid "First source"
 msgstr "首个源节点"
 
-#: src/i18n/en/panels.ts:79
+#: src/i18n/en/panels.ts:82
 msgctxt "physicsFlyout.root.firstSource.description"
 msgid "The first node nothing points at."
 msgstr "第一个没有入向边的节点。"
 
-#: src/i18n/en/panels.ts:80
+#: src/i18n/en/panels.ts:83
 msgctxt "physicsFlyout.root.widestReach"
 msgid "Widest reach"
 msgstr "最大可达范围"
 
-#: src/i18n/en/panels.ts:81
+#: src/i18n/en/panels.ts:84
 msgctxt "physicsFlyout.root.widestReach.description"
 msgid "Reaches the most other nodes."
 msgstr "可到达最多其他节点。"
 
-#: src/i18n/en/panels.ts:82
+#: src/i18n/en/panels.ts:85
 msgctxt "physicsFlyout.root.shallowest"
 msgid "Shallowest"
 msgstr "最小深度"
 
-#: src/i18n/en/panels.ts:83
+#: src/i18n/en/panels.ts:86
 msgctxt "physicsFlyout.root.shallowest.description"
 msgid "Makes the tree as shallow as it can be."
 msgstr "使树的深度尽可能小。"
 
-#: src/i18n/en/panels.ts:84
+#: src/i18n/en/panels.ts:87
 msgctxt "physicsFlyout.root.selectFirst"
 msgid "Select a node first."
 msgstr "请先选择一个节点。"
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/panels.ts:85
+#: src/i18n/en/panels.ts:88
 msgctxt "physicsFlyout.root.pinned.title"
 msgid "The tree is hung from \"{node}\". Pick again to change it."
 msgstr "树以“{node}”为根节点。再次选择可更改。"
 
 #. Preserve placeholders: {description}, {label}
-#: src/i18n/en/panels.ts:86
+#: src/i18n/en/panels.ts:89
 msgctxt "physicsFlyout.root.finder.title"
 msgid "{label}: {description}"
 msgstr "{label}：{description}"
 
-#: src/i18n/en/panels.ts:87
+#: src/i18n/en/panels.ts:90
 msgctxt "physicsFlyout.spacing"
 msgid "Spacing"
 msgstr "间距"
 
-#: src/i18n/en/panels.ts:88
+#: src/i18n/en/panels.ts:91
 msgctxt "physicsFlyout.spacing.auto"
 msgid "Auto"
 msgstr "自动"
 
-#: src/i18n/en/panels.ts:89
+#: src/i18n/en/panels.ts:92
 msgctxt "physicsFlyout.spacing.auto.title"
 msgid "Let the tree work out its own distances from the size of the nodes and the shape of the tree — and keep working them out as the graph changes."
 msgstr "根据节点大小和树的形状自动计算间距，并随图的变化持续调整。"
 
-#: src/i18n/en/panels.ts:90
+#: src/i18n/en/panels.ts:93
 msgctxt "physicsFlyout.spacing.level"
 msgid "Level distance"
 msgstr "层级间距"
 
-#: src/i18n/en/panels.ts:91
+#: src/i18n/en/panels.ts:94
 msgctxt "physicsFlyout.spacing.level.title"
 msgid "How far apart consecutive levels of the tree sit — the gap between rings, in the radial layout."
 msgstr "树的相邻层级之间的距离；在径向布局中为圆环之间的间距。"
 
-#: src/i18n/en/panels.ts:92
+#: src/i18n/en/panels.ts:95
 msgctxt "physicsFlyout.spacing.sibling"
 msgid "Sibling distance"
 msgstr "同级间距"
 
-#: src/i18n/en/panels.ts:93
+#: src/i18n/en/panels.ts:96
 msgctxt "physicsFlyout.spacing.sibling.title"
 msgid "How far apart nodes on the same level sit. The radial layout spreads a level over the whole circle, so it ignores this one."
 msgstr "同一层级节点之间的距离。径向布局将同一层级分布在整个圆周上，因此忽略此值。"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:94
+#: src/i18n/en/panels.ts:97
 msgctxt "physicsFlyout.spacing.value"
 msgid "{count}×"
 msgstr "{count}×"
 
-#: src/i18n/en/panels.ts:95
+#: src/i18n/en/panels.ts:98
 msgctxt "physicsFlyout.simulation"
 msgid "Simulation"
 msgstr "模拟"
 
-#: src/i18n/en/panels.ts:96
+#: src/i18n/en/panels.ts:99
 msgctxt "physicsFlyout.pause.title"
 msgid "Pause physics"
 msgstr "暂停物理模拟"
 
-#: src/i18n/en/panels.ts:97
+#: src/i18n/en/panels.ts:100
 msgctxt "physicsFlyout.resume.title"
 msgid "Resume physics"
 msgstr "继续物理模拟"
 
-#: src/i18n/en/panels.ts:98
+#: src/i18n/en/panels.ts:101
 msgctxt "physicsFlyout.preset.auto"
 msgid "Auto"
 msgstr "自动"
 
-#: src/i18n/en/panels.ts:99
+#: src/i18n/en/panels.ts:102
 msgctxt "physicsFlyout.preset.auto.title"
 msgid "Let the layout tune itself from the number of nodes, their size and the canvas — and keep tuning as the graph changes."
 msgstr "根据节点数量、大小和画布自动调整布局，并随图的变化持续调整。"
 
-#: src/i18n/en/panels.ts:100
+#: src/i18n/en/panels.ts:103
 msgctxt "physicsFlyout.preset.tight"
 msgid "Tight"
 msgstr "紧凑"
 
-#: src/i18n/en/panels.ts:101
+#: src/i18n/en/panels.ts:104
 msgctxt "physicsFlyout.preset.tight.title"
 msgid "Compact layout with nodes packed closely together."
 msgstr "节点紧密排列的紧凑布局。"
 
-#: src/i18n/en/panels.ts:102
+#: src/i18n/en/panels.ts:105
 msgctxt "physicsFlyout.preset.loose"
 msgid "Loose"
 msgstr "宽松"
 
-#: src/i18n/en/panels.ts:103
+#: src/i18n/en/panels.ts:106
 msgctxt "physicsFlyout.preset.loose.title"
 msgid "Spacious layout with nodes spread further apart."
 msgstr "节点间距较大的宽松布局。"
 
-#: src/i18n/en/panels.ts:104
+#: src/i18n/en/panels.ts:107
 msgctxt "physicsFlyout.knob.repulsion"
 msgid "Repulsion"
 msgstr "排斥力"
 
-#: src/i18n/en/panels.ts:105
+#: src/i18n/en/panels.ts:108
 msgctxt "physicsFlyout.knob.repulsion.title"
 msgid "How strongly nodes push each other apart. Higher values spread the graph out."
 msgstr "节点相互排斥的强度。值越大，图越分散。"
 
-#: src/i18n/en/panels.ts:106
+#: src/i18n/en/panels.ts:109
 msgctxt "physicsFlyout.knob.linkDistance"
 msgid "Link distance"
 msgstr "连接距离"
 
-#: src/i18n/en/panels.ts:107
+#: src/i18n/en/panels.ts:110
 msgctxt "physicsFlyout.knob.linkDistance.title"
 msgid "The resting length of edges, in pixels. Higher values place connected nodes further apart."
 msgstr "边的静止长度，单位为像素。值越大，相连节点之间的距离越大。"
 
-#: src/i18n/en/panels.ts:108
+#: src/i18n/en/panels.ts:111
 msgctxt "physicsFlyout.knob.collisionRadius"
 msgid "Collision radius"
 msgstr "碰撞半径"
 
-#: src/i18n/en/panels.ts:109
+#: src/i18n/en/panels.ts:112
 msgctxt "physicsFlyout.knob.collisionRadius.title"
 msgid "The clear space kept around each node to prevent overlap. Higher values keep nodes further apart."
 msgstr "为避免重叠而在每个节点周围保留的空间。值越大，节点间距越大。"
 
-#: src/i18n/en/panels.ts:110
+#: src/i18n/en/panels.ts:113
 msgctxt "physicsFlyout.knob.friction"
 msgid "Friction"
 msgstr "摩擦力"
 
-#: src/i18n/en/panels.ts:111
+#: src/i18n/en/panels.ts:114
 msgctxt "physicsFlyout.knob.friction.title"
 msgid "How quickly node motion is damped. Higher values calm the layout and settle it faster."
 msgstr "节点运动衰减的速度。值越大，布局越快稳定。"
 
-#: src/i18n/en/panels.ts:112
+#: src/i18n/en/panels.ts:115
 msgctxt "physicsFlyout.knob.centering"
 msgid "Centering"
 msgstr "居中力"
 
-#: src/i18n/en/panels.ts:113
+#: src/i18n/en/panels.ts:116
 msgctxt "physicsFlyout.knob.centering.title"
 msgid "How strongly the graph is pulled toward the middle of the canvas. Higher values keep disconnected parts in frame."
 msgstr "将图拉向画布中心的强度。值越大，越能使不相连的部分保持在画面内。"
 
-#: src/i18n/en/panels.ts:114
+#: src/i18n/en/panels.ts:117
 msgctxt "physicsFlyout.knob.settleTime"
 msgid "Settle time"
 msgstr "稳定时间"
 
-#: src/i18n/en/panels.ts:115
+#: src/i18n/en/panels.ts:118
 msgctxt "physicsFlyout.knob.settleTime.title"
 msgid "How long the layout is given to settle, in seconds. Higher values let large graphs unfold further before they stop."
 msgstr "布局达到稳定的时间，单位为秒。值越大，大图在停止前可以展开得更充分。"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:116
+#: src/i18n/en/panels.ts:119
 msgctxt "physicsFlyout.knob.seconds"
 msgid "{count}s"
 msgstr "{count} 秒"
 
-#: src/i18n/en/panels.ts:119
+#: src/i18n/en/panels.ts:122
 msgctxt "viewFlyout.title"
 msgid "View"
 msgstr "视图"
 
-#: src/i18n/en/panels.ts:120
+#: src/i18n/en/panels.ts:123
 msgctxt "viewFlyout.section"
 msgid "GRID & CANVAS"
 msgstr "网格与画布"
 
-#: src/i18n/en/panels.ts:121
+#: src/i18n/en/panels.ts:124
 msgctxt "viewFlyout.background"
 msgid "Background"
 msgstr "背景"
 
-#: src/i18n/en/panels.ts:122
+#: src/i18n/en/panels.ts:125
 msgctxt "viewFlyout.background.grid"
 msgid "Grid"
 msgstr "网格"
 
-#: src/i18n/en/panels.ts:123
+#: src/i18n/en/panels.ts:126
 msgctxt "viewFlyout.background.grid.title"
 msgid "Rule the canvas with grid lines."
 msgstr "在画布上显示网格线。"
 
-#: src/i18n/en/panels.ts:124
+#: src/i18n/en/panels.ts:127
 msgctxt "viewFlyout.background.dots"
 msgid "Dots"
 msgstr "点阵"
 
-#: src/i18n/en/panels.ts:125
+#: src/i18n/en/panels.ts:128
 msgctxt "viewFlyout.background.dots.title"
 msgid "Mark the grid with dots instead of lines."
 msgstr "使用点代替线显示网格。"
 
-#: src/i18n/en/panels.ts:126
+#: src/i18n/en/panels.ts:129
 msgctxt "viewFlyout.background.none"
 msgid "None"
 msgstr "无"
 
-#: src/i18n/en/panels.ts:127
+#: src/i18n/en/panels.ts:130
 msgctxt "viewFlyout.background.none.title"
 msgid "Leave the canvas plain."
 msgstr "保持画布无图案。"
 
-#: src/i18n/en/panels.ts:128
+#: src/i18n/en/panels.ts:131
 msgctxt "viewFlyout.background.image"
 msgid "Image"
 msgstr "图片"
 
-#: src/i18n/en/panels.ts:129
+#: src/i18n/en/panels.ts:132
 msgctxt "viewFlyout.background.image.title"
 msgid "Paint an image behind the graph."
 msgstr "在图后方显示图片。"
 
-#: src/i18n/en/panels.ts:130
+#: src/i18n/en/panels.ts:133
 msgctxt "viewFlyout.canvasColour"
 msgid "Canvas colour"
 msgstr "画布颜色"
 
-#: src/i18n/en/panels.ts:131
+#: src/i18n/en/panels.ts:134
 msgctxt "viewFlyout.canvasColour.custom.title"
 msgid "Custom canvas colour"
 msgstr "自定义画布颜色"
 
-#: src/i18n/en/panels.ts:132
+#: src/i18n/en/panels.ts:135
 msgctxt "viewFlyout.gridColour"
 msgid "Grid colour"
 msgstr "网格颜色"
 
-#: src/i18n/en/panels.ts:133
+#: src/i18n/en/panels.ts:136
 msgctxt "viewFlyout.gridColour.custom.title"
 msgid "Custom grid colour"
 msgstr "自定义网格颜色"
 
-#: src/i18n/en/panels.ts:134
+#: src/i18n/en/panels.ts:137
 msgctxt "viewFlyout.colour.default"
 msgid "Theme default"
 msgstr "主题默认值"
 
-#: src/i18n/en/panels.ts:135
+#: src/i18n/en/panels.ts:138
 msgctxt "viewFlyout.colour.white"
 msgid "White"
 msgstr "白色"
 
-#: src/i18n/en/panels.ts:136
+#: src/i18n/en/panels.ts:139
 msgctxt "viewFlyout.colour.lightGrey"
 msgid "Light grey"
 msgstr "浅灰色"
 
-#: src/i18n/en/panels.ts:137
+#: src/i18n/en/panels.ts:140
 msgctxt "viewFlyout.colour.darkGrey"
 msgid "Dark grey"
 msgstr "深灰色"
 
-#: src/i18n/en/panels.ts:138
+#: src/i18n/en/panels.ts:141
 msgctxt "viewFlyout.colour.black"
 msgid "Black"
 msgstr "黑色"
 
-#: src/i18n/en/panels.ts:139
+#: src/i18n/en/panels.ts:142
 msgctxt "viewFlyout.highlightGrid"
 msgid "Highlight grid"
 msgstr "突出显示网格"
 
-#: src/i18n/en/panels.ts:140
+#: src/i18n/en/panels.ts:143
 msgctxt "viewFlyout.highlightGrid.title"
 msgid "Make the background grid lines more visible."
 msgstr "使背景网格线更加明显。"
 
-#: src/i18n/en/panels.ts:141
+#: src/i18n/en/panels.ts:144
 msgctxt "viewFlyout.image.url.placeholder"
 msgid "Image URL..."
 msgstr "图片 URL…"
 
-#: src/i18n/en/panels.ts:142
+#: src/i18n/en/panels.ts:145
 msgctxt "viewFlyout.image.browse"
 msgid "Browse"
 msgstr "浏览"
 
-#: src/i18n/en/panels.ts:143
+#: src/i18n/en/panels.ts:146
 msgctxt "viewFlyout.image.browse.title"
 msgid "Pick an image file from this device."
 msgstr "从此设备选择图片文件。"
 
-#: src/i18n/en/panels.ts:144
+#: src/i18n/en/panels.ts:147
 msgctxt "viewFlyout.image.fit.cover"
 msgid "Cover"
 msgstr "覆盖"
 
-#: src/i18n/en/panels.ts:145
+#: src/i18n/en/panels.ts:148
 msgctxt "viewFlyout.image.fit.cover.title"
 msgid "Scale the image to fill the canvas, cropping whatever overflows."
 msgstr "缩放图片以填满画布，并裁剪超出部分。"
 
-#: src/i18n/en/panels.ts:146
+#: src/i18n/en/panels.ts:149
 msgctxt "viewFlyout.image.fit.contain"
 msgid "Contain"
 msgstr "适应"
 
-#: src/i18n/en/panels.ts:147
+#: src/i18n/en/panels.ts:150
 msgctxt "viewFlyout.image.fit.contain.title"
 msgid "Scale the image until all of it fits on the canvas."
 msgstr "缩放图片，使其完整显示在画布内。"
 
-#: src/i18n/en/panels.ts:148
+#: src/i18n/en/panels.ts:151
 msgctxt "viewFlyout.image.fit.tile"
 msgid "Tile"
 msgstr "平铺"
 
-#: src/i18n/en/panels.ts:149
+#: src/i18n/en/panels.ts:152
 msgctxt "viewFlyout.image.fit.tile.title"
 msgid "Keep the image at its own size and repeat it across the canvas."
 msgstr "保持图片原始大小，并在画布上重复显示。"
 
-#: src/i18n/en/panels.ts:150
+#: src/i18n/en/panels.ts:153
 msgctxt "viewFlyout.image.remove"
 msgid "Remove image"
 msgstr "移除图片"
 
-#: src/i18n/en/panels.ts:151
+#: src/i18n/en/panels.ts:154
 msgctxt "viewFlyout.snap"
 msgid "Snap to grid"
 msgstr "对齐网格"
 
-#: src/i18n/en/panels.ts:152
+#: src/i18n/en/panels.ts:155
 msgctxt "viewFlyout.snap.title"
 msgid "Align nodes to the grid while you drag them."
 msgstr "拖动节点时将其对齐网格。"
 
-#: src/i18n/en/panels.ts:153
+#: src/i18n/en/panels.ts:156
 msgctxt "viewFlyout.freeze"
 msgid "Freeze on drag"
 msgstr "拖动后固定"
 
-#: src/i18n/en/panels.ts:154
+#: src/i18n/en/panels.ts:157
 msgctxt "viewFlyout.freeze.title"
 msgid "Keep nodes pinned where you drop them instead of letting physics move them again."
 msgstr "将节点固定在放下的位置，不再由物理模拟移动。"
 
-#: src/i18n/en/panels.ts:155
+#: src/i18n/en/panels.ts:158
 msgctxt "viewFlyout.fit"
 msgid "Fit on expand/collapse"
 msgstr "展开或折叠时适应视图"
 
-#: src/i18n/en/panels.ts:156
+#: src/i18n/en/panels.ts:159
 msgctxt "viewFlyout.fit.title"
 msgid "Zoom and re-center to fit the graph when clusters or groups are expanded or collapsed."
 msgstr "展开或折叠聚类或组时，缩放并重新居中以适应图。"
 
-#: src/i18n/en/panels.ts:157
+#: src/i18n/en/panels.ts:160
 msgctxt "viewFlyout.orphans"
 msgid "Hide unconnected"
 msgstr "隐藏未连接的节点"
 
-#: src/i18n/en/panels.ts:158
+#: src/i18n/en/panels.ts:161
 msgctxt "viewFlyout.orphans.title"
 msgid "Hide nodes that have no visible relation left. Unlike hiding a relationship layer, this moves the graph."
 msgstr "隐藏没有可见关系的节点。与隐藏关系图层不同，此操作会移动图。"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:159
+#: src/i18n/en/panels.ts:162
 msgctxt "viewFlyout.orphans.note.title"
 msgid "{count} unconnected node hidden"
 msgid_plural "{count} unconnected nodes hidden"
 msgstr[0] "已隐藏 {count} 个未连接的节点"
 
-#: src/i18n/en/panels.ts:162
+#: src/i18n/en/panels.ts:165
 msgctxt "simplifyFlyout.title"
 msgid "Simplify"
 msgstr "简化"
 
-#: src/i18n/en/panels.ts:163
+#: src/i18n/en/panels.ts:166
 msgctxt "simplifyFlyout.onCanvas"
 msgid "On the canvas"
 msgstr "画布上"
 
 #. Preserve placeholders: {count}, {shown}
-#: src/i18n/en/panels.ts:164
+#: src/i18n/en/panels.ts:167
 msgctxt "simplifyFlyout.shown"
 msgid "{shown} of {count} node"
 msgid_plural "{shown} of {count} nodes"
 msgstr[0] "{shown} / {count} 个节点"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:165
+#: src/i18n/en/panels.ts:168
 msgctxt "simplifyFlyout.groups"
 msgid "{count} group"
 msgid_plural "{count} groups"
 msgstr[0] "{count} 个组"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:166
+#: src/i18n/en/panels.ts:169
 msgctxt "simplifyFlyout.folded"
 msgid "{count} folded"
 msgstr "已折叠 {count} 项"
 
-#: src/i18n/en/panels.ts:167
+#: src/i18n/en/panels.ts:170
 msgctxt "simplifyFlyout.rule.app"
 msgid "app"
 msgstr "应用"
 
-#: src/i18n/en/panels.ts:168
+#: src/i18n/en/panels.ts:171
 msgctxt "simplifyFlyout.smaller.aria"
 msgid "Smaller"
 msgstr "更小"
 
-#: src/i18n/en/panels.ts:169
+#: src/i18n/en/panels.ts:172
 msgctxt "simplifyFlyout.larger.aria"
 msgid "Larger"
 msgstr "更大"
 
-#: src/i18n/en/panels.ts:170
+#: src/i18n/en/panels.ts:173
 msgctxt "simplifyFlyout.slider.fine"
 msgid "Fine"
 msgstr "精细"
 
-#: src/i18n/en/panels.ts:171
+#: src/i18n/en/panels.ts:174
 msgctxt "simplifyFlyout.slider.coarse"
 msgid "Coarse"
 msgstr "粗略"
 
-#: src/i18n/en/panels.ts:172
+#: src/i18n/en/panels.ts:175
 msgctxt "simplifyFlyout.result.failed"
 msgid "This rule failed"
 msgstr "此规则执行失败"
 
-#: src/i18n/en/panels.ts:173
+#: src/i18n/en/panels.ts:176
 msgctxt "simplifyFlyout.result.grouping"
 msgid "Grouping…"
 msgstr "正在分组…"
 
-#: src/i18n/en/panels.ts:174
+#: src/i18n/en/panels.ts:177
 msgctxt "simplifyFlyout.result.nothing"
 msgid "Nothing to fold"
 msgstr "没有可折叠的内容"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:175
+#: src/i18n/en/panels.ts:178
 msgctxt "simplifyFlyout.result.nothingAt"
 msgid "Nothing to fold at {count} or more"
 msgstr "阈值为 {count} 或以上时，没有可折叠的内容"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:176
+#: src/i18n/en/panels.ts:179
 msgctxt "simplifyFlyout.result.nothingByDegree"
 msgid "Every node has {count} link or more"
 msgid_plural "Every node has {count} links or more"
 msgstr[0] "每个节点至少有 {count} 个连接"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:177
+#: src/i18n/en/panels.ts:180
 msgctxt "simplifyFlyout.result.nothingByCore"
 msgid "Every node is in the {count}-core"
 msgstr "每个节点都位于 {count}-核中"

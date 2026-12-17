@@ -183,6 +183,10 @@ swatch — stroke colour, dash and marker as the renderer resolved them — and 
 hide edge layers rather than nodes. It sits beside node-scoped sections in the same card
 and leaves them untouched. See [Edge layers](/edge-layers#legend) for the whole feature.
 
+While an edge is drawn dotted because a closed cluster or group hides one of its ends, the
+first such section also shows a dotted sample, *Edges inside a closed node*. It is a key
+only: it filters nothing and carries no count.
+
 ```ts
 UI: {
     legend: {

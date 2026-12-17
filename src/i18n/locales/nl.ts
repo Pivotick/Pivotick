@@ -566,6 +566,8 @@ export const messagesNl: Messages = {
     "legend.collapseAll.title": "Dit onderdeel inklappen (Alt-klik voor alle onderdelen)",
     "legend.entry.show.title": "{category} tonen",
     "legend.entry.hide.title": "{category} verbergen (Alt-klik om alleen deze te tonen)",
+    "legend.folded": "Verbindingen in een ingeklapt knooppunt",
+    "legend.folded.title": "Een stippellijn staat voor verbindingen die in een ingeklapt knooppunt eindigen",
     "legend.entry.lastShown.title": "De laatste zichtbare categorie kan niet worden verborgen zolang de legenda het facet van het filterpaneel aanstuurt.",
     "physicsFlyout.title": "Fysica",
     "physicsFlyout.section": "INDELING EN SIMULATIE",

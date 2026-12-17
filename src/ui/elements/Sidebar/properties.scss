@@ -480,3 +480,52 @@
         }
     }
 }
+
+// The real edges behind a line drawn for several, as clickable rows.
+.pvt-edge-members {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 4px 2px;
+}
+
+.pvt-edge-member {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.85rem;
+    text-align: start;
+    color: var(--pvt-text-color-5);
+    cursor: pointer;
+    transition: background 0.12s ease;
+
+    &:hover {
+        background: color-mix(in srgb, var(--pvt-text-color-3) 12%, transparent);
+    }
+
+    .pvt-edge-member-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .pvt-edge-member-ends {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 55%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.72rem;
+        color: var(--pvt-text-color-4);
+    }
+}

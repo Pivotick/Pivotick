@@ -566,6 +566,8 @@ export const messagesDe: Messages = {
     "legend.collapseAll.title": "Diesen Abschnitt einklappen (Alt-Klick für alle Abschnitte)",
     "legend.entry.show.title": "{category} anzeigen",
     "legend.entry.hide.title": "{category} ausblenden (Alt-Klick, um nur diese anzuzeigen)",
+    "legend.folded": "Kanten in einem zugeklappten Knoten",
+    "legend.folded.title": "Eine gepunktete Linie steht für Kanten, die in einem zugeklappten Knoten enden",
     "legend.entry.lastShown.title": "Die letzte sichtbare Kategorie kann nicht ausgeblendet werden, solange die Legende die Facette im Filterpanel steuert.",
     "physicsFlyout.title": "Physik",
     "physicsFlyout.section": "LAYOUT UND SIMULATION",

@@ -2394,495 +2394,505 @@ msgctxt "legend.entry.hide.title"
 msgid "Hide {category} (alt-click to show only this one)"
 msgstr "{category} verbergen (Alt-klik om alleen deze te tonen)"
 
-#: src/i18n/en/panels.ts:62
+#: src/i18n/en/panels.ts:63
+msgctxt "legend.folded"
+msgid "Edges inside a closed node"
+msgstr "Verbindingen in een ingeklapt knooppunt"
+
+#: src/i18n/en/panels.ts:64
+msgctxt "legend.folded.title"
+msgid "A dotted line stands for edges that end inside a closed node"
+msgstr "Een stippellijn staat voor verbindingen die in een ingeklapt knooppunt eindigen"
+
+#: src/i18n/en/panels.ts:65
 msgctxt "legend.entry.lastShown.title"
 msgid "The last shown category can't be hidden while the legend drives the filter panel's facet."
 msgstr "De laatste zichtbare categorie kan niet worden verborgen zolang de legenda het facet van het filterpaneel aanstuurt."
 
-#: src/i18n/en/panels.ts:65
+#: src/i18n/en/panels.ts:68
 msgctxt "physicsFlyout.title"
 msgid "Physics"
 msgstr "Fysica"
 
-#: src/i18n/en/panels.ts:66
+#: src/i18n/en/panels.ts:69
 msgctxt "physicsFlyout.section"
 msgid "LAYOUT & SIMULATION"
 msgstr "INDELING EN SIMULATIE"
 
-#: src/i18n/en/panels.ts:67
+#: src/i18n/en/panels.ts:70
 msgctxt "physicsFlyout.layout.force"
 msgid "Force"
 msgstr "Kracht"
 
-#: src/i18n/en/panels.ts:68
+#: src/i18n/en/panels.ts:71
 msgctxt "physicsFlyout.layout.force.title"
 msgid "Force — positions nodes freely using the physics simulation."
 msgstr "Kracht — plaatst knopen vrij met behulp van de fysicasimulatie."
 
-#: src/i18n/en/panels.ts:69
+#: src/i18n/en/panels.ts:72
 msgctxt "physicsFlyout.layout.treeV"
 msgid "Vertical"
 msgstr "Verticaal"
 
-#: src/i18n/en/panels.ts:70
+#: src/i18n/en/panels.ts:73
 msgctxt "physicsFlyout.layout.treeV.title"
 msgid "Tree — hierarchical layout flowing from top to bottom."
 msgstr "Boom — hiërarchische indeling van boven naar beneden."
 
-#: src/i18n/en/panels.ts:71
+#: src/i18n/en/panels.ts:74
 msgctxt "physicsFlyout.layout.treeH"
 msgid "Horizontal"
 msgstr "Horizontaal"
 
-#: src/i18n/en/panels.ts:72
+#: src/i18n/en/panels.ts:75
 msgctxt "physicsFlyout.layout.treeH.title"
 msgid "Tree — hierarchical layout flowing from left to right."
 msgstr "Boom — hiërarchische indeling van links naar rechts."
 
-#: src/i18n/en/panels.ts:73
+#: src/i18n/en/panels.ts:76
 msgctxt "physicsFlyout.layout.treeR"
 msgid "Radial"
 msgstr "Radiaal"
 
-#: src/i18n/en/panels.ts:74
+#: src/i18n/en/panels.ts:77
 msgctxt "physicsFlyout.layout.treeR.title"
 msgid "Tree — hierarchical layout radiating out from a central root."
 msgstr "Boom — hiërarchische indeling vanuit een centrale wortel."
 
-#: src/i18n/en/panels.ts:75
+#: src/i18n/en/panels.ts:78
 msgctxt "physicsFlyout.root"
 msgid "Root"
 msgstr "Wortel"
 
-#: src/i18n/en/panels.ts:76
+#: src/i18n/en/panels.ts:79
 msgctxt "physicsFlyout.root.selected"
 msgid "Selected node"
 msgstr "Geselecteerde knoop"
 
-#: src/i18n/en/panels.ts:77
+#: src/i18n/en/panels.ts:80
 msgctxt "physicsFlyout.root.selected.description"
 msgid "Hangs the tree from the node you have selected, following edges either way round."
 msgstr "Gebruikt de geselecteerde knoop als wortel en volgt verbindingen in beide richtingen."
 
-#: src/i18n/en/panels.ts:78
+#: src/i18n/en/panels.ts:81
 msgctxt "physicsFlyout.root.firstSource"
 msgid "First source"
 msgstr "Eerste bron"
 
-#: src/i18n/en/panels.ts:79
+#: src/i18n/en/panels.ts:82
 msgctxt "physicsFlyout.root.firstSource.description"
 msgid "The first node nothing points at."
 msgstr "De eerste knoop waar niets naar wijst."
 
-#: src/i18n/en/panels.ts:80
+#: src/i18n/en/panels.ts:83
 msgctxt "physicsFlyout.root.widestReach"
 msgid "Widest reach"
 msgstr "Grootste bereik"
 
-#: src/i18n/en/panels.ts:81
+#: src/i18n/en/panels.ts:84
 msgctxt "physicsFlyout.root.widestReach.description"
 msgid "Reaches the most other nodes."
 msgstr "Bereikt de meeste andere knopen."
 
-#: src/i18n/en/panels.ts:82
+#: src/i18n/en/panels.ts:85
 msgctxt "physicsFlyout.root.shallowest"
 msgid "Shallowest"
 msgstr "Minste diepte"
 
-#: src/i18n/en/panels.ts:83
+#: src/i18n/en/panels.ts:86
 msgctxt "physicsFlyout.root.shallowest.description"
 msgid "Makes the tree as shallow as it can be."
 msgstr "Maakt de boom zo ondiep mogelijk."
 
-#: src/i18n/en/panels.ts:84
+#: src/i18n/en/panels.ts:87
 msgctxt "physicsFlyout.root.selectFirst"
 msgid "Select a node first."
 msgstr "Selecteer eerst een knoop."
 
 #. Preserve placeholders: {node}
-#: src/i18n/en/panels.ts:85
+#: src/i18n/en/panels.ts:88
 msgctxt "physicsFlyout.root.pinned.title"
 msgid "The tree is hung from \"{node}\". Pick again to change it."
 msgstr "De boom hangt aan \"{node}\". Kies opnieuw om dit te wijzigen."
 
 #. Preserve placeholders: {description}, {label}
-#: src/i18n/en/panels.ts:86
+#: src/i18n/en/panels.ts:89
 msgctxt "physicsFlyout.root.finder.title"
 msgid "{label}: {description}"
 msgstr "{label}: {description}"
 
-#: src/i18n/en/panels.ts:87
+#: src/i18n/en/panels.ts:90
 msgctxt "physicsFlyout.spacing"
 msgid "Spacing"
 msgstr "Afstand"
 
-#: src/i18n/en/panels.ts:88
+#: src/i18n/en/panels.ts:91
 msgctxt "physicsFlyout.spacing.auto"
 msgid "Auto"
 msgstr "Automatisch"
 
-#: src/i18n/en/panels.ts:89
+#: src/i18n/en/panels.ts:92
 msgctxt "physicsFlyout.spacing.auto.title"
 msgid "Let the tree work out its own distances from the size of the nodes and the shape of the tree — and keep working them out as the graph changes."
 msgstr "Laat de boom afstanden bepalen op basis van knoopgrootte en boomvorm, en aanpassen wanneer de grafiek verandert."
 
-#: src/i18n/en/panels.ts:90
+#: src/i18n/en/panels.ts:93
 msgctxt "physicsFlyout.spacing.level"
 msgid "Level distance"
 msgstr "Niveauafstand"
 
-#: src/i18n/en/panels.ts:91
+#: src/i18n/en/panels.ts:94
 msgctxt "physicsFlyout.spacing.level.title"
 msgid "How far apart consecutive levels of the tree sit — the gap between rings, in the radial layout."
 msgstr "De afstand tussen opeenvolgende boomniveaus — tussen ringen bij een radiale indeling."
 
-#: src/i18n/en/panels.ts:92
+#: src/i18n/en/panels.ts:95
 msgctxt "physicsFlyout.spacing.sibling"
 msgid "Sibling distance"
 msgstr "Afstand tussen nevenknopen"
 
-#: src/i18n/en/panels.ts:93
+#: src/i18n/en/panels.ts:96
 msgctxt "physicsFlyout.spacing.sibling.title"
 msgid "How far apart nodes on the same level sit. The radial layout spreads a level over the whole circle, so it ignores this one."
 msgstr "De afstand tussen knopen op hetzelfde niveau. Bij de radiale indeling wordt dit genegeerd, omdat een niveau over de hele cirkel wordt verdeeld."
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:94
+#: src/i18n/en/panels.ts:97
 msgctxt "physicsFlyout.spacing.value"
 msgid "{count}×"
 msgstr "{count}×"
 
-#: src/i18n/en/panels.ts:95
+#: src/i18n/en/panels.ts:98
 msgctxt "physicsFlyout.simulation"
 msgid "Simulation"
 msgstr "Simulatie"
 
-#: src/i18n/en/panels.ts:96
+#: src/i18n/en/panels.ts:99
 msgctxt "physicsFlyout.pause.title"
 msgid "Pause physics"
 msgstr "Fysica pauzeren"
 
-#: src/i18n/en/panels.ts:97
+#: src/i18n/en/panels.ts:100
 msgctxt "physicsFlyout.resume.title"
 msgid "Resume physics"
 msgstr "Fysica hervatten"
 
-#: src/i18n/en/panels.ts:98
+#: src/i18n/en/panels.ts:101
 msgctxt "physicsFlyout.preset.auto"
 msgid "Auto"
 msgstr "Automatisch"
 
-#: src/i18n/en/panels.ts:99
+#: src/i18n/en/panels.ts:102
 msgctxt "physicsFlyout.preset.auto.title"
 msgid "Let the layout tune itself from the number of nodes, their size and the canvas — and keep tuning as the graph changes."
 msgstr "Laat de indeling zichzelf afstemmen op het aantal knopen, hun grootte en het canvas, ook wanneer de grafiek verandert."
 
-#: src/i18n/en/panels.ts:100
+#: src/i18n/en/panels.ts:103
 msgctxt "physicsFlyout.preset.tight"
 msgid "Tight"
 msgstr "Compact"
 
-#: src/i18n/en/panels.ts:101
+#: src/i18n/en/panels.ts:104
 msgctxt "physicsFlyout.preset.tight.title"
 msgid "Compact layout with nodes packed closely together."
 msgstr "Compacte indeling met knopen dicht bij elkaar."
 
-#: src/i18n/en/panels.ts:102
+#: src/i18n/en/panels.ts:105
 msgctxt "physicsFlyout.preset.loose"
 msgid "Loose"
 msgstr "Ruim"
 
-#: src/i18n/en/panels.ts:103
+#: src/i18n/en/panels.ts:106
 msgctxt "physicsFlyout.preset.loose.title"
 msgid "Spacious layout with nodes spread further apart."
 msgstr "Ruime indeling met knopen verder uit elkaar."
 
-#: src/i18n/en/panels.ts:104
+#: src/i18n/en/panels.ts:107
 msgctxt "physicsFlyout.knob.repulsion"
 msgid "Repulsion"
 msgstr "Afstoting"
 
-#: src/i18n/en/panels.ts:105
+#: src/i18n/en/panels.ts:108
 msgctxt "physicsFlyout.knob.repulsion.title"
 msgid "How strongly nodes push each other apart. Higher values spread the graph out."
 msgstr "Hoe sterk knopen elkaar afstoten. Hogere waarden spreiden de grafiek verder uit."
 
-#: src/i18n/en/panels.ts:106
+#: src/i18n/en/panels.ts:109
 msgctxt "physicsFlyout.knob.linkDistance"
 msgid "Link distance"
 msgstr "Verbindingsafstand"
 
-#: src/i18n/en/panels.ts:107
+#: src/i18n/en/panels.ts:110
 msgctxt "physicsFlyout.knob.linkDistance.title"
 msgid "The resting length of edges, in pixels. Higher values place connected nodes further apart."
 msgstr "De rustlengte van verbindingen in pixels. Hogere waarden plaatsen verbonden knopen verder uit elkaar."
 
-#: src/i18n/en/panels.ts:108
+#: src/i18n/en/panels.ts:111
 msgctxt "physicsFlyout.knob.collisionRadius"
 msgid "Collision radius"
 msgstr "Botsingsstraal"
 
-#: src/i18n/en/panels.ts:109
+#: src/i18n/en/panels.ts:112
 msgctxt "physicsFlyout.knob.collisionRadius.title"
 msgid "The clear space kept around each node to prevent overlap. Higher values keep nodes further apart."
 msgstr "De vrije ruimte rond elke knoop om overlap te voorkomen. Hogere waarden houden knopen verder uit elkaar."
 
-#: src/i18n/en/panels.ts:110
+#: src/i18n/en/panels.ts:113
 msgctxt "physicsFlyout.knob.friction"
 msgid "Friction"
 msgstr "Wrijving"
 
-#: src/i18n/en/panels.ts:111
+#: src/i18n/en/panels.ts:114
 msgctxt "physicsFlyout.knob.friction.title"
 msgid "How quickly node motion is damped. Higher values calm the layout and settle it faster."
 msgstr "Hoe snel beweging wordt gedempt. Hogere waarden maken de indeling rustiger en sneller stabiel."
 
-#: src/i18n/en/panels.ts:112
+#: src/i18n/en/panels.ts:115
 msgctxt "physicsFlyout.knob.centering"
 msgid "Centering"
 msgstr "Centrering"
 
-#: src/i18n/en/panels.ts:113
+#: src/i18n/en/panels.ts:116
 msgctxt "physicsFlyout.knob.centering.title"
 msgid "How strongly the graph is pulled toward the middle of the canvas. Higher values keep disconnected parts in frame."
 msgstr "Hoe sterk de grafiek naar het midden wordt getrokken. Hogere waarden houden losse delen in beeld."
 
-#: src/i18n/en/panels.ts:114
+#: src/i18n/en/panels.ts:117
 msgctxt "physicsFlyout.knob.settleTime"
 msgid "Settle time"
 msgstr "Stabilisatietijd"
 
-#: src/i18n/en/panels.ts:115
+#: src/i18n/en/panels.ts:118
 msgctxt "physicsFlyout.knob.settleTime.title"
 msgid "How long the layout is given to settle, in seconds. Higher values let large graphs unfold further before they stop."
 msgstr "De tijd in seconden die de indeling krijgt om te stabiliseren. Hogere waarden geven grote grafieken meer tijd om zich te ontvouwen."
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:116
+#: src/i18n/en/panels.ts:119
 msgctxt "physicsFlyout.knob.seconds"
 msgid "{count}s"
 msgstr "{count} s"
 
-#: src/i18n/en/panels.ts:119
+#: src/i18n/en/panels.ts:122
 msgctxt "viewFlyout.title"
 msgid "View"
 msgstr "Weergave"
 
-#: src/i18n/en/panels.ts:120
+#: src/i18n/en/panels.ts:123
 msgctxt "viewFlyout.section"
 msgid "GRID & CANVAS"
 msgstr "RASTER EN CANVAS"
 
-#: src/i18n/en/panels.ts:121
+#: src/i18n/en/panels.ts:124
 msgctxt "viewFlyout.background"
 msgid "Background"
 msgstr "Achtergrond"
 
-#: src/i18n/en/panels.ts:122
+#: src/i18n/en/panels.ts:125
 msgctxt "viewFlyout.background.grid"
 msgid "Grid"
 msgstr "Raster"
 
-#: src/i18n/en/panels.ts:123
+#: src/i18n/en/panels.ts:126
 msgctxt "viewFlyout.background.grid.title"
 msgid "Rule the canvas with grid lines."
 msgstr "Rasterlijnen op het canvas tekenen."
 
-#: src/i18n/en/panels.ts:124
+#: src/i18n/en/panels.ts:127
 msgctxt "viewFlyout.background.dots"
 msgid "Dots"
 msgstr "Stippen"
 
-#: src/i18n/en/panels.ts:125
+#: src/i18n/en/panels.ts:128
 msgctxt "viewFlyout.background.dots.title"
 msgid "Mark the grid with dots instead of lines."
 msgstr "Het raster met stippen in plaats van lijnen markeren."
 
-#: src/i18n/en/panels.ts:126
+#: src/i18n/en/panels.ts:129
 msgctxt "viewFlyout.background.none"
 msgid "None"
 msgstr "Geen"
 
-#: src/i18n/en/panels.ts:127
+#: src/i18n/en/panels.ts:130
 msgctxt "viewFlyout.background.none.title"
 msgid "Leave the canvas plain."
 msgstr "Het canvas leeg laten."
 
-#: src/i18n/en/panels.ts:128
+#: src/i18n/en/panels.ts:131
 msgctxt "viewFlyout.background.image"
 msgid "Image"
 msgstr "Afbeelding"
 
-#: src/i18n/en/panels.ts:129
+#: src/i18n/en/panels.ts:132
 msgctxt "viewFlyout.background.image.title"
 msgid "Paint an image behind the graph."
 msgstr "Een afbeelding achter de grafiek weergeven."
 
-#: src/i18n/en/panels.ts:130
+#: src/i18n/en/panels.ts:133
 msgctxt "viewFlyout.canvasColour"
 msgid "Canvas colour"
 msgstr "Canvaskleur"
 
-#: src/i18n/en/panels.ts:131
+#: src/i18n/en/panels.ts:134
 msgctxt "viewFlyout.canvasColour.custom.title"
 msgid "Custom canvas colour"
 msgstr "Aangepaste canvaskleur"
 
-#: src/i18n/en/panels.ts:132
+#: src/i18n/en/panels.ts:135
 msgctxt "viewFlyout.gridColour"
 msgid "Grid colour"
 msgstr "Rasterkleur"
 
-#: src/i18n/en/panels.ts:133
+#: src/i18n/en/panels.ts:136
 msgctxt "viewFlyout.gridColour.custom.title"
 msgid "Custom grid colour"
 msgstr "Aangepaste rasterkleur"
 
-#: src/i18n/en/panels.ts:134
+#: src/i18n/en/panels.ts:137
 msgctxt "viewFlyout.colour.default"
 msgid "Theme default"
 msgstr "Themastandaard"
 
-#: src/i18n/en/panels.ts:135
+#: src/i18n/en/panels.ts:138
 msgctxt "viewFlyout.colour.white"
 msgid "White"
 msgstr "Wit"
 
-#: src/i18n/en/panels.ts:136
+#: src/i18n/en/panels.ts:139
 msgctxt "viewFlyout.colour.lightGrey"
 msgid "Light grey"
 msgstr "Lichtgrijs"
 
-#: src/i18n/en/panels.ts:137
+#: src/i18n/en/panels.ts:140
 msgctxt "viewFlyout.colour.darkGrey"
 msgid "Dark grey"
 msgstr "Donkergrijs"
 
-#: src/i18n/en/panels.ts:138
+#: src/i18n/en/panels.ts:141
 msgctxt "viewFlyout.colour.black"
 msgid "Black"
 msgstr "Zwart"
 
-#: src/i18n/en/panels.ts:139
+#: src/i18n/en/panels.ts:142
 msgctxt "viewFlyout.highlightGrid"
 msgid "Highlight grid"
 msgstr "Raster benadrukken"
 
-#: src/i18n/en/panels.ts:140
+#: src/i18n/en/panels.ts:143
 msgctxt "viewFlyout.highlightGrid.title"
 msgid "Make the background grid lines more visible."
 msgstr "De rasterlijnen op de achtergrond duidelijker maken."
 
-#: src/i18n/en/panels.ts:141
+#: src/i18n/en/panels.ts:144
 msgctxt "viewFlyout.image.url.placeholder"
 msgid "Image URL..."
 msgstr "Afbeeldings-URL…"
 
-#: src/i18n/en/panels.ts:142
+#: src/i18n/en/panels.ts:145
 msgctxt "viewFlyout.image.browse"
 msgid "Browse"
 msgstr "Bladeren"
 
-#: src/i18n/en/panels.ts:143
+#: src/i18n/en/panels.ts:146
 msgctxt "viewFlyout.image.browse.title"
 msgid "Pick an image file from this device."
 msgstr "Een afbeeldingsbestand op dit apparaat kiezen."
 
-#: src/i18n/en/panels.ts:144
+#: src/i18n/en/panels.ts:147
 msgctxt "viewFlyout.image.fit.cover"
 msgid "Cover"
 msgstr "Bedekken"
 
-#: src/i18n/en/panels.ts:145
+#: src/i18n/en/panels.ts:148
 msgctxt "viewFlyout.image.fit.cover.title"
 msgid "Scale the image to fill the canvas, cropping whatever overflows."
 msgstr "De afbeelding schalen tot het canvas gevuld is en het overschot bijsnijden."
 
-#: src/i18n/en/panels.ts:146
+#: src/i18n/en/panels.ts:149
 msgctxt "viewFlyout.image.fit.contain"
 msgid "Contain"
 msgstr "Passend maken"
 
-#: src/i18n/en/panels.ts:147
+#: src/i18n/en/panels.ts:150
 msgctxt "viewFlyout.image.fit.contain.title"
 msgid "Scale the image until all of it fits on the canvas."
 msgstr "De afbeelding schalen tot deze volledig op het canvas past."
 
-#: src/i18n/en/panels.ts:148
+#: src/i18n/en/panels.ts:151
 msgctxt "viewFlyout.image.fit.tile"
 msgid "Tile"
 msgstr "Herhalen"
 
-#: src/i18n/en/panels.ts:149
+#: src/i18n/en/panels.ts:152
 msgctxt "viewFlyout.image.fit.tile.title"
 msgid "Keep the image at its own size and repeat it across the canvas."
 msgstr "De afbeelding op oorspronkelijke grootte herhalen over het canvas."
 
-#: src/i18n/en/panels.ts:150
+#: src/i18n/en/panels.ts:153
 msgctxt "viewFlyout.image.remove"
 msgid "Remove image"
 msgstr "Afbeelding verwijderen"
 
-#: src/i18n/en/panels.ts:151
+#: src/i18n/en/panels.ts:154
 msgctxt "viewFlyout.snap"
 msgid "Snap to grid"
 msgstr "Uitlijnen op raster"
 
-#: src/i18n/en/panels.ts:152
+#: src/i18n/en/panels.ts:155
 msgctxt "viewFlyout.snap.title"
 msgid "Align nodes to the grid while you drag them."
 msgstr "Knopen tijdens het slepen uitlijnen op het raster."
 
-#: src/i18n/en/panels.ts:153
+#: src/i18n/en/panels.ts:156
 msgctxt "viewFlyout.freeze"
 msgid "Freeze on drag"
 msgstr "Vastzetten na slepen"
 
-#: src/i18n/en/panels.ts:154
+#: src/i18n/en/panels.ts:157
 msgctxt "viewFlyout.freeze.title"
 msgid "Keep nodes pinned where you drop them instead of letting physics move them again."
 msgstr "Knopen vastzetten waar u ze neerzet, zodat de fysica ze niet opnieuw verplaatst."
 
-#: src/i18n/en/panels.ts:155
+#: src/i18n/en/panels.ts:158
 msgctxt "viewFlyout.fit"
 msgid "Fit on expand/collapse"
 msgstr "Passend maken bij uit- en inklappen"
 
-#: src/i18n/en/panels.ts:156
+#: src/i18n/en/panels.ts:159
 msgctxt "viewFlyout.fit.title"
 msgid "Zoom and re-center to fit the graph when clusters or groups are expanded or collapsed."
 msgstr "Zoomen en centreren om de grafiek passend te maken wanneer clusters of groepen worden uit- of ingeklapt."
 
-#: src/i18n/en/panels.ts:157
+#: src/i18n/en/panels.ts:160
 msgctxt "viewFlyout.orphans"
 msgid "Hide unconnected"
 msgstr "Niet-verbonden knopen verbergen"
 
-#: src/i18n/en/panels.ts:158
+#: src/i18n/en/panels.ts:161
 msgctxt "viewFlyout.orphans.title"
 msgid "Hide nodes that have no visible relation left. Unlike hiding a relationship layer, this moves the graph."
 msgstr "Knopen zonder zichtbare relaties verbergen. Anders dan bij het verbergen van een relatielaag wordt de grafiek hierdoor verplaatst."
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:159
+#: src/i18n/en/panels.ts:162
 msgctxt "viewFlyout.orphans.note.title"
 msgid "{count} unconnected node hidden"
 msgid_plural "{count} unconnected nodes hidden"
 msgstr[0] "{count} niet-verbonden knoop verborgen"
 msgstr[1] "{count} niet-verbonden knopen verborgen"
 
-#: src/i18n/en/panels.ts:162
+#: src/i18n/en/panels.ts:165
 msgctxt "simplifyFlyout.title"
 msgid "Simplify"
 msgstr "Vereenvoudigen"
 
-#: src/i18n/en/panels.ts:163
+#: src/i18n/en/panels.ts:166
 msgctxt "simplifyFlyout.onCanvas"
 msgid "On the canvas"
 msgstr "Op het canvas"
 
 #. Preserve placeholders: {count}, {shown}
-#: src/i18n/en/panels.ts:164
+#: src/i18n/en/panels.ts:167
 msgctxt "simplifyFlyout.shown"
 msgid "{shown} of {count} node"
 msgid_plural "{shown} of {count} nodes"
@@ -2890,7 +2900,7 @@ msgstr[0] "{shown} van {count} knoop"
 msgstr[1] "{shown} van {count} knopen"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:165
+#: src/i18n/en/panels.ts:168
 msgctxt "simplifyFlyout.groups"
 msgid "{count} group"
 msgid_plural "{count} groups"
@@ -2898,59 +2908,59 @@ msgstr[0] "{count} groep"
 msgstr[1] "{count} groepen"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:166
+#: src/i18n/en/panels.ts:169
 msgctxt "simplifyFlyout.folded"
 msgid "{count} folded"
 msgstr "{count} samengevouwen"
 
-#: src/i18n/en/panels.ts:167
+#: src/i18n/en/panels.ts:170
 msgctxt "simplifyFlyout.rule.app"
 msgid "app"
 msgstr "app"
 
-#: src/i18n/en/panels.ts:168
+#: src/i18n/en/panels.ts:171
 msgctxt "simplifyFlyout.smaller.aria"
 msgid "Smaller"
 msgstr "Kleiner"
 
-#: src/i18n/en/panels.ts:169
+#: src/i18n/en/panels.ts:172
 msgctxt "simplifyFlyout.larger.aria"
 msgid "Larger"
 msgstr "Groter"
 
-#: src/i18n/en/panels.ts:170
+#: src/i18n/en/panels.ts:173
 msgctxt "simplifyFlyout.slider.fine"
 msgid "Fine"
 msgstr "Fijn"
 
-#: src/i18n/en/panels.ts:171
+#: src/i18n/en/panels.ts:174
 msgctxt "simplifyFlyout.slider.coarse"
 msgid "Coarse"
 msgstr "Grof"
 
-#: src/i18n/en/panels.ts:172
+#: src/i18n/en/panels.ts:175
 msgctxt "simplifyFlyout.result.failed"
 msgid "This rule failed"
 msgstr "Deze regel is mislukt"
 
-#: src/i18n/en/panels.ts:173
+#: src/i18n/en/panels.ts:176
 msgctxt "simplifyFlyout.result.grouping"
 msgid "Grouping…"
 msgstr "Groeperen…"
 
-#: src/i18n/en/panels.ts:174
+#: src/i18n/en/panels.ts:177
 msgctxt "simplifyFlyout.result.nothing"
 msgid "Nothing to fold"
 msgstr "Niets om samen te vouwen"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:175
+#: src/i18n/en/panels.ts:178
 msgctxt "simplifyFlyout.result.nothingAt"
 msgid "Nothing to fold at {count} or more"
 msgstr "Niets om samen te vouwen bij {count} of meer"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:176
+#: src/i18n/en/panels.ts:179
 msgctxt "simplifyFlyout.result.nothingByDegree"
 msgid "Every node has {count} link or more"
 msgid_plural "Every node has {count} links or more"
@@ -2958,7 +2968,7 @@ msgstr[0] "Elke knoop heeft {count} verbinding of meer"
 msgstr[1] "Elke knoop heeft {count} verbindingen of meer"
 
 #. Preserve placeholders: {count}
-#: src/i18n/en/panels.ts:177
+#: src/i18n/en/panels.ts:180
 msgctxt "simplifyFlyout.result.nothingByCore"
 msgid "Every node is in the {count}-core"
 msgstr "Elke knoop bevindt zich in de {count}-kern"

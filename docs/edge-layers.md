@@ -231,13 +231,25 @@ Swatch colours are *sampled* from what the renderer painted, so a kind rendered 
 more than one colour keeps the first and warns. Declare `entries` with your own
 `color` when the kinds aren't what the strokes encode.
 
+## Parallel edges
+
+Edges going the same way between two nodes each get a curve of their own, whatever their
+`curveStyle`, so every relation keeps its label, its kind's style and its own selection.
+When edges also come back the other way, each direction stays on its own side.
+
+Past four going one way, they share one solid line labelled with how many there are, such
+as `×6`. Selecting it lists the edges in the sidebar, and a row there selects one of them.
+
+Give parallel edges an `id`. An edge without one is named `from-to`, so the second between
+two nodes becomes `from-to-2`, with a console warning.
+
 ## Collapsed clusters
 
 While a cluster is closed, an edge with an end inside it is drawn to the cluster
-instead, at any depth. Edges whose ends land on the same two nodes on screen share
-one line, a **stand-in**, so one line can speak for several real relations of several
-kinds. Stand-ins are drawing only: `getEdges()` and the table's Edges tab list real
-edges.
+instead, at any depth. It shares one dotted line, a **stand-in**, with every edge whose
+ends land on the same two nodes on screen, so one line can speak for several real
+relations of several kinds. Stand-ins are drawing only: `getEdges()` and the table's
+Edges tab list real edges.
 
 Each stand-in therefore carries `representedEdges`, and it survives while **any**
 of them passes the filter. Two consequences worth knowing:
@@ -250,8 +262,9 @@ of them passes the filter. Two consequences worth knowing:
   real edges rather than the stand-in's own (empty) data.
 
 A stand-in for a single edge looks like that edge, dotted, and clicking it selects the
-edge. A stand-in for several is plain, and selecting it shows how many edges it stands
-for.
+edge. A stand-in for several is plain, and selecting it lists its edges in the sidebar.
+While one is drawn, an edge-scoped legend section shows a dotted sample that says what it
+means.
 
 ## Driving it from code
 
