@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 3.1.0 — 2026-12-17
+
+The graph can be exported as a PNG, JPEG or SVG that looks like the canvas, several edges
+between the same two nodes are each drawn with their own line and label, and the sidebar's
+neighbour graph groups the neighbours of a busy node by how they connect. Nothing is removed,
+but two of these change what an existing graph shows: parallel edges no longer fold into one
+dotted line, and a node with more than 12 neighbours gets groups in the sidebar, which
+`neighborsPanel.graph.simplify: false` turns off.
 
 ### Exporting the graph as an image
 
@@ -69,6 +76,9 @@
   opens the list with the first match highlighted; Enter takes the highlighted row and leaves
   the prompt open, and Escape closes the list without cancelling the prompt. Clearing a single
   select (its × or Backspace) leaves it empty instead of falling back to its first option.
+- **Select Neighbors selects a node linked both ways once.** A neighbour with an edge in each
+  direction was selected twice, so the selection counted one node too many. `selectElements`
+  and the other ways to select several nodes now drop repeats too.
 
 ## 3.0.1 — 2026-12-04
 
