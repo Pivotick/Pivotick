@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **`exportName` names the files saved from a graph**: the Export button, `graph.exporter.download()`
+  and the table's CSV and JSON, which were all named after the random app id. A string, or a
+  function called at each download. See [Naming the files](https://pivotick.github.io/Pivotick/ui#export-name).
+- **File names are cleaned**, a `filename` given to `graph.exporter.download()` included:
+  characters a file name cannot hold become `-`, and a long name is cut to 120 characters.
+
 ## 3.1.0 — 2026-12-17
 
 The graph can be exported as a PNG, JPEG or SVG that looks like the canvas, several edges

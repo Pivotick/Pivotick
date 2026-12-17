@@ -6,6 +6,7 @@ import { TableGrid, type TableScope } from './TableGrid'
 import { TableGraphFilter, sameIdSet } from './TableGraphFilter'
 import { downloadText, toCsv, toJson } from './TableExport'
 import { funnel, funnelClear, sliderTune } from '../../icons'
+import { exportName } from '../../../utils/exportName'
 import './table.scss'
 
 /** The dock-tab id the table claims. Stable, so it can be activated by name. */
@@ -473,7 +474,7 @@ export class Table extends UIComponent {
 
         const columns = grid.getVisibleColumns()
         const rows = grid.getVisibleRows()
-        const stem = `${this.uiManager.graph.getAppID()}-${this.tab}`
+        const stem = `${exportName(this.uiManager.graph)}-${this.tab}`
 
         const started = format === 'csv'
             ? downloadText(`${stem}.csv`, 'text/csv', toCsv(columns, rows))

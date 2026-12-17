@@ -1235,6 +1235,24 @@
       "configuration.md"
     ]
   },
+  "853860e109bdace64a281526": {
+    "source": "`string` or a function",
+    "pages": [
+      "configuration.md"
+    ]
+  },
+  "50cc199ba3a1e81cd3b3598d": {
+    "source": "app id",
+    "pages": [
+      "configuration.md"
+    ]
+  },
+  "73d1235bbc773485bc5efb58": {
+    "source": "What saved files are called. See [Naming the files](./ui#export-name).",
+    "pages": [
+      "configuration.md"
+    ]
+  },
   "2a05c7e6feaaab7672ac9f09": {
     "source": "Fired on every simulation tick (useful for custom rendering).",
     "pages": [
@@ -7783,7 +7801,7 @@
     ]
   },
   "daae2f446ae522a9ef31778f": {
-    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/64838c38451d66305bba1322bd481e27ead897e6/src/Edge.ts#L48)",
+    "source": "Defined in: [Edge.ts:48](https://github.com/Pivotick/Pivotick/blob/e4fdd8f0cfc5539d54838588dd3e3acbd03bb7f2/src/Edge.ts#L48)",
     "pages": [
       "reference/classes/Edge.md",
       "reference/classes/Flyout.md",
@@ -11840,8 +11858,14 @@
       "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
     ]
   },
-  "c9625c7f1240e50f485a4fe5": {
-    "source": "The file name `download` gives the browser, without the extension.",
+  "a28647e4f802c7a808168032": {
+    "source": "The file name `download` gives the browser, without the extension, in place of the\ngraph's `exportName`. It is cleaned the same way.",
+    "pages": [
+      "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
+    ]
+  },
+  "04291337454e2bc6ee996df3": {
+    "source": "`exportName`, then the graph's app id",
     "pages": [
       "reference/pivotick/namespaces/Export/interfaces/ExportOptions.md"
     ]
@@ -12021,6 +12045,18 @@
   },
   "1a549cbbcfc0d431b84f5826": {
     "source": "Callbacks to handle various graph events and render hooks.",
+    "pages": [
+      "reference/pivotick/namespaces/GraphOptions/interfaces/GraphOptions.md"
+    ]
+  },
+  "64b9e51f84d53520532b9c4c": {
+    "source": "What files saved from this graph are called, without the extension: the Export button,\n`graph.exporter.download()` and the table's CSV and JSON. The function form is called at\neach download, so the name can follow what the graph is showing.",
+    "pages": [
+      "reference/pivotick/namespaces/GraphOptions/interfaces/GraphOptions.md"
+    ]
+  },
+  "bb1ee037c9cf12972de313bd": {
+    "source": "Characters a file name cannot hold become `-`, and a long name is cut to 120\ncharacters. The app id is used when there is no name left, or the function throws.",
     "pages": [
       "reference/pivotick/namespaces/GraphOptions/interfaces/GraphOptions.md"
     ]
@@ -23289,6 +23325,12 @@
       "ui-table.md"
     ]
   },
+  "2432017afff6227e1409234c": {
+    "source": "The files are named after the graph's [`exportName`](/ui#export-name) and the tab, such as\n`supply-chain-nodes.csv`.",
+    "pages": [
+      "ui-table.md"
+    ]
+  },
   "f23d25431d7c59558681f6ae": {
     "source": "A sandboxed iframe can block a download outright. When that happens the dock says so\nrather than leaving a button that appears to do nothing.",
     "pages": [
@@ -24135,6 +24177,30 @@
       "ui.md"
     ]
   },
+  "e2ef67ee502cbe0fdb2dd3bb": {
+    "source": "Naming the files {#export-name}",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "3872231798d1a7c32f23d5a2": {
+    "source": "A saved file is named after the graph's app id, which is random and changes on each page\nload. The top-level `exportName` option gives it a name of yours, without the extension. It\napplies to the button, to `graph.exporter.download()` and to the table's\n[CSV and JSON](/ui-table#exporting), which add `-nodes` or `-edges` to it:",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "efa1e795a7a684781e009e8e": {
+    "source": "A function is called at each download, so the name can follow what the graph shows:",
+    "pages": [
+      "ui.md"
+    ]
+  },
+  "154a377f7e9a5fe9fb7bee67": {
+    "source": "Any text will do, a title or a URL included. Characters a file name cannot hold become `-`,\nand a long name is cut to 120 characters. If no name is left, or the function throws, the\nfile is saved under the app id. A `filename` given to `graph.exporter.download()` wins over\n`exportName`, and is cleaned the same way.",
+    "pages": [
+      "ui.md"
+    ]
+  },
   "3da7ec796ee5e851ab7775bc": {
     "source": "An empty canvas {#empty-state}",
     "pages": [
@@ -24423,14 +24489,8 @@
       "ui.md"
     ]
   },
-  "90107ed9c0173aebfa050f50": {
-    "source": "the app id",
-    "pages": [
-      "ui.md"
-    ]
-  },
-  "f7bdfe7c49a454321351902f": {
-    "source": "The downloaded file's name, without its extension.",
+  "fbb374efacb591b031d157c2": {
+    "source": "The downloaded file's name, without its extension. See [Naming the files](#export-name).",
     "pages": [
       "ui.md"
     ]

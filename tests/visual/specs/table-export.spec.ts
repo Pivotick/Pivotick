@@ -15,13 +15,18 @@ const openDock = async (page: Page, overrides: Record<string, unknown> = FULL) =
     await page.locator('.pvt-table-row').first().waitFor()
 }
 
-/** Click an export button and return the file's text. */
-async function exportText(page: Page, format: 'CSV' | 'JSON'): Promise<string> {
+/** Click an export button and return the download it starts. */
+async function exportFile(page: Page, format: 'CSV' | 'JSON') {
     const [download] = await Promise.all([
         page.waitForEvent('download'),
         page.locator(`.pvt-table-export[data-format="${format.toLowerCase()}"]`).click(),
     ])
-    const path = await download.path()
+    return download
+}
+
+/** Click an export button and return the file's text. */
+async function exportText(page: Page, format: 'CSV' | 'JSON'): Promise<string> {
+    const path = await (await exportFile(page, format)).path()
     expect(path).toBeTruthy()
     return readFileSync(path!, 'utf8')
 }
@@ -90,6 +95,29 @@ test.describe('table export', () => {
 
         const lines = (await exportText(page, 'CSV')).split('\r\n')
         expect(lines).toEqual(['Label', 'HUB'])
+    })
+
+    const namesFromBothTabs = async (page: Page) => {
+        const nodes = (await exportFile(page, 'CSV')).suggestedFilename()
+        await page.locator('.pvt-dock-view[data-tab="edges"]').click()
+        await page.locator('.pvt-table-row').first().waitFor()
+        return [nodes, (await exportFile(page, 'JSON')).suggestedFilename()]
+    }
+
+    test('the files are named after exportName and their tab', async ({ page }) => {
+        await openDock(page, { ...FULL, exportName: 'event-4819' })
+        expect(await namesFromBothTabs(page)).toEqual(['event-4819-nodes.csv', 'event-4819-edges.json'])
+    })
+
+    test('a name too long is cut before the tab goes on', async ({ page }) => {
+        await openDock(page, { ...FULL, exportName: 'a'.repeat(300) })
+        expect((await exportFile(page, 'CSV')).suggestedFilename()).toBe(`${'a'.repeat(120)}-nodes.csv`)
+    })
+
+    test('without exportName the files are named after the app id', async ({ page }) => {
+        await openDock(page)
+        const appId = await page.evaluate(() => window.__pivotick.graph!.getAppID())
+        expect(await namesFromBothTabs(page)).toEqual([`${appId}-nodes.csv`, `${appId}-edges.json`])
     })
 
     test('export: false leaves the buttons out', async ({ page }) => {

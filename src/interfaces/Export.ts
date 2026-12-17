@@ -61,8 +61,9 @@ export interface ExportOptions {
      */
     quality?: number
     /**
-     * The file name `download` gives the browser, without the extension.
-     * @default the graph's app id
+     * The file name `download` gives the browser, without the extension, in place of the
+     * graph's `exportName`. It is cleaned the same way.
+     * @default `exportName`, then the graph's app id
      */
     filename?: string
 }

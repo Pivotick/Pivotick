@@ -231,7 +231,7 @@ const svg = await graph.exporter.toSvg({ background: 'transparent' })
 | `padding` | `24` | Room around the whole graph, in screen pixels. |
 | `background` | `'canvas'` | `'canvas'`, `'transparent'` or a CSS colour. A JPEG is never transparent. |
 | `quality` | `0.92` | JPEG encoder quality, from 0 to 1. |
-| `filename` | the app id | The downloaded file's name, without its extension. |
+| `filename` | `exportName` | The downloaded file's name, without its extension. See [Naming the files](#export-name). |
 
 The export is a picture of the graph as it is drawn: the theme, the styles your stylesheet
 gives the library's classes, labels, badges, clusters, notes and HTML cards. Styles are
@@ -252,6 +252,31 @@ off.
 
 A picture or a font the page may not read (another origin that sends no CORS header) cannot
 be embedded: the SVG keeps its link, and a raster leaves it out.
+
+### Naming the files {#export-name}
+
+A saved file is named after the graph's app id, which is random and changes on each page
+load. The top-level `exportName` option gives it a name of yours, without the extension. It
+applies to the button, to `graph.exporter.download()` and to the table's
+[CSV and JSON](/ui-table#exporting), which add `-nodes` or `-edges` to it:
+
+```ts
+new Pivotick(el, data, {
+    exportName: 'supply-chain',   // supply-chain.png, supply-chain-nodes.csv
+    UI: { export: { enabled: true } },
+})
+```
+
+A function is called at each download, so the name can follow what the graph shows:
+
+```ts
+exportName: graph => `${title}-${graph.getNodes().length}-nodes`
+```
+
+Any text will do, a title or a URL included. Characters a file name cannot hold become `-`,
+and a long name is cut to 120 characters. If no name is left, or the function throws, the
+file is saved under the app id. A `filename` given to `graph.exporter.download()` wins over
+`exportName`, and is cleaned the same way.
 
 ## An empty canvas {#empty-state}
 

@@ -23,6 +23,7 @@ Pivotick supports a wide range of options to customize behavior, layout, renderi
 | `simulation` | `SimulationOptions`              | `{}`    | Options to control the physics simulation (forces, iterations, etc.).     |
 | `UI`         | `GraphUI`                        | `{}`    | UI-specific options such as sidebar, selection, tooltips, and controls.   |
 | `i18n`       | `I18nOptions`                    | `{}`    | The language of the library's own text. See [Translating the UI](./i18n). |
+| `exportName` | `string` or a function           | app id  | What saved files are called. See [Naming the files](./ui#export-name).    |
 
 
 #### Usage

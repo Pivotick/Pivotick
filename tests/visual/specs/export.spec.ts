@@ -365,6 +365,93 @@ test.describe('image export: options', () => {
     })
 })
 
+test.describe('image export: the file name', () => {
+    /** The name of the SVG that `graph.exporter.download(options)` saves. */
+    const savedName = async (page: Page, options: Record<string, unknown> = {}) => {
+        const [download] = await Promise.all([
+            page.waitForEvent('download'),
+            harness(page, 'exportDownload', { format: 'svg', ...options }),
+        ])
+        return download.suggestedFilename()
+    }
+
+    const appId = (page: Page) => page.evaluate(() => window.__pivotick.graph!.getAppID())
+
+    /** Load with `exportName` as the host wrote it. */
+    const loadNamed = (page: Page, exportName?: string) =>
+        loadFixture(page, 'basic', exportName === undefined ? {} : { exportName })
+
+    test.beforeEach(async ({ page }) => {
+        await gotoHarness(page)
+    })
+
+    test('exportName names the file; a filename on the call wins over it', async ({ page }) => {
+        await loadNamed(page, 'event-4819')
+        expect(await savedName(page)).toBe('event-4819.svg')
+        expect(await savedName(page, { filename: 'mine' })).toBe('mine.svg')
+        // Nothing usable on the call: next in line.
+        expect(await savedName(page, { filename: ' .. ' })).toBe('event-4819.svg')
+    })
+
+    test('without exportName the file is named after the app id', async ({ page }) => {
+        await loadNamed(page)
+        expect(await savedName(page)).toBe(`${await appId(page)}.svg`)
+    })
+
+    test('a function is called at each download, with the graph', async ({ page }) => {
+        await loadNamed(page)
+        await page.evaluate(() => {
+            const graph = window.__pivotick.graph!
+            graph.getOptions().exportName = g => `${g.getMutableNodes().length}-nodes-shown`
+        })
+        expect(await savedName(page)).toBe('6-nodes-shown.svg')
+        await page.evaluate(() => {
+            const graph = window.__pivotick.graph!
+            graph.removeNode(graph.getMutableNodes()[0].id)
+        })
+        expect(await savedName(page)).toBe('5-nodes-shown.svg')
+    })
+
+    test('a function that throws, or returns no name, still downloads under the app id', async ({ page }) => {
+        await loadNamed(page)
+        const warnings: string[] = []
+        page.on('console', message => { if (message.type() === 'warning') warnings.push(message.text()) })
+        const fallback = `${await appId(page)}.svg`
+
+        for (const nothing of [undefined, '']) {
+            await page.evaluate((value) => { window.__pivotick.graph!.getOptions().exportName = () => value }, nothing)
+            expect(await savedName(page)).toBe(fallback)
+        }
+        expect(warnings.filter(text => text.includes('exportName'))).toEqual([])
+
+        await page.evaluate(() => {
+            window.__pivotick.graph!.getOptions().exportName = () => { throw new Error('no title yet') }
+        })
+        expect(await savedName(page)).toBe(fallback)
+        expect(warnings.filter(text => text.includes('exportName'))).toHaveLength(1)
+    })
+
+    const A_LONG_NAME = 'a'.repeat(300)
+    for (const [what, given, saved] of [
+        ['a URL', 'https://example.com/a?b', 'https-example.com-a-b'],
+        ['every refused character, and a tab', 'a/b\\c:d*e?f"g<h>i|j\tk', 'a-b-c-d-e-f-g-h-i-j-k'],
+        ['dots inside, as in an address', '8.8.8.8', '8.8.8.8'],
+        ['spaces, dots and dashes at the ends', ' .-the report-. ', 'the report'],
+        ['Japanese', '脅威レポート 2026', '脅威レポート 2026'],
+        ['a right-to-left override hiding the extension', 'report\u202Egnp.exe', 'reportgnp.exe'],
+        ['300 characters', A_LONG_NAME, A_LONG_NAME.slice(0, 120)],
+        ['an emoji on the cut', `${'a'.repeat(119)}😀tail`, `${'a'.repeat(119)}😀`],
+        ['a space on the cut', `${'a'.repeat(119)} tail`, 'a'.repeat(119)],
+    ]) {
+        test(`cleans ${what}`, async ({ page }) => {
+            await loadNamed(page, given)
+            expect(await savedName(page)).toBe(`${saved}.svg`)
+            // The same cleaning on both ways in.
+            expect(await savedName(page, { filename: given })).toBe(`${saved}.svg`)
+        })
+    }
+})
+
 test.describe('image export: the top bar button', () => {
     const pill = (page: Page) => page.locator('.pvt-topbar-action[data-action="pvt-export"]')
     const menu = (page: Page) => page.locator('.pvt-topbar-menu')
@@ -427,6 +514,15 @@ test.describe('image export: the top bar button', () => {
             const file = await downloadVia(page, format, 'Whole graph')
             expect(file.suggestedFilename()).toMatch(new RegExp(`\\.${extension}$`))
         }
+    })
+
+    test('every format takes its name from exportName', async ({ page }) => {
+        await loadFixture(page, 'basic', { exportName: 'event-4819', UI: { export: { enabled: true } } })
+        const [png] = await Promise.all([page.waitForEvent('download'), pill(page).locator('.action-text').click()])
+        expect(png.suggestedFilename()).toBe('event-4819.png')
+
+        expect((await downloadVia(page, 'JPEG image', 'Whole graph')).suggestedFilename()).toBe('event-4819.jpg')
+        expect((await downloadVia(page, 'SVG vector file', 'Visible area only')).suggestedFilename()).toBe('event-4819.svg')
     })
 
     test('a format from the menu keeps the pill busy until its file is written', async ({ page }) => {

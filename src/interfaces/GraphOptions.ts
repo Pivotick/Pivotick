@@ -56,6 +56,17 @@ export interface GraphOptions {
     i18n?: I18nOptions,
 
     /**
+     * What files saved from this graph are called, without the extension: the Export button,
+     * `graph.exporter.download()` and the table's CSV and JSON. The function form is called at
+     * each download, so the name can follow what the graph is showing.
+     *
+     * Characters a file name cannot hold become `-`, and a long name is cut to 120
+     * characters. The app id is used when there is no name left, or the function throws.
+     * @default the graph's app id
+     */
+    exportName?: string | ((graph: Graph) => string | undefined),
+
+    /**
      * Plugins to install after the UI is built. Each is handed a
      * {@link PluginContext} and can add UI elements, keybindings and lifecycle
      * hooks. See {@link Graph.use} for imperative registration.

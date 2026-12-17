@@ -257,6 +257,9 @@ column's `format` output, so the file stays machine-readable.
 Not the whole graph — that is `graph.getNodes()` away for anyone with code. Pass
 `export: false` to leave the buttons out.
 
+The files are named after the graph's [`exportName`](/ui#export-name) and the tab, such as
+`supply-chain-nodes.csv`.
+
 ::: warning Downloads in an embedded page
 A sandboxed iframe can block a download outright. When that happens the dock says so
 rather than leaving a button that appears to do nothing.

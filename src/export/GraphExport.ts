@@ -4,6 +4,7 @@ import type { GraphBounds, ViewportTarget } from '../GraphRenderer'
 import type { ExportFormat, ExportOptions } from '../interfaces/Export'
 import { GraphSvgRenderer } from '../renderers/svg/GraphSvgRenderer'
 import { downloadBlob } from '../utils/download'
+import { exportName } from '../utils/exportName'
 import { inlineStyles } from './inlineStyles'
 import { embedFonts, embedImages } from './embedResources'
 
@@ -119,8 +120,9 @@ export class GraphExport {
      */
     public async download(options: ExportOptions = {}): Promise<boolean> {
         const format = options.format ?? 'png'
+        // Before the export, which takes a while on a large graph: the name is for what it shows now.
+        const stem = exportName(this.graph, options.filename)
         const blob = await this.toBlob({ ...options, format })
-        const stem = options.filename ?? this.graph.getAppID()
         return downloadBlob(`${stem}.${EXTENSION[format]}`, blob)
     }
 
