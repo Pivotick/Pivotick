@@ -1,5 +1,9 @@
 export { findCliques } from './cliques'
-export { connectedComponents, shortestPath } from './traversal'
+export { connectedComponents, shortestPath, singleSourceShortestPathLength, diameter, averageShortestPathLength } from './traversal'
+export { degreeCentrality, closenessCentrality, betweennessCentrality, pageRank, eigenvectorCentrality } from './centrality'
+export type { IterationOptions } from './centrality'
+export { triangles, clustering, averageClustering, transitivity, density } from './clustering'
+export { isBipartite, coreNumber, bridges, articulationPoints } from './connectivity'
 
 export type Adjacency = ReadonlyMap<string, ReadonlySet<string>>
 

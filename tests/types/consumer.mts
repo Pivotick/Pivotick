@@ -39,12 +39,20 @@ export const simplify: symbol = null! as SimplifyOptions
 // @ts-expect-error
 export const i18n: symbol = null! as I18nOptions
 
-import { toUndirected, findCliques, connectedComponents, shortestPath } from 'pivotick/algorithms'
+import {
+    toUndirected, findCliques, connectedComponents, shortestPath, pageRank, bridges,
+    clustering, singleSourceShortestPathLength, type IterationOptions,
+} from 'pivotick/algorithms'
 
 export function analyze(graph: Pivotick) {
     const snapshot = toUndirected(graph)
     const cliques: string[][] = [...findCliques(snapshot)]
     const components: string[][] = [...connectedComponents(snapshot)]
     const path: string[] | null = shortestPath(snapshot, 'a', 'b')
-    return { cliques, components, path }
+    const options: IterationOptions = { tolerance: 1e-8 }
+    const ranks: Map<string, number> = pageRank(snapshot, { ...options, alpha: 0.9 })
+    const cuts: [string, string][] = bridges(snapshot)
+    const local: number | undefined = clustering(snapshot).get('a')
+    const distances: Map<string, number> = singleSourceShortestPathLength(snapshot, 'a')
+    return { cliques, components, path, ranks, cuts, local, distances }
 }
