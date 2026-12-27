@@ -2006,6 +2006,7 @@
       "examples/gallery/filter-query-engine/content.md",
       "examples/gallery/filterable-legend/content.md",
       "examples/gallery/force-layout-tuning/content.md",
+      "examples/gallery/graph-algorithms/content.md",
       "examples/gallery/graph-simplification/content.md",
       "examples/gallery/hello-graph/content.md",
       "examples/gallery/image-node-fit/content.md",
@@ -3026,6 +3027,78 @@
     "source": "Drag a node and the simulation re-settles around it.",
     "pages": [
       "examples/gallery/force-layout-tuning/content.md"
+    ]
+  },
+  "0c48d83163a9b919ea38da5f": {
+    "source": "Graph algorithms",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "dd526c0e19af4566e216f29b": {
+    "source": "Compare overlapping maximal cliques with connected components, then find a shortest path. Try going from A to J to see what happens across components.",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "c5a0fbb61fdf23e2750fb284": {
+    "source": "A maximal clique is a group where every pair is linked and no other node can join. A component only requires a path between each pair. The shortest path uses the fewest edges.",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "3ee4f4de97b7c569ae04a95e": {
+    "source": "Maximal cliques",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "65f253dc905b7f5dad07285a": {
+    "source": "Connected components",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "514cf25d239ca1b3e45748af": {
+    "source": "Shortest path",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "83b12c2216efb4fdc924e1de": {
+    "source": "Clear",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "218197693424e0154cefc0af": {
+    "source": "From",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "f4b06ef6d3c81436f60a318c": {
+    "source": "To",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "cbbe0138ecc14f0d45f7bed3": {
+    "source": "No path between these nodes.",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "3c34d938281ebe9c3c41c91c": {
+    "source": "Algorithms",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
+    ]
+  },
+  "07ccd15df32aa7e2856680d6": {
+    "source": "Highlight",
+    "pages": [
+      "examples/gallery/graph-algorithms/content.md"
     ]
   },
   "1d1d149d26aa9eb20aa1da40": {
