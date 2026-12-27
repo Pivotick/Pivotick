@@ -29,6 +29,9 @@ jobs:
       - name: Build library
         run: npm run build
 
+      - name: Test graph algorithms
+        run: npm run test:algorithms
+
       - name: Test translation catalogues and lookup
         run: npm run test:i18n
 

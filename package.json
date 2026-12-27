@@ -41,6 +41,10 @@
       "require": "./dist/pivotick.umd.js",
       "default": "./dist/pivotick.umd.js"
     },
+    "./algorithms": {
+      "types": "./dist/types/algorithms/index.d.ts",
+      "import": "./dist/algorithms.js"
+    },
     "./dist/*": "./dist/*",
     "./package.json": "./package.json",
     "./locales/*": "./locales/*"
@@ -50,7 +54,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run clean && npm run i18n:check && tsc && npm run build:es && npm run build:browser && npm run build:worker && npm run build:types && npm run test:types",
+    "build": "npm run clean && npm run i18n:check && tsc && npm run build:es && npm run build:browser && npm run build:worker && npm run build:algorithms && npm run build:types && npm run test:types",
+    "build:algorithms": "esbuild src/algorithms/index.ts --bundle --format=esm --target=es2020 --outfile=dist/algorithms.js",
+    "test:algorithms": "node --test tests/algorithms/*.test.mjs",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build:es": "vite build --config vite.config.es.js",
     "build:browser": "vite build --config vite.config.browser.js",

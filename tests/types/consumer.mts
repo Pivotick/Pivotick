@@ -38,3 +38,13 @@ export const pivot: symbol = null! as PivotDefinition
 export const simplify: symbol = null! as SimplifyOptions
 // @ts-expect-error
 export const i18n: symbol = null! as I18nOptions
+
+import { toUndirected, findCliques, connectedComponents, shortestPath } from 'pivotick/algorithms'
+
+export function analyze(graph: Pivotick) {
+    const snapshot = toUndirected(graph)
+    const cliques: string[][] = [...findCliques(snapshot)]
+    const components: string[][] = [...connectedComponents(snapshot)]
+    const path: string[] | null = shortestPath(snapshot, 'a', 'b')
+    return { cliques, components, path }
+}
