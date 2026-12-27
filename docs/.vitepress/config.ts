@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { galleryExamples } from './gallery-files'
 import { languages, siteText, localizedLink, searchTerms, type SiteLanguage } from './site-i18n'
@@ -115,6 +116,8 @@ const searchLocales = Object.fromEntries(languages.map(language => {
 }))
 
 export default defineConfig({
+  // Use the source entry so gallery examples can show the public import before dist exists.
+  vite: { resolve: { alias: { 'pivotick/algorithms': fileURLToPath(new URL('../../src/algorithms/index.ts', import.meta.url)) } } },
   title: 'Pivotick', description: 'Pivotick documentation', base: baseurl,
   srcExclude: ['public/**', 'translations/**'],
   buildConcurrency: 8,

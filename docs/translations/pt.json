@@ -3871,5 +3871,17 @@
   "d0c28b24842feea6bb1e55d4": "Os nós de origem (⟦0⟧) e de destino (⟦1⟧) já devem existir no grafo. Lança um erro se já existir uma aresta com o mesmo ID. Uma aresta sem ID recebe o nome ⟦2⟧, ou ⟦3⟧, ⟦4⟧, … com um aviso quando esse nome já está em uso.",
   "5bcba4c1067e97249c911df8": "Várias arestas de A para B têm cada uma a sua própria curva, seja qual for a opção pedida entre estas.",
   "5ea5ab7fbb34b9098cd0cb87": "Enquanto uma aresta é desenhada pontilhada porque um cluster ou grupo fechado oculta uma das suas extremidades, a primeira seção desse tipo também mostra uma amostra pontilhada, ⟦0⟧Arestas dentro de um nó recolhido⟦1⟧. É apenas uma explicação: não filtra nada e não mostra quantidade.",
-  "f7b8059bf1f7aaa1e4194a9e": "Uma linha desenhada no lugar de várias arestas mostra o que elas têm em comum e depois as lista. Clique em uma linha da lista para selecionar a aresta, ou clique com o botão direito para abrir o menu dela."
+  "f7b8059bf1f7aaa1e4194a9e": "Uma linha desenhada no lugar de várias arestas mostra o que elas têm em comum e depois as lista. Clique em uma linha da lista para selecionar a aresta, ou clique com o botão direito para abrir o menu dela.",
+  "0c48d83163a9b919ea38da5f": "Algoritmos de grafos",
+  "dd526c0e19af4566e216f29b": "Compare cliques maximais sobrepostas com componentes conexas e procure um caminho mais curto. Tente ir de A a J para ver o que acontece entre componentes.",
+  "c5a0fbb61fdf23e2750fb284": "Numa clique maximal, cada par de nós está ligado por uma aresta e nenhum outro nó pode ser adicionado. Numa componente conexa basta existir um caminho entre cada par. Um caminho mais curto usa o menor número de arestas.",
+  "3ee4f4de97b7c569ae04a95e": "Cliques maximais",
+  "65f253dc905b7f5dad07285a": "Componentes conexas",
+  "514cf25d239ca1b3e45748af": "Caminho mais curto",
+  "83b12c2216efb4fdc924e1de": "Limpar",
+  "218197693424e0154cefc0af": "De",
+  "f4b06ef6d3c81436f60a318c": "Para",
+  "cbbe0138ecc14f0d45f7bed3": "Não há caminho entre estes nós.",
+  "3c34d938281ebe9c3c41c91c": "Algoritmos",
+  "07ccd15df32aa7e2856680d6": "Destaque"
 }

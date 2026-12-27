@@ -3868,5 +3868,17 @@
   "d0c28b24842feea6bb1e55d4": "Zowel de bronknoop (⟦0⟧) als de doelknoop (⟦1⟧) moet al in de graaf bestaan. Geeft een fout als er al een verbinding met dezelfde ID bestaat. Een verbinding zonder ID krijgt de naam ⟦2⟧, of ⟦3⟧, ⟦4⟧, … met een waarschuwing als die naam al bezet is.",
   "5bcba4c1067e97249c911df8": "Meerdere verbindingen van A naar B krijgen elk een eigen boog, welke van deze ze ook vragen.",
   "5ea5ab7fbb34b9098cd0cb87": "Zolang een verbinding gestippeld is omdat een gesloten cluster of groep een van haar uiteinden verbergt, toont de eerste sectie van dit type ook een gestippeld voorbeeld, ⟦0⟧Verbindingen in een ingeklapt knooppunt⟦1⟧. Het is alleen uitleg: het filtert niets en toont geen aantal.",
-  "f7b8059bf1f7aaa1e4194a9e": "Een lijn die voor meerdere verbindingen is getekend, toont wat ze gemeen hebben en somt ze daarna op. Klik op een rij om die verbinding te selecteren, of klik er met de rechtermuisknop op voor het menu van de verbinding."
+  "f7b8059bf1f7aaa1e4194a9e": "Een lijn die voor meerdere verbindingen is getekend, toont wat ze gemeen hebben en somt ze daarna op. Klik op een rij om die verbinding te selecteren, of klik er met de rechtermuisknop op voor het menu van de verbinding.",
+  "0c48d83163a9b919ea38da5f": "Graafalgoritmen",
+  "dd526c0e19af4566e216f29b": "Vergelijk overlappende maximale klieken met samenhangende componenten en zoek daarna een kortste pad. Probeer van A naar J te gaan om te zien wat er tussen componenten gebeurt.",
+  "c5a0fbb61fdf23e2750fb284": "In een maximale kliek is elk paar knopen rechtstreeks verbonden en kan er geen knoop meer bij. In een samenhangende component volstaat een pad tussen elk paar. Een kortste pad gebruikt het kleinste aantal kanten.",
+  "3ee4f4de97b7c569ae04a95e": "Maximale klieken",
+  "65f253dc905b7f5dad07285a": "Samenhangende componenten",
+  "514cf25d239ca1b3e45748af": "Kortste pad",
+  "83b12c2216efb4fdc924e1de": "Wissen",
+  "218197693424e0154cefc0af": "Van",
+  "f4b06ef6d3c81436f60a318c": "Naar",
+  "cbbe0138ecc14f0d45f7bed3": "Geen pad tussen deze knopen.",
+  "3c34d938281ebe9c3c41c91c": "Algoritmen",
+  "07ccd15df32aa7e2856680d6": "Markering"
 }

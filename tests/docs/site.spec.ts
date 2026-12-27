@@ -94,3 +94,31 @@ test('the standalone graph tool keeps the language selector', async ({ page }) =
     await expect(page.locator('.VPNavBarTranslations')).toBeVisible()
     await expect(page.locator('.pivotick')).toHaveAttribute('lang', 'de')
 })
+
+test('graph algorithms highlight groups and paths and clear disconnected results', async ({ page }) => {
+    await open(page, '/Pivotick/examples/gallery/graph-algorithms/content.html')
+    const demo = page.locator('.algorithm-demo')
+    const button = (name: string) => demo.getByRole('button', { name, exact: true })
+    const highlighted = async (letters: string, edges: number) => {
+        await expect(demo.locator('.pvt-node-emphasised .pvt-node-label')).toHaveText([...letters])
+        await expect(demo.locator('.pvt-edge-emphasised')).toHaveCount(edges)
+    }
+
+    await highlighted('ABC', 3)
+    await button('B · C · D').click()
+    await highlighted('BCD', 3)
+    await button('Connected components').click()
+    await highlighted('ABCDEFG', 10)
+    await button('H · I · J').click()
+    await highlighted('HIJ', 3)
+    await button('Shortest path').click()
+    await expect(demo.locator('output')).toHaveText('A → B → D → E → G')
+    await highlighted('ABDEG', 4)
+    await demo.getByLabel('To', { exact: true }).selectOption('J')
+    await expect(demo.locator('output')).toHaveText('No path between these nodes.')
+    await highlighted('', 0)
+    await demo.getByLabel('From', { exact: true }).selectOption('H')
+    await highlighted('HJ', 1)
+    await button('Clear').click()
+    await highlighted('', 0)
+})

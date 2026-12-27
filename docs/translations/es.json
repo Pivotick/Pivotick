@@ -3868,5 +3868,17 @@
   "d0c28b24842feea6bb1e55d4": "Tanto el nodo de origen (⟦0⟧) como el de destino (⟦1⟧) ya deben existir en el grafo. Lanza un error si ya existe una arista con el mismo ID. Una arista sin ID se llama ⟦2⟧, o ⟦3⟧, ⟦4⟧, … con una advertencia cuando ese nombre ya está en uso.",
   "5bcba4c1067e97249c911df8": "Varias aristas de A a B tienen cada una su propia curva, sea cual sea la opción que pidan de estas.",
   "5ea5ab7fbb34b9098cd0cb87": "Mientras una arista se dibuja con puntos porque un clúster o grupo cerrado oculta uno de sus extremos, la primera sección de este tipo muestra también una muestra de puntos, ⟦0⟧Aristas dentro de un nodo contraído⟦1⟧. Es solo una explicación: no filtra nada ni lleva recuento.",
-  "f7b8059bf1f7aaa1e4194a9e": "Una línea dibujada en lugar de varias aristas muestra lo que tienen en común y luego las lista. Haz clic en una fila para seleccionar esa arista, o haz clic derecho para abrir su menú."
+  "f7b8059bf1f7aaa1e4194a9e": "Una línea dibujada en lugar de varias aristas muestra lo que tienen en común y luego las lista. Haz clic en una fila para seleccionar esa arista, o haz clic derecho para abrir su menú.",
+  "0c48d83163a9b919ea38da5f": "Algoritmos de grafos",
+  "dd526c0e19af4566e216f29b": "Compara las cliques maximales que se solapan con las componentes conexas y busca un camino más corto. Intenta ir de A a J para ver qué ocurre entre componentes.",
+  "c5a0fbb61fdf23e2750fb284": "En una clique maximal, cada par de nodos está unido por una arista y no se puede añadir ningún otro nodo. En una componente conexa basta con que exista un camino entre cada par. Un camino más corto utiliza el menor número de aristas.",
+  "3ee4f4de97b7c569ae04a95e": "Cliques maximales",
+  "65f253dc905b7f5dad07285a": "Componentes conexas",
+  "514cf25d239ca1b3e45748af": "Camino más corto",
+  "83b12c2216efb4fdc924e1de": "Limpiar",
+  "218197693424e0154cefc0af": "Desde",
+  "f4b06ef6d3c81436f60a318c": "Hasta",
+  "cbbe0138ecc14f0d45f7bed3": "No hay camino entre estos nodos.",
+  "3c34d938281ebe9c3c41c91c": "Algoritmos",
+  "07ccd15df32aa7e2856680d6": "Resaltado"
 }
